@@ -1,13 +1,18 @@
 class_name Water
 extends Node3D
-## Rivers and standing water (W14). There was no water anywhere in this game until now -- the Mirror Pond
-## is a hole in the ground with a name. This builds a surface from a polyline: a ribbon of quads at a fixed
-## height, wearing a shader that moves, plus a body of killing water underneath it.
+## Rivers, standing water and the sea (W14, W22). There was no water anywhere in this game until W14 -- the
+## Mirror Pond is a hole in the ground with a name. This builds a surface from a polyline: a ribbon of quads
+## at a fixed height, wearing a shader that moves; a disc for a pool; and for `kind:"sea"` one plane at
+## `level` that follows the player, because the sea is everywhere below sea level and a mesh the size of the
+## world is not.
 ##
-## The owner's rule for the river: "in the river you are not allowed to go for now. If you go or cross the
-## river with the character, the character will die." So the surface is scenery and the volume is the rule.
-## A player who touches the volume drowns -- not instantly, which would feel like a bug, but over
-## `drown_seconds`, which reads as the current taking them.
+## W22-D: the rule under the scenery changed. Until now a kill volume reached from WADE_DEPTH under every
+## surface to the bed, and anything of the player in it took 90 damage a second: knee-deep water killed in
+## 1.6 s, which was the owner's rule for a river you were not allowed to cross. A sea between islands cannot
+## work that way, so the volumes are gone and the water answers one question instead -- `surface_level_at`,
+## the height of the highest water over a point, or -INF where there is none. The player measures its own
+## depth from that and PlayerSwim turns the depth into walk, wade, swim or drowning (docs/PLAN_W22.md
+## section 3). Nothing here hurts anyone any more.
 ##
 ## Shapes come from data (data/areas/*.json "waters"), so a new river is a row in a file and the channel it
 ## runs in is a cut in the same file. Nothing here knows where any particular river is.
@@ -21,30 +26,97 @@ extends Node3D
 ## so the river is one sheet with a width at every point, and two sheets never fight over the same pixels.
 
 const WATER_LAYER := 8
-const DROWN_GROUP := &"player"
-## The water only takes you once it is this deep at your feet. The sheet runs over the shallows of the
-## bank now, and a kill box reaching up to the surface would drown you on ground an ankle under it.
+const GROUP := &"water"
+const PLAYER_GROUP := &"player"
+## The depth bands of docs/PLAN_W22.md section 3, metres of water over the feet. PlayerSwim holds the same
+## two numbers; placement filters may read either. Below WADE_DEPTH the water is scenery you walk through.
 const WADE_DEPTH := 0.5
+const SWIM_DEPTH := 1.4
 ## Two points closer than this are the same point, which is how a reach is known to belong to a river.
 const SAME_POINT := 1.0
+## Side of the plane the sea is drawn with. It follows the player, so it only has to reach the horizon.
+const SEA_PLANE_SIZE := 1400.0
+## Frames between looks for a player to follow when none is known yet.
+const TRACK_RETRY_FRAMES := 30
 
 ## Metres between the points the ribbon is built from. Smaller follows a bend more closely and costs more.
 @export var segment: float = 6.0
-@export var drown_seconds: float = 1.6
-@export var drown_damage_per_sec: float = 90.0
 ## Built by the level, which knows the area file; empty means this node does nothing.
 @export var auto_build: bool = false
 @export_file("*.json") var area_path: String = "res://data/areas/vale.json"
 
 var _surfaces: int = 0
-var _volumes: int = 0
-var _drowning: Array[Node] = []
+var _bodies: Array[Body] = []
+var _sea: MeshInstance3D = null
+var _sea_level: float = -INF
+## The ground the sea lies on (S0-W2). The sea is only where the land is below it; see Body.surface_at.
+var _ground: Heightfield = null
+var _tracked: Node3D = null
+var _track_wait: int = 0
 var _material: Material = null
+## The sea's own material (S0-W3): the same shader as every other water, plus the dry disc it is cut by.
+var _sea_material: ShaderMaterial = null
+
+
+## One body of water as the depth query sees it: where it is and how high its surface stands. Built once
+## per entry, read every physics frame by the player and the boat, so it is typed fields, not a Dictionary.
+class Body extends RefCounted:
+	var name: String = ""
+	## "river" (a ribbon), "pool" (a disc) or "sea" (everywhere).
+	var kind: String = "river"
+	var points: PackedVector2Array = PackedVector2Array()
+	## Surface height at each authored point (the entry's level where a point carries none).
+	var levels: PackedFloat32Array = PackedFloat32Array()
+	## Sheet half width at each authored point.
+	var halves: PackedFloat32Array = PackedFloat32Array()
+	var level: float = 0.0
+	var radius: float = 0.0
+	var drains_with: String = ""
+	var active: bool = true
+	## A sea's ground (S0-W2); null when nobody has said what the sea lies on, and then it is everywhere.
+	var ground: Heightfield = null
+
+	## The surface height over (x, z), or -INF when this body is not there (or has been drained).
+	func surface_at(x: float, z: float) -> float:
+		if not active:
+			return -INF
+		if kind == "sea":
+			# The sea is only where the land is below it (S0-W2). It used to answer `level` at every
+			# (x, z), which put 4.4 m of water in the Hearth chamber: the chamber is dug under the Mirror
+			# Pond, whose floor stands above the sea, and a room under dry land is a dry room. The same
+			# rule keeps a cellar under an island's dome dry and a lagoon sunk below sea level wet,
+			# with no coast radius to keep in step with the islands.
+			return level if ground == null or ground.height_at(x, z) < level else -INF
+		if kind == "pool":
+			return level if points.size() > 0 and Vector2(x, z).distance_squared_to(points[0]) <= radius * radius else -INF
+		var p := Vector2(x, z)
+		var best: float = INF
+		var out: float = -INF
+		for i: int in range(points.size() - 1):
+			var a: Vector2 = points[i]
+			var ab: Vector2 = points[i + 1] - a
+			var span: float = ab.length_squared()
+			var f: float = 0.0 if span < 0.000001 else clampf((p - a).dot(ab) / span, 0.0, 1.0)
+			var d: float = p.distance_squared_to(a + ab * f)
+			if d < best:
+				best = d
+				var half: float = lerpf(halves[i], halves[i + 1], f) if i + 1 < halves.size() else 0.0
+				out = lerpf(levels[i], levels[i + 1], f) if d <= half * half and i + 1 < levels.size() else -INF
+		return out
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	if auto_build:
-		rebuild(waters_of(area_path))
+		build_area(area_path)
+
+
+## The one Water in the tree, or null. The player and the boat look it up this way instead of being handed
+## it, so a level needs no wiring and a test can hand in its own with `set_water`.
+static func find(from: Node) -> Water:
+	if from == null or not from.is_inside_tree():
+		return null
+	return from.get_tree().get_first_node_in_group(GROUP) as Water
 
 
 ## The "waters" list of an area file, or nothing when it names none.
@@ -58,39 +130,119 @@ static func waters_of(path: String) -> Array:
 	return waters if waters is Array else []
 
 
-## One mesh and one kill volume per water, reaches folded into the water that owns their points; both are
-## rebuilt from scratch, so calling this twice is safe.
+## Everything an area file says about its water: the `waters` list, and the ground itself, which is what
+## bounds the sea. The level builds through here (`auto_build`), so in the game a sea always knows its
+## ground; the heightfield is made from the same file the terrain reads, so they are the same numbers.
+func build_area(path: String) -> void:
+	_ground = null
+	if path != "" and FileAccess.file_exists(path):
+		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if data is Dictionary:
+			_ground = Heightfield.from_dict(data as Dictionary)
+	rebuild(waters_of(path))
+
+
+## The ground the sea lies on, for a caller that already has the heightfield. Null puts the sea
+## everywhere again, which is only right where there is no land at all (a test of the pure rule).
+func set_ground(ground: Heightfield) -> void:
+	_ground = ground
+	for body: Body in _bodies:
+		if body.kind == "sea":
+			body.ground = ground
+	_cut_dry_disc()
+
+
+## Radius of the disc about the origin the sea plane is not drawn in (S0-W3): the heightfield's own line
+## between the Vale and the sea's business, `coast_from` less the ridge's wobble (526 m in the Vale), inside
+## which the sea layer never touches the ground. 0 when there is no ground or it has no sea: no disc.
+static func dry_radius_of(ground: Heightfield) -> float:
+	if ground == null or not ground.has_sea():
+		return 0.0
+	var ridge: Variant = ground.config().get("ridge", {})
+	var wobble: float = absf(float((ridge as Dictionary).get("wobble", 0.0))) if ridge is Dictionary else 0.0
+	return maxf(0.0, ground.coast_from() - wobble)
+
+
+func dry_radius() -> float:
+	return dry_radius_of(_ground)
+
+
+## One mesh and one query body per water, reaches folded into the water that owns their points; everything
+## is rebuilt from scratch, so calling this twice is safe.
+##
+## WARNING, for whoever builds the next level: this takes the waters and nothing else, so a sea built by a
+## bare `rebuild([...])` on a Water that was never told its ground is a sea EVERYWHERE -- under dry land
+## too, in every cellar and stair dug below its level, and drawn across them. That is what put 4.4 m of
+## water in the Hearth chamber (S0-W). There are two ways not to do it: `build_area(path)`, which reads the
+## ground from the same area file (what `auto_build` does, so a level that sets `auto_build` is safe), or
+## `set_ground(heightfield)` before or after this call. Only a test of the pure rule should do neither.
 func rebuild(waters: Array) -> void:
 	for child: Node in get_children():
 		remove_child(child)
 		child.queue_free()
 	_surfaces = 0
-	_volumes = 0
+	_bodies.clear()
+	_sea = null
+	_sea_level = -INF
+	_sea_material = null
 	for entry: Dictionary in fold_reaches(waters):
 		_build_one(entry)
-	set_physics_process(_volumes > 0)
+	set_physics_process(_sea != null)
 
 
-## Empties every pool that was waiting on this flag: the surface goes and so does the drowning. The
-## Mirror Pond is the one that matters -- the player drains it to reach the Hearth, and water still lying
-## over the stair afterwards would be a lie and a death trap.
+## Empties every pool that was waiting on this flag: the surface goes and so does the water the depth
+## query reports there. The Mirror Pond is the one that matters -- the player drains it to reach the
+## Hearth, and water still lying over the stair afterwards would be a lie.
 func drain(flag: StringName) -> int:
 	var emptied: int = 0
 	for child: Node in get_children():
 		if str(child.get_meta(&"drains_with", "")) != String(flag):
 			continue
-		if child is Area3D:
-			(child as Area3D).monitoring = false
-			_drowning.erase(child)
 		if child is Node3D:
 			(child as Node3D).visible = false
 		emptied += 1
-	_drowning = _drowning.filter(func(n: Node) -> bool: return is_instance_valid(n))
+	for body: Body in _bodies:
+		if body.drains_with == String(flag):
+			body.active = false
 	return emptied
 
 
+## The highest water surface over (x, z), or -INF when nothing wet is there. Where a river runs over the
+## sea the river wins, so a channel keeps its own level down to the coast. The sea is not there at all
+## where the ground stands at or above it, however deep under that ground the asker is.
+func surface_level_at(x: float, z: float) -> float:
+	var out: float = -INF
+	for body: Body in _bodies:
+		# A sea under a higher surface cannot win, so its ground is not looked up (once a frame, per caller).
+		if body.kind == "sea" and out >= body.level:
+			continue
+		out = maxf(out, body.surface_at(x, z))
+	return out
+
+
+## Metres of water over a point at height `y` (the player's feet, a boat's keel); -INF when there is no
+## water here at all, negative when the point stands above the surface.
+func depth_at(x: float, y: float, z: float) -> float:
+	var surface: float = surface_level_at(x, z)
+	return -INF if surface == -INF else surface - y
+
+
+func sea_level() -> float:
+	return _sea_level
+
+
+## Hand the sea a body to follow (the level's player). Found by group when not set.
+func track(target: Node3D) -> void:
+	_tracked = target
+
+
+## `volumes` is the number of bodies of water the depth query knows: one per built entry, reaches folded.
 func stats() -> Dictionary:
-	return {"surfaces": _surfaces, "volumes": _volumes, "drowning": _drowning.size()}
+	return {"surfaces": _surfaces, "volumes": _bodies.size(), "sea": _sea != null}
+
+
+func bodies() -> Array[Body]:
+	return _bodies
 
 
 static func points_of(entry: Dictionary) -> PackedVector2Array:
@@ -289,6 +441,9 @@ static func ribbon(points: PackedVector2Array, half: float, level: float,
 
 ## `entry` is a water as fold_reaches hands it out, "_points" and "_halves" filled in.
 func _build_one(entry: Dictionary) -> void:
+	if str(entry.get("kind", "")) == "sea":
+		_build_sea(entry)
+		return
 	var points: PackedVector2Array = entry.get("_points", points_of(entry))
 	var levels: PackedFloat32Array = levels_of(entry)
 	var radius: float = float(entry.get("radius", 0.0))
@@ -306,71 +461,95 @@ func _build_one(entry: Dictionary) -> void:
 	surface.mesh = disc(points[0], radius, level) if radius > 0.0 else ribbon(walked, half, level, walked_levels, walked_halves)
 	surface.material_override = _water_material()
 	surface.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(surface)
-	_surfaces += 1
-	# The rule, under the scenery: one box per step, as wide as the sheet, its top WADE_DEPTH under the
-	# surface and deep enough that the bed is inside it. Ground above that top is a bank, not a river.
-	var body := Area3D.new()
-	body.name = "Drown_" + str(entry.get("name", _volumes))
-	body.collision_layer = 0
-	body.collision_mask = 1 | 2
-	body.monitoring = true
-	var depth: float = maxf(2.0, float(entry.get("depth", 6.0)))
-	if radius > 0.0:
-		var pool := CollisionShape3D.new()
-		var cyl := CylinderShape3D.new()
-		cyl.radius = radius
-		cyl.height = depth
-		pool.shape = cyl
-		pool.transform = Transform3D(Basis.IDENTITY, Vector3(points[0].x, level - WADE_DEPTH - depth * 0.5, points[0].y))
-		body.add_child(pool)
-		walked = PackedVector2Array()
-	for i: int in range(walked.size() - 1):
-		var a: Vector2 = walked[i]
-		var b: Vector2 = walked[i + 1]
-		var mid: Vector2 = (a + b) * 0.5
-		var span: float = a.distance_to(b)
-		if span < 0.05:
-			continue
-		var shape := CollisionShape3D.new()
-		var box := BoxShape3D.new()
-		var width: float = half * 2.0
-		if i + 1 < walked_halves.size():
-			width = walked_halves[i] + walked_halves[i + 1]
-		box.size = Vector3(width, depth, span + 0.4)
-		shape.shape = box
-		var yaw: float = atan2(b.x - a.x, b.y - a.y)
-		var seg_level: float = level
-		if i + 1 < walked_levels.size():
-			seg_level = (walked_levels[i] + walked_levels[i + 1]) * 0.5
-		shape.transform = Transform3D(Basis(Vector3.UP, yaw),
-				Vector3(mid.x, seg_level - WADE_DEPTH - depth * 0.5, mid.y))
-		body.add_child(shape)
 	var drains: String = str(entry.get("drains_with", ""))
 	if drains != "":
 		surface.set_meta(&"drains_with", drains)
-		body.set_meta(&"drains_with", drains)
-	body.body_entered.connect(_on_entered)
-	body.body_exited.connect(_on_exited)
-	add_child(body)
-	_volumes += 1
+	add_child(surface)
+	_surfaces += 1
+	# The body the depth query reads: the authored line with its levels and sheet widths, nothing walked.
+	var body := Body.new()
+	body.name = str(entry.get("name", _bodies.size()))
+	body.kind = "pool" if radius > 0.0 else "river"
+	body.points = points
+	body.radius = radius
+	body.level = level
+	body.drains_with = drains
+	var resolved := PackedFloat32Array()
+	for i: int in points.size():
+		var v: float = levels[i] if i < levels.size() else NAN
+		resolved.append(level if is_nan(v) else v)
+	body.levels = resolved
+	if halves.size() == points.size():
+		body.halves = halves
+	else:
+		# Built locally then assigned: a packed array reached through a property is a copy-on-write view.
+		var filled := PackedFloat32Array()
+		filled.resize(points.size())
+		filled.fill(half)
+		body.halves = filled
+	_bodies.append(body)
 
 
-func _physics_process(delta: float) -> void:
-	if _drowning.is_empty():
+## The sea: one square of water at `level` that follows whoever is in the player group, and a body that
+## says "water here" wherever the ground is below it. Shores are where the ground rises through it. Only
+## one sea is kept.
+func _build_sea(entry: Dictionary) -> void:
+	var level: float = float(entry.get("level", 0.0))
+	var surface := MeshInstance3D.new()
+	surface.name = "Water_" + str(entry.get("name", "sea"))
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(SEA_PLANE_SIZE, SEA_PLANE_SIZE)
+	surface.mesh = plane
+	# Its own instance of the water material, because the dry disc is the sea's alone: the river runs
+	# inside it, and a shared material would cut the river out of the world with the sea.
+	var shared: ShaderMaterial = _water_material() as ShaderMaterial
+	if shared != null:
+		_sea_material = ShaderMaterial.new()
+		_sea_material.shader = shared.shader
+		surface.material_override = _sea_material
+	else:
+		surface.material_override = _water_material()
+	surface.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	surface.position = Vector3(0.0, level, 0.0)
+	add_child(surface)
+	_surfaces += 1
+	_sea = surface
+	_sea_level = level
+	var body := Body.new()
+	body.name = str(entry.get("name", "sea"))
+	body.kind = "sea"
+	body.level = level
+	body.ground = _ground
+	_bodies.append(body)
+	_cut_dry_disc()
+
+
+## The sea plane lies at sea level under the whole Vale, and the Vale is not solid: where the terrain has a
+## hole (the Hearth's stairwell, 0.6 m over the plane) the sheet showed through it, from above and below,
+## with no water behind it since the sea became bounded by its ground. So the plane is not drawn at all
+## inside `dry_radius` of the origin -- a discard in the shader, because the sheet has to be absent from
+## the world and not from one viewpoint. Nothing real goes: the ground stays above the sea well past that
+## line. (The StandardMaterial3D fallback cannot discard; it is only used if the shader fails to load.)
+func _cut_dry_disc() -> void:
+	if _sea_material == null:
 		return
-	for who: Node in _drowning:
-		if is_instance_valid(who) and who.has_method(&"take_damage"):
-			who.take_damage(drown_damage_per_sec * delta, self)
+	_sea_material.set_shader_parameter(&"dry_centre", Vector2.ZERO)
+	_sea_material.set_shader_parameter(&"dry_radius", dry_radius())
 
 
-func _on_entered(body: Node3D) -> void:
-	if body.is_in_group(DROWN_GROUP) and not _drowning.has(body):
-		_drowning.append(body)
-
-
-func _on_exited(body: Node3D) -> void:
-	_drowning.erase(body)
+func _physics_process(_delta: float) -> void:
+	if _sea == null:
+		return
+	if _tracked == null or not is_instance_valid(_tracked):
+		_track_wait -= 1
+		if _track_wait > 0:
+			return
+		_track_wait = TRACK_RETRY_FRAMES
+		_tracked = get_tree().get_first_node_in_group(PLAYER_GROUP) as Node3D
+		if _tracked == null:
+			return
+	var at: Vector3 = _tracked.global_position
+	_sea.global_position = Vector3(at.x, _sea_level, at.z)
 
 
 ## Deep green glass that moves. No texture: the ripple is two scrolling noise fields in the shader, which

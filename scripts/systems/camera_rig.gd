@@ -12,6 +12,10 @@ class_name CameraRig
 @export var invert_y: bool = false
 @export var start_pitch_deg: float = -12.0
 @export var target_path: NodePath = ^".."
+## A runtime cap under pitch_max_deg, set by the player while swimming (PlayerSwim.swim_pitch_max_deg): a
+## pitch above zero puts the camera below its pivot, and the pivot sits a hand over the water then, so the
+## camera would look up from under the surface. INF means no cap. Re-applied every frame with the tuning.
+var pitch_ceiling_deg: float = INF
 
 @onready var _arm: SpringArm3D = %SpringArm
 @onready var _camera: Camera3D = %Camera
@@ -79,6 +83,15 @@ func add_shake(strength: float, duration: float) -> void:
 func _apply_tuning() -> void:
 	_arm.spring_length = distance
 	_arm.position.y = height
+	var capped: float = clamped_pitch(_pitch, pitch_max_deg, pitch_ceiling_deg)
+	if capped != _pitch:
+		_pitch = capped
+		_arm.rotation.x = _pitch
+
+
+## The pitch (radians) allowed under both the tuning's maximum and the runtime ceiling; pure, for tests.
+static func clamped_pitch(pitch: float, max_deg: float, ceiling_deg: float) -> float:
+	return minf(pitch, deg_to_rad(minf(max_deg, ceiling_deg)))
 
 
 func _update_shake(delta: float) -> void:

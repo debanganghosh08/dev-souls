@@ -14,9 +14,25 @@ extends RefCounted
 ##   5. plateaus village and castle sites lerped to a level height with a smoothstep skirt
 ## Plateaus are a blend toward a target, not additive, so they come last: a site stays level whatever
 ## lies beneath it and its skirt blends into the ridge foot instead of being lifted by it.
+##
+## W22: the sea. When the data has a `sea_level` the world does not end at the ridge: past the ridge's
+## outer radius the ground is lerped down to a seabed below `sea_level` (the coast cliff), islands rise
+## from that seabed as domes, and crests that lie wholly outside the ridge sculpt them (rims, stacks, a
+## shelf). All of it is applied between the ridge and the crests, and all of it returns the height it was
+## given for any point nearer the origin than `coast_from - |ridge wobble|` -- one squared-distance
+## comparison -- so the Vale inside its ridge is byte-identical to the world without a sea.
 
 const NORMAL_EPS := 0.5
 const DEFAULT_SIZE := 1024.0
+## An island reaches the seabed this many shores past its waterline: the submerged skirt. The descent to
+## the seabed begins ISLAND_SHELF_FROM of the way across the shore, overlapping the dome's own fall, so the
+## waterline is a slope and not a flat beach ring (a terrace at exactly sea level, which is what two
+## smoothsteps meeting end to end would give).
+const ISLAND_SKIRT := 0.5
+const ISLAND_SHELF_FROM := 0.6
+const DEFAULT_COAST_WIDTH := 90.0
+const DEFAULT_SEABED_BELOW := 10.0
+const DEFAULT_SEABED_RELIEF := 0.35
 
 var _config: Dictionary = {}
 var _half: float = DEFAULT_SIZE * 0.5
@@ -61,6 +77,29 @@ var _ridge_inner: float = 0.0
 var _ridge_outer: float = 0.0
 var _ridge_height: float = 0.0
 var _ridge_wobble: float = 0.0
+## The sea (W22). Present only when the data has a `sea_level`; the Vale had none for twenty-one weeks
+## and every area without one behaves exactly as before.
+var _has_sea: bool = false
+var _sea_level: float = -INF
+var _seabed_depth: float = 0.0
+var _seabed_relief: float = 0.0
+# The coast: at wobbled distance `_coast_from` the ridge top starts down and at `_coast_from +
+# _coast_width` it has reached the seabed. The wobble is the ridge's own, so the coastline follows the
+# ridge's shape. Nothing in the sea layer touches a point nearer than `_coast_skip` (= coast_from less the
+# wobble's reach), which is the one comparison that keeps the Vale untouched and uncosted.
+var _coast_from: float = 0.0
+var _coast_width: float = 0.0
+var _coast_skip2: float = 0.0
+## Islands: {name, centre, radius, shore, height, noise, reach, box}. Domes on the seabed: full `height`
+## within `radius`, down through `sea_level` across `shore`, down to the seabed over the skirt. Boxed each,
+## and all of them in one box, for the same reason as the cuts.
+var _islands: Array[Dictionary] = []
+var _islands_box: Rect2 = Rect2()
+## Crests whose box lies wholly outside the coast skip radius. They cannot touch the Vale, so they are
+## taken out of _crests -- which runs on every sample in the Vale and would pay a box test per crest for
+## them -- and applied in the sea layer instead, after the islands they sculpt.
+var _sea_crests: Array[Dictionary] = []
+var _sea_crests_box: Rect2 = Rect2()
 
 
 static func from_dict(data: Dictionary) -> Heightfield:
@@ -168,7 +207,54 @@ static func from_dict(data: Dictionary) -> Heightfield:
 	hf._wobble.seed = seed_v + 1
 	hf._wobble.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	hf._wobble.frequency = maxf(0.0, float(ridge.get("wobble_frequency", 0.004)))
+	_read_sea(hf, data)
 	return hf
+
+
+## The sea layer's data (W22): `sea_level`, the optional `seabed` block and the `islands` list. Read after
+## the ridge because the coast defaults hang off the ridge's outer radius and wobble.
+static func _read_sea(hf: Heightfield, data: Dictionary) -> void:
+	if not data.has("sea_level"):
+		return
+	hf._has_sea = true
+	hf._sea_level = float(data.get("sea_level", 0.0))
+	var seabed_raw: Variant = data.get("seabed", {})
+	var seabed: Dictionary = seabed_raw if seabed_raw is Dictionary else {}
+	hf._seabed_depth = float(seabed.get("depth", hf._sea_level - DEFAULT_SEABED_BELOW))
+	hf._seabed_relief = maxf(0.0, float(seabed.get("relief", DEFAULT_SEABED_RELIEF)))
+	var wobble_reach: float = absf(hf._ridge_wobble)
+	hf._coast_from = maxf(0.0, float(seabed.get("coast_from", hf._ridge_outer + wobble_reach)))
+	hf._coast_width = maxf(1.0, float(seabed.get("coast_width", DEFAULT_COAST_WIDTH)))
+	var skip: float = maxf(0.0, hf._coast_from - wobble_reach)
+	hf._coast_skip2 = skip * skip
+	for raw: Variant in data.get("islands", []):
+		if not raw is Dictionary:
+			continue
+		var island: Dictionary = raw
+		var radius: float = maxf(0.0, float(island.get("radius", 0.0)))
+		var shore: float = maxf(0.0, float(island.get("shore", 0.0)))
+		if radius + shore <= 0.0:
+			continue
+		var centre: Vector2 = _vec2(island.get("centre", [0, 0]))
+		var reach: float = radius + shore * (1.0 + ISLAND_SKIRT)
+		var box := Rect2(centre - Vector2(reach, reach), Vector2(reach, reach) * 2.0).grow(1.0)
+		hf._islands.append({"name": str(island.get("name", "")), "centre": centre, "radius": radius,
+			"shore": shore, "height": float(island.get("height", 0.0)),
+			"noise": maxf(0.0, float(island.get("noise", 0.0))), "reach": reach, "box": box})
+		hf._islands_box = box if hf._islands.size() == 1 else hf._islands_box.merge(box)
+	# Crests that cannot reach the Vale move to the sea layer. The test is on the crest's own box, which
+	# already includes its half width and blend: if the box's nearest point to the origin is outside the
+	# skip radius, no sample the sea layer skips could ever have been inside it.
+	var kept: Array[Dictionary] = []
+	for crest: Dictionary in hf._crests:
+		var box: Rect2 = crest["box"]
+		var nearest := Vector2(clampf(0.0, box.position.x, box.end.x), clampf(0.0, box.position.y, box.end.y))
+		if nearest.length_squared() > hf._coast_skip2:
+			hf._sea_crests.append(crest)
+			hf._sea_crests_box = box if hf._sea_crests.size() == 1 else hf._sea_crests_box.merge(box)
+		else:
+			kept.append(crest)
+	hf._crests = kept
 
 
 static func _vec2(v: Variant) -> Vector2:
@@ -197,6 +283,40 @@ func water_level() -> float:
 	return _water
 
 
+## True when the area has a sea (W22). Without one sea_level() is -INF, so "below the sea" is never true.
+func has_sea() -> bool:
+	return _has_sea
+
+
+func sea_level() -> float:
+	return _sea_level
+
+
+## The mean sea floor; the relief runs above and below it by the terrain noise times `seabed.relief`.
+func seabed_depth() -> float:
+	return _seabed_depth
+
+
+## Wobbled distance from the origin at which the ridge top begins its fall to the sea.
+func coast_from() -> float:
+	return _coast_from
+
+
+## Distance from the origin beyond which the ground is guaranteed to be the sea floor (plus any island or
+## sea crest standing on it): the coast's far edge pushed out by the wobble's whole reach.
+func coast_reach() -> float:
+	return _coast_from + _coast_width + absf(_ridge_wobble)
+
+
+func islands() -> Array[Dictionary]:
+	return _islands
+
+
+## The box every island fits inside, for anything that wants to skip them in one comparison.
+func islands_box() -> Rect2:
+	return _islands_box
+
+
 func pond_centre() -> Vector2:
 	return _pond_centre
 
@@ -216,10 +336,16 @@ func ridge_inner_radius() -> float:
 func height_at(x: float, z: float) -> float:
 	var px: float = clampf(x, -_half, _half)
 	var pz: float = clampf(z, -_half, _half)
-	var h: float = _channel(px, pz, _noise.get_noise_2d(px, pz) * _amplitude)
+	# The one noise sample, kept so the sea layer can reuse it for the seabed's relief and the islands'.
+	var n: float = _noise.get_noise_2d(px, pz)
+	var h: float = _channel(px, pz, n * _amplitude)
 	h = _basin(px, pz, h)
 	h += _ridge(px, pz)
-	h = _crest(px, pz, h)
+	# The sea layer's gate, inline: inside the coast skip radius the Vale pays one comparison, no call.
+	if _has_sea and px * px + pz * pz >= _coast_skip2:
+		h = _sea(px, pz, h, n)
+	if not _crests.is_empty():
+		h = _crest(_crests, Vector2(px, pz), h)
 	h = _plateau(px, pz, h)
 	# Last, and only ever downwards: a river is the lowest thing in the landscape it runs through, and
 	# anything that could raise ground back over the water has already had its say by now.
@@ -252,15 +378,66 @@ func _channel(px: float, pz: float, h: float) -> float:
 	return lerpf(h, h * (1.0 - _valley_flatten) - _valley_depth, w)
 
 
-## The tallest crest wins rather than the sum of them: two ridges crossing should make a saddle, not a
-## tower twice the height of either.
-func _crest(px: float, pz: float, h: float) -> float:
-	if _crests.is_empty():
-		return h
+## The sea (W22): the coast cliff, the seabed, the islands and the crests that stand on them. `n` is the
+## raw terrain noise at this point, already sampled by height_at.
+##
+## height_at calls this only past the coast skip radius (coast_from less the ridge wobble's reach), so
+## nothing here can touch the Vale and the Vale pays nothing for it beyond that one comparison. The ridge
+## top is lerped down to the sea floor across the coast, then each island's lift is added (the tallest
+## wins, as with crests), then the sea crests sculpt the result.
+func _sea(px: float, pz: float, h: float, n: float) -> float:
 	var p := Vector2(px, pz)
+	var floor_h: float = _seabed_depth + n * _amplitude * _seabed_relief
+	var d: float = p.length() + _wobble.get_noise_2d(px, pz) * _ridge_wobble
+	var w: float = _smooth(_coast_from, _coast_from + _coast_width, d)
+	if w > 0.0:
+		h = lerpf(h, floor_h, w)
+	if not _islands.is_empty() and _islands_box.has_point(p):
+		h += _island_lift(p, floor_h, n)
+	if not _sea_crests.is_empty() and _sea_crests_box.has_point(p):
+		h = _crest(_sea_crests, p, h)
+	return h
+
+
+## How far above the sea floor the islands lift (px, pz): zero for a point none of them reaches. An
+## island is two smoothsteps on the distance `d` from its centre. The dome, k, is 1 within `radius` and
+## falls to 0 at `radius + shore`; it carries the land above sea level, `height - sea_level`, and the
+## island's share of the terrain noise. The shelf, m, carries the sea floor up to sea level: it is 1 until
+## ISLAND_SHELF_FROM of the way across the shore and falls to 0 at the reach, so under the shore's lower
+## half the two descents overlap and the ground passes through the waterline on a slope. With k and m both
+## non-increasing in d, the profile is monotonic from the top to the seabed; at the top it is exactly
+## `height` plus noise, whatever the seabed happens to do beneath it.
+func _island_lift(p: Vector2, floor_h: float, n: float) -> float:
+	var best: float = 0.0
+	for island: Dictionary in _islands:
+		if not (island["box"] as Rect2).has_point(p):
+			continue
+		var reach: float = island["reach"]
+		var centre: Vector2 = island["centre"]
+		var d2: float = p.distance_squared_to(centre)
+		if d2 >= reach * reach:
+			continue
+		var d: float = sqrt(d2)
+		var radius: float = island["radius"]
+		var shore: float = island["shore"]
+		var k: float = 1.0 - _smooth(radius, radius + shore, d)
+		var m: float = 1.0 - _smooth(radius + shore * ISLAND_SHELF_FROM, reach, d)
+		var above: float = float(island["height"]) - _sea_level + n * _amplitude * float(island["noise"])
+		best = maxf(best, (_sea_level - floor_h) * m + above * k)
+	return best
+
+
+func sea_crests() -> Array[Dictionary]:
+	return _sea_crests
+
+
+## The tallest crest wins rather than the sum of them: two ridges crossing should make a saddle, not a
+## tower twice the height of either. `list` is the Vale's crests from height_at or the sea's from _sea;
+## the arithmetic is the one the Vale has always had.
+func _crest(list: Array[Dictionary], p: Vector2, h: float) -> float:
 	var up: float = 0.0
 	var down: float = 0.0
-	for crest: Dictionary in _crests:
+	for crest: Dictionary in list:
 		if not (crest["box"] as Rect2).has_point(p):
 			continue
 		var line: PackedVector2Array = crest["points"]
@@ -280,8 +457,12 @@ func _crest(px: float, pz: float, h: float) -> float:
 	return h + up + down
 
 
+## Every crest in the data: the Vale's first, then the sea's, each group in data order.
 func crests() -> Array[Dictionary]:
-	return _crests
+	var all: Array[Dictionary] = []
+	all.append_array(_crests)
+	all.append_array(_sea_crests)
+	return all
 
 
 func cuts() -> Array[Dictionary]:
@@ -409,8 +590,11 @@ func slope_at(x: float, z: float) -> float:
 	return rad_to_deg(acos(clampf(normal_at(x, z).y, -1.0, 1.0)))
 
 
+## Under the pond's water or, where there is a sea, under the sea. In the Vale the sea lies below the
+## pond, so a point under one is under the other and the answer is what it always was.
 func is_underwater(x: float, z: float) -> bool:
-	return height_at(x, z) < _water
+	var h: float = height_at(x, z)
+	return h < _water or (_has_sea and h < _sea_level)
 
 
 func sample_walkable(x: float, z: float, max_slope_deg: float) -> bool:

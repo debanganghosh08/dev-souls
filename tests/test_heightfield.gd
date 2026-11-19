@@ -38,9 +38,11 @@ func test_pond_is_below_water_and_ridge_above_floor() -> void:
 	assert_true(_hf.height_at(c.x, c.y) < _hf.water_level() - 1.0, "pond centre is at least 1 m under water (h %.2f, water %.2f)" % [_hf.height_at(c.x, c.y), _hf.water_level()])
 	assert_true(_hf.is_underwater(c.x, c.y), "is_underwater agrees at the pond centre")
 	var floor_h: float = _hf.height_at(_hf.ridge_inner_radius() * 0.5, 0.0)
-	var ridge_h: float = _hf.height_at(_hf.size() * 0.5, 0.0)
-	assert_true(ridge_h > floor_h + 30.0, "ridge stands well above the valley floor (%.1f vs %.1f)" % [ridge_h, floor_h])
 	var ridge: Dictionary = _data["ridge"]
+	# W22: the world's edge is the sea now, not the ridge top, so the ridge is sampled on its own outer
+	# radius. Sampling size/2 here would land 500 m out to sea and read the seabed.
+	var ridge_h: float = _hf.height_at(float(ridge["outer_radius"]), 0.0)
+	assert_true(ridge_h > floor_h + 30.0, "ridge stands well above the valley floor (%.1f vs %.1f)" % [ridge_h, floor_h])
 	var mid: float = (float(ridge["inner_radius"]) + float(ridge["outer_radius"])) * 0.5
 	var steep: float = 0.0
 	for k: int in 24:
@@ -114,6 +116,11 @@ func test_degenerate_config_does_not_crash() -> void:
 		{"size": -100, "pond": {"radius": -5, "falloff": -10, "depth": 3}, "plateaus": [{"radius": -1, "blend": 0, "height": 5}]},
 		{"ridge": {"inner_radius": 50, "outer_radius": 10, "height": 20}, "valley": {"waypoints": [[0, 0]], "width": 0, "blend": 0}},
 		{"valley": {"waypoints": [[0, 0], [0, 0]], "width": -1, "blend": -1, "flatten": 9}, "spawn": {"step": 0, "direction": [0, 0]}},
+		# W22: a sea with no ridge to hang the coast on, a seabed above the sea, islands with no size, no
+		# centre, a negative shore, a junk entry, and a seabed block that is not a block at all.
+		{"sea_level": -12, "seabed": {"depth": 5, "relief": -1, "coast_from": -50, "coast_width": 0},
+			"islands": [{"radius": -5, "shore": 0, "height": 3}, {"centre": [1, 1], "radius": 10, "shore": -3}, "junk", 7]},
+		{"sea_level": 0, "seabed": "not a block", "islands": "not a list"},
 	]
 	for cfg: Dictionary in configs:
 		var hf: Heightfield = Heightfield.from_dict(cfg)

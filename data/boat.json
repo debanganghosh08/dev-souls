@@ -1,0 +1,19 @@
+{
+	"_comment": "W22-D skiff tuning, read by Boat.load_tuning over its DEFAULTS; unknown keys are ignored. max_speed 6.0 is faster than the 2.4 swim and under the 7.0 sprint. min_depth is the shallowest water the bow may enter: it sits inside the wade band (0.5-1.4 m) so the boat stops where the rider can step out and wade ashore, and it never reaches land. draft is how deep the hull sits; hull is [beam across X, height, length along Z, bow toward -Z]; seat is where the rider stands, in the boat's own frame. Where the skiff is moored is a Wave 2 placement, not a number here.",
+	"max_speed": 6.0,
+	"reverse_speed": 2.0,
+	"acceleration": 3.0,
+	"drag": 3.0,
+	"turn_rate": 1.5,
+	"draft": 0.3,
+	"min_depth": 0.7,
+	"probe_ahead": 2.0,
+	"probe_depth": 12.0,
+	"buoyancy_gain": 4.0,
+	"bob_amplitude": 0.05,
+	"bob_hz": 0.3,
+	"hull": [1.5, 0.7, 3.6],
+	"seat": [0.0, 0.45, 0.3],
+	"dismount_reach": 1.6,
+	"prompt": "Board the skiff"
+}

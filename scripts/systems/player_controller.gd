@@ -3,6 +3,12 @@ class_name PlayerController
 ## Souls-like locomotion: camera-relative walk/sprint, dodge roll, jump, gravity, fall tracking, plus the player's
 ## Health and the Melee child. Hard landings deal scaled damage; a lethal one or empty health asks Game to kill.
 ## The player does not extend Damageable (no multiple inheritance) but offers the same take_damage shape.
+##
+## W22-D adds the water verbs and the boat. Every physics frame the body asks the level's Water how high the
+## water stands over it and PlayerSwim turns that into a band: wading slows the walk, swimming holds the body
+## at the surface under buoyancy instead of gravity and drains stamina, and a swimmer with no stamina left is
+## drowning -- damage a second until the floor takes them back. Aboard a Boat the body is pinned to the seat
+## and the move input steers the hull; E steps off onto the nearest shore the boat can find.
 
 signal took_fall_damage(drop: float)
 signal landed(drop: float)
@@ -10,6 +16,14 @@ signal jumped()
 signal dodged()
 signal health_changed(fraction: float)
 signal damaged(amount: float, from: Node)
+## PlayerSwim.Band, on every change: walk, wade or swim.
+signal water_state_changed(band: int)
+signal drowning_changed(drowning: bool)
+signal boarded(boat: Node)
+signal disembarked()
+
+## Frames between looks for a Water node when the level has none yet (or none at all).
+const WATER_RETRY_FRAMES := 60
 
 @export_group("Movement")
 @export var walk_speed: float = 4.2
@@ -38,7 +52,9 @@ signal damaged(amount: float, from: Node)
 @export var air_control: float = 0.3
 @export_group("Stamina")
 ## Off switch for the whole stamina economy (see Stamina.unlimited). On since the owner asked for it:
-## running, jumping, dodging and swinging cost nothing and the gauge sits full.
+## running, jumping, dodging and swinging cost nothing and the gauge sits full. Swimming is the one
+## exception (W22-D): the sea is meant to be a risk, so the gauge drains while swimming even with this on,
+## and fills back the moment the swimmer has a floor again.
 @export var unlimited_stamina: bool = true
 @export var stamina_max: float = 100.0
 @export var stamina_regen_per_sec: float = 30.0
@@ -54,26 +70,38 @@ signal damaged(amount: float, from: Node)
 @export var step_up_enabled: bool = true
 @export var max_step_height: float = 0.4
 @export var step_probe_distance: float = 0.3
+@export_group("Water")
+@export_file("*.json") var swim_tuning_path: String = PlayerSwim.PATH
 
 var is_invulnerable: bool = false
 var is_dodging: bool = false
 
 @onready var _rig: CameraRig = %CameraRig
 @onready var _melee: Melee = get_node_or_null(^"Melee") as Melee
+@onready var _detector: InteractionDetector = get_node_or_null(^"InteractionDetector") as InteractionDetector
 
 var _stamina: Stamina = Stamina.new()
 var _health: Health = Health.new()
 var _fall: PlayerFallTracker = PlayerFallTracker.new()
 var _dodge: PlayerDodge = PlayerDodge.new()
 var _jump: PlayerJump = PlayerJump.new()
+var _swim: PlayerSwim = PlayerSwim.new()
+var _water: Water = null
+var _water_wait: int = 0
+var _boat: Node3D = null
+# True from board() to the step off. Kept beside _boat because a freed hull compares equal to null, so
+# _boat alone cannot tell "never aboard" from "the hull was freed under me" (S0-R).
+var _aboard: bool = false
 var _game: Node
 var _inventory: Node
 var _state_playing: int = -1
 var _sprinting: bool = false
 var _wish_dir: Vector3 = Vector3.ZERO
+var _reported_band: int = PlayerSwim.Band.WALK
 
 
 func _ready() -> void:
+	_swim.apply(PlayerSwim.load_tuning(swim_tuning_path, PlayerSwim.DEFAULTS, "PlayerSwim"))
 	_sync_stamina_tuning()
 	_stamina.reset()
 	_health.set_max(max_health, false)
@@ -98,14 +126,26 @@ func _inject(game: Node, inventory: Node = null) -> void:
 		_game.connect(&"respawned", _on_respawned)
 
 
+## The Water the depth is read from. Found by group when not set, so a level needs no wiring.
+func set_water(water: Water) -> void:
+	_water = water
+
+
 func _physics_process(delta: float) -> void:
+	_check_boat()
+	if _boat != null:
+		_update_mounted(delta)
+		return
 	var playing: bool = _is_playing()
+	_update_water(_water_depth(), is_on_floor(), delta, playing)
 	var launch: bool = false
 	if playing:
 		_sync_stamina_tuning()
 		_stamina.tick(delta)
 		if is_dodging:
 			_update_dodge(delta)
+		elif _swim.swimming():
+			_update_swimming(delta)
 		else:
 			launch = _update_locomotion(delta)
 	else:
@@ -113,9 +153,11 @@ func _physics_process(delta: float) -> void:
 		velocity.z = 0.0
 		_sprinting = false
 		_wish_dir = Vector3.ZERO
-	# The launch replaces the floor's zeroing for one frame; move_and_slide skips its floor snap for a body
-	# moving up, so the take-off is not pulled back down.
-	if launch:
+	# Buoyancy replaces gravity for a swimmer. Otherwise the launch replaces the floor's zeroing for one
+	# frame; move_and_slide skips its floor snap for a body moving up, so the take-off is not pulled back down.
+	if _swim.swimming():
+		velocity.y = _swim.float_speed_for(velocity.y, global_position.y, delta)
+	elif launch:
 		velocity.y = jump_velocity()
 	elif is_on_floor():
 		velocity.y = 0.0
@@ -123,10 +165,15 @@ func _physics_process(delta: float) -> void:
 		velocity.y = maxf(velocity.y - gravity * delta, -terminal_velocity)
 	move_and_slide()
 	if playing and step_up_enabled:
-		_try_step_up()
+		if _swim.swimming():
+			PlayerStepUp.try_climb_out(self, _wish_dir, _swim.climb_out_height, max_step_height, step_probe_distance)
+		else:
+			_try_step_up()
 	_update_fall_tracking(is_on_floor(), global_position.y)
 	if playing:
 		_face_velocity(delta)
+	if _rig != null:
+		_rig.pitch_ceiling_deg = _swim.swim_pitch_max_deg if _swim.swimming() else INF
 	if _game != null:
 		_game.player_position = global_position
 
@@ -149,6 +196,36 @@ func get_health() -> Health:
 
 func get_melee() -> Melee:
 	return _melee
+
+
+func get_swim() -> PlayerSwim:
+	return _swim
+
+
+## PlayerSwim.Band this frame.
+func water_band() -> int:
+	return _swim.band
+
+
+func is_swimming() -> bool:
+	return _swim.swimming()
+
+
+func is_drowning() -> bool:
+	return _swim.drowning
+
+
+## Held up by something that is not a floor: the water, or a boat's seat.
+func is_afloat() -> bool:
+	return _boat != null or _swim.swimming()
+
+
+func is_aboard() -> bool:
+	return _boat != null
+
+
+func current_boat() -> Node3D:
+	return _boat
 
 
 # Dodge i-frames and any non-PLAYING state (dead, paused, menu) swallow damage outright.
@@ -182,10 +259,50 @@ func _is_playing() -> bool:
 
 
 func _sync_stamina_tuning() -> void:
-	_stamina.unlimited = unlimited_stamina
+	_stamina.unlimited = unlimited_stamina and not _swim.swimming()
 	_stamina.max_value = stamina_max
 	_stamina.regen_per_sec = stamina_regen_per_sec
 	_stamina.regen_delay_sec = stamina_regen_delay_sec
+
+
+# Water over the feet this frame, -INF when there is none; also leaves the surface height on _swim.
+func _water_depth() -> float:
+	if _water == null or not is_instance_valid(_water):
+		_water_wait -= 1
+		if _water_wait > 0:
+			return -INF
+		_water_wait = WATER_RETRY_FRAMES
+		_water = Water.find(self)
+		if _water == null:
+			return -INF
+	var at: Vector3 = global_position
+	_swim.surface = _water.surface_level_at(at.x, at.z)
+	return -INF if _swim.surface == -INF else _swim.surface - at.y
+
+
+# The water rule, once per frame and before the stamina ticks: pick the band, cap the plunge on the frame a
+# body starts to swim (and forget the fall it arrived by), then charge the swim -- a drain while there is
+# stamina, drowning damage once there is none. `spend(0)` holds the regen delay so a swimmer never
+# recovers in the water; the moment the floor takes them, the ordinary delay-then-regen rule is back.
+func _update_water(depth: float, on_floor: bool, delta: float, playing: bool) -> void:
+	var was_drowning: bool = _swim.drowning
+	if _swim.update(depth, on_floor):
+		velocity.y = maxf(velocity.y, -_swim.plunge_speed)
+		_fall.reset()
+		_jump.reset()
+	if _swim.band != _reported_band:
+		_reported_band = _swim.band
+		water_state_changed.emit(_reported_band)
+	if _swim.swimming() and playing:
+		_stamina.unlimited = false
+		if _stamina.drain(_swim.stamina_drain_per_sec, delta):
+			_swim.drowning = false
+		else:
+			_swim.drowning = true
+			take_damage(_swim.drown_damage_per_sec * delta, self)
+		_stamina.spend(0.0)
+	if _swim.drowning != was_drowning:
+		drowning_changed.emit(_swim.drowning)
 
 
 # Returns true on the frame a jump launches; _physics_process applies the vertical speed.
@@ -202,9 +319,11 @@ func _update_locomotion(delta: float) -> bool:
 	# drops presses outside IDLE) and the stamina, paid up front and refused outright when short, like a dodge.
 	_jump.update(grounded, Input.is_action_just_pressed(&"jump"), delta, coyote_time, jump_buffer_time)
 	var launch: bool = _jump.take() and _swing_idle() and _stamina.spend(jump_cost)
-	_sprinting = has_input and Input.is_action_pressed(&"sprint") and _stamina.drain(sprint_drain_per_sec, delta)
+	# Wading is its own pace: slower than a walk, no sprint, and it costs nothing (the band's rule).
+	var wading: bool = _swim.in_water()
+	_sprinting = has_input and not wading and Input.is_action_pressed(&"sprint") and _stamina.drain(sprint_drain_per_sec, delta)
 	_wish_dir = wish_dir
-	var target_speed: float = sprint_speed if _sprinting else walk_speed
+	var target_speed: float = _swim.speed() if wading else (sprint_speed if _sprinting else walk_speed)
 	var control: float = 1.0 if grounded else air_control
 	var horizontal: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
 	horizontal = PlayerMotion.steer(horizontal, wish_dir, target_speed, acceleration * control, friction * control, delta)
@@ -213,6 +332,21 @@ func _update_locomotion(delta: float) -> bool:
 	if launch:
 		jumped.emit()
 	return launch
+
+
+# Swimming: camera-relative like the walk, at the swim pace (or the exhausted crawl once drowning), through
+# water's own slow acceleration and drag. No dodge and no jump: neither has a floor to push from.
+func _update_swimming(delta: float) -> void:
+	var input: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
+	var yaw: float = _rig.get_yaw() if _rig != null else 0.0
+	var wish_dir: Vector3 = PlayerMotion.wish_direction(input, yaw)
+	_wish_dir = wish_dir
+	_sprinting = false
+	_jump.update(false, false, delta, coyote_time, jump_buffer_time)
+	var horizontal: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
+	horizontal = PlayerMotion.steer(horizontal, wish_dir, _swim.speed(), _swim.swim_acceleration, _swim.swim_friction, delta)
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
 
 
 func _swing_idle() -> bool:
@@ -247,11 +381,17 @@ func _face_velocity(delta: float) -> void:
 
 
 # The tracker measures from the arc's highest point, so a jump on the flat lands as a drop of its own apex
-# (far under fall_damage_height) and a jump off a ledge as the ledge plus the apex.
+# (far under fall_damage_height) and a jump off a ledge as the ledge plus the apex. A swimmer has no
+# landing: the water took the fall (the tracker was reset the frame the swim began). A landing in the
+# shallows is cushioned by the water over the feet (PlayerSwim.cushioned_drop); dry ground forgives nothing.
 func _update_fall_tracking(on_floor: bool, y: float) -> void:
+	if _swim.swimming():
+		_fall.reset()
+		return
 	var drop: float = _fall.update(on_floor, y)
 	if drop <= PlayerFallTracker.NO_LANDING:
 		return
+	drop = PlayerSwim.cushioned_drop(drop, _swim.depth, _swim.fall_cushion_per_metre)
 	landed.emit(drop)
 	if drop <= fall_damage_height:
 		return
@@ -265,6 +405,100 @@ func _update_fall_tracking(on_floor: bool, y: float) -> void:
 
 func fall_damage_for(drop: float) -> float:
 	return PlayerFallTracker.damage_for(drop, fall_damage_height, fall_damage_per_metre)
+
+
+## Step aboard: the boat calls this from its mount. Refused mid-roll, dead, paused or already aboard. Aboard,
+## the body is pinned to the seat each frame and the move input steers the hull (see _update_mounted).
+func board(boat: Node3D) -> bool:
+	if boat == null or _boat != null or is_dodging or not _is_playing():
+		return false
+	_boat = boat
+	_aboard = true
+	velocity = Vector3.ZERO
+	_sprinting = false
+	_wish_dir = Vector3.ZERO
+	is_invulnerable = false
+	_fall.reset()
+	_jump.reset()
+	_swim.reset()
+	if _reported_band != PlayerSwim.Band.WALK:
+		_reported_band = PlayerSwim.Band.WALK
+		water_state_changed.emit(_reported_band)
+	boarded.emit(boat)
+	return true
+
+
+## Step off onto the landing the boat picks (a shore within reach, or the water alongside when there is
+## none). The body is a free body again from this frame: velocity cleared, no fall remembered.
+func disembark() -> bool:
+	if _boat == null:
+		return false
+	var landing: Vector3 = _boat.leave() if _boat.has_method(&"leave") else global_position
+	_unboard(landing)
+	return true
+
+
+## The hull can vanish under its rider: a moored skiff is a prop of its site, and Settlements frees a site
+## with everything on it once the player is far enough from it (S0-R). Pinning to a freed hull is a dead
+## reference; so the rider is put overboard where they are, as a free body -- over water that is a fall of
+## a hand's breadth and then a swim, which is a state the game already knows how to get them out of.
+## Returns true on the frame that happens. "Gone" is freed, queued to be freed, or out of the tree while
+## the rider is still in it.
+func _check_boat() -> bool:
+	if not _aboard:
+		return false
+	if is_instance_valid(_boat) and not _boat.is_queued_for_deletion() 			and (_boat.is_inside_tree() or not is_inside_tree()):
+		return false
+	_unboard(global_position if is_inside_tree() else position)
+	return true
+
+
+func _unboard(landing: Vector3) -> void:
+	_boat = null
+	_aboard = false
+	_teleport(landing)
+	velocity = Vector3.ZERO
+	_wish_dir = Vector3.ZERO
+	_fall.reset()
+	_jump.reset()
+	disembarked.emit()
+
+
+# Aboard: steer the hull with the move input (the boat moves itself inside drive, so the pin below sees this
+# frame's seat), step off on E when nothing else wants the press, and sit at the seat with no motion of our
+# own. Stamina regenerates aboard: the boat is the rest between swims.
+func _update_mounted(delta: float) -> void:
+	var playing: bool = _is_playing()
+	if playing:
+		_sync_stamina_tuning()
+		_stamina.tick(delta)
+		var input: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
+		var yaw: float = _rig.get_yaw() if _rig != null else 0.0
+		if _boat.has_method(&"drive"):
+			_boat.drive(PlayerMotion.wish_direction(input, yaw), delta)
+		if Input.is_action_just_pressed(&"interact") and (_detector == null or _detector.current_target() == null):
+			disembark()
+	if _boat != null:
+		velocity = Vector3.ZERO
+		_wish_dir = Vector3.ZERO
+		_sprinting = false
+		if _boat.has_method(&"seat_position"):
+			global_position = _boat.seat_position()
+		# The hull's WORLD yaw: its own rotation.y is relative to its site (S0-R).
+		rotation.y = _boat.world_yaw() if _boat.has_method(&"world_yaw") else _boat.rotation.y
+	_fall.reset()
+	if _rig != null:
+		_rig.pitch_ceiling_deg = INF
+	if _game != null:
+		_game.player_position = global_position
+
+
+# Moves the body outright. The test runner has no tree, where a global transform cannot be set.
+func _teleport(to: Vector3) -> void:
+	if is_inside_tree():
+		global_position = to
+	else:
+		position = to
 
 
 func _on_item_added(_id: StringName, _amount: int) -> void:
@@ -282,6 +516,10 @@ func _auto_equip() -> void:
 
 
 func _on_respawned() -> void:
+	if _boat != null and _boat.has_method(&"leave"):
+		_boat.leave()
+	_boat = null
+	_aboard = false
 	if _game != null:
 		global_position = _game.respawn_point
 	velocity = Vector3.ZERO
@@ -290,8 +528,11 @@ func _on_respawned() -> void:
 	_sprinting = false
 	_fall.reset()
 	_jump.reset()
+	_swim.reset()
+	_reported_band = PlayerSwim.Band.WALK
 	_stamina.reset()
 	_health.reset()
 	health_changed.emit(_health.fraction())
 	if _rig != null:
 		_rig.snap_to_target()
+		_rig.pitch_ceiling_deg = INF

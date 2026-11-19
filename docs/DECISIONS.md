@@ -584,3 +584,38 @@ terrain shader now uses Quilez texture repetition -- a noise picks one of 8 rota
 per region and cross-fades at the edges, with normals un-rotated so bumps still light correctly -- plus macro
 brightness and hue variation so the vale is not one flat green. Gating the mud and gravel fetches on their own
 weights paid for it in the common case: open grass went 9 texture fetches to 6.
+
+**D-048 (2026-11-19) the sea is only where the land is below it.** PLAN_W22 §3 specified the sea as a
+`waters` row whose level answers everywhere, and that is what S0-W built. It drowned the Hearth. The
+chamber sits at the world origin under the Mirror Pond with its floor near -16.4 m, 4.4 m below the
+-12 m sea, so the one interior the player must reach to finish the game filled with water: wade at
+-12.5, swim and drown from -13.4. The rule is now that a sea body answers no water at a point whose
+heightfield ground stands at or above `sea_level`. Chosen over bounding the sea to a coast radius
+because a radius would flood Sprint 2's catacombs and cellars, which sit *outside* any coast line
+under domes at +10 and +44 m, and would need this decision taken again. It also keeps the Farrow's
+lagoon drowned, which is the point of a drowned village: its floor really is below the sea. The
+margin that was hiding this is the finding worth keeping — **the lowest ground inside the ridge is
+the pond floor at -11.609, clear of the sea by 39 cm**. `tests/test_s0_sea.gd` fails if that clearance
+ever falls below 0.25 m, so deepening the basin or raising the sea reports itself instead of
+quietly drowning the Hearth. Note for future levels: a `Water` given a bare `rebuild()` with no
+ground still has a sea everywhere; use `build_area` or `set_ground`.
+
+**D-049 (2026-11-19) the stamina regen delay runs from the last spend, and landing does not restart
+it.** `test_w22_swim.gd` asserted that a swimmer reaching the shallows still waits the full 0.6 s
+regen delay, and it failed. The comparator was correct and the test had over-ticked by one frame; the
+underlying question was whether a landing frame should re-arm the delay. It should not. The delay
+means "time since stamina was last spent", and the last spend was the final swim stroke, so the hold
+is whatever remains of it. Re-arming on landing would be a special case with nothing behind it. The
+test's claim -- the swim is paid back on land, not instantly -- is unchanged; its control is that a
+system with no delay reads a full gauge at the hold. No gameplay code was changed.
+
+**D-050 (2026-11-19) the sea plane is discarded inside radius 526, in the shader.** The sea is drawn
+as one 1400 m plane following the player, with `cull_disabled`, so it is visible from below as well
+as above. Terrain does not hide it everywhere: at the Hearth's terrain hole the sheet crosses the
+open stairwell about 0.6 m under the basin floor, where there is no ground to occlude it, and the
+camera passes through it. A visibility toggle keyed on the player cannot fix that -- the worst view
+is from the drained basin floor at -11.44, which is *above* sea level, looking down the shaft -- so
+the sheet has to be absent from the world rather than from one viewpoint. The shader discards sea
+fragments inside 526 m of the Vale's origin. It throws away nothing real: the ground does not fall
+below -12 until r ~ 635, so every discarded pixel was already a lie by D-048's rule. 526 is the
+radius `test_w22_islands.gd` already uses for the byte-identical Vale -- one number, two systems.

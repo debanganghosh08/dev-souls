@@ -248,8 +248,16 @@ func test_the_river_is_one_sheet_that_runs_from_bank_to_bank() -> void:
 	_nodes.append(water)
 	water.rebuild(waters)
 	var stats: Dictionary = water.stats()
-	assert_eq(int(stats["surfaces"]), 1, "the river is one sheet: the Wide Water folds into it instead of fighting it")
-	assert_eq(int(stats["volumes"]), 1, "and one body of water")
+	# S0-W: the Vale has a sea now, so the counts are re-derived from what is built, by name. The river and
+	# the Wide Water fold into ONE sheet and one body; the sea is the other of each, and has no ribbon.
+	var names: Array[String] = []
+	for body: Water.Body in water.bodies():
+		names.append(body.name)
+	assert_eq(", ".join(names), "river, sea", "two bodies of water: the river (the Wide Water folded into it) and the sea")
+	assert_null(water.get_node_or_null("Water_river_wide"), "the river is one sheet: the Wide Water folds into it instead of fighting it")
+	assert_not_null(water.get_node_or_null("Water_sea"), "and the sea is the other surface")
+	assert_eq(int(stats["surfaces"]), names.size(), "one surface per body and no more (river + sea = 2)")
+	assert_eq(int(stats["volumes"]), names.size(), "and one body per surface")
 	var mesh: ArrayMesh = (water.get_node("Water_river") as MeshInstance3D).mesh
 	var verts: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	var indices: PackedInt32Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX]
@@ -282,36 +290,103 @@ func test_the_river_is_one_sheet_that_runs_from_bank_to_bank() -> void:
 
 
 func test_the_water_takes_you_at_the_knee_not_on_the_bank() -> void:
-	# Negative control: the W20 box top at surface + 0.4 drowned you standing on a bank an ankle above the
-	# water once the sheet (and so the box) reached over the shallows; a depth of 2 leaves the bed outside.
+	# The geometry control: standing on a bank an ankle above the water must not drown you. Under W20 a kill
+	# box whose top stood 0.4 m over the surface did exactly that once the sheet reached over the shallows,
+	# and this test measured the boxes. W22-D took the boxes away (nothing in Water hurts anyone now), so the
+	# same question is asked of what replaced them: the depth Water reports over the real ground, turned
+	# into a band by the PLAN_W22 section 3 lines. Where the ground stands is the heightfield's, and so is
+	# where the water stands (the cut's own surface) -- neither comes from Water, so this is not Water
+	# agreeing with itself.
+	var waters: Array = Water.waters_of("res://data/areas/%s.json" % AREA)
 	var water := Water.new()
 	_nodes.append(water)
-	water.rebuild(Water.waters_of("res://data/areas/%s.json" % AREA))
-	var body: Area3D = water.get_node("Drown_river") as Area3D
-	assert_not_null(body, "the river drowns")
-	var boxes: int = 0
-	var highest_top: float = -INF
-	var lowest_top: float = INF
-	var bed_outside: int = 0
-	var narrowest: float = INF
-	for child: Node in body.get_children():
-		var shape: CollisionShape3D = child as CollisionShape3D
-		if shape == null or not shape.shape is BoxShape3D:
-			continue
-		boxes += 1
-		var size: Vector3 = (shape.shape as BoxShape3D).size
-		var at: Vector3 = shape.transform.origin
-		var surface: float = _hf.surface_at(at.x, at.z).x
-		var top: float = at.y + size.y * 0.5 - surface
-		highest_top = maxf(highest_top, top)
-		lowest_top = minf(lowest_top, top)
-		if at.y - size.y * 0.5 > _hf.height_at(at.x, at.z):
-			bed_outside += 1
-		narrowest = minf(narrowest, size.x)
-	assert_true(boxes > 100, "the river is boxed step by step (%d)" % boxes)
-	assert_true(highest_top <= -Water.WADE_DEPTH + 0.15, "no box reaches nearer the surface than the wade depth (%.2f)" % highest_top)
-	assert_true(lowest_top >= -Water.WADE_DEPTH - 0.15, "and none starts deeper than it (%.2f)" % lowest_top)
-	assert_eq(bed_outside, 0, "the bed is inside every box")
+	water.rebuild(waters)
+	var seen: Dictionary = _bank_census(water)
+	assert_true(int(seen["centres"]) > 100, "the river was walked step by step (%d)" % int(seen["centres"]))
+	# The control the bands answer to: mid-channel, on the bed, is a swim at every step. If the lines were
+	# wrong (or the query read no water), "the bank is a walk" below would be true of a river that is one.
+	assert_eq(int(seen["centre_not_swim"]), 0, "the channel is a swim at every step, feet on the bed (shallowest %.2f m of water; first miss %s)" % [float(seen["shallowest_centre"]), seen["first"]])
+	assert_true(int(seen["ankle"]) > 100, "banks an ankle above the water were found to stand on (%d)" % int(seen["ankle"]))
+	assert_eq(int(seen["bank_not_walk"]), 0, "nowhere on a bank, down to ankle-deep, is anything but a walk (first miss %s)" % seen["first"])
+	assert_true(int(seen["knee"]) > 100, "the shallows between knee and chest were found (%d)" % int(seen["knee"]))
+	assert_eq(int(seen["knee_not_wade"]), 0, "the water takes you at the knee: 0.5 to 1.4 m over the boots wades (first miss %s)" % seen["first"])
+	assert_true(int(seen["deep"]) > 100, "and the deep was found off the centre line too (%d)" % int(seen["deep"]))
+	assert_eq(int(seen["deep_not_swim"]), 0, "the water takes you wherever the sheet is, not just mid-channel: over 1.4 m swims out to the sheet's edge (first miss %s)" % seen["first"])
+	# Negative control, the W20 fault itself: the same river standing 0.9 m too high (a box top at +0.4
+	# where -0.5 was meant) must be SEEN to take you on the bank, or the census above could not have failed.
+	var raised: Array = []
+	for raw: Variant in waters:
+		var entry: Dictionary = (raw as Dictionary).duplicate(true)
+		for point: Variant in entry.get("points", []):
+			if (point as Array).size() >= 3:
+				(point as Array)[2] = float((point as Array)[2]) + 0.9
+		raised.append(entry)
+	var flooded := Water.new()
+	_nodes.append(flooded)
+	flooded.rebuild(raised)
+	var wrong: Dictionary = _bank_census(flooded)
+	assert_true(int(wrong["bank_not_walk"]) > 100, "a river 0.9 m too high IS caught wading you on its banks (%d places)" % int(wrong["bank_not_walk"]))
+	# And the other way: with no river in the water at all, the channel is not a swim and the census says so.
+	var dry := Water.new()
+	_nodes.append(dry)
+	dry.rebuild([{"name": "sea", "kind": "sea", "level": _hf.sea_level()}])
+	assert_eq(int(_bank_census(dry)["centre_not_swim"]), int(seen["centres"]), "a Vale with only its sea has no swim in the river bed: the sea does not reach in under the banks")
+
+
+## Walks the river's authored line every SAMPLE metres (the mouths left out, as above) and, at each step,
+## the bed at the centre and the ground out to the cut's rim on both sides. Every point is sorted by how
+## much water the HEIGHTFIELD says stands over the boots there -- bank and ankle-deep, knee to chest, deep --
+## and counted when the band `water` gives for feet on that ground is not the one the contract names.
+## BAND_SLACK keeps points within a few centimetres of a band line out of it: the sheet and the cut agree
+## to 5 cm (asserted above), which is not a disagreement about bands.
+func _bank_census(water: Water) -> Dictionary:
+	const BAND_SLACK := 0.06
+	const ANKLE := 0.4
+	var out: Dictionary = {"centres": 0, "centre_not_swim": 0, "shallowest_centre": INF, "ankle": 0, "bank_not_walk": 0,
+			"knee": 0, "knee_not_wade": 0, "deep": 0, "deep_not_swim": 0, "first": "none"}
 	var cut: Dictionary = _cuts[0]
-	assert_true(narrowest >= 2.0 * (float(cut["half_width"]) + float(cut["bank"])) - 0.01,
-			"the water takes you wherever the sheet is, not just mid-channel (narrowest %.0f m)" % narrowest)
+	var points := PackedVector2Array()
+	for raw: Variant in cut["points"]:
+		points.append(Vector2(float((raw as Array)[0]), float((raw as Array)[1])))
+	var reach: float = 0.0
+	for raw: Variant in _cuts:
+		reach = maxf(reach, float((raw as Dictionary)["half_width"]) + float((raw as Dictionary)["bank"]))
+	var line: PackedVector2Array = Water.walk(points, SAMPLE)
+	var skip: int = int(MOUTH * water.segment / SAMPLE)
+	for i: int in range(skip, line.size() - skip):
+		var centre: Vector2 = line[i]
+		var side: Vector2 = (line[i + 1] - line[i - 1]).normalized().orthogonal()
+		var bed: float = _hf.height_at(centre.x, centre.y)
+		var over_bed: float = water.depth_at(centre.x, bed, centre.y)
+		out["centres"] = int(out["centres"]) + 1
+		out["shallowest_centre"] = minf(float(out["shallowest_centre"]), over_bed)
+		if PlayerSwim.band_for(over_bed, true, false) != PlayerSwim.Band.SWIM:
+			_miss(out, "centre_not_swim", centre, over_bed, over_bed)
+		var off: float = 1.0
+		while off <= reach:
+			for p: Vector2 in [centre + side * off, centre - side * off]:
+				var ground: float = _hf.height_at(p.x, p.y)
+				var over: float = _hf.surface_at(p.x, p.y).x - ground
+				var depth: float = water.depth_at(p.x, ground, p.y)
+				var band: int = PlayerSwim.band_for(depth, true, false)
+				if over < Water.WADE_DEPTH - BAND_SLACK:
+					if over > -ANKLE:
+						out["ankle"] = int(out["ankle"]) + 1
+					if band != PlayerSwim.Band.WALK:
+						_miss(out, "bank_not_walk", p, over, depth)
+				elif over >= Water.WADE_DEPTH + BAND_SLACK and over <= Water.SWIM_DEPTH - BAND_SLACK:
+					out["knee"] = int(out["knee"]) + 1
+					if band != PlayerSwim.Band.WADE:
+						_miss(out, "knee_not_wade", p, over, depth)
+				elif over > Water.SWIM_DEPTH + BAND_SLACK:
+					out["deep"] = int(out["deep"]) + 1
+					if band != PlayerSwim.Band.SWIM:
+						_miss(out, "deep_not_swim", p, over, depth)
+			off += 1.0
+	return out
+
+
+func _miss(out: Dictionary, key: String, at: Vector2, over: float, depth: float) -> void:
+	out[key] = int(out[key]) + 1
+	if str(out["first"]) == "none":
+		out["first"] = "%s at (%.1f, %.1f): heightfield says %.2f m over the boots, Water says %.2f" % [key, at.x, at.y, over, depth]

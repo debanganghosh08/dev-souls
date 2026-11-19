@@ -6,12 +6,28 @@ extends Node3D
 ## scale and yaw hide the repetition. Everything is driven by one RNG seeded from seed_value, so a given
 ## seed always builds the same forest: save files only have to store the seed, and a bug report with a seed
 ## reproduces the exact layout the player saw.
+##
+## Streaming (W22-B). The plan has two halves. The CANDIDATES (plan_layout / plan_band / plan_grove) are one
+## seeded RNG pass each and stay whole: the spacing rule inside them is sequential, so cutting that pass
+## into chunks would move every tree in the Vale. The candidates are then bucketed into chunk_size squares,
+## and everything expensive happens per chunk and only when the chunk is near: GROUNDING (terrain height,
+## slope, river, ridge, keep-out -- the placement_filter and height_sampler) and the three multimeshes.
+## A chunk is built once the stream centre is within stream_build_radius of its square and freed once it is
+## farther than stream_free_radius; grounding is a pure function of position, so a chunk freed and rebuilt
+## holds the same trees in the same places (chunk_fingerprint, checked in tests/test_w22_stream.gd).
+## stream_build_radius 0 builds every chunk at once and never frees, which is what every level did before
+## W22 and what treetest.tscn and the forest tests still do.
 
 const WORLD_LAYER := 1
 const MIN_SPACING := 1.6
 ## Edge of the buckets the trees are indexed into, for asking which are near a point.
 const INDEX_BUCKET := 32.0
 const PLACE_ATTEMPTS := 12
+const FAR := Vector3(INF, INF, INF)
+
+## Fired after a rebuild, update or settle that built or freed at least one chunk. The level re-feeds the
+## grass its cluster points (the resident trees) from this.
+signal residency_changed()
 
 @export var archetype_mix: Dictionary = {"fir": 6.0, "pine": 3.0, "dead": 1.0}
 @export var count: int = 200
@@ -39,6 +55,17 @@ const PLACE_ATTEMPTS := 12
 @export var chunk_size: float = 40.0
 ## Off when a level sets height_sampler / placement_filter first and calls rebuild() itself.
 @export var auto_build: bool = true
+@export_group("Streaming")
+## Chunks whose square comes within this many metres of the stream centre are grounded and built. 0 builds
+## every chunk in rebuild() and never frees one.
+@export var stream_build_radius: float = 0.0
+## A built chunk is freed once its square is farther than this. Keep it above stream_build_radius plus a
+## chunk's diagonal so a chunk is never wanted and unwanted in the same step.
+@export var stream_free_radius: float = 0.0
+## How far the centre moves before the chunks are checked again.
+@export var stream_step: float = 8.0
+## Milliseconds of chunk building per update. At least one pending chunk is built per update regardless.
+@export var stream_budget_ms: float = 4.0
 @export_group("Band")
 ## A corridor of trees along a polyline, on top of the radial wood: the owner asked for a forest area with
 ## a road through it and dense trees down both sides. Points are world XZ; leave it empty and the forest is
@@ -72,14 +99,39 @@ var height_sampler: Callable = Callable()
 ## Optional (x, z) -> bool in world space; trees failing it are dropped, so tree_count() can be below count.
 var placement_filter: Callable = Callable()
 
+# The resident trees as one layout (positions, archetypes, yaws, scales), rebuilt from the resident chunks
+# in chunk-key order whenever residency changes, so positions() and layout_hash() read the same whatever
+# order the chunks were built in.
 var _layout: Dictionary = {}
+# The candidate plan (every tree the RNG asked for, local XZ, y 0) and its chunk buckets.
+var _plan: Dictionary = {}
+var _chunk_plan: Dictionary = {}
+var _trees: Dictionary = {}
+# Vertex counts per archetype ({"trunk", "cards", "cards1"}), read once per mesh: surface_get_arrays copies
+# the whole surface, which is nothing per build and a hitch per freed tree.
+var _verts: Dictionary = {}
+var _chunk_nodes: Dictionary = {}
+var _chunk_rows: Dictionary = {}
+var _chunk_prints: Dictionary = {}
+var _chunk_counts: Dictionary = {}
+var _chunk_node_counts: Dictionary = {}
+var _pending: Array[Vector2i] = []
+var _last_centre: Vector3 = FAR
+var _rows_dirty: bool = false
+var _mismatches: int = 0
+var _builds: int = 0
+var _frees: int = 0
+var _plan_usec: int = 0
+var _mesh_usec: int = 0
+var _ground_usec: int = 0
+var _build_usec: int = 0
 # The collider pool and what it needs to deal itself out again: the trees' own data, a bucket index to ask
 # which are near a point, the bodies themselves, and where the pool was last dealt.
 var _bodies: Array[StaticBody3D] = []
 var _body_shapes: Array[CylinderShape3D] = []
 var _tree_index: Dictionary = {}
 var _tree_rows: Array[Dictionary] = []
-var _dealt_at: Vector3 = Vector3(INF, INF, INF)
+var _dealt_at: Vector3 = FAR
 var _dealt: int = 0
 var _tracked: Node3D = null
 var _stats: Dictionary = {}
@@ -94,13 +146,36 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _tracked == null or not is_instance_valid(_tracked):
 		return
+	update(_tracked.global_position)
 	deal(_tracked.global_position)
 
 
+## Plans the candidates, builds the per-archetype meshes and the chunk buckets, then either builds every
+## chunk (stream_build_radius 0) or leaves them for settle() / update().
 func rebuild() -> void:
+	for key: Vector2i in _chunk_nodes.keys():
+		_free_chunk(key)
+	var in_tree: bool = is_inside_tree()
 	for node: Node in _built:
-		node.queue_free()
+		remove_child(node)
+		if in_tree:
+			node.queue_free()
+		else:
+			node.free()
 	_built.clear()
+	_bodies.clear()
+	_body_shapes.clear()
+	_chunk_prints.clear()
+	_chunk_counts.clear()
+	_chunk_node_counts.clear()
+	_pending.clear()
+	_mismatches = 0
+	_builds = 0
+	_frees = 0
+	_ground_usec = 0
+	_build_usec = 0
+	_last_centre = FAR
+	var started: int = Time.get_ticks_usec()
 	var plan: Dictionary = plan_layout(count, radius, clearing_radius, seed_value, archetype_mix)
 	merge_layout(plan, plan_band(band_points, band_gap, band_half, band_count, seed_value + 7919,
 			archetype_mix, landmark_at, landmark_scale))
@@ -112,21 +187,17 @@ func rebuild() -> void:
 		merge_layout(plan, plan_grove(_vec(g.get("centre")), float(g.get("radius", 0.0)),
 				float(g.get("clearing", 0.0)), int(g.get("count", 0)),
 				seed_value + 104729 + (i + 1) * 7717, archetype_mix))
-	_layout = _grounded(plan)
+	_plan = plan
+	_chunk_plan = bucket_plan(plan, chunk_size)
+	_plan_usec = Time.get_ticks_usec() - started
 	_stats = {"per_archetype": {}, "trunk_vertices": 0, "card_vertices": 0, "card_vertices_lod1": 0,
 		"multimeshes": 0, "colliders": 0}
-	var positions: PackedVector3Array = _layout["positions"]
-	var names: PackedStringArray = _layout["archetypes"]
-	var yaws: PackedFloat32Array = _layout["yaws"]
-	var scales: PackedFloat32Array = _layout["scales"]
-	# Plain Arrays, not Packed*Arrays: a packed array read out of a Dictionary is a copy, so appends vanish.
-	var by_archetype: Dictionary = {}
-	for i: int in positions.size():
-		if not by_archetype.has(names[i]):
-			by_archetype[names[i]] = []
-		(by_archetype[names[i]] as Array).append(i)
-	var trees: Dictionary = {}
-	for archetype: String in by_archetype.keys():
+	started = Time.get_ticks_usec()
+	_trees.clear()
+	var names: PackedStringArray = plan["archetypes"]
+	for archetype: String in names:
+		if _trees.has(archetype):
+			continue
 		var p: Dictionary = TreeGen.params_for(archetype)
 		var mesh_seed: int = hash(archetype) ^ seed_value
 		var lod0: Dictionary = TreeGen.build(p, mesh_seed)
@@ -135,29 +206,135 @@ func rebuild() -> void:
 		for cards: ArrayMesh in [lod0["cards"], lod1["cards"]]:
 			if cards.get_surface_count() > 0:
 				cards.surface_set_material(0, TreeMaterials.cards_for(archetype))
-		trees[archetype] = {"lod0": lod0, "lod1": lod1}
-		var ids: Array = by_archetype[archetype]
-		(_stats["per_archetype"] as Dictionary)[archetype] = ids.size()
-		_stats["trunk_vertices"] += _vertex_count(lod0["trunk"]) * ids.size()
-		_stats["card_vertices"] += _vertex_count(lod0["cards"]) * ids.size()
-		_stats["card_vertices_lod1"] += _vertex_count(lod1["cards"]) * ids.size()
-		_build_chunks(archetype, ids, positions, yaws, scales, lod0, lod1)
-	_build_colliders(trees, positions, names, yaws, scales)
+		_trees[archetype] = {"lod0": lod0, "lod1": lod1}
+	_mesh_usec = Time.get_ticks_usec() - started
+	_verts.clear()
+	for archetype: String in _trees:
+		var lod0: Dictionary = (_trees[archetype] as Dictionary)["lod0"]
+		var lod1: Dictionary = (_trees[archetype] as Dictionary)["lod1"]
+		_verts[archetype] = {"trunk": _vertex_count(lod0["trunk"]), "cards": _vertex_count(lod0["cards"]),
+			"cards1": _vertex_count(lod1["cards"])}
+	_rows_dirty = true
+	if stream_build_radius <= 0.0:
+		settle(Vector3.ZERO)
+	else:
+		_after_change()
 
 
+## One streaming step at `centre` (world): frees chunks beyond the free radius, builds those inside the
+## build radius nearest first and within the budget. Returns true when anything changed.
+func update(centre: Vector3) -> bool:
+	var moved: bool = _last_centre == FAR or _last_centre.distance_squared_to(centre) >= stream_step * stream_step
+	var changed: bool = false
+	if moved:
+		_last_centre = centre
+		changed = _rescan(centre)
+	var started: int = Time.get_ticks_usec()
+	var built: int = 0
+	while not _pending.is_empty():
+		if built > 0 and float(Time.get_ticks_usec() - started) / 1000.0 > stream_budget_ms:
+			break
+		_build_chunk(_pending.pop_front())
+		built += 1
+		changed = true
+	if changed:
+		_after_change()
+	return changed
+
+
+## Everything inside the build radius of `centre` built, everything beyond the free radius gone, nothing
+## pending. With stream_build_radius 0 this builds every chunk.
+func settle(centre: Vector3) -> void:
+	_last_centre = centre
+	_rescan(centre)
+	while not _pending.is_empty():
+		_build_chunk(_pending.pop_front())
+	_after_change()
+
+
+## Resident trees.
 func tree_count() -> int:
 	return (_layout.get("positions", PackedVector3Array()) as PackedVector3Array).size()
 
 
+## Trees in every chunk built at least once since rebuild(): the forest's content rather than the view's.
+## After a sweep that visits every chunk this is what tree_count() was before streaming.
+func total_trees() -> int:
+	var n: int = 0
+	for key: Vector2i in _chunk_counts:
+		n += int(_chunk_counts[key])
+	return n
+
+
+## Candidates the RNG asked for, before grounding.
+func planned_count() -> int:
+	return (_plan.get("positions", PackedVector3Array()) as PackedVector3Array).size()
+
+
+func resident_chunks() -> int:
+	return _chunk_rows.size()
+
+
+## Grounded trees in a resident chunk; 0 when it is not resident.
+func chunk_tree_count(key: Vector2i) -> int:
+	return (_chunk_rows[key] as Array).size() if _chunk_rows.has(key) else 0
+
+
+func chunk_keys() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for key: Vector2i in _chunk_rows:
+		out.append(key)
+	out.sort()
+	return out
+
+
+func planned_chunk_keys() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for key: Vector2i in _chunk_plan:
+		out.append(key)
+	out.sort()
+	return out
+
+
+## Digest of a resident chunk's grounded trees (positions, archetypes, yaws, scales); 0 when not resident.
+func chunk_fingerprint(key: Vector2i) -> int:
+	if not _chunk_rows.has(key):
+		return 0
+	return _rows_fingerprint(_chunk_rows[key])
+
+
+## Counters plus the streaming bookkeeping: `resident_chunks`, `ever_trees` (every chunk built at least
+## once), `nodes` (resident multimeshes and bodies), `mismatches` (rebuilds that did not reproduce their
+## first build) and the load-time split in milliseconds: plan (candidates), mesh (TreeGen), ground, build.
 func stats() -> Dictionary:
-	return _stats.duplicate(true)
+	var out: Dictionary = _stats.duplicate(true)
+	out["resident_chunks"] = _chunk_rows.size()
+	out["planned_chunks"] = _chunk_plan.size()
+	out["ever_trees"] = total_trees()
+	out["ever_chunks"] = _chunk_counts.size()
+	# Two nodes per pool body (the body and its shape); multimeshes are one node each.
+	out["nodes"] = int(_stats.get("multimeshes", 0)) + _bodies.size() * 2
+	var ever_nodes: int = _bodies.size() * 2
+	for key: Vector2i in _chunk_node_counts:
+		ever_nodes += int(_chunk_node_counts[key])
+	out["ever_nodes"] = ever_nodes
+	out["mismatches"] = _mismatches
+	out["builds"] = _builds
+	out["frees"] = _frees
+	out["pending"] = _pending.size()
+	out["plan_ms"] = float(_plan_usec) / 1000.0
+	out["mesh_ms"] = float(_mesh_usec) / 1000.0
+	out["ground_ms"] = float(_ground_usec) / 1000.0
+	out["build_ms"] = float(_build_usec) / 1000.0
+	return out
 
 
+## Resident tree positions, local to this node, in chunk-key order.
 func positions() -> PackedVector3Array:
 	return _layout.get("positions", PackedVector3Array())
 
 
-## Order-independent fingerprint of the placed layout, for reproducibility probes.
+## Fingerprint of the resident layout, read in chunk-key order so it does not depend on build order.
 func layout_hash() -> int:
 	return hash([_layout.get("positions", PackedVector3Array()), _layout.get("archetypes", PackedStringArray()),
 		_layout.get("yaws", PackedFloat32Array()), _layout.get("scales", PackedFloat32Array())])
@@ -330,6 +507,32 @@ static func merge_layout(into: Dictionary, extra: Dictionary) -> void:
 		into[key] = merged
 
 
+## Candidate indices of a plan, bucketed by the chunk_size square their local XZ falls in. Pure: the same
+## plan and size always give the same buckets, in the same order within each bucket.
+static func bucket_plan(plan: Dictionary, size: float) -> Dictionary:
+	var out: Dictionary = {}
+	var cell: float = maxf(1.0, size)
+	var positions: PackedVector3Array = plan.get("positions", PackedVector3Array())
+	for i: int in positions.size():
+		var key := Vector2i(int(floor(positions[i].x / cell)), int(floor(positions[i].z / cell)))
+		if not out.has(key):
+			out[key] = PackedInt32Array()
+		# Read, append, write back: a packed array read out of a Dictionary is a copy (see _crowded).
+		var bucket: PackedInt32Array = out[key]
+		bucket.append(i)
+		out[key] = bucket
+	return out
+
+
+## Distance from a local XZ point to the nearest point of a chunk's square (0 inside it).
+static func chunk_distance(key: Vector2i, size: float, at: Vector2) -> float:
+	var lo := Vector2(float(key.x) * size, float(key.y) * size)
+	var hi := lo + Vector2.ONE * size
+	var dx: float = maxf(maxf(lo.x - at.x, 0.0), at.x - hi.x)
+	var dz: float = maxf(maxf(lo.y - at.y, 0.0), at.y - hi.y)
+	return Vector2(dx, dz).length()
+
+
 ## The point `t` of the way along a polyline, measured by distance rather than by segment count.
 static func point_on(points: PackedVector2Array, t: float) -> Vector2:
 	var lengths: Array[float] = []
@@ -355,11 +558,6 @@ static func heading_at(points: PackedVector2Array, t: float) -> Vector2:
 	if dir.length_squared() < 0.0001:
 		dir = point_on(points, 1.0) - point_on(points, 0.0)
 	return dir.normalized() if dir.length_squared() > 0.0001 else Vector2.RIGHT
-
-
-func _grounded(layout: Dictionary) -> Dictionary:
-	var origin: Vector3 = global_position if is_inside_tree() else position
-	return GroundPlacement.ground_layout(layout, origin, height_sampler, placement_filter)
 
 
 ## Puts the collider pool on the trees nearest `at`, nearest first, and returns how many bodies were used.
@@ -391,8 +589,8 @@ func deal(at: Vector3) -> int:
 	return used
 
 
-## Which trees are within `reach` of `at`, by index, read out of the bucket index rather than by walking
-## every tree. Unordered.
+## Which resident trees are within `reach` of `at`, by index into the resident rows, read out of the bucket
+## index rather than by walking every tree. Unordered.
 func near_trees(at: Vector3, reach: float) -> Array[int]:
 	var out: Array[int] = []
 	var lo := Vector2(at.x - reach, at.z - reach)
@@ -418,7 +616,7 @@ func colliders_dealt() -> int:
 func track(player: Node3D) -> void:
 	_tracked = player
 	if player == null:
-		_dealt_at = Vector3(INF, INF, INF)
+		_dealt_at = FAR
 		deal(_first_anchor())
 
 
@@ -489,26 +687,201 @@ static func _weighted(names: Array[String], weights: Array[float], rng: RandomNu
 	return names[names.size() - 1]
 
 
-func _build_chunks(archetype: String, ids: Array, positions: PackedVector3Array, yaws: PackedFloat32Array, scales: PackedFloat32Array, lod0: Dictionary, lod1: Dictionary) -> void:
-	var chunks: Dictionary = {}
+# --- streaming -------------------------------------------------------------------------------------------
+
+# Decides every planned chunk against the centre: frees the far resident ones now, queues the near absent
+# ones nearest first. With no stream radius every absent chunk is queued and nothing is ever freed.
+func _rescan(centre: Vector3) -> bool:
+	var local: Vector3 = to_local(centre) if is_inside_tree() else transform.affine_inverse() * centre
+	var at := Vector2(local.x, local.z)
 	var size: float = maxf(1.0, chunk_size)
+	var changed: bool = false
+	_pending.clear()
+	if stream_build_radius <= 0.0:
+		for key: Vector2i in planned_chunk_keys():
+			if not _chunk_rows.has(key):
+				_pending.append(key)
+		return false
+	for key: Vector2i in _chunk_rows.keys():
+		if chunk_distance(key, size, at) > stream_free_radius:
+			_free_chunk(key)
+			changed = true
+	var distances: Dictionary = {}
+	var lo := Vector2i(floori((at.x - stream_build_radius) / size), floori((at.y - stream_build_radius) / size))
+	var hi := Vector2i(floori((at.x + stream_build_radius) / size), floori((at.y + stream_build_radius) / size))
+	for kx: int in range(lo.x, hi.x + 1):
+		for kz: int in range(lo.y, hi.y + 1):
+			var key := Vector2i(kx, kz)
+			if not _chunk_plan.has(key) or _chunk_rows.has(key):
+				continue
+			var d: float = chunk_distance(key, size, at)
+			if d <= stream_build_radius:
+				_pending.append(key)
+				distances[key] = d
+	_pending.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		var da: float = float(distances[a])
+		var db: float = float(distances[b])
+		return da < db if da != db else a < b)
+	return changed
+
+
+# Grounds one chunk's candidates through the level's sampler and filter and builds its multimeshes. The
+# sub-layout goes through GroundPlacement exactly as the whole forest used to, so a chunk holds the trees
+# the full build would have put there.
+func _build_chunk(key: Vector2i) -> void:
+	if _chunk_rows.has(key) or not _chunk_plan.has(key):
+		return
+	var started: int = Time.get_ticks_usec()
+	var ids: PackedInt32Array = _chunk_plan[key]
+	var src_positions: PackedVector3Array = _plan["positions"]
+	var src_names: PackedStringArray = _plan["archetypes"]
+	var src_yaws: PackedFloat32Array = _plan["yaws"]
+	var src_scales: PackedFloat32Array = _plan["scales"]
+	var positions := PackedVector3Array()
+	var names := PackedStringArray()
+	var yaws := PackedFloat32Array()
+	var scales := PackedFloat32Array()
 	for i: int in ids:
-		var key := Vector2i(int(floor(positions[i].x / size)), int(floor(positions[i].z / size)))
-		if not chunks.has(key):
-			chunks[key] = []
-		(chunks[key] as Array).append(i)
-	for key: Vector2i in chunks.keys():
-		var members: Array = chunks[key]
+		positions.append(src_positions[i])
+		names.append(src_names[i])
+		yaws.append(src_yaws[i])
+		scales.append(src_scales[i])
+	var sub: Dictionary = {"positions": positions, "archetypes": names, "yaws": yaws, "scales": scales,
+		"clusters": PackedVector2Array()}
+	var grounded: Dictionary = _grounded(sub)
+	_ground_usec += Time.get_ticks_usec() - started
+	started = Time.get_ticks_usec()
+	positions = grounded["positions"]
+	names = grounded["archetypes"]
+	yaws = grounded["yaws"]
+	scales = grounded["scales"]
+	var rows: Array[Dictionary] = []
+	var by_archetype: Dictionary = {}
+	for i: int in positions.size():
+		var tree: Dictionary = (_trees[names[i]] as Dictionary)["lod0"]
+		rows.append({
+			"at": positions[i],
+			"yaw": yaws[i],
+			"scale": scales[i],
+			"archetype": names[i],
+			"radius": float(tree["collider_radius"]) * scales[i],
+			"height": float(tree["height"]) * scales[i],
+		})
+		if not by_archetype.has(names[i]):
+			by_archetype[names[i]] = []
+		(by_archetype[names[i]] as Array).append(i)
+	var nodes: Array[Node] = []
+	for archetype: String in by_archetype.keys():
+		var members: Array = by_archetype[archetype]
 		var xforms: Array[Transform3D] = []
 		for i: int in members:
 			xforms.append(Transform3D(Basis.from_euler(Vector3(0.0, yaws[i], 0.0)).scaled(Vector3.ONE * scales[i]), positions[i]))
+		var lod0: Dictionary = (_trees[archetype] as Dictionary)["lod0"]
+		var lod1: Dictionary = (_trees[archetype] as Dictionary)["lod1"]
 		var tag: String = "%s_%d_%d" % [archetype, key.x, key.y]
-		_add_multimesh("Trunk_" + tag, lod0["trunk"], xforms, 0.0, cull_distance)
-		_add_multimesh("Cards0_" + tag, lod0["cards"], xforms, 0.0, lod1_distance)
-		_add_multimesh("Cards1_" + tag, lod1["cards"], xforms, lod1_distance, cull_distance)
+		_add_multimesh(nodes, "Trunk_" + tag, lod0["trunk"], xforms, 0.0, cull_distance)
+		_add_multimesh(nodes, "Cards0_" + tag, lod0["cards"], xforms, 0.0, lod1_distance)
+		_add_multimesh(nodes, "Cards1_" + tag, lod1["cards"], xforms, lod1_distance, cull_distance)
+		var per: Dictionary = _stats["per_archetype"]
+		per[archetype] = int(per.get(archetype, 0)) + members.size()
+		var v: Dictionary = _verts[archetype]
+		_stats["trunk_vertices"] += int(v["trunk"]) * members.size()
+		_stats["card_vertices"] += int(v["cards"]) * members.size()
+		_stats["card_vertices_lod1"] += int(v["cards1"]) * members.size()
+	_chunk_nodes[key] = nodes
+	_chunk_rows[key] = rows
+	var print_now: int = _rows_fingerprint(rows)
+	if _chunk_prints.has(key):
+		if int(_chunk_prints[key]) != print_now:
+			_mismatches += 1
+	else:
+		_chunk_prints[key] = print_now
+		_chunk_counts[key] = rows.size()
+		_chunk_node_counts[key] = nodes.size()
+	_rows_dirty = true
+	_builds += 1
+	_build_usec += Time.get_ticks_usec() - started
 
 
-func _add_multimesh(node_name: String, mesh: ArrayMesh, xforms: Array[Transform3D], range_begin: float, range_end: float) -> void:
+func _free_chunk(key: Vector2i) -> void:
+	if not _chunk_rows.has(key):
+		return
+	var rows: Array[Dictionary] = _chunk_rows[key]
+	var per: Dictionary = _stats["per_archetype"]
+	for row: Dictionary in rows:
+		var archetype: String = row["archetype"]
+		var v: Dictionary = _verts[archetype]
+		per[archetype] = int(per.get(archetype, 0)) - 1
+		_stats["trunk_vertices"] -= int(v["trunk"])
+		_stats["card_vertices"] -= int(v["cards"])
+		_stats["card_vertices_lod1"] -= int(v["cards1"])
+	var in_tree: bool = is_inside_tree()
+	for node: Node in _chunk_nodes[key] as Array:
+		remove_child(node)
+		if in_tree:
+			node.queue_free()
+		else:
+			node.free()
+		_stats["multimeshes"] -= 1
+	_chunk_nodes.erase(key)
+	_chunk_rows.erase(key)
+	_rows_dirty = true
+	_frees += 1
+
+
+# After residency changed: the flat rows and bucket index the pool reads are rebuilt in chunk-key order,
+# the pool grows to its cap if it can, and the deal is forced to happen again on the next call.
+func _after_change() -> void:
+	if not _rows_dirty:
+		return
+	_rows_dirty = false
+	_tree_rows.clear()
+	_tree_index.clear()
+	var positions := PackedVector3Array()
+	var names := PackedStringArray()
+	var yaws := PackedFloat32Array()
+	var scales := PackedFloat32Array()
+	for key: Vector2i in chunk_keys():
+		for row: Dictionary in _chunk_rows[key] as Array:
+			var i: int = _tree_rows.size()
+			_tree_rows.append(row)
+			positions.append(row["at"])
+			names.append(row["archetype"])
+			yaws.append(row["yaw"])
+			scales.append(row["scale"])
+			# Plain Array, not PackedInt32Array: see _crowded. A packed array out of a Dictionary is a copy.
+			var bucket := Vector2i(floori((row["at"] as Vector3).x / INDEX_BUCKET), floori((row["at"] as Vector3).z / INDEX_BUCKET))
+			if not _tree_index.has(bucket):
+				_tree_index[bucket] = []
+			(_tree_index[bucket] as Array).append(i)
+	_layout = {"positions": positions, "archetypes": names, "yaws": yaws, "scales": scales,
+		"clusters": _plan.get("clusters", PackedVector2Array())}
+	_ensure_pool()
+	_dealt_at = FAR
+	if _tracked == null or not is_instance_valid(_tracked):
+		deal(_first_anchor())
+	residency_changed.emit()
+
+
+static func _rows_fingerprint(rows: Array[Dictionary]) -> int:
+	var positions := PackedVector3Array()
+	var names := PackedStringArray()
+	var yaws := PackedFloat32Array()
+	var scales := PackedFloat32Array()
+	for row: Dictionary in rows:
+		positions.append(row["at"])
+		names.append(row["archetype"])
+		yaws.append(row["yaw"])
+		scales.append(row["scale"])
+	return hash([positions, names, yaws, scales])
+
+
+func _grounded(layout: Dictionary) -> Dictionary:
+	var origin: Vector3 = global_position if is_inside_tree() else position
+	return GroundPlacement.ground_layout(layout, origin, height_sampler, placement_filter)
+
+
+func _add_multimesh(into: Array[Node], node_name: String, mesh: ArrayMesh, xforms: Array[Transform3D], range_begin: float, range_end: float) -> void:
 	if mesh.get_surface_count() == 0 or xforms.is_empty():
 		return
 	var mm := MultiMesh.new()
@@ -523,32 +896,20 @@ func _add_multimesh(node_name: String, mesh: ArrayMesh, xforms: Array[Transform3
 	mmi.visibility_range_begin = range_begin
 	mmi.visibility_range_end = range_end
 	add_child(mmi)
-	_built.append(mmi)
+	into.append(mmi)
 	_stats["multimeshes"] += 1
 
 
-## Builds the collider pool and deals it out for the first time. The pool is collider_count bodies, made
-## once here and moved onto whichever trees are near the player from then on (see deal). Before W19 the
-## bodies were made per tree and never moved, which meant the trees you could lean on were decided at load:
-## fine while the forest was six hundred trees round the spawn, useless at 11,600 across five woods.
-func _build_colliders(trees: Dictionary, positions: PackedVector3Array, names: PackedStringArray, yaws: PackedFloat32Array, scales: PackedFloat32Array) -> void:
-	_tree_rows.clear()
-	_tree_index.clear()
-	for i: int in positions.size():
-		var tree: Dictionary = (trees[names[i]] as Dictionary)["lod0"]
-		_tree_rows.append({
-			"at": positions[i],
-			"yaw": yaws[i],
-			"radius": float(tree["collider_radius"]) * scales[i],
-			"height": float(tree["height"]) * scales[i],
-		})
-		# Plain Array, not PackedInt32Array: see _crowded. A packed array out of a Dictionary is a copy.
-		var key := Vector2i(floori(positions[i].x / INDEX_BUCKET), floori(positions[i].z / INDEX_BUCKET))
-		if not _tree_index.has(key):
-			_tree_index[key] = []
-		(_tree_index[key] as Array).append(i)
+## Grows the collider pool toward its cap. The pool is collider_count bodies, made once and moved onto
+## whichever trees are near the player from then on (see deal). Before W19 the bodies were made per tree
+## and never moved, which meant the trees you could lean on were decided at load: fine while the forest was
+## six hundred trees round the spawn, useless at 11,600 across five woods. Under streaming the resident rows
+## can start small, so the pool is topped up as more trees come into reach, never beyond the cap and never
+## shrunk: freeing and remaking bodies is what makes a pool hitch.
+func _ensure_pool() -> void:
 	var limit: int = mini(collider_count, _tree_rows.size())
-	for k: int in limit:
+	while _bodies.size() < limit:
+		var k: int = _bodies.size()
 		var shape := CylinderShape3D.new()
 		shape.radius = 0.2
 		shape.height = 1.0
@@ -564,8 +925,6 @@ func _build_colliders(trees: Dictionary, positions: PackedVector3Array, names: P
 		_bodies.append(body)
 		_body_shapes.append(shape)
 		_stats["colliders"] += 1
-	_dealt_at = Vector3(INF, INF, INF)
-	deal(_first_anchor())
 
 
 static func _vertex_count(mesh: ArrayMesh) -> int:

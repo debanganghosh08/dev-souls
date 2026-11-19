@@ -5,7 +5,9 @@ extends RefCounted
 ## border (for central-difference normals), then every LOD is cut from that same grid by taking every
 ## `step`-th vertex: no re-sampling per LOD and all LODs agree on the LOD0 normals, so lighting does not
 ## pop when a chunk changes level. A vertical skirt hangs from every edge to hide the cracks that appear
-## where two neighbouring chunks are drawn at different LODs.
+## where two neighbouring chunks are drawn at different LODs. Everything here is static and holds no
+## state, so a chunk's whole footprint is what terrain.gd keeps per chunk: the sampled grid and the nodes
+## build_lod_nodes / build_collision return; dropping those releases all of it.
 
 
 ## Heights for a chunk whose min corner is `origin`, `cells` cells of `spacing` metres per side, plus a
@@ -103,6 +105,49 @@ static func _add_skirt(verts: PackedVector3Array, normals: PackedVector3Array, u
 			indices.append_array(PackedInt32Array([top0, low0, top1, top1, low0, low1]))
 
 
+## One MeshInstance3D per LOD, all cut from the same grid, with visibility ranges set so Godot swaps them
+## by camera distance (level 0 from the camera, the last to infinity, `fade_margin` of self-fade between).
+## Plain nodes not yet in any tree; terrain.gd parents them under the chunk root. The first level that
+## would have no cells ends the list.
+static func build_lod_nodes(grid: PackedFloat32Array, cells: int, spacing: float, skirt_depth: float,
+		uv_origin: Vector2, uv_scale: float, origin: Vector2, holes: Array[Rect2],
+		lod_distances: PackedFloat32Array, fade_margin: float, material: Material) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	var levels: int = lod_distances.size() + 1
+	for level: int in levels:
+		var step: int = 1 << level
+		if cells / step < 1:
+			break
+		var mesh: ArrayMesh = build_lod(grid, cells, step, spacing, skirt_depth, uv_origin, uv_scale, origin, holes)
+		mesh.surface_set_material(0, material)
+		var mi := MeshInstance3D.new()
+		mi.name = "LOD%d" % level
+		mi.mesh = mesh
+		mi.visibility_range_begin = 0.0 if level == 0 else lod_distances[level - 1]
+		mi.visibility_range_end = 0.0 if level == levels - 1 else lod_distances[level]
+		mi.visibility_range_begin_margin = 0.0 if level == 0 else fade_margin
+		mi.visibility_range_end_margin = 0.0 if level == levels - 1 else fade_margin
+		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		out.append(mi)
+	return out
+
+
+## A StaticBody3D named "Collision" carrying the chunk's LOD0 trimesh on `layer`, colliding with nothing
+## itself. Not yet in any tree.
+static func build_collision(grid: PackedFloat32Array, cells: int, spacing: float, origin: Vector2,
+		holes: Array[Rect2], layer: int) -> StaticBody3D:
+	var shape := ConcavePolygonShape3D.new()
+	shape.set_faces(collision_faces(grid, cells, spacing, origin, holes))
+	var body := StaticBody3D.new()
+	body.name = "Collision"
+	body.collision_layer = layer
+	body.collision_mask = 0
+	var col := CollisionShape3D.new()
+	col.shape = shape
+	body.add_child(col)
+	return body
+
+
 ## Triangle soup of the LOD0 surface (no skirt) for a ConcavePolygonShape3D, in chunk-local space.
 static func collision_faces(grid: PackedFloat32Array, cells: int, spacing: float,
 		origin: Vector2 = Vector2.ZERO, holes: Array[Rect2] = [] as Array[Rect2]) -> PackedVector3Array:
@@ -130,6 +175,14 @@ static func collision_faces(grid: PackedFloat32Array, cells: int, spacing: float
 			k += 6
 	faces.resize(k)  # holes leave the preallocated tail unused
 	return faces
+
+
+## The vertex array of a mesh's first surface; empty for a null or surfaceless mesh. Tests compare a
+## rebuilt chunk against its first build with this.
+static func vertices(mesh: ArrayMesh) -> PackedVector3Array:
+	if mesh == null or mesh.get_surface_count() == 0:
+		return PackedVector3Array()
+	return mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 
 
 ## Outward normal of the first triangle under Godot's clockwise-front convention ((v2-v0) x (v1-v0)):

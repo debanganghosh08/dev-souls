@@ -16,6 +16,11 @@ uniform float surface_roughness = 0.08;
 uniform float edge_softness = 0.6;     // metres of fade where the water meets the ground
 uniform float alpha_shallow = 0.55;
 uniform float alpha_deep = 0.95;
+// The dry disc (S0-W3): no fragment is drawn within dry_radius metres (world XZ) of dry_centre. Only the
+// sea plane sets it (Water._cut_dry_disc): the plane lies under the whole Vale and showed through the
+// holes in its terrain. 0, the default every river and pool keeps, cuts nothing.
+uniform vec2 dry_centre = vec2(0.0, 0.0);
+uniform float dry_radius = 0.0;
 // Godot 4 removed the built-in DEPTH_TEXTURE: it is a uniform with a hint now.
 uniform sampler2D depth_buffer : hint_depth_texture, filter_linear_mipmap;
 
@@ -39,6 +44,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (dry_radius > 0.0 && distance(world_pos.xz, dry_centre) < dry_radius) {
+		discard;
+	}
 	vec2 uv = world_pos.xz * wave_scale;
 	float t = TIME * wave_speed;
 	// Two fields crossing at different rates and angles, so the pattern never visibly repeats.

@@ -251,7 +251,7 @@ func test_water_builds_a_surface_and_something_to_drown_in() -> void:
 	])
 	var stats: Dictionary = water.stats()
 	assert_eq(int(stats["surfaces"]), 2, "a surface for each")
-	assert_eq(int(stats["volumes"]), 2, "and a volume under each")
+	assert_eq(int(stats["volumes"]), 2, "and a body of water the depth query knows for each")
 	var ribbon: ArrayMesh = Water.ribbon(Water.walk(PackedVector2Array([Vector2.ZERO, Vector2(40, 0)]), 6.0), 6.0, -1.0)
 	var verts: PackedVector3Array = ribbon.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	assert_true(verts.size() >= 8, "the ribbon follows its line (%d vertices)" % verts.size())
@@ -263,6 +263,26 @@ func test_water_builds_a_surface_and_something_to_drown_in() -> void:
 	assert_true(pond_verts.size() > 40, "the pool is round, not a square")
 	for v: Vector3 in pond_verts:
 		assert_true(Vector2(v.x - 200.0, v.z - 200.0).length() <= 30.01, "and stays inside its radius")
-	# Draining takes the water away and the drowning with it; everything else stays.
-	assert_eq(water.drain(&"test_flag"), 2, "the pool's surface and its volume both went")
-	assert_eq(water.drain(&"nothing_named_this"), 0, "and nothing else did")
+	# Draining takes the water away and the drowning with it; everything else stays. Until W22-D "the
+	# drowning" was a second node, an Area3D under the surface, and this counted two nodes freed. It is now
+	# the answer to a question -- how much water stands over this point -- so that is what is asked, before
+	# and after: a drain that only hid the mesh would leave a pool nobody can see and everybody swims in.
+	var pool_surface: MeshInstance3D = water.get_node_or_null("Water_test_pool") as MeshInstance3D
+	var river_surface: MeshInstance3D = water.get_node_or_null("Water_test_river") as MeshInstance3D
+	assert_not_null(pool_surface, "the pool has a surface to take away")
+	assert_not_null(river_surface, "and so does the river")
+	if pool_surface == null or river_surface == null:
+		return
+	# The controls. The pool must be wet before it is drained (or "dry afterwards" is true of a pool that
+	# never held water), and a flag that names nothing must leave it wet (or any drain call would do).
+	assert_true(is_equal_approx(water.surface_level_at(200.0, 200.0), -2.0), "the pool stands at its level before it is drained")
+	assert_true(is_equal_approx(water.depth_at(200.0, -5.0, 200.0), 3.0), "and feet on a bed at -5 are 3 m under it: deep enough to swim")
+	assert_eq(water.drain(&"nothing_named_this"), 0, "a flag no water waits on drains nothing")
+	assert_true(pool_surface.visible, "so the pool's surface is still there")
+	assert_true(is_equal_approx(water.depth_at(200.0, -5.0, 200.0), 3.0), "and so is the water under it")
+	assert_true(water.drain(&"test_flag") > 0, "the pool's own flag drains it")
+	assert_false(pool_surface.visible, "the pool's surface went")
+	assert_eq(water.surface_level_at(200.0, 200.0), -INF, "and the water went with it: nothing stands over the pool's bed (a drain that left the body active would still read -2)")
+	assert_eq(water.depth_at(200.0, -5.0, 200.0), -INF, "so there is nothing there to wade, swim or drown in")
+	assert_true(river_surface.visible, "the river, which waits on no flag, keeps its surface")
+	assert_true(is_equal_approx(water.surface_level_at(20.0, 0.0), -1.0), "and its water")

@@ -61,6 +61,26 @@ func test_zero_count_and_empty_mix_are_safe() -> void:
 	assert_eq((no_mix["archetypes"] as PackedStringArray).size(), 5, "an empty mix still places trees (default archetype)")
 
 
+# W22-B: the plan is bucketed into chunks before anything is grounded, and a chunk is wanted by the distance
+# from the centre to its square, not to its middle.
+func test_plan_buckets_and_chunk_distance() -> void:
+	var layout: Dictionary = Forest.plan_layout(200, 60.0, 8.0, 1, MIX)
+	var buckets: Dictionary = Forest.bucket_plan(layout, 40.0)
+	var positions: PackedVector3Array = layout["positions"]
+	var seen: int = 0
+	for key: Vector2i in buckets:
+		for i: int in buckets[key] as PackedInt32Array:
+			seen += 1
+			# A bucket keyed on the wrong axis, or rounding instead of flooring, puts a tree in the wrong square.
+			assert_eq(Vector2i(floori(positions[i].x / 40.0), floori(positions[i].z / 40.0)), key, "tree %d is in the square it stands in" % i)
+	assert_eq(seen, positions.size(), "every candidate is in exactly one bucket")
+	assert_true(buckets.size() > 1, "a 60 m wood spans more than one 40 m chunk (%d)" % buckets.size())
+	assert_eq(Forest.bucket_plan(Forest.plan_layout(0, 60.0, 8.0, 1, MIX), 40.0).size(), 0, "no trees, no buckets")
+	assert_true(is_zero_approx(Forest.chunk_distance(Vector2i(0, 0), 40.0, Vector2(10.0, 30.0))), "inside the square is distance zero")
+	assert_true(is_equal_approx(Forest.chunk_distance(Vector2i(1, 0), 40.0, Vector2(10.0, 30.0)), 30.0), "beside a square it is the gap to its edge")
+	assert_true(is_equal_approx(Forest.chunk_distance(Vector2i(-1, -1), 40.0, Vector2(3.0, 4.0)), 5.0), "diagonally off a corner it is the corner's distance")
+
+
 func test_headless_forest_probe() -> void:
 	var output: Array = []
 	var args: PackedStringArray = [

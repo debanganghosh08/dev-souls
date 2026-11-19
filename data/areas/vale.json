@@ -1,5 +1,5 @@
 {
-	"_comment": "Ashen Vale landform, read by Heightfield.from_dict. Metres, world XZ with the Mirror Pond at the origin. Layers compose in this order: noise hills -> valley-floor channel (calms the noise) -> pond basin -> boundary ridge -> plateaus. Slope targets: valley floor and routes <= 30 deg (player floor_max_angle is 45), ridge upper half > 45 so it reads as a wall.",
+	"_comment": "Ashen Vale landform, read by Heightfield.from_dict. Metres, world XZ with the Mirror Pond at the origin. Layers compose in this order: noise hills -> valley-floor channel (calms the noise) -> pond basin -> boundary ridge -> plateaus. Slope targets: valley floor and routes <= 30 deg (player floor_max_angle is 45), ridge upper half > 45 so it reads as a wall. W22: past the ridge the world is sea. The ridge top is lerped down to a seabed below `sea_level` across the coast (`seabed`), `islands` rise from that seabed as domes, and crests whose box lies wholly outside the ridge (the rim, the stacks, the causeway shelf) sculpt them. The sea layer composes between the ridge and the crests and returns its input untouched inside coast_from - wobble, so the Vale inside its ridge is byte-identical (tests/test_w22_islands.gd).",
 	"_comment_holes": "World XZ rects [x, z, w, h] where the terrain mesh AND collision are omitted so built structures can go underground. First: the castle crypt stairwell (tests/test_crypt_mouth.gd). Second: the stairwell down to the Hearth's chamber under the Mirror Pond, snapping to x -4..4, z -6..6 (tests/test_hearth_mouth.gd). Whatever is built must floor the SNAPPED hole, not the authored rect (D-014).",
 	"crests": [
 		{
@@ -115,6 +115,232 @@
 				[
 					-10.0,
 					-272.0
+				]
+			]
+		},
+		{
+			"_comment": "The Farrow's wall (W22): a ring of rock 130 m round (-742, -742), open on the south-east. +30 on a 10 m dome is a 40 m rim; half_width 10, blend 30 is a 45 deg inner face peaking at 56: walled in by rock, as the brief says. The gap faces the causeway landing; its two ends are 97 m apart, which with 40 m of crest reach each side leaves a gate of about 17 m at full width and more at the foot. Same mechanism as hidden_ring.",
+			"blend": 30.0,
+			"half_width": 10.0,
+			"height": 30.0,
+			"name": "farrow_rim",
+			"points": [
+				[
+					-691.2,
+					-622.3
+				],
+				[
+					-734.6,
+					-612.2
+				],
+				[
+					-778.9,
+					-617.4
+				],
+				[
+					-818.9,
+					-637.2
+				],
+				[
+					-849.8,
+					-669.3
+				],
+				[
+					-868.0,
+					-710.0
+				],
+				[
+					-871.4,
+					-754.5
+				],
+				[
+					-859.6,
+					-797.5
+				],
+				[
+					-833.9,
+					-833.9
+				],
+				[
+					-797.5,
+					-859.6
+				],
+				[
+					-754.5,
+					-871.4
+				],
+				[
+					-710.0,
+					-868.0
+				],
+				[
+					-669.3,
+					-849.8
+				],
+				[
+					-637.2,
+					-818.9
+				],
+				[
+					-617.4,
+					-778.9
+				],
+				[
+					-612.2,
+					-734.6
+				],
+				[
+					-622.3,
+					-691.2
+				]
+			]
+		},
+		{
+			"_comment": "The drowned half of the Farrow (W22): a negative crest, as the old river bed was. -23 on the 10 m bowl floor puts the lagoon at -13 +/- 5, so with the sea at -12 it is wading in places and swimming in others: half drowned, literally. Kept 55 m short of the rim line so its banks do not notch the wall.",
+			"blend": 30.0,
+			"half_width": 26.0,
+			"height": -23.0,
+			"name": "farrow_lagoon",
+			"points": [
+				[
+					-765.0,
+					-765.0
+				],
+				[
+					-795.0,
+					-795.0
+				]
+			]
+		},
+		{
+			"_comment": "The Keel's shoulder (W22): the sheltered side, run west-north-west along the stack's foot, on the side that faces the Vale. It starts 145 m from the crown -- half_width 40 plus blend 35 is exactly how far a crest reaches, so it lifts the shore and never the crown -- and merges with the stack's shore in a saddle that falls 44 -> 32 -> 14 -> 1 -> -4 m. +20 on a -24 floor is -4 +/- 4: 4 to 12 m of dry ground, 80 m wide, with 30 to 41 deg sides a swimmer can walk out on. The boat lands here; the treehouse wood stands here.",
+			"blend": 35.0,
+			"half_width": 40.0,
+			"height": 20.0,
+			"name": "keel_shoulder",
+			"points": [
+				[
+					-446.0,
+					753.0
+				],
+				[
+					-534.0,
+					687.0
+				]
+			]
+		},
+		{
+			"_comment": "The Spine's stacks (W22): three short crests in a line, 12 to 18 m of rock standing on the reef.",
+			"blend": 10.0,
+			"half_width": 6.0,
+			"height": 14.0,
+			"name": "spine_stack_1",
+			"points": [
+				[
+					826.0,
+					-8.0
+				],
+				[
+					832.0,
+					0.0
+				]
+			]
+		},
+		{
+			"blend": 10.0,
+			"half_width": 6.0,
+			"height": 18.0,
+			"name": "spine_stack_2",
+			"points": [
+				[
+					842.0,
+					30.0
+				],
+				[
+					848.0,
+					42.0
+				]
+			]
+		},
+		{
+			"blend": 10.0,
+			"half_width": 6.0,
+			"height": 12.0,
+			"name": "spine_stack_3",
+			"points": [
+				[
+					858.0,
+					70.0
+				],
+				[
+					864.0,
+					80.0
+				]
+			]
+		},
+		{
+			"_comment": "The causeway corridor (W22-C leaves it; Wave 2 builds the road on it). A drowned shelf on the diagonal from the Vale's north-west cliff foot (r 643) to the Farrow's shore (r 827, 16 m inside its waterline): +7 on the -24 floor is -17 +/- 4, one to nine metres under the surface and never out of it, so the broken span is a swim wherever the road gives out. The corridor is 76 m wide (half_width 16 + blend 22 each side) about the line x = z.",
+			"blend": 22.0,
+			"half_width": 16.0,
+			"height": 7.0,
+			"name": "causeway_shelf",
+			"points": [
+				[
+					-454.7,
+					-454.7
+				],
+				[
+					-584.8,
+					-584.8
+				]
+			]
+		},
+		{
+			"blend": 12.0,
+			"half_width": 7.0,
+			"height": 22.0,
+			"name": "causeway_stack_1",
+			"points": [
+				[
+					-478.0,
+					-478.0
+				],
+				[
+					-483.7,
+					-483.7
+				]
+			],
+			"_comment": "Three stacks along the shelf at 680, 725 and 770 m from the origin, 45 m apart, for the causeway's piers: +22 on the floor is -2 +/- 4, six to fourteen metres out of the water, with 61 deg sides. The spans between them are 37 to 45 m, like the river bridges; which one is the collapsed span is the road's call."
+		},
+		{
+			"blend": 12.0,
+			"half_width": 7.0,
+			"height": 22.0,
+			"name": "causeway_stack_2",
+			"points": [
+				[
+					-509.8,
+					-509.8
+				],
+				[
+					-515.5,
+					-515.5
+				]
+			]
+		},
+		{
+			"blend": 12.0,
+			"half_width": 7.0,
+			"height": 22.0,
+			"name": "causeway_stack_3",
+			"points": [
+				[
+					-541.6,
+					-541.6
+				],
+				[
+					-547.3,
+					-547.3
 				]
 			]
 		}
@@ -269,7 +495,53 @@
 		"wobble_frequency": 0.004
 	},
 	"seed": 20261024.0,
-	"size": 1024.0,
+	"size": 2048.0,
+	"sea_level": -12.0,
+	"seabed": {
+		"_comment": "The sea floor (W22). `depth` is the mean floor; the terrain noise times `relief` runs above and below it, so with amplitude 12 the floor lies between -28.2 and -19.8 and is never within 7 m of the surface. `coast_from` is the WOBBLED distance (ridge wobble 30 added, as the ridge itself does) at which the ridge top begins its fall; 556 keeps every point nearer than 526 m untouched, which covers the ridge's outer radius (520) plus the half-metre normal_at reaches past it. The cliff takes `coast_width` metres to reach the floor: ~120 m of drop over 90, a 53 deg face peaking at 63, a sea cliff and not a beach. The floor is guaranteed from 676 m out.",
+		"depth": -24.0,
+		"relief": 0.35,
+		"coast_from": 556.0,
+		"coast_width": 90.0
+	},
+	"islands": [
+		{
+			"_comment": "The Farrow (NW): a low wide dome, 10 m up, whose outer shore (22 m over 55, ~20 deg) can be walked out of the sea anywhere. The wall is not the shore: it is the `farrow_rim` crest, a 40 m rock ring set 22 m north-west of the dome centre so its seaward arc stands almost on the shore (a cliff into the sea, where the sea cave goes) and its landward arc leaves a 67 m foreshore facing the causeway. The ring is open on the south-east, at (-650, -650), toward the causeway: the one gate. Inside, `farrow_lagoon` sinks the north-west half of the bowl to -13 +/- 5 m: the drowned half of the village. 1018 m from the origin, waterline 230 m out, skirt to 257.5 m: nearest waterline 788 m, 112 m of open sea past the cliff foot.",
+			"name": "farrow",
+			"centre": [
+				-720.0,
+				-720.0
+			],
+			"radius": 175.0,
+			"shore": 55.0,
+			"height": 10.0,
+			"noise": 0.4
+		},
+		{
+			"_comment": "The Keel (S): a bare stack. 44 m crown, shore 45: a 56 m fall over 45 m (51 deg, peaking at 62) that cannot be climbed from the water on any side. Its sheltered side is `keel_shoulder`, a crest along the stack's foot on the side facing the Vale: 4 to 12 m of low ground with 30-41 deg edges, where the boat lands and the treehouse wood grows. The castle's level crown and the way up the stack are Wave 3's. 902 m from the origin, off the south-west so the boat crosses ~120 m of open water from the Vale's cliff foot, not 40.",
+			"name": "keel",
+			"centre": [
+				-330.0,
+				840.0
+			],
+			"radius": 70.0,
+			"shore": 45.0,
+			"height": 44.0,
+			"noise": 0.2
+		},
+		{
+			"_comment": "The Spine (E, small): a reef. The dome itself stands 9 m over the sea with noise 0.5 (+/- 6 m) rolling over it, so its centre is always dry (worst case -9 vs sea -12) and its edges are awash; the three `spine_stack` crests are the vertebrae, 12 to 18 m rock stacks in a line from south-south-west to north-north-east. The wreck and the hidden item are Wave 3's. Waterline 741 m from the origin: a 65 to 100 m swim from the Vale's east cliff foot, where the tunnel comes out.",
+			"name": "spine",
+			"centre": [
+				845.0,
+				40.0
+			],
+			"radius": 65.0,
+			"shore": 40.0,
+			"height": -3.0,
+			"noise": 0.5
+		}
+	],
 	"spawn": {
 		"clearance": 1.0,
 		"direction": [
@@ -404,6 +676,12 @@
 					-6.7
 				]
 			]
+		},
+		{
+			"_comment": "The sea (S0-W; PLAN_W22 section 3 called for this row and it was never added, so the 2 km of ground below sea_level was a dry pit). `kind: sea` has no points: Water builds one plane at `level` that follows the player and a body that answers `level` wherever the GROUND is below it and no water where the ground stands at or above it (S0-W2), so the shore is wherever the ground rises through it and a room dug under dry land -- the Hearth, under a pond floor only 0.39 m over this level -- is dry. `level` must stay equal to `sea_level` above, which is what the heightfield sinks the seabed under; tests/test_s0_sea.gd pins both that and the 0.39 m. Where the river runs the higher surface wins, so the river keeps its own level.",
+			"name": "sea",
+			"kind": "sea",
+			"level": -12.0
 		}
 	],
 	"cuts": [

@@ -45,7 +45,9 @@ func test_child_run_is_clean() -> void:
 	assert_false("SHADER ERROR" in _text, "the terrain shader parsed")
 
 
-func test_terrain_builds_every_chunk_and_collides_near_the_player() -> void:
+func test_terrain_fills_its_build_radius_and_collides_near_the_player() -> void:
+	# Since W22-A the mesh streams by player distance (tests/test_w22_terrain_stream.gd covers the rules), so
+	# "built" here means the queue around the spawn drained inside the probe window, not every chunk.
 	var line: Dictionary = _probe_line(_text, "PROBE terrain ")
 	assert_true(not line.is_empty(), "probe printed the terrain line")
 	if line.is_empty():
@@ -54,7 +56,7 @@ func test_terrain_builds_every_chunk_and_collides_near_the_player() -> void:
 	json.parse(FileAccess.get_file_as_string(VALE_DATA))
 	var per_side: int = roundi(float(json.data["size"]) / float(line["chunk_size"]))
 	assert_eq(int(line["chunks"]), per_side * per_side, "chunk count matches area size over chunk size")
-	assert_eq(line["built"], "true", "the full build completed inside the probe window")
+	assert_eq(line["built"], "true", "the first fill completed inside the probe window")
 	assert_true(int(line["build_ms"]) >= 0, "build time was measured")
 	assert_true(int(line["collision_chunks"]) > 0, "collision exists near the player")
 	assert_true(int(line["collision_chunks"]) < int(line["chunks"]), "collision is not built for every chunk")
@@ -86,7 +88,19 @@ func test_heightfield_in_the_live_scene() -> void:
 	if line.is_empty():
 		return
 	assert_true(float(line["pond_depth"]) > 1.0, "pond centre is under water (depth %s)" % line["pond_depth"])
-	assert_true(float(line["ridge_height"]) > 30.0, "ridge rises above the floor (%s)" % line["ridge_height"])
+	# Since W22-C the field's edge (size / 2) is open sea floor, so the probe's ridge_height -- the height at
+	# size / 2 over the valley floor -- is no longer the ridge. The line still proves the live scene loaded this
+	# data: it must equal the same expression on a heightfield built from the file. The ridge itself is asked
+	# where it still stands, at its own outer_radius, from that same heightfield.
+	var json := JSON.new()
+	json.parse(FileAccess.get_file_as_string(VALE_DATA))
+	var hf: Heightfield = Heightfield.from_dict(json.data)
+	var floor_h: float = hf.height_at(hf.ridge_inner_radius() * 0.5, 0.0)
+	var edge_over_floor: float = hf.height_at(hf.size() * 0.5, 0.0) - floor_h
+	assert_true(absf(float(line["ridge_height"]) - edge_over_floor) < 0.1,
+			"the live heightfield matches the data file at the field's edge (%s vs %.1f)" % [line["ridge_height"], edge_over_floor])
+	var ridge_h: float = hf.height_at(float(json.data["ridge"]["outer_radius"]), 0.0)
+	assert_true(ridge_h > floor_h + 30.0, "ridge rises above the valley floor (%.1f vs %.1f)" % [ridge_h, floor_h])
 	assert_eq(line["village_flat"], "true", "village plateau is flat")
 	assert_eq(line["castle_flat"], "true", "castle plateau is flat")
 	assert_eq(line["deterministic"], "true", "a second heightfield from the same data matches")

@@ -4,6 +4,14 @@ extends Node3D
 ## the terrain, nothing invents a height. Debug readout behind `debug_toggle` (F3). With the user arg
 ## `--probe` (tests/test_terrain.gd) it prints machine-readable PROBE lines once the terrain is built and
 ## the player has settled, then quits -- only when it is the root scene, so main.tscn can load it.
+##
+## Load (W22-B): every step of _ready is timed into `_load_ms` and printed once as `LOAD vale ...` and, in a
+## probe, as `PROBE load ...` -- the same keys in the same order (LOAD_KEYS), so the suite can hold the line
+## to what it claims. Sites, trees and dressing STREAM: each system is given the player and builds what is
+## within its build radius, freeing what is beyond its free radius (the gap is the hysteresis). The radii
+## are derived from each system's own draw range so nothing that used to be visible goes missing; a probe
+## sweeps a grid of centres across the whole map (PROBE stream) so every site and chunk is built at least
+## once and the content counts the older tests pin are still measured, not assumed.
 
 const PROBE_SETTLE_FRAMES := 240
 const PROBE_MAX_FRAMES := 1500
@@ -44,7 +52,21 @@ const WET_CELL := 3.0
 const SITE_KEEP_OUT_MARGIN := 0.3
 const TREE_SITE_CLEARANCE := 3.0
 const PROP_SITE_CLEARANCE := 1.5
-const READOUT := "pos  (%.1f, %.1f, %.1f)\nterrain h  %.2f   slope  %.1f deg   %s\nchunks  %d / %d built   collision  %d   build  %d ms\ntrees  %d   dressing  %d\ngrass  %d cells   %d instances   %d pending\nfps  %d\n\nWASD move   Shift sprint   Space dodge   mouse look   F3 hide this readout"
+## Streaming radii (W22-B). Build = the system's own draw range plus a margin for a thing's own extent, so
+## a house or a chunk is standing before its distance fade would show it; free = build plus a gap wide
+## enough that walking a boundary cannot build and free the same thing each step.
+const SITE_STREAM_MARGIN := 20.0
+const SITE_STREAM_GAP := 80.0
+const TREE_STREAM_MARGIN := 20.0
+const TREE_STREAM_GAP := 60.0
+const DRESSING_STREAM_MARGIN := 20.0
+const DRESSING_STREAM_GAP := 50.0
+## The load line's fields, in print order. `startup` is engine start to this _ready (autoloads, the scene
+## and the fixed sites' own builds); the rest are the steps of _ready; `total` is _ready wall-clock.
+const LOAD_KEYS: Array[String] = ["startup", "terrain_begin", "water", "pond", "keepout", "wet", "settlements",
+		"forest", "forest_plan", "forest_mesh", "forest_ground", "forest_build", "dressing", "dressing_mesh",
+		"dressing_plan", "dressing_build", "grass_bind", "grass_rebuild", "total"]
+const READOUT := "pos  (%.1f, %.1f, %.1f)\nterrain h  %.2f   slope  %.1f deg   %s\nchunks  %d / %d built   collision  %d   build  %d ms\ntrees  %d resident   dressing  %d   sites  %d resident\ngrass  %d cells   %d instances   %d pending\nfps  %d\n\nWASD move   Shift sprint   Space dodge   mouse look   F3 hide this readout"
 
 @onready var _terrain: Terrain = %Terrain
 @onready var _forest: Forest = %Forest
@@ -64,6 +86,8 @@ var _wet: Dictionary = {}
 var _water_material: StandardMaterial3D
 var _drained: bool = false
 var _spawn: Vector3 = Vector3.ZERO
+var _load_ms: Dictionary = {}
+var _grass_bound: bool = false
 var _probe: bool = false
 var _probe_frames: int = 0
 var _probe_done: bool = false
@@ -83,28 +107,63 @@ var _sprint_settled: bool = false
 
 
 func _ready() -> void:
+	var ready_at: int = Time.get_ticks_usec()
+	_load_ms["startup"] = float(Time.get_ticks_msec())
 	_game = get_node_or_null(^"/root/Game")
 	_label.visible = false
 	var hf: Heightfield = _terrain.heightfield
 	_spawn = hf.spawn_point() + Vector3.UP * SPAWN_LIFT
+	var t: int = Time.get_ticks_usec()
 	_terrain.begin_build(_spawn)
+	t = _lap("terrain_begin", t)
 	_place_water(hf)
+	t = _lap("water", t)
 	_bind_pond(hf)
+	t = _lap("pond", t)
 	# Before anything scatters: every placement filter below asks this mask what is built where.
 	_keep_out = SiteRegistry.keep_out("vale", SITE_KEEP_OUT_MARGIN)
+	t = _lap("keepout", t)
 	_build_wet_mask(hf)
+	t = _lap("wet", t)
 	if _settlements != null:
-		_settlements.build(hf)
+		_settlements.stream_build_radius = _settlements.draw_distance + _settlements.draw_fade + SITE_STREAM_MARGIN
+		_settlements.stream_free_radius = _settlements.stream_build_radius + SITE_STREAM_GAP
+		_settlements.prepare(hf)
+		_settlements.settle(_spawn)
+		_settlements.track(_player)
+	t = _lap("settlements", t)
 	_forest.height_sampler = _terrain.height_at
 	_forest.placement_filter = _tree_allowed
+	_forest.stream_build_radius = _forest.cull_distance + TREE_STREAM_MARGIN
+	_forest.stream_free_radius = _forest.stream_build_radius + TREE_STREAM_GAP
 	_forest.rebuild()
+	_forest.settle(_spawn)
 	_forest.track(_player)
+	t = _lap("forest", t)
+	var forest_stats: Dictionary = _forest.stats()
+	for key: String in ["plan", "mesh", "ground", "build"]:
+		_load_ms["forest_" + key] = float(forest_stats[key + "_ms"])
 	_dressing.height_sampler = _terrain.height_at
 	_dressing.placement_filter = _prop_allowed
 	_dressing.normal_sampler = hf.normal_at
-	_dressing.build(LevelDressing.load_data(_dressing.data_path))
+	var dressing_data: Dictionary = LevelDressing.load_data(_dressing.data_path)
+	_dressing.stream_build_radius = LevelDressing.max_range_end(dressing_data) * 1.1 + DRESSING_STREAM_MARGIN
+	_dressing.stream_free_radius = _dressing.stream_build_radius + DRESSING_STREAM_GAP
+	_dressing.build(dressing_data)
+	_dressing.settle(_spawn)
+	_dressing.track(_player)
+	t = _lap("dressing", t)
+	var dressing_stats: Dictionary = _dressing.stats()
+	for key: String in ["mesh", "plan", "build"]:
+		_load_ms["dressing_" + key] = float(dressing_stats[key + "_ms"])
 	_grass.bind(_terrain, _grass_density, _forest.positions())
+	_grass_bound = true
+	# The grass clusters round trunks, and the trunks now come and go with the player: re-feed it whenever
+	# the forest's resident set changes. bind() re-indexes the points and leaves the filled lattice alone.
+	_forest.residency_changed.connect(_on_forest_changed)
+	t = _lap("grass_bind", t)
 	_grass.rebuild()
+	t = _lap("grass_rebuild", t)
 	# The respawn point starts at the origin, which in this valley is a hole in the ground over the Hearth
 	# chamber. Claim it for the spawn before anything can die.
 	if _game != null and _game.respawn_point.is_equal_approx(Vector3.ZERO):
@@ -117,6 +176,26 @@ func _ready() -> void:
 	_sprint = OS.get_cmdline_user_args().has("--probe-sprint") and get_tree().current_scene == self
 	_phases = _sprint and OS.get_cmdline_user_args().has("--probe-phases")
 	_probe = (OS.get_cmdline_user_args().has("--probe") and get_tree().current_scene == self) or _sprint
+	_load_ms["total"] = float(Time.get_ticks_usec() - ready_at) / 1000.0
+	print("LOAD vale " + _load_fields())
+
+
+func _lap(key: String, started: int) -> int:
+	var now: int = Time.get_ticks_usec()
+	_load_ms[key] = float(now - started) / 1000.0
+	return now
+
+
+func _load_fields() -> String:
+	var parts: PackedStringArray = PackedStringArray()
+	for key: String in LOAD_KEYS:
+		parts.append("%s_ms=%.1f" % [key, float(_load_ms.get(key, -1.0))])
+	return " ".join(parts)
+
+
+func _on_forest_changed() -> void:
+	if _grass_bound:
+		_grass.bind(_terrain, _grass_density, _forest.positions())
 
 
 func _process(_delta: float) -> void:
@@ -133,7 +212,8 @@ func _process(_delta: float) -> void:
 		_terrain.height_at(p.x, p.z), _terrain.heightfield.slope_at(p.x, p.z),
 		"underwater" if _terrain.heightfield.is_underwater(p.x, p.z) else "",
 		stats["built"], stats["chunks"], stats["collision_chunks"], stats["build_ms"],
-		_forest.tree_count(), _dressing.stats()["instances"],
+		_forest.tree_count(), _dressing.stats()["resident_instances"],
+		_settlements.stats()["sites"] if _settlements != null else 0,
 		grass["cells"], grass["instances"], grass["pending"],
 		Engine.get_frames_per_second(),
 	]
@@ -329,6 +409,7 @@ func _rescue_if_fallen() -> void:
 func _print_probe() -> void:
 	var hf: Heightfield = _terrain.heightfield
 	var stats: Dictionary = _terrain.stats()
+	print("PROBE load " + _load_fields())
 	print("PROBE terrain chunks=%d built=%s build_ms=%d collision_chunks=%d lod_levels=%d chunk_size=%.0f size=%.0f winding_up=%s" % [
 		stats["chunks"], stats["finished"], stats["build_ms"], stats["collision_chunks"], stats["lod_levels"],
 		stats["chunk_size"], hf.size(), _terrain.first_face_normal().y > 0.0,
@@ -362,6 +443,11 @@ func _print_probe() -> void:
 		hf.sample_walkable(_spawn.x, _spawn.z, _player.floor_max_angle * 180.0 / PI), p.y, ground,
 		_player.is_on_floor() and absf(p.y - ground) <= SETTLE_TOLERANCE, _player.is_on_floor(),
 	])
+	# Streaming (W22-B): walk the stream centres over the whole map so every site and chunk is built at least
+	# once, then come back to the player. `trees`, `spawned`, `props` and `pieces` below are the totals that
+	# sweep built -- the area's content, which is what the older tests pin -- and `resident` what is standing
+	# now that the player is back at the spawn.
+	var sweep: Dictionary = _sweep_streams()
 	var on_ground: bool = true
 	for t: Vector3 in _forest.positions():
 		var w: Vector3 = _forest.global_position + t
@@ -375,12 +461,14 @@ func _print_probe() -> void:
 			nearest_solid = minf(nearest_solid, Vector2(
 					(body as StaticBody3D).global_position.x - _player.global_position.x,
 					(body as StaticBody3D).global_position.z - _player.global_position.z).length())
-	print("PROBE forest trees=%d on_ground=%s pool=%d dealt=%d nearest_solid=%.1f" % [
-		_forest.tree_count(), on_ground, _forest.collider_count, _forest.colliders_dealt(),
-		nearest_solid if nearest_solid < INF else -1.0,
+	var forest_stats: Dictionary = _forest.stats()
+	print("PROBE forest trees=%d resident=%d chunks=%d on_ground=%s pool=%d dealt=%d nearest_solid=%.1f" % [
+		_forest.total_trees(), _forest.tree_count(), forest_stats["resident_chunks"], on_ground, _forest.collider_count,
+		_forest.colliders_dealt(), nearest_solid if nearest_solid < INF else -1.0,
 	])
-	print("PROBE dressing instances=%d multimeshes=%d colliders=%d" % [
-		_dressing.stats()["instances"], _dressing.stats()["multimeshes"], _dressing.stats()["colliders"],
+	var dressing_stats: Dictionary = _dressing.stats()
+	print("PROBE dressing instances=%d resident=%d multimeshes=%d colliders=%d" % [
+		dressing_stats["instances"], dressing_stats["resident_instances"], dressing_stats["multimeshes"], dressing_stats["colliders"],
 	])
 	var grass: Dictionary = _grass.stats()
 	var audit: Dictionary = _grass.audit(hf)
@@ -418,17 +506,82 @@ func _print_probe() -> void:
 	for site: Dictionary in SiteRegistry.load_area("vale"):
 		if bool(site.get("fixed", false)):
 			fixed += 1
-	var built: Dictionary = _settlements.stats() if _settlements != null else {"sites": 0, "props": 0, "pieces": 0}
-	print("PROBE sites fixed=%d spawned=%d props=%d pieces=%d keepout_cells=%d keepout_obbs=%d" % [
-		fixed, built["sites"], built["props"], built["pieces"],
+	var built: Dictionary = _settlements.stats() if _settlements != null else {"ever_sites": 0, "ever_props": 0, "ever_pieces": 0, "sites": 0, "ever_nodes": 0}
+	print("PROBE sites fixed=%d spawned=%d props=%d pieces=%d resident=%d keepout_cells=%d keepout_obbs=%d" % [
+		fixed, built["ever_sites"], built["ever_props"], built["ever_pieces"], built["sites"],
 		_keep_out.cell_count() if _keep_out != null else -1, _keep_out.obb_count() if _keep_out != null else -1,
+	])
+	print("PROBE stream centres=%d sites_total=%d sites_resident=%d sites_resident_max=%d trees_total=%d trees_resident=%d trees_resident_max=%d dressing_total=%d dressing_resident=%d dressing_resident_max=%d nodes_total=%d nodes_resident=%d nodes_resident_max=%d rebuild_mismatches=%d builds=%d frees=%d" % [
+		sweep.get("centres", 0), built["ever_sites"], built["sites"], sweep.get("sites_max", 0),
+		_forest.total_trees(), _forest.tree_count(), sweep.get("trees_max", 0),
+		dressing_stats["ever_instances"], dressing_stats["resident_instances"], sweep.get("dressing_max", 0),
+		int(built.get("ever_nodes", 0)) + int(forest_stats["ever_nodes"]) + int(dressing_stats["ever_nodes"]),
+		_resident_nodes(), sweep.get("nodes_max", 0),
+		int(built.get("mismatches", 0)) + int(forest_stats["mismatches"]) + int(dressing_stats["mismatches"]),
+		int(built.get("builds", 0)) + int(forest_stats["builds"]) + int(dressing_stats["builds"]),
+		int(built.get("frees", 0)) + int(forest_stats["frees"]) + int(dressing_stats["frees"]),
 	])
 	_print_fires()
 
 
+## Nodes every system holds right now: site subtrees, forest multimeshes and pool bodies, dressing
+## multimeshes and colliders.
+func _resident_nodes() -> int:
+	var n: int = int(_forest.stats()["nodes"]) + int(_dressing.stats()["nodes"])
+	if _settlements != null:
+		n += int(_settlements.stats()["nodes"])
+	return n
+
+
+## Walks the stream centres over a grid covering the whole heightfield, settling every streamed system at
+## each, so each site and chunk is built at least once (and most are freed and rebuilt, which is where a
+## non-deterministic build would show as a mismatch), then settles everything back at the player. The grid
+## step is under the smallest build radius times root two, so no point of the map is out of every centre's
+## reach. Returns the peak resident counts seen.
+func _sweep_streams() -> Dictionary:
+	var out: Dictionary = {"centres": 0, "sites_max": 0, "trees_max": 0, "dressing_max": 0, "nodes_max": 0}
+	var reach: float = minf(_forest.stream_build_radius, _dressing.stream_build_radius)
+	if _settlements != null:
+		reach = minf(reach, _settlements.stream_build_radius)
+	if reach <= 0.0:
+		return out
+	var half: float = _terrain.heightfield.size() * 0.5
+	var step: float = reach * 1.2
+	var z: float = -half + step * 0.5
+	var row: int = 0
+	while z < half:
+		var xs: Array[float] = []
+		var x: float = -half + step * 0.5
+		while x < half:
+			xs.append(x)
+			x += step
+		if row % 2 == 1:
+			xs.reverse()
+		for cx: float in xs:
+			_settle_streams(Vector3(cx, 0.0, z))
+			out["centres"] += 1
+			if _settlements != null:
+				out["sites_max"] = maxi(out["sites_max"], int(_settlements.stats()["sites"]))
+			out["trees_max"] = maxi(out["trees_max"], _forest.tree_count())
+			out["dressing_max"] = maxi(out["dressing_max"], int(_dressing.stats()["resident_instances"]))
+			out["nodes_max"] = maxi(out["nodes_max"], _resident_nodes())
+		z += step
+		row += 1
+	_settle_streams(_player.global_position)
+	return out
+
+
+func _settle_streams(centre: Vector3) -> void:
+	if _settlements != null:
+		_settlements.settle(centre)
+	_forest.settle(centre)
+	_dressing.settle(centre)
+
+
 ## The lit kit (W9-F). `drawing` is how many fires passed their distance cull on the last frame, which is
 ## what the GPU is actually paying for; `worst_crowd` is the most that could ever be lit at once anywhere
-## in the valley, which is the number to watch when more fires are added.
+## in the valley, which is the number to watch when more fires are added. Under streaming (W22-B) `total`
+## is the fires standing in the resident sites plus the fixed scenes', not every fire in the data.
 func _print_fires() -> void:
 	var fires: Array[Node] = get_tree().get_nodes_in_group(FireLight.GROUP)
 	var at: Array[Vector3] = []

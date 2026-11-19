@@ -1,0 +1,19 @@
+{
+	"_comment": "W22-D swim tuning, read by PlayerSwim.load_tuning over its DEFAULTS; unknown keys are ignored. The depth bands themselves (walk < 0.5 m, wade 0.5-1.4 m, swim > 1.4 m) are the PLAN_W22 section 3 contract and live as constants in PlayerSwim and Water, not here. Speeds are metres per second against a 4.2 walk and a 7.0 sprint. With stamina 100 and health 100: 100/2.5 = 40 s of swimming = 96 m, then 100/10 = 10 s of drowning at 1.5 m/s = 15 m more, about 110 m from a full gauge to a death. Wave 2 lays the channels out against these numbers.",
+	"float_depth": 1.4,
+	"wade_speed": 2.8,
+	"swim_speed": 2.4,
+	"exhausted_speed": 1.5,
+	"swim_acceleration": 6.0,
+	"swim_friction": 4.0,
+	"stamina_drain_per_sec": 2.5,
+	"drown_damage_per_sec": 10.0,
+	"buoyancy_gain": 3.0,
+	"rise_speed": 2.5,
+	"sink_speed": 1.5,
+	"plunge_speed": 4.0,
+	"water_drag": 12.0,
+	"climb_out_height": 2.4,
+	"fall_cushion_per_metre": 6.0,
+	"swim_pitch_max_deg": -10.0
+}

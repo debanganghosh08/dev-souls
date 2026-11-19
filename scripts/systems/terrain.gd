@@ -5,9 +5,15 @@ extends Node3D
 ## no per-frame script work (4.7 has no runtime mesh-LOD API for generated meshes; rebuilding meshes on
 ## distance thresholds would cost CPU every time the player walks). Collision exists only for chunks
 ## within collision_radius of the player: a 1 km^2 trimesh everywhere is memory and Jolt build time for
-## ground nobody stands on. Chunks are built across frames inside build_budget_ms so a full area never
-## hangs one frame; begin_build() primes the chunks around the spawn synchronously so the first physics
-## tick has ground under the player.
+## ground nobody stands on.
+##
+## W22-A: the MESH streams by player distance too. A chunk whose centre is within build_radius is queued
+## and built nearest-first, one frame's build_budget_ms at a time; one further than free_radius is
+## released with its grid and every LOD mesh. The gap between the radii is the hysteresis, so pacing a
+## boundary never rebuilds anything. The ground within collision_radius (and always the player's own
+## chunk) is built SYNCHRONOUSLY the frame the player's chunk changes -- begin_build, a walk, a teleport,
+## a respawn -- so nobody stands over a hole; normally it is already resident and the prime is free.
+## Heightfield.height_at is pure, so a released chunk rebuilds vertex-identical.
 
 signal build_finished()
 
@@ -25,15 +31,23 @@ const NO_CHUNK := Vector2i(1 << 30, 1 << 30)
 ## Metres from the player within which chunks carry a ConcavePolygonShape3D. LIMITATION: anything beyond
 ## it (far creatures, thrown objects) falls through the ground until the player comes near.
 @export var collision_radius: float = 110.0
+## How often the player node is looked up until it exists. Streaming itself re-checks every frame.
 @export var collision_refresh_sec: float = 0.4
+## Chunk-centre distance from the player within which a chunk is queued for building. Keep it past the
+## last lod_distance plus lod_fade_margin so every LOD transition completes before the ground ends.
+@export var build_radius: float = 640.0
+## Chunk-centre distance beyond which a resident chunk is released. Clamped to at least build_radius.
+@export var free_radius: float = 768.0
 @export var build_budget_ms: float = 6.0
 @export var auto_build: bool = true
 
 var heightfield: Heightfield
 var _holes: Array[Rect2] = []
 
-var _chunks: Dictionary = {}
+var _chunks: Dictionary = {}  # key -> {root, grid, body}
+# Pending builds sorted FARTHEST first from _stream_centre, so pop_back hands out the nearest.
 var _queue: Array[Vector2i] = []
+var _queued: Dictionary = {}  # key -> true, queue membership
 var _per_side: int = 0
 var _cells: int = 0
 var _build_start_ms: int = 0
@@ -43,29 +57,44 @@ var _finished: bool = false
 var _player: Node3D
 var _refresh_timer: float = 0.0
 var _collision_centre: Vector3 = Vector3.ZERO
+var _stream_centre: Vector3 = Vector3.ZERO
 var _last_player_chunk: Vector2i = NO_CHUNK
 var _material: ShaderMaterial
 var _collision_chunks: int = 0
 # Where the build's CPU time goes, in microseconds: height sampling, LOD mesh building and collision face
 # generation per chunk, the whole of _build_chunk, and the frames that built anything. build_ms is the
-# wall-clock across frames and so includes the idle time the budget leaves; these do not. Collision keeps
-# counting after the build because _update_collision adds shapes as the player moves. Read through stats().
+# wall-clock of the first fill across frames and so includes the idle time the budget leaves; these do
+# not, and they keep counting as the player streams. Read through stats().
 var _sample_usec: int = 0
 var _mesh_usec: int = 0
 var _collision_usec: int = 0
 var _chunk_usec: int = 0
+var _worst_chunk_usec: int = 0
+var _free_usec: int = 0
 var _build_frames: int = 0
+var _built_total: int = 0  # every _build_chunk, rebuilds included
+var _freed_total: int = 0
+var _rebuilt_total: int = 0  # builds of a key that had been resident before
+var _primed_total: int = 0  # synchronous near-field builds after begin_build: each one is a hitch
+var _refreshes: int = 0  # streaming passes, one per chunk the player crossed into
+var _ever_built: Dictionary = {}
 
 
 func _ready() -> void:
-	var data: Dictionary = load_data(data_path)
-	heightfield = Heightfield.from_dict(data)
-	_holes = heightfield.holes()
-	_material = TerrainMaterial.get_material(data.get("material", {}), heightfield.water_level())
-	_per_side = maxi(1, roundi(heightfield.size() / maxf(1.0, chunk_size)))
-	_cells = maxi(1, roundi(chunk_size / maxf(0.1, lod0_spacing)))
+	configure(load_data(data_path))
 	if auto_build:
 		begin_build(Vector3.ZERO)
+
+
+## Everything _ready does short of building, so a test can stream a Terrain.new() with no scene tree.
+func configure(data: Dictionary, with_material: bool = true) -> void:
+	heightfield = Heightfield.from_dict(data)
+	_holes = heightfield.holes()
+	if with_material:
+		_material = TerrainMaterial.get_material(data.get("material", {}), heightfield.water_level())
+	_per_side = maxi(1, roundi(heightfield.size() / maxf(1.0, chunk_size)))
+	_cells = maxi(1, roundi(chunk_size / maxf(0.1, lod0_spacing)))
+	free_radius = maxf(free_radius, build_radius)
 
 
 static func load_data(path: String) -> Dictionary:
@@ -79,45 +108,67 @@ static func load_data(path: String) -> Dictionary:
 	return json.data
 
 
-## Queues every chunk nearest-first from `centre` and builds the ones inside collision_radius right now.
+## Builds the ground within collision_radius of `centre` right now and queues the rest of the build
+## radius nearest-first.
 func begin_build(centre: Vector3) -> void:
 	if _started:
 		return
 	_started = true
 	_build_start_ms = Time.get_ticks_msec()
-	_collision_centre = centre
-	for j: int in _per_side:
-		for i: int in _per_side:
-			_queue.append(Vector2i(i, j))
-	_queue.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
-		return _chunk_centre(a).distance_squared_to(centre) < _chunk_centre(b).distance_squared_to(centre))
-	while not _queue.is_empty() and _chunk_centre(_queue[0]).distance_to(centre) <= collision_radius + chunk_size:
-		_build_chunk(_queue.pop_front())
+	_last_player_chunk = _chunk_key(centre)
+	_collision_centre = Vector3(centre.x, 0.0, centre.z)
+	_stream_centre = _collision_centre
+	_prime()
+	_enqueue_around()
 	_build_frames += 1
 	_check_finished()
 
 
 func _process(delta: float) -> void:
-	if not _queue.is_empty():
-		var deadline: int = Time.get_ticks_usec() + int(build_budget_ms * 1000.0)
-		_build_chunk(_queue.pop_front())
-		while not _queue.is_empty() and Time.get_ticks_usec() < deadline:
-			_build_chunk(_queue.pop_front())
-		_build_frames += 1
-		_check_finished()
-	_refresh_timer -= delta
-	if _refresh_timer > 0.0:
+	if _player == null or not is_instance_valid(_player):
+		_refresh_timer -= delta
+		if _refresh_timer <= 0.0:
+			_refresh_timer = collision_refresh_sec
+			_player = get_tree().get_first_node_in_group(&"player") as Node3D
+	if _player != null:
+		update_streaming(_player.global_position)
+	step_build()
+
+
+## Streams toward `centre` (the player). Cheap unless `centre` has crossed into another chunk; then it
+## primes any missing ground within collision_radius at once, moves collision, releases every resident
+## chunk beyond free_radius and queues the missing ones inside build_radius, nearest first.
+func update_streaming(centre: Vector3) -> void:
+	if heightfield == null:
 		return
-	_refresh_timer = collision_refresh_sec
-	if _player == null:
-		_player = get_tree().get_first_node_in_group(&"player") as Node3D
-	if _player == null:
+	var key: Vector2i = _chunk_key(centre)
+	if key == _last_player_chunk:
 		return
-	var key: Vector2i = _chunk_key(_player.global_position)
-	if key != _last_player_chunk:
-		_last_player_chunk = key
-		_collision_centre = _player.global_position
-		_update_collision()
+	_last_player_chunk = key
+	_collision_centre = Vector3(centre.x, 0.0, centre.z)
+	_stream_centre = _collision_centre
+	_refreshes += 1
+	_primed_total += _prime()
+	_update_collision()
+	_release_far()
+	_enqueue_around()
+
+
+## One frame's slice of the queue: at least one chunk, then more while build_budget_ms lasts (D-018: the
+## budget bounds the hitch, not the load). Returns how many were built. _process calls it; tests drive it.
+func step_build() -> int:
+	if _queue.is_empty():
+		return 0
+	var deadline: int = Time.get_ticks_usec() + int(build_budget_ms * 1000.0)
+	var n: int = 0
+	while not _queue.is_empty() and (n == 0 or Time.get_ticks_usec() < deadline):
+		var key: Vector2i = _queue.pop_back()
+		_queued.erase(key)
+		_build_chunk(key)
+		n += 1
+	_build_frames += 1
+	_check_finished()
+	return n
 
 
 func _check_finished() -> void:
@@ -126,6 +177,78 @@ func _check_finished() -> void:
 	_finished = true
 	_build_ms = Time.get_ticks_msec() - _build_start_ms
 	build_finished.emit()
+
+
+# Synchronous near field: every missing chunk that needs collision is built now. Returns how many.
+func _prime() -> int:
+	var n: int = 0
+	for key: Vector2i in _keys_within(_near_radius()):
+		if not _chunks.has(key):
+			if _queued.erase(key):
+				_queue.erase(key)
+			_build_chunk(key)
+			n += 1
+	return n
+
+
+func _enqueue_around() -> void:
+	for key: Vector2i in _keys_within(build_radius):
+		if not _chunks.has(key) and not _queued.has(key):
+			_queue.append(key)
+			_queued[key] = true
+	var c: Vector3 = _stream_centre
+	_queue.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		return _chunk_centre(a).distance_squared_to(c) > _chunk_centre(b).distance_squared_to(c))
+
+
+func _release_far() -> void:
+	var t0: int = Time.get_ticks_usec()
+	var far: Array[Vector2i] = []
+	for key: Vector2i in _chunks:
+		if _chunk_centre(key).distance_to(_stream_centre) > free_radius:
+			far.append(key)
+	for key: Vector2i in far:
+		_free_chunk(key)
+	var keep: Array[Vector2i] = []
+	for key: Vector2i in _queue:
+		if _chunk_centre(key).distance_to(_stream_centre) <= free_radius:
+			keep.append(key)
+		else:
+			_queued.erase(key)
+	_queue = keep
+	_free_usec += Time.get_ticks_usec() - t0
+
+
+# Releases a chunk: the root (its LOD MeshInstance3Ds, their ArrayMeshes and any collision body) is
+# detached at once so a rebuild never collides on its name, and freed at the end of the frame; the sampled
+# grid's only reference is the entry erased here. The shared ShaderMaterial is deliberately kept.
+func _free_chunk(key: Vector2i) -> void:
+	var chunk: Dictionary = _chunks[key]
+	if chunk["body"] != null:
+		_collision_chunks -= 1
+	var root: Node3D = chunk["root"]
+	remove_child(root)
+	root.queue_free()
+	_chunks.erase(key)
+	_freed_total += 1
+
+
+# In-bounds chunk keys whose centre lies within `radius` of _stream_centre, plus the chunk under it
+# whatever the radius: the ground underfoot is never a matter of tuning.
+func _keys_within(radius: float) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var c: Vector2i = _chunk_key(_stream_centre)
+	var reach: int = ceili(radius / chunk_size) + 1
+	for j: int in range(maxi(0, c.y - reach), mini(_per_side, c.y + reach + 1)):
+		for i: int in range(maxi(0, c.x - reach), mini(_per_side, c.x + reach + 1)):
+			var key := Vector2i(i, j)
+			if key == c or _chunk_centre(key).distance_to(_stream_centre) <= radius:
+				out.append(key)
+	return out
+
+
+func _near_radius() -> float:
+	return collision_radius + chunk_size * 0.5
 
 
 func _chunk_origin(key: Vector2i) -> Vector2:
@@ -153,35 +276,27 @@ func _build_chunk(key: Vector2i) -> void:
 	root.name = "Chunk_%d_%d" % [key.x, key.y]
 	root.position = Vector3(origin.x, 0.0, origin.y)
 	add_child(root)
-	var levels: int = lod_distances.size() + 1
 	var uv_origin: Vector2 = origin + Vector2.ONE * heightfield.size() * 0.5
-	var uv_scale: float = 1.0 / maxf(1.0, heightfield.size())
-	for level: int in levels:
-		var step: int = 1 << level
-		if _cells / step < 1:
-			break
-		var mesh: ArrayMesh = TerrainMesh.build_lod(grid, _cells, step, lod0_spacing, skirt_depth, uv_origin,
-				uv_scale, origin, _holes)
-		mesh.surface_set_material(0, _material)
-		var mi := MeshInstance3D.new()
-		mi.name = "LOD%d" % level
-		mi.mesh = mesh
-		mi.visibility_range_begin = 0.0 if level == 0 else lod_distances[level - 1]
-		mi.visibility_range_end = 0.0 if level == levels - 1 else lod_distances[level]
-		mi.visibility_range_begin_margin = 0.0 if level == 0 else lod_fade_margin
-		mi.visibility_range_end_margin = 0.0 if level == levels - 1 else lod_fade_margin
-		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	for mi: MeshInstance3D in TerrainMesh.build_lod_nodes(grid, _cells, lod0_spacing, skirt_depth, uv_origin,
+			1.0 / maxf(1.0, heightfield.size()), origin, _holes, lod_distances, lod_fade_margin, _material):
 		root.add_child(mi)
 	_mesh_usec += Time.get_ticks_usec() - t1
 	_chunks[key] = {"root": root, "grid": grid, "body": null}
-	if _chunk_centre(key).distance_to(_collision_centre) <= collision_radius + chunk_size * 0.5:
+	if _chunk_centre(key).distance_to(_collision_centre) <= _near_radius():
 		_add_collision(key)
-	_chunk_usec += Time.get_ticks_usec() - t0
+	var cost: int = Time.get_ticks_usec() - t0
+	_chunk_usec += cost
+	_worst_chunk_usec = maxi(_worst_chunk_usec, cost)
+	_built_total += 1
+	if _ever_built.has(key):
+		_rebuilt_total += 1
+	else:
+		_ever_built[key] = true
 
 
 func _update_collision() -> void:
 	for key: Vector2i in _chunks:
-		var near: bool = _chunk_centre(key).distance_to(_collision_centre) <= collision_radius + chunk_size * 0.5
+		var near: bool = _chunk_centre(key).distance_to(_collision_centre) <= _near_radius()
 		var chunk: Dictionary = _chunks[key]
 		if near and chunk["body"] == null:
 			_add_collision(key)
@@ -194,16 +309,8 @@ func _update_collision() -> void:
 func _add_collision(key: Vector2i) -> void:
 	var t0: int = Time.get_ticks_usec()
 	var chunk: Dictionary = _chunks[key]
-	var shape := ConcavePolygonShape3D.new()
-	shape.set_faces(TerrainMesh.collision_faces(chunk["grid"], _cells, lod0_spacing,
-			_chunk_origin(key), _holes))
-	var body := StaticBody3D.new()
-	body.name = "Collision"
-	body.collision_layer = WORLD_LAYER
-	body.collision_mask = 0
-	var col := CollisionShape3D.new()
-	col.shape = shape
-	body.add_child(col)
+	var body: StaticBody3D = TerrainMesh.build_collision(chunk["grid"], _cells, lod0_spacing, _chunk_origin(key),
+			_holes, WORLD_LAYER)
 	(chunk["root"] as Node3D).add_child(body)
 	chunk["body"] = body
 	_collision_chunks += 1
@@ -220,12 +327,14 @@ func chunk_count() -> int:
 	return _per_side * _per_side
 
 
+## Resident chunks.
 func built_count() -> int:
 	return _chunks.size()
 
 
+## True once the first fill has drained and nothing is pending for the player's current position.
 func is_built() -> bool:
-	return _finished
+	return _finished and _queue.is_empty()
 
 
 func collision_chunk_count() -> int:
@@ -234,6 +343,31 @@ func collision_chunk_count() -> int:
 
 func lod_levels() -> int:
 	return lod_distances.size() + 1
+
+
+func chunk_key_at(world: Vector3) -> Vector2i:
+	return _chunk_key(world)
+
+
+func has_chunk(key: Vector2i) -> bool:
+	return _chunks.has(key)
+
+
+## The chunk root (LOD%d MeshInstance3Ds and, when near, a "Collision" body under it); null once released.
+func chunk_root(key: Vector2i) -> Node3D:
+	return _chunks[key]["root"] if _chunks.has(key) else null
+
+
+## The sampled height grid of a resident chunk; empty once released.
+func chunk_grid(key: Vector2i) -> PackedFloat32Array:
+	return _chunks[key]["grid"] if _chunks.has(key) else PackedFloat32Array()
+
+
+## Pending chunk keys, nearest to the player first.
+func queued_keys() -> Array[Vector2i]:
+	var out: Array[Vector2i] = _queue.duplicate()
+	out.reverse()
+	return out
 
 
 ## Geometric normal of the first LOD0 triangle of any built chunk: probes assert its y is positive.
@@ -245,9 +379,15 @@ func first_face_normal() -> Vector3:
 	return Vector3.ZERO
 
 
+## "built"/"resident" are the chunks alive now; "built_total" counts every build, rebuilds included, so
+## built_total - freed == resident. Costs are CPU microsecond sums (see the counters above).
 func stats() -> Dictionary:
-	return {"chunks": chunk_count(), "built": _chunks.size(), "finished": _finished, "build_ms": _build_ms,
-		"collision_chunks": _collision_chunks, "lod_levels": lod_levels(), "chunk_size": chunk_size,
-		"lod0_vertices": (_cells + 1) * (_cells + 1) * _chunks.size(),
-		"build_frames": _build_frames, "build_cpu_ms": float(_chunk_usec) / 1000.0, "sample_ms": float(_sample_usec) / 1000.0,
-		"mesh_ms": float(_mesh_usec) / 1000.0, "collision_ms": float(_collision_usec) / 1000.0}
+	return {"chunks": chunk_count(), "built": _chunks.size(), "resident": _chunks.size(), "built_total": _built_total,
+		"freed": _freed_total, "rebuilt": _rebuilt_total, "primed": _primed_total, "queued": _queue.size(),
+		"refreshes": _refreshes, "finished": _finished, "build_ms": _build_ms, "collision_chunks": _collision_chunks,
+		"lod_levels": lod_levels(), "chunk_size": chunk_size, "build_radius": build_radius, "free_radius": free_radius,
+		"lod0_vertices": (_cells + 1) * (_cells + 1) * _chunks.size(), "build_frames": _build_frames,
+		"build_cpu_ms": float(_chunk_usec) / 1000.0, "sample_ms": float(_sample_usec) / 1000.0,
+		"mesh_ms": float(_mesh_usec) / 1000.0, "collision_ms": float(_collision_usec) / 1000.0,
+		"chunk_mean_ms": float(_chunk_usec) / 1000.0 / float(maxi(1, _built_total)),
+		"chunk_worst_ms": float(_worst_chunk_usec) / 1000.0, "free_ms": float(_free_usec) / 1000.0}

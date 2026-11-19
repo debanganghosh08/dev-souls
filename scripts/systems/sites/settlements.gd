@@ -5,6 +5,15 @@ extends Node3D
 ## layout placed twenty times shares one set of meshes and collision shapes (StructureBuilder.share_pieces),
 ## which is the whole point of building a village from a handful of archetypes.
 ##
+## Streaming (W22-B): with stream_build_radius > 0 a site is built only once the stream centre (the player)
+## comes within that radius, and freed again once it is farther than stream_free_radius. The gap between the
+## two is the hysteresis: walking along a boundary cannot build and free the same house every step. What a
+## site is made of never changes: its floor height is pure terrain, its pieces are pure layout, so a site
+## freed and rebuilt is the same site in the same place (fingerprint(), checked in tests/test_w22_stream.gd).
+## Freeing a site frees its NODES only; the shared piece meshes and shapes live in StructureBuilder's static
+## table and are still referenced by every other placement of that layout. With the radius at 0 every site is
+## built at once and never freed, which is what it was before W22 and what the tests that count sites expect.
+##
 ## Ground: a site's floor goes at the HIGHEST terrain point under its footprint by default, so no corner ever
 ## hangs over a gap; the layout is expected to carry a foundation that reaches down into the low side. `ground`
 ## may instead be "min", an absolute height, or "water": the river's surface at the site plus WATER_CLEARANCE,
@@ -17,6 +26,10 @@ extends Node3D
 
 ## Metres of air a `ground: "water"` site keeps between its floor (the deck's underside) and the water.
 const WATER_CLEARANCE := 2.0
+const FAR := Vector3(INF, INF, INF)
+
+## Fired after an update or settle that built or freed at least one site.
+signal residency_changed()
 
 ## Metres beyond which a site's meshes stop drawing. A house is a few metres across; at 300 m it is pixels.
 @export var draw_distance: float = 320.0
@@ -24,27 +37,189 @@ const WATER_CLEARANCE := 2.0
 @export var area: String = "vale"
 ## Ground sampling step under a footprint, in metres.
 @export var sample_step: float = 1.0
+@export_group("Streaming")
+## Sites whose `at` is within this many metres of the stream centre are built. 0 builds every site at once.
+@export var stream_build_radius: float = 0.0
+## A built site is freed once its `at` is farther than this. Keep it well above stream_build_radius.
+@export var stream_free_radius: float = 0.0
+## How far the centre moves before the sites are checked again (one distance per site per check).
+@export var stream_step: float = 8.0
+## Milliseconds of building per update. At least one pending site is built per update whatever this says.
+@export var stream_budget_ms: float = 4.0
 
+var _hf: Heightfield
+var _registry: Array[Dictionary] = []
+var _resident: Dictionary = {}
+var _floor_cache: Dictionary = {}
+var _prints: Dictionary = {}
+var _node_counts: Dictionary = {}
+var _build_counts: Dictionary = {}
+var _ever_props: int = 0
+var _ever_pieces: int = 0
 var _sites: int = 0
 var _props: int = 0
 var _pieces: int = 0
+var _nodes: int = 0
+var _mismatches: int = 0
+var _builds: int = 0
+var _frees: int = 0
+var _pending: Array[int] = []
+var _last_centre: Vector3 = FAR
+var _tracked: Node3D = null
 
 
+func _process(_delta: float) -> void:
+	if _tracked == null or not is_instance_valid(_tracked):
+		return
+	update(_tracked.global_position)
+
+
+## The W8-H entry point, kept: registers the area's sites and builds every one of them now.
 func build(hf: Heightfield) -> void:
+	prepare(hf)
+	var keep_build: float = stream_build_radius
+	var keep_free: float = stream_free_radius
+	stream_build_radius = 0.0
+	stream_free_radius = 0.0
+	settle(Vector3.ZERO)
+	stream_build_radius = keep_build
+	stream_free_radius = keep_free
+
+
+## Reads the area's sites and frees anything built before. Builds nothing: settle() or update() do.
+func prepare(hf: Heightfield) -> void:
+	_hf = hf
+	for id: String in _resident.keys():
+		_free_site(id)
 	for child: Node in get_children():
 		remove_child(child)
 		child.free()
+	_registry.clear()
+	_resident.clear()
+	_floor_cache.clear()
+	_prints.clear()
+	_node_counts.clear()
+	_build_counts.clear()
+	_pending.clear()
 	_sites = 0
 	_props = 0
 	_pieces = 0
+	_nodes = 0
+	_ever_props = 0
+	_ever_pieces = 0
+	_mismatches = 0
+	_builds = 0
+	_frees = 0
+	_last_centre = FAR
 	for site: Dictionary in SiteRegistry.load_area(area):
-		if bool(site.get("fixed", false)):
-			continue
-		_spawn_site(site, hf)
+		if not bool(site.get("fixed", false)):
+			_registry.append(site)
 
 
+## Follows `player` from the next frame on.
+func track(player: Node3D) -> void:
+	_tracked = player
+
+
+## One streaming step: frees what is beyond the free radius, builds what is inside the build radius, nearest
+## first and within the budget; the rest waits for the next update. Returns true when anything changed.
+func update(centre: Vector3) -> bool:
+	var moved: bool = _last_centre == FAR or _last_centre.distance_squared_to(centre) >= stream_step * stream_step
+	var changed: bool = false
+	if moved:
+		_last_centre = centre
+		changed = _rescan(centre)
+	var started: int = Time.get_ticks_usec()
+	var built: int = 0
+	while not _pending.is_empty():
+		if built > 0 and float(Time.get_ticks_usec() - started) / 1000.0 > stream_budget_ms:
+			break
+		_build_site(_pending.pop_front())
+		built += 1
+		changed = true
+	if changed:
+		residency_changed.emit()
+	return changed
+
+
+## Brings the stream fully up to date at `centre`: everything inside the build radius built, everything
+## beyond the free radius gone, nothing pending. The load path and the probes use this.
+func settle(centre: Vector3) -> void:
+	_last_centre = centre
+	var changed: bool = _rescan(centre)
+	while not _pending.is_empty():
+		_build_site(_pending.pop_front())
+		changed = true
+	if changed:
+		residency_changed.emit()
+
+
+## Resident sites, props and pieces, plus what the stream has done so far: `ever_*` counts every distinct
+## site built at least once (so a sweep across the map reports the area's content, not the view's), `nodes`
+## is the resident node count, `ever_nodes` what every site together would hold, `mismatches` the rebuilds
+## that did not reproduce their first build.
 func stats() -> Dictionary:
-	return {"sites": _sites, "props": _props, "pieces": _pieces}
+	var ever_nodes: int = 0
+	for id: String in _node_counts:
+		ever_nodes += int(_node_counts[id])
+	return {
+		"sites": _sites, "props": _props, "pieces": _pieces, "nodes": _nodes,
+		"registered": _registry.size(), "ever_sites": _node_counts.size(), "ever_props": _ever_props,
+		"ever_pieces": _ever_pieces, "ever_nodes": ever_nodes, "mismatches": _mismatches,
+		"builds": _builds, "frees": _frees, "pending": _pending.size(),
+	}
+
+
+## Whether the site with this id is built right now.
+func is_resident(id: String) -> bool:
+	return _resident.has(id)
+
+
+## The built root of a site, or null.
+func site_node(id: String) -> Node3D:
+	return _resident.get(id) as Node3D
+
+
+## How many times this site has been built since prepare().
+func build_count(id: String) -> int:
+	return int(_build_counts.get(id, 0))
+
+
+## Sites registered for streaming (every non-fixed site of the area), in registry order.
+func registered() -> Array[Dictionary]:
+	return _registry
+
+
+## The id a site is built under.
+static func id_of(site: Dictionary, fallback: int = 0) -> String:
+	return str(site.get("id", "site_%d" % fallback))
+
+
+## Order-dependent digest of a built subtree: every node's class, name and local transform. Two builds of
+## the same site at the same place give the same number; a piece moved a centimetre does not. A name the
+## engine made up (`@CollisionShape3D@<instance id>`, given to an unnamed second sibling) is skipped: it
+## carries an instance id, which is different every build and says nothing about the site.
+static func fingerprint(node: Node) -> int:
+	var parts: Array = []
+	_collect(node, parts)
+	return hash(parts)
+
+
+static func _collect(node: Node, into: Array) -> void:
+	into.append(node.get_class())
+	if not String(node.name).begins_with("@"):
+		into.append(node.name)
+	if node is Node3D:
+		into.append((node as Node3D).transform)
+	for child: Node in node.get_children():
+		_collect(child, into)
+
+
+static func count_nodes(node: Node) -> int:
+	var n: int = 1
+	for child: Node in node.get_children():
+		n += count_nodes(child)
+	return n
 
 
 ## (lowest, highest) terrain height under the site's ground footprint. A layout with no ground pieces is
@@ -101,24 +276,93 @@ static func builder_for(site: Dictionary, hf: Heightfield, floor_y: float) -> St
 	return builder
 
 
-func _spawn_site(site: Dictionary, hf: Heightfield) -> void:
+# Decides every site against the centre: frees the far ones now, queues the near ones nearest first.
+func _rescan(centre: Vector3) -> bool:
+	# Sites are placed in this node's space; the centre arrives in world space. Out of a tree (the test
+	# runner) there is no global transform, so the node's own is used.
+	var local: Vector3 = to_local(centre) if is_inside_tree() else transform.affine_inverse() * centre
+	var flat := Vector2(local.x, local.z)
+	var changed: bool = false
+	_pending.clear()
+	var distances: Dictionary = {}
+	for i: int in _registry.size():
+		var site: Dictionary = _registry[i]
+		var id: String = id_of(site, i)
+		var d: float = SiteRegistry.at_of(site).distance_to(flat)
+		if _resident.has(id):
+			if stream_build_radius > 0.0 and d > stream_free_radius:
+				_free_site(id)
+				changed = true
+		elif stream_build_radius <= 0.0 or d <= stream_build_radius:
+			_pending.append(i)
+			distances[i] = d
+	_pending.sort_custom(func(a: int, b: int) -> bool: return float(distances[a]) < float(distances[b]))
+	return changed
+
+
+func _build_site(index: int) -> void:
+	var site: Dictionary = _registry[index]
+	var id: String = id_of(site, index)
+	if _resident.has(id):
+		return
 	var root := Node3D.new()
-	root.name = str(site.get("id", "site_%d" % _sites)).validate_node_name()
-	var floor_y: float = ground_height(site, hf, sample_step)
+	root.name = id.validate_node_name()
+	if not _floor_cache.has(id):
+		_floor_cache[id] = ground_height(site, _hf, sample_step)
+	var floor_y: float = _floor_cache[id]
 	root.transform = SiteRegistry.site_transform(site, floor_y)
 	root.set_meta(&"site_id", str(site.get("id", "")))
-	var builder: StructureBuilder = builder_for(site, hf, floor_y)
+	var builder: StructureBuilder = builder_for(site, _hf, floor_y)
 	root.add_child(builder)
-	_pieces += int(builder.stats().get("pieces", 0))
+	var pieces: int = int(builder.stats().get("pieces", 0))
 	_limit_draw(builder)
+	var props: int = 0
 	for raw: Variant in site.get("props", []):
 		if raw is Dictionary:
 			var prop: Node = spawn_prop(raw)
 			if prop != null:
 				root.add_child(prop)
-				_props += 1
+				props += 1
 	add_child(root)
+	_resident[id] = root
 	_sites += 1
+	_props += props
+	_pieces += pieces
+	var nodes: int = count_nodes(root)
+	_nodes += nodes
+	var print_now: int = fingerprint(root)
+	if _prints.has(id):
+		if int(_prints[id]) != print_now:
+			_mismatches += 1
+	else:
+		_prints[id] = print_now
+		_node_counts[id] = nodes
+		_ever_props += props
+		_ever_pieces += pieces
+	_build_counts[id] = int(_build_counts.get(id, 0)) + 1
+	_builds += 1
+
+
+func _free_site(id: String) -> void:
+	var root: Node3D = _resident.get(id) as Node3D
+	if root == null:
+		return
+	_resident.erase(id)
+	_sites -= 1
+	_nodes -= count_nodes(root)
+	var builder: StructureBuilder = root.get_node_or_null(^"Builder") as StructureBuilder
+	if builder != null:
+		_pieces -= int(builder.stats().get("pieces", 0))
+	_props -= root.get_child_count() - (1 if builder != null else 0)
+	var in_tree: bool = is_inside_tree()
+	remove_child(root)
+	# Out of the tree at once (groups, physics and tree walks no longer see it); the memory goes at the end
+	# of the frame when a tree exists, and now when there is none (the test runner).
+	if in_tree:
+		root.queue_free()
+	else:
+		root.free()
+	_frees += 1
 
 
 ## Instances one prop entry. Public and static-free of the tree so a test can check the `set` coercion.
