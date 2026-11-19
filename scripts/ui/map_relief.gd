@@ -2,7 +2,8 @@ class_name MapRelief
 extends RefCounted
 ## The land under the map (W21-C): a hillshaded, contoured picture of the Vale sampled from the SAME
 ## Heightfield the terrain is built from, so the map's hills are the world's hills and not a second set of
-## blobs. It is built once per area into an Image, turned into one ImageTexture, and then drawn with a
+## blobs. Since S1-M that is the whole world: the coast, the sea and the islands standing in it. It is
+## built once per area into an Image, turned into one ImageTexture, and then drawn with a
 ## single draw_texture_rect by both the corner map and the full one.
 ##
 ## Building it means tens of thousands of height_at calls, which is too much for one frame on the laptop,
@@ -11,7 +12,9 @@ extends RefCounted
 ## runs per frame once `is_ready()`.
 
 ## Pixels per side of the relief image. One constant: raise it for crisper contours at more build cost.
-const DEFAULT_PX := 256
+## 480 over the 2,048 m world is 4.27 m a pixel, which is what 256 over the Vale's 1,100 m was (4.30): the
+## corner map draws this same texture close in, and must not go soft because the full map grew.
+const DEFAULT_PX := 480
 ## Metres between contour lines, and how many lines apart the heavy ones are.
 const CONTOUR_M := 8.0
 const BOLD_EVERY := 5
@@ -19,7 +22,8 @@ const BOLD_EVERY := 5
 const LOW_M := -8.0
 const HIGH_M := 64.0
 ## Beyond the boundary ridge the land fades toward the panel's shade over this many metres, so the Vale
-## reads as one landmass and the eye is not asked to read noise nobody can walk to.
+## reads as one landmass and the eye is not asked to read noise nobody can walk to. Only where the area
+## has no sea: with one, what lies past the ridge is the coast and the islands, and it is drawn solid.
 const FADE_M := 40.0
 const FADE_TO := 0.15
 ## Light from the north-west, as every drawn relief has had since the eighteenth century: it is the
@@ -32,6 +36,20 @@ const HIGH := Color(0.44, 0.41, 0.36)
 const WATER := Color(0.16, 0.27, 0.33)
 const DEEP := Color(0.09, 0.16, 0.21)
 const INK := Color(0.08, 0.07, 0.06)
+## The sea (S1-M). Bluer and darker than the river and the pond, which are a green steel-blue, so salt
+## water and fresh read apart; SEA_SHOAL is the water over a shore or a drowned shelf and SEA the open
+## water. COAST is the line drawn where land meets the sea, as MapView rims the pond.
+const SEA := Color(0.05, 0.09, 0.24)
+const SEA_SHOAL := Color(0.13, 0.19, 0.37)
+const COAST := Color(0.46, 0.60, 0.64)
+## Metres of water over which SEA_SHOAL deepens to SEA. The sea floor is never within 7 m of the surface
+## (the `seabed` block of the area file), so open water is one colour and only shores and shelves pale.
+const SEA_RAMP_M := 6.0
+## What `_wet` holds for a pixel: dry land, the pond, the river, the sea.
+const DRY := 0
+const POND := 1
+const RIVER := 2
+const SALT := 3
 
 ## How many reliefs have finished building since the game started. A test reads this to prove that
 ## opening the map or rebinding the level does not build a second one.
@@ -55,6 +73,18 @@ var _water_level: float = 0.0
 var _pond_centre := Vector2.ZERO
 var _pond_reach: float = 0.0
 var _ridge_outer: float = 0.0
+var _river_reach: float = 0.0
+var _has_sea: bool = false
+var _sea_level: float = -INF
+var _seabed: float = 0.0
+## Squared distances from the origin: nothing nearer than the first is the sea, and everything past the
+## second is sea floor unless one of `_sea_rocks` stands there.
+var _sea_from2: float = INF
+var _open_sea2: float = INF
+## The boxes of everything the Heightfield can stand on the sea floor: islands, sea crests, plateaus.
+var _sea_rocks: Array[Rect2] = []
+## Scratch for _sample: the x extents of the `_sea_rocks` that cross the row being sampled.
+var _row_rocks := PackedFloat32Array()
 
 
 static func create(area: Dictionary, area_key: String, size_px: int = DEFAULT_PX, metres: float = 1100.0,
@@ -69,10 +99,39 @@ static func create(area: Dictionary, area_key: String, size_px: int = DEFAULT_PX
 	r._pond_centre = r._hf.pond_centre()
 	r._pond_reach = r._hf.pond_falloff()
 	r._ridge_outer = float((area.get("ridge", {}) as Dictionary).get("outer_radius", 0.0))
+	r._river_reach = r._hf.reach_of_cuts()
+	r._read_sea()
 	r._heights.resize(r.px * r.px)
 	r._wet.resize(r.px * r.px)
 	r.image = Image.create_empty(r.px, r.px, false, Image.FORMAT_RGBA8)
 	return r
+
+
+## The sea, as the Heightfield describes it. Past coast_reach() the ground is promised to be sea floor
+## except where an island, a sea crest or a plateau stands, so those boxes are kept (grown by two pixels,
+## so a shore's neighbours are real samples too) and every other pixel out there is open water without
+## asking: that is half the samples of a map of the whole world, and what makes it affordable.
+##
+## NOT in the list: crests the Heightfield keeps in the Vale's own list (crests() less sea_crests(): those
+## whose box comes within the coast's skip radius of the middle). One running from the Vale out past coast_reach()
+## would have its far end drawn as open sea. None does; tests/test_s1_map.gd fails the day one is added,
+## and the cure is to append their boxes here as the sea crests' are.
+func _read_sea() -> void:
+	_has_sea = _hf.has_sea()
+	if not _has_sea:
+		return
+	_sea_level = _hf.sea_level()
+	_seabed = minf(_hf.seabed_depth(), _sea_level - SEA_RAMP_M)
+	_sea_from2 = _hf.ridge_inner_radius() * _hf.ridge_inner_radius()
+	_open_sea2 = _hf.coast_reach() * _hf.coast_reach()
+	var grow: float = metres_per_pixel() * 2.0
+	for island: Dictionary in _hf.islands():
+		_sea_rocks.append((island["box"] as Rect2).grow(grow))
+	for crest: Dictionary in _hf.sea_crests():
+		_sea_rocks.append((crest["box"] as Rect2).grow(grow))
+	for site: Dictionary in _hf.plateaus():
+		var reach: float = float(site["radius"]) + float(site["blend"]) + grow
+		_sea_rocks.append(Rect2((site["centre"] as Vector2) - Vector2(reach, reach), Vector2(reach, reach) * 2.0))
 
 
 func is_ready() -> bool:
@@ -135,17 +194,45 @@ func _world_of(i: int, j: int) -> Vector2:
 	return Vector2(centre.x - span * 0.5 + (float(i) + 0.5) * m, centre.y - span * 0.5 + (float(j) + 0.5) * m)
 
 
+## True for a point past the coast with nothing standing on the sea floor: open water, by the
+## Heightfield's own promise. `_row_rocks` must hold the row's extents (see _sample).
+func _is_open_sea(w: Vector2) -> bool:
+	if w.length_squared() < _open_sea2:
+		return false
+	for n: int in range(0, _row_rocks.size(), 2):
+		if w.x >= _row_rocks[n] and w.x <= _row_rocks[n + 1]:
+			return false
+	return true
+
+
 func _sample(j: int) -> void:
+	var z: float = _world_of(0, j).y
+	_row_rocks.clear()
+	for box: Rect2 in _sea_rocks:
+		if z >= box.position.y and z <= box.end.y:
+			_row_rocks.append(box.position.x)
+			_row_rocks.append(box.end.x)
+	var m: float = metres_per_pixel()
+	var x0: float = centre.x - span * 0.5 + 0.5 * m
 	for i: int in px:
-		var w: Vector2 = _world_of(i, j)
-		var h: float = _hf.height_at(w.x, w.y)
+		var w := Vector2(x0 + float(i) * m, z)
 		var k: int = j * px + i
+		if _has_sea and _is_open_sea(w):
+			_heights[k] = _seabed
+			_wet[k] = SALT
+			continue
+		var h: float = _hf.height_at(w.x, w.y)
 		_heights[k] = h
-		var wet: int = 0
+		var wet: int = DRY
 		if h < _water_level and w.distance_to(_pond_centre) <= _pond_reach:
-			wet = 1
-		elif _hf.in_river(w.x, w.y):
-			wet = 2
+			wet = POND
+		elif h < _sea_level and w.length_squared() >= _sea_from2:
+			wet = SALT
+		else:
+			# Heightfield.in_river, with the height it would sample again already in hand.
+			var surface: Vector2 = _hf.surface_at(w.x, w.y)
+			if surface.y <= _river_reach and h < surface.x:
+				wet = RIVER
 		_wet[k] = wet
 
 
@@ -155,6 +242,9 @@ func _paint(j: int) -> void:
 	for i: int in px:
 		var k: int = j * px + i
 		var h: float = _heights[k]
+		if _wet[k] == SALT and h <= _sea_level - SEA_RAMP_M:
+			image.set_pixel(i, j, SEA)
+			continue
 		var left: float = _heights[k - 1] if i > 0 else h
 		var right: float = _heights[k + 1] if i < px - 1 else h
 		var up: float = _heights[k - px] if j > 0 else h
@@ -169,12 +259,22 @@ func _paint(j: int) -> void:
 		if band != neighbour:
 			var bold: bool = posmod(mini(band, neighbour), BOLD_EVERY) == 0
 			colour = colour.lerp(INK, 0.42 if bold else 0.26)
-		if _wet[k] != 0:
+		if _wet[k] == SALT:
+			colour = SEA_SHOAL.lerp(SEA, clampf((_sea_level - h) / SEA_RAMP_M, 0.0, 1.0))
+		elif _wet[k] != DRY:
 			colour = WATER.lerp(DEEP, clampf((_water_level - h) / 8.0, 0.0, 1.0))
-		if _ridge_outer > 0.0:
+		elif _has_sea and _beside_sea(i, j, k):
+			colour = colour.lerp(COAST, 0.5)
+		if _ridge_outer > 0.0 and not _has_sea:
 			var d: float = _world_of(i, j).length()
 			colour.a = 1.0 - (1.0 - FADE_TO) * clampf((d - _ridge_outer) / FADE_M, 0.0, 1.0)
 		image.set_pixel(i, j, colour)
+
+
+## True for a dry pixel with the sea on one of its four sides: where the coast line is drawn.
+func _beside_sea(i: int, j: int, k: int) -> bool:
+	return (i > 0 and _wet[k - 1] == SALT) or (i < px - 1 and _wet[k + 1] == SALT) \
+			or (j > 0 and _wet[k - px] == SALT) or (j < px - 1 and _wet[k + px] == SALT)
 
 
 func _finish() -> void:

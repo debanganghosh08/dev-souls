@@ -22,6 +22,15 @@ func setup() -> void:
 	_relief.build_all()
 
 
+## Metres across the full map, read off the panel that draws it. This file once carried its own 1,100 and
+## went stale the day the map grew to take in the sea; it asks now, so it cannot go stale that way again.
+func _full_span() -> float:
+	var panel := MapPanel.new()
+	var span: float = panel.full_span
+	panel.free()
+	return span
+
+
 func test_the_relief_is_one_object_built_once_and_shared_by_both_views() -> void:
 	var before: int = MapRelief.builds
 	var panel := MapPanel.new()
@@ -70,12 +79,35 @@ func test_the_relief_is_the_heightfield_and_not_a_drawing_of_its_own() -> void:
 		floor_lum += _relief.colour_at(p).get_luminance() / float(floor_pts.size())
 		assert_true(hf.height_at(515.0, 0.0) > hf.height_at(p.x, p.y) + 30.0, "the ridge stands over the road at %s" % p)
 	assert_true(ridge_lum > floor_lum + 0.03, "and is paler on the map (%.2f vs %.2f)" % [ridge_lum, floor_lum])
-	# The fade is a function of the pixel centre's distance from the origin, so at 64 px (17 m per pixel)
-	# the pixel under (0, -549) is centred only 21 m past the ridge and is half faded; the corner is 245 m
-	# past it and all the way down. Both are asserted: the order, and the floor it reaches.
-	var rim: Color = _relief.colour_at(Vector2(0.0, -549.0))
-	var corner: Color = _relief.colour_at(Vector2(549.0, -549.0))
-	assert_true(corner.a < MapRelief.FADE_TO + 0.02, "far past the ridge the land is faded to the floor (a %.2f)" % corner.a)
+
+
+## The fade existed because nothing lay past the ridge. Since the sea (S1-M) something does: with a sea in
+## the area the fade is OFF, or the coast and the islands are drawn at 15% and vanish again; in an area
+## with no sea it is still on. Both halves are asserted so neither can be changed without the other.
+func test_the_fade_past_the_ridge_is_off_with_a_sea_and_on_without_one() -> void:
+	var area: Dictionary = _world["area"]
+	var hf: Heightfield = Heightfield.from_dict(area)
+	assert_true(hf.has_sea(), "the Vale has a sea")
+	var rim_at := Vector2(0.0, -549.0)
+	var corner_at := Vector2(549.0, -549.0)
+	assert_true(_relief.colour_at(rim_at).a > 0.99 and _relief.colour_at(corner_at).a > 0.99,
+			"so past its ridge the map is drawn solid (a %.2f, %.2f)" % [_relief.colour_at(rim_at).a, _relief.colour_at(corner_at).a])
+	var whole: MapRelief = MapRelief.create(area, "vale", SMALL_PX, _full_span())
+	whole.build_all()
+	for island: Dictionary in hf.islands():
+		assert_true(whole.colour_at(island["centre"]).a > 0.99, "and %s is solid on the full map" % island["name"])
+	# The control: the same area with the sea taken out fades as it always did. The fade is a function of
+	# the pixel centre's distance from the origin, so at 64 px (17 m per pixel) the pixel under (0, -549)
+	# is centred only 21 m past the ridge and is half faded; the corner is 245 m past it and all the way
+	# down. Both are asserted: the order, and the floor it reaches.
+	var landlocked: Dictionary = area.duplicate(true)
+	landlocked.erase("sea_level")
+	var old: MapRelief = MapRelief.create(landlocked, "landlocked", SMALL_PX, 1100.0)
+	old.build_all()
+	var pond: Color = old.colour_at(hf.pond_centre())
+	var rim: Color = old.colour_at(rim_at)
+	var corner: Color = old.colour_at(corner_at)
+	assert_true(corner.a < MapRelief.FADE_TO + 0.02, "with no sea, far past the ridge the land is faded to the floor (a %.2f)" % corner.a)
 	assert_true(corner.a < rim.a and rim.a < pond.a, "and the fade runs with distance (%.2f < %.2f < %.2f)" % [corner.a, rim.a, pond.a])
 
 
@@ -108,10 +140,47 @@ func test_every_name_in_places_json_lands_on_the_full_map() -> void:
 		var pts: Array = (row as Dictionary)["points"]
 		named.append({"name": (row as Dictionary)["name"], "at": MapShapes.point(pts[pts.size() >> 1])})
 	assert_eq(named.size(), expected, "every region, place and reach is a name on the map (%d)" % expected)
+	var span: float = _full_span()
+	var whole: MapRelief = MapRelief.create(_world["area"], "vale", SMALL_PX, span)
+	whole.build_all()
 	for n: Dictionary in named:
-		var at: Vector2 = MapDraw.to_panel(n["at"], Vector2.ZERO, 1100.0, FULL)
+		var at: Vector2 = MapDraw.to_panel(n["at"], Vector2.ZERO, span, FULL)
 		assert_true(FULL.has_point(at), "'%s' is inside the full map at %s" % [n["name"], at])
-		assert_true(_relief.colour_at(n["at"]).a > 0.5, "'%s' is on the land, not in the faded void" % n["name"])
+		assert_true(whole.colour_at(n["at"]).a > 0.5, "'%s' is on the picture, not off its edge or in a faded void" % n["name"])
+	# Negative control: a name out past the world's edge is caught by both checks.
+	var lost := Vector2(0.0, span * 0.5 + 50.0)
+	assert_false(FULL.has_point(MapDraw.to_panel(lost, Vector2.ZERO, span, FULL)), "a name 50 m off the world is not on the map")
+	assert_true(whole.colour_at(lost).a < 0.5, "nor on the picture")
+
+
+## The islands and the causeway (S1-M): named in data/places.json, and named where the Heightfield has them.
+func test_the_islands_and_the_causeway_are_named_where_they_stand() -> void:
+	var places: Dictionary = _world["places"]
+	var hf: Heightfield = Heightfield.from_dict(_world["area"])
+	var by_name: Dictionary = {}
+	for row: Variant in places["regions"]:
+		by_name[str((row as Dictionary)["name"])] = row
+	var names: Dictionary = {"farrow": "The Farrow", "keel": "The Keel", "spine": "The Spine"}
+	for island: Dictionary in hf.islands():
+		var name: String = names.get(str(island["name"]), "")
+		assert_true(by_name.has(name), "the island '%s' has a name on the map" % island["name"])
+		if not by_name.has(name):
+			continue
+		var at: Vector2 = MapShapes.point((by_name[name] as Dictionary)["centre"])
+		assert_true(at.distance_to(island["centre"]) < float(island["radius"]), "%s is written on its island" % name)
+		assert_eq(str(Places.region_at(places, island["centre"])["name"]), name, "standing on it, that is where you are")
+	var causeway: Dictionary = {}
+	for row: Variant in places["places"]:
+		if str((row as Dictionary)["name"]) == "The Broken Causeway":
+			causeway = row
+	assert_false(causeway.is_empty(), "the broken causeway is a named place")
+	if not causeway.is_empty():
+		var at: Vector2 = MapShapes.point(causeway["at"])
+		var on_a_stack: bool = false
+		for crest: Dictionary in hf.sea_crests():
+			if str(crest.get("name", "")).begins_with("causeway_stack") and (crest["box"] as Rect2).has_point(at):
+				on_a_stack = true
+		assert_true(on_a_stack, "and its name sits on one of the causeway's stacks at %s" % at)
 
 
 func test_water_and_roads_are_shapes_from_the_area_file() -> void:

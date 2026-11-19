@@ -91,6 +91,36 @@
 			],
 			"radius": 160.0,
 			"note": "Fields nobody has worked in living memory, a shrine at the rim for the people who left, and somewhere in the trees a village that would rather you did not find it."
+		},
+		{
+			"name": "The Farrow",
+			"compass": "NW",
+			"centre": [
+				-720.0,
+				-720.0
+			],
+			"radius": 230.0,
+			"note": "An island off the north-west coast: a wide low dome in a ring of rock that is open on one side, with half the bowl inside it under the sea."
+		},
+		{
+			"name": "The Keel",
+			"compass": "S",
+			"centre": [
+				-330.0,
+				840.0
+			],
+			"radius": 190.0,
+			"note": "A bare stack forty metres out of the water off the south coast, with one low shoulder on the side that faces the Vale."
+		},
+		{
+			"name": "The Spine",
+			"compass": "E",
+			"centre": [
+				845.0,
+				40.0
+			],
+			"radius": 125.0,
+			"note": "A reef off the east coast: a line of rock stacks, and the sea washing over the ground between them."
 		}
 	],
 	"places": [
@@ -383,6 +413,16 @@
 			],
 			"site": "",
 			"note": "West, under the Overlook."
+		},
+		{
+			"name": "The Broken Causeway",
+			"kind": "crossing",
+			"at": [
+				-513.0,
+				-513.0
+			],
+			"site": "",
+			"note": "The line of the old road to the Farrow: a drowned shelf, and three stacks of rock standing out of the sea along it."
 		}
 	],
 	"waters": [

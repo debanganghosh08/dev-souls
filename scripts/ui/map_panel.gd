@@ -16,8 +16,10 @@ signal closed()
 @export var mini_margin: float = 18.0
 @export var fade_in_sec: float = 0.16
 @export var fade_out_sec: float = 0.10
-## Metres across the full map. 1,100 covers the Vale's 1,024 m with a margin round the ridge.
-@export var full_span: float = 1100.0
+## Metres across the full map. 2,048 is the whole world (`size` in the area file), edge to edge: the Vale,
+## its coast, the sea and the three islands, the furthest of which reaches to 977 m from the middle. It was
+## 1,100 while the world ended at the ridge, and the islands then lay off the map at any size (S1-M).
+@export var full_span: float = 2048.0
 ## Microseconds of relief building per frame while playing (W21-C). Three milliseconds leaves the rest of
 ## a 60 fps frame alone; the whole picture is done a few seconds after the level loads.
 const RELIEF_BUDGET_USEC := 3000
