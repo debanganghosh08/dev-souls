@@ -50,9 +50,12 @@ below were already finished by the builders the rate limit cut off:
 
 - ~~The **shared-pieces bug**~~ — **fixed.** `test_w22_stream.gd` passes 14 / 14 with both negative
   controls, and the map sweep reports 0 rebuild mismatches over 2,366 builds and 1,937 frees.
-- ~~Make the **`LOAD` timing line** print~~ — **it prints.** Measured at 2048 m: **~6.2 s to load,
-  and 63 % of it (3,903 ms) is `startup`** — engine boot, autoloads and the fixed scenes, which
-  streaming does not touch. The streamed systems total 2,328 ms: `settlements` 643, `dressing` 594
+- ~~Make the **`LOAD` timing line** print~~ — **it prints.** Measured at 2048 m **headless**: 6.2 s,
+  of which 3,903 ms is `startup`. Measured again **with a real renderer**, which is what the owner
+  actually waits through: **~11.4 s, of which 6.5–7.9 s is `startup`** — engine boot, autoloads and
+  the fixed scenes, which streaming does not touch. Use the renderer figure for planning; the
+  headless one leaves out every GPU upload. (The systems' own 2,328 ms was measured before the sea
+  row was added, and `build_area` now builds a second heightfield, so that figure is a floor.) The streamed systems total 2,328 ms: `settlements` 643, `dressing` 594
   (561 of it a dozen glTF loads), `forest` 433, `keepout` 250. Residency at the spawn is 14,705 of
   17,180 nodes. **So Sprint 1's load work aims at `startup`, not at the systems.**
 - The three remaining failures are all water: two are orphans of W22 removing the drown volumes (a
