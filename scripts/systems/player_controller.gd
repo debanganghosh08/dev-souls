@@ -501,8 +501,9 @@ func _teleport(to: Vector3) -> void:
 		position = to
 
 
-func _on_item_added(_id: StringName, _amount: int) -> void:
-	_auto_equip()
+func _on_item_added(id: StringName, _amount: int) -> void:
+	if _melee == null or _inventory == null 			or PlayerLoadout.should_reequip(id, _melee.equipped(), _inventory.has(_melee.equipped())):
+		_auto_equip()
 
 
 func _auto_equip() -> void:

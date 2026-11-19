@@ -6,12 +6,18 @@ extends RefCounted
 const HOURS_PER_DAY := 24.0
 ## cloud_color is the lit thin edge of a cloud, cloud_shade its thick core (W21 sky shader).
 const COLOR_KEYS: Array[String] = ["sun_color", "sky_top", "sky_horizon", "ground_color", "fog_color",
-	"cloud_color", "cloud_shade"]
+	"cloud_color", "cloud_shade", "ambient_color"]
+## ambient_color (S1-N) is the fill light's colour. A keyframe that omits it gets its OWN sky_horizon, which
+## is what the ambient was before the key existed, so only the frames that name it change. It is separate
+## so a night can have a near-black sky and still have enough moonlit fill to read the ground by.
+const AMBIENT_COLOR := "ambient_color"
+const AMBIENT_FALLBACK := "sky_horizon"
 ## sun_disc_energy brightens the sky-only sun disc (HDR, so it blooms); sun_glow_deg / sun_glow_curve are
 ## the sky shader's halo around it; sky_curve is how tightly the horizon band hugs the horizon;
 ## cloud_cover is the fraction of the dome the cloud layer fills (0 clear, 1 overcast).
+## moon_energy (S1-N) is the moon's peak light energy at that hour; DayNightCycle scales it by star_alpha.
 const FLOAT_KEYS: Array[String] = ["fog_density", "sun_energy", "ambient_energy", "star_alpha",
-	"sun_disc_energy", "sun_glow_deg", "sun_glow_curve", "sky_curve", "cloud_cover"]
+	"sun_disc_energy", "sun_glow_deg", "sun_glow_curve", "sky_curve", "cloud_cover", "moon_energy"]
 ## Flat grey dusk used when a file is missing or a keyframe omits a key: never pretty, never a crash.
 ## The cloud colours sit at the default horizon's brightness so a keyframe that omits them gets clouds
 ## no brighter than its own haze.
@@ -23,6 +29,7 @@ const DEFAULTS: Dictionary = {
 	"fog_color": Color(0.5, 0.5, 0.52),
 	"cloud_color": Color(0.5, 0.5, 0.52),
 	"cloud_shade": Color(0.3, 0.3, 0.32),
+	"ambient_color": Color(0.5, 0.5, 0.52),
 	"fog_density": 0.02,
 	"sun_energy": 0.6,
 	"ambient_energy": 0.4,
@@ -32,6 +39,7 @@ const DEFAULTS: Dictionary = {
 	"sun_glow_curve": 0.35,
 	"sky_curve": 0.15,
 	"cloud_cover": 0.5,
+	"moon_energy": 0.12,
 }
 
 var _keyframes: Array[Dictionary] = []
@@ -51,6 +59,7 @@ func add_keyframe(hour: float, values: Dictionary) -> void:
 	var frame: Dictionary = {"hour": fposmod(hour, HOURS_PER_DAY)}
 	for key: String in COLOR_KEYS:
 		frame[key] = _parse_color(values.get(key), DEFAULTS[key])
+	frame[AMBIENT_COLOR] = _parse_color(values.get(AMBIENT_COLOR), frame[AMBIENT_FALLBACK])
 	for key: String in FLOAT_KEYS:
 		frame[key] = _parse_float(values.get(key), DEFAULTS[key])
 	_keyframes.append(frame)

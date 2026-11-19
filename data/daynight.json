@@ -1,15 +1,15 @@
 {
-	"_comment": "Per-area palettes read by DayNightCycle through SkyProfile. Besides the colours: sun_disc_energy is the HDR brightness of the sky-only sun disc (above the 1.2 glow threshold it blooms, so it reads as glare); sun_glow_deg / sun_glow_curve are the ProceduralSkyMaterial halo (small curve = steep falloff then a long faint tail; fog widens the halo and dims the disc on top of these); sky_curve is how tightly the horizon colour hugs the horizon (smaller = thinner band). The vale's 5.5/6.0/6.75 and 17.25/18.0/18.75 keyframes are the dawn and dusk horizon glow: a brief desaturated rose-grey band low in the sky while the dome stays dark, so sunrise and sunset ramp instead of switching. W20: the owner recorded ten minutes and could not see. Daylight sun energy was raised about 2.4x, ambient about 1.5x and fog cut to a third; night was left dark but its ambient lifted a little, because a souls game is gloomy and a game you cannot see is not gloomy, it is broken. W21: the sky is a custom ShaderMaterial (scripts/systems/sky.gdshader) with the same gradient and halo as ProceduralSkyMaterial plus clouds and stars. cloud_cover is the fraction of the dome the FBM cloud layer fills (0 clear, 1 overcast); cloud_color is the lit thin edge of a cloud and cloud_shade its thick core, both given per hour so night clouds are near-black over a near-black dome instead of a grey slab. star_alpha also drives the star field now. Volumetric fog is no longer a static number in sky.tscn: it is fog_density times DayNightCycle.volumetric_fog_ratio (1.25, which reproduces the W20 noon value of 0.0045 from 0.0036), so the two fog layers rise and fall together and cannot silently multiply into a wall again.",
+	"_comment": "Per-area palettes read by DayNightCycle through SkyProfile. Besides the colours: sun_disc_energy is the HDR brightness of the sky-only sun disc (above the 1.2 glow threshold it blooms, so it reads as glare); sun_glow_deg / sun_glow_curve are the ProceduralSkyMaterial halo (small curve = steep falloff then a long faint tail; fog widens the halo and dims the disc on top of these); sky_curve is how tightly the horizon colour hugs the horizon (smaller = thinner band). The vale's 5.5/6.0/6.75 and 17.25/18.0/18.75 keyframes are the dawn and dusk horizon glow: a brief desaturated rose-grey band low in the sky while the dome stays dark, so sunrise and sunset ramp instead of switching. W20: the owner recorded ten minutes and could not see. Daylight sun energy was raised about 2.4x, ambient about 1.5x and fog cut to a third; night was left dark but its ambient lifted a little, because a souls game is gloomy and a game you cannot see is not gloomy, it is broken. W21: the sky is a custom ShaderMaterial (scripts/systems/sky.gdshader) with the same gradient and halo as ProceduralSkyMaterial plus clouds and stars. cloud_cover is the fraction of the dome the FBM cloud layer fills (0 clear, 1 overcast); cloud_color is the lit thin edge of a cloud and cloud_shade its thick core, both given per hour so night clouds are near-black over a near-black dome instead of a grey slab. star_alpha also drives the star field now. Volumetric fog is no longer a static number in sky.tscn: it is fog_density times DayNightCycle.volumetric_fog_ratio (1.25, which reproduces the W20 noon value of 0.0045 from 0.0036), so the two fog layers rise and fall together and cannot silently multiply into a wall again. S1-N: the owner said twice that night was completely dark, and it measured as that: midnight fill light was 1/126 of noon. Two optional per-keyframe keys now exist. ambient_color is the fill light's colour; a keyframe that omits it uses its own sky_horizon, which is what the fill always was, so day keyframes are unchanged. moon_energy is the moon's peak light energy (0.12 where omitted; DayNightCycle scales it by star_alpha). The Vale's six keyframes outside 06:00-18:00 name both, and its four night frames also have a slightly lighter, thinner fog so far ground reads as a shape against it. To make night darker or lighter, change ambient_color on those six frames first (it is what lights everything the moon does not strike), moon_energy second. tests/test_s1n_night.gd holds day to the frozen copy in tests/fixtures/daynight_before_s1n.json and keeps night under sunset. wood and barrens are untouched and their nights are still as dark as the Vale's was.",
 	"vale": {
 		"keyframes": [
 			{
 				"hour": 0.0,
 				"sun_color": "#5a6678",
 				"sky_top": "#06080d",
-				"sky_horizon": "#0f141b",
+				"sky_horizon": "#151c27",
 				"ground_color": "#030405",
-				"fog_color": "#0c1016",
-				"fog_density": 0.0054,
+				"fog_color": "#141b26",
+				"fog_density": 0.0046,
 				"sun_energy": 0.0,
 				"ambient_energy": 0.284,
 				"star_alpha": 1.0,
@@ -19,7 +19,9 @@
 				"sky_curve": 0.15,
 				"cloud_cover": 0.5,
 				"cloud_color": "#0d1118",
-				"cloud_shade": "#070910"
+				"cloud_shade": "#070910",
+				"ambient_color": "#6b7d9c",
+				"moon_energy": 0.35
 			},
 			{
 				"hour": 4.5,
@@ -27,8 +29,8 @@
 				"sky_top": "#080b11",
 				"sky_horizon": "#161b24",
 				"ground_color": "#050608",
-				"fog_color": "#13171e",
-				"fog_density": 0.0063,
+				"fog_color": "#171d27",
+				"fog_density": 0.0052,
 				"sun_energy": 0.0,
 				"ambient_energy": 0.311,
 				"star_alpha": 0.85,
@@ -38,7 +40,9 @@
 				"sky_curve": 0.15,
 				"cloud_cover": 0.5,
 				"cloud_color": "#141921",
-				"cloud_shade": "#0a0d12"
+				"cloud_shade": "#0a0d12",
+				"ambient_color": "#6b7d9c",
+				"moon_energy": 0.35
 			},
 			{
 				"hour": 5.5,
@@ -57,7 +61,9 @@
 				"sky_curve": 0.12,
 				"cloud_cover": 0.55,
 				"cloud_color": "#43403f",
-				"cloud_shade": "#1c1d22"
+				"cloud_shade": "#1c1d22",
+				"ambient_color": "#6b7d9c",
+				"moon_energy": 0.35
 			},
 			{
 				"hour": 6.0,
@@ -209,7 +215,9 @@
 				"sky_curve": 0.12,
 				"cloud_cover": 0.55,
 				"cloud_color": "#44414a",
-				"cloud_shade": "#1e1d24"
+				"cloud_shade": "#1e1d24",
+				"ambient_color": "#6b7d9c",
+				"moon_energy": 0.35
 			},
 			{
 				"hour": 20.0,
@@ -217,8 +225,8 @@
 				"sky_top": "#090c13",
 				"sky_horizon": "#1a2029",
 				"ground_color": "#05060a",
-				"fog_color": "#161a22",
-				"fog_density": 0.00585,
+				"fog_color": "#19202b",
+				"fog_density": 0.005,
 				"sun_energy": 0.0,
 				"ambient_energy": 0.311,
 				"star_alpha": 0.85,
@@ -228,16 +236,18 @@
 				"sky_curve": 0.15,
 				"cloud_cover": 0.5,
 				"cloud_color": "#171c25",
-				"cloud_shade": "#0b0e14"
+				"cloud_shade": "#0b0e14",
+				"ambient_color": "#6b7d9c",
+				"moon_energy": 0.35
 			},
 			{
 				"hour": 22.0,
 				"sun_color": "#5a6678",
 				"sky_top": "#06080e",
-				"sky_horizon": "#0f131a",
+				"sky_horizon": "#151c27",
 				"ground_color": "#030405",
-				"fog_color": "#0d1017",
-				"fog_density": 0.0054,
+				"fog_color": "#141b26",
+				"fog_density": 0.0046,
 				"sun_energy": 0.0,
 				"ambient_energy": 0.284,
 				"star_alpha": 1.0,
@@ -247,7 +257,9 @@
 				"sky_curve": 0.15,
 				"cloud_cover": 0.5,
 				"cloud_color": "#0e121a",
-				"cloud_shade": "#070911"
+				"cloud_shade": "#070911",
+				"ambient_color": "#6b7d9c",
+				"moon_energy": 0.35
 			}
 		]
 	},

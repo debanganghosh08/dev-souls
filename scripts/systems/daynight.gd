@@ -45,8 +45,10 @@ const APPLY_THRESHOLD_HOURS := 0.01
 @export var haze_dim: float = 8.0
 ## Yaw of the sun's arc so noon shadows are not perfectly axis-aligned. 0 = rises on +Z, sets on -Z.
 @export var sun_yaw_deg: float = 25.0
-## Peak moon light energy, scaled by the profile's star_alpha so a dusk moon is dimmer than a midnight one.
-@export var moon_energy: float = 0.12
+## Multiplies the profile's per-hour moon_energy (data/daynight.json; 0.12 where a keyframe names none),
+## which is itself scaled by star_alpha so a dusk moon is dimmer than a midnight one. 1.0 leaves the data
+## alone: this is a live tuning knob for the editor, not where the moon's brightness lives.
+@export var moon_energy_scale: float = 1.0
 @export var moon_color: Color = Color(0.62, 0.7, 0.86)
 ## Volumetric fog density as a multiple of the profile's classic fog_density, so the two layers rise and
 ## fall together. W20 found them multiplying into a grey wall because one was animated and the other was a
@@ -178,7 +180,7 @@ func _apply(hours: float) -> void:
 	if _moon != null:
 		_moon.rotation_degrees = Vector3(-(elevation + 180.0), sun_yaw_deg, 0.0)
 		_moon.light_color = moon_color
-		_moon.light_energy = moon_energy * float(_current["star_alpha"]) if not sun_up else 0.0
+		_moon.light_energy = moon_light_energy(_current, moon_energy_scale) if not sun_up else 0.0
 		_moon.visible = not sun_up
 		_moon.shadow_enabled = not sun_up
 	var fog: float = maxf(0.0, float(_current["fog_density"]))
@@ -204,8 +206,14 @@ func _apply(hours: float) -> void:
 		_env.fog_density = fog
 		# Same curve, fixed ratio: there is one haze knob per hour, not two that can drift apart.
 		_env.volumetric_fog_density = fog * maxf(0.0, volumetric_fog_ratio)
-		_env.ambient_light_color = _current["sky_horizon"]
+		# The profile hands back sky_horizon here for every keyframe that names no ambient_color of its own.
+		_env.ambient_light_color = _current[SkyProfile.AMBIENT_COLOR]
 		_env.ambient_light_energy = _current["ambient_energy"]
+
+
+## The moon's light energy for one profile sample, while the sun is down.
+static func moon_light_energy(sample: Dictionary, scale: float = 1.0) -> float:
+	return maxf(0.0, float(sample["moon_energy"]) * float(sample["star_alpha"]) * scale)
 
 
 ## 0 at sunrise (06:00), 90 overhead at noon, 180 at sunset (18:00), on round to 360 through the night.

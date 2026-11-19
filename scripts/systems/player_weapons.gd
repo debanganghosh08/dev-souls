@@ -3,6 +3,8 @@ class_name PlayerWeapons
 ## What the player's hand shows: the Wick's own Sword mesh, a procedural hammer or a procedural torch (with its
 ## light), one at a time, or nothing when unarmed. Visual only: damage, stamina and reach stay in WeaponTable
 ## and Melee. Follows Melee.equipped() (what actually hits) and re-checks on every inventory change.
+## The torch's light, its burn-out and its relighting are TorchFlame, read from the item's `light` block in
+## data/items.json; the `torch` input action (T) swaps the torch in and out of the hand.
 
 const UNARMED := WeaponTable.UNARMED
 const SWORD := &"sword"
@@ -21,6 +23,7 @@ const DEFAULT_GRIP := Transform3D(
 	Vector3(-0.000004, 0.000911, -0.000251),
 )
 const EMBER_NAME := &"Ember"
+const TORCH_ACTION := &"torch"
 
 @export var hand_path: NodePath = ^"../Body/Model/RootNode/CharacterArmature/Skeleton3D/Middle1_R"
 @export var sword_path: NodePath = ^"../Body/Model/RootNode/CharacterArmature/Skeleton3D/Middle1_R/Sword"
@@ -32,12 +35,6 @@ const EMBER_NAME := &"Ember"
 @export var wrap_material: Material
 @export var char_material: Material
 @export var ember_material: Material
-@export_group("Torch light")
-## The castle crypt is an enclosed, unlit 10 x 9 m stone room; this range has to make it readable, not glow.
-@export var torch_light_range: float = 9.0
-@export var torch_light_energy: float = 2.2
-@export var torch_light_colour: Color = Color(1.0, 0.72, 0.42)
-@export_range(0.0, 0.5) var flicker_amount: float = 0.12
 
 var _melee: Node
 var _inventory: Node
@@ -48,6 +45,8 @@ var _torch: Node3D
 var _spear: Node3D
 var _ember: Node3D
 var _light: OmniLight3D
+var _flame: TorchFlame
+var _flame_quad: MeshInstance3D
 var _shown: StringName = UNARMED
 var _time: float = 0.0
 
@@ -86,11 +85,27 @@ func _inject(melee: Node, inventory: Node, hand: Node3D, sword: Node3D) -> void:
 # meant to inherit a scale like that. It is moved onto the ember every frame the torch is out.
 func _process(delta: float) -> void:
 	_time += delta
-	var f: float = flicker(_time)
-	_light.light_energy = torch_light_energy * (1.0 + flicker_amount * f)
-	_light.omni_range = torch_light_range * (1.0 + 0.5 * flicker_amount * f)
 	if _ember.is_inside_tree() and _light.is_inside_tree():
 		_light.global_position = _ember.global_position
+	_flame.burn(delta)
+	if _flame.wants_fire(delta) and is_inside_tree():
+		_flame.relight_from(_light.global_position, get_tree().get_nodes_in_group(FireLight.GROUP))
+	_paint_light(flicker(_time))
+
+
+# A torch that has burnt out stays in the hand, dark, until it is carried to a fire.
+func _paint_light(f: float) -> void:
+	var glow: float = _flame.brightness()
+	_light.visible = _shown == TORCH and glow > 0.0
+	_light.light_energy = _flame.energy * glow * (1.0 + _flame.flicker * f)
+	_light.omni_range = _flame.reach * (1.0 + 0.5 * _flame.flicker * f)
+	if _flame_quad != null:
+		_flame.shape_flame(_flame_quad, f)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if InputMap.has_action(TORCH_ACTION) and event.is_action_pressed(TORCH_ACTION):
+		PlayerLoadout.toggle_torch(_melee, _inventory)
 
 
 func refresh() -> void:
@@ -105,12 +120,8 @@ func show_weapon(id: StringName) -> void:
 		if candidate != null:
 			candidate.visible = candidate == prop
 	_shown = id if prop != null else UNARMED
-	var torch_out: bool = _shown == TORCH
-	_light.visible = torch_out
-	set_process(torch_out)
-	if torch_out:
-		_light.light_energy = torch_light_energy
-		_light.omni_range = torch_light_range
+	set_process(_shown == TORCH)
+	_paint_light(0.0)
 
 
 func shown() -> StringName:
@@ -139,6 +150,10 @@ func torch() -> Node3D:
 
 func light() -> OmniLight3D:
 	return _light
+
+
+func flame() -> TorchFlame:
+	return _flame
 
 
 # What the hand should show: the weapon Melee actually hits with, as long as it is still held (the controller
@@ -214,13 +229,20 @@ func _build_props() -> void:
 		prop.transform = grip.scaled_local(Vector3.ONE * HAND_METRE)
 		prop.visible = false
 		_hand.add_child(prop)
+	# TorchFlame's own defaults are the fallback (the crypt-tuned 9 m) when the item names no light.
+	_flame = TorchFlame.from_spec(TorchFlame.spec_of(_inventory, TORCH))
 	_light = OmniLight3D.new()
 	_light.name = "TorchLight"
-	_light.light_color = torch_light_colour
-	_light.light_energy = torch_light_energy
-	_light.omni_range = torch_light_range
+	_light.light_color = _flame.colour
+	_light.light_energy = _flame.energy
+	_light.omni_range = _flame.reach
+	# Off unless the data asks: a shadowed omni redraws the trees around the player six times a frame.
+	_light.shadow_enabled = _flame.shadows
 	_light.visible = false
 	add_child(_light)
+	_flame_quad = _flame.build_flame()
+	if _flame_quad != null:
+		_light.add_child(_flame_quad)
 
 
 func _prop_for(id: StringName) -> Node3D:

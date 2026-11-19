@@ -21,6 +21,12 @@ extends SceneTree
 ##   GODOT --path . --script tools/shot.gd --resolution 960x540 --max-fps 20 -- --out <dir> [--frames N]
 ##
 ## Add a view by appending to VIEWS: a name, the camera's world position, and what it looks at.
+##
+## **A one-off study without editing this file (S1-N).** Set the environment variable SHOT_STUDY to the
+## path of a script with `func run(tree: SceneTree, level: Node, cam: Camera3D, out_dir: String) -> void`
+## and it is awaited after the settle INSTEAD of the views below: the same single capped run, with the
+## level loaded and a camera to point. S1-N used it to set the clock to midnight, photograph the old and
+## new night palettes side by side and time the carried torch's light with and without shadows.
 
 const LEVEL: String = "res://scenes/levels/vale.tscn"
 
@@ -50,7 +56,8 @@ func _initialize() -> void:
 		push_error("shot: cannot load %s" % LEVEL)
 		quit(1)
 		return
-	root.add_child(packed.instantiate())
+	var level: Node = packed.instantiate()
+	root.add_child(level)
 
 	var cam := Camera3D.new()
 	cam.far = 4000.0
@@ -60,6 +67,17 @@ func _initialize() -> void:
 	# One settle for the whole run (streaming, lights, the first shader compiles), then one short wait
 	# per view so each has its own frames to finish in.
 	await _frames(settle)
+	var study_path: String = OS.get_environment("SHOT_STUDY")
+	if study_path != "":
+		var study: GDScript = load(study_path) as GDScript
+		if study == null:
+			push_error("shot: cannot load study %s" % study_path)
+			quit(1)
+			return
+		await (study.new() as Object).call(&"run", self, level, cam, out_dir)
+		print("shot done")
+		quit(0)
+		return
 	for view: Array in VIEWS:
 		cam.global_position = view[1] as Vector3
 		cam.look_at(view[2] as Vector3, Vector3.UP)

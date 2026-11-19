@@ -6,6 +6,7 @@ class_name PlayerLoadout
 ## Best first. The spear outranges the sword but swings slowest, so it sits under it: auto-equip should
 ## hand the player the quickest thing that hits hard, and the spear is a choice, not a default.
 const PRIORITY: Array[StringName] = [&"sword", &"spear", &"hammer", &"torch"]
+const TORCH := &"torch"
 
 
 static func best_weapon(inventory: Node) -> StringName:
@@ -15,3 +16,29 @@ static func best_weapon(inventory: Node) -> StringName:
 		if inventory.has(id):
 			return id
 	return WeaponTable.UNARMED
+
+
+## Whether picking up `added` should re-rank the hand. Only a new weapon can change which weapon is best,
+## so a keepsake or a key must not: re-ranking on every pickup took a torch the player had chosen out of
+## their hand the moment they picked anything up (S1-N). Empty hands always re-rank, and so does a hand
+## whose weapon is no longer held (`still_held` false): a pickup is when Melee catches up with a loss.
+static func should_reequip(added: StringName, equipped: StringName, still_held: bool = true) -> bool:
+	return equipped == WeaponTable.UNARMED or not still_held or PRIORITY.has(added)
+
+
+## The `torch` key: out comes the torch if it is held and away, and back goes the best other weapon if
+## it is out. With nothing else to hold, the torch stays in the hand. A press during a swing is dropped,
+## as Melee drops an attack press outside IDLE: a swing is a commitment. Returns what Melee ends up with.
+static func toggle_torch(melee: Node, inventory: Node) -> StringName:
+	if melee == null or inventory == null:
+		return WeaponTable.UNARMED
+	if melee.has_method(&"state_name") and melee.state_name() != "IDLE":
+		return melee.equipped()
+	if melee.equipped() != TORCH:
+		if inventory.has(TORCH):
+			melee.equip(TORCH)
+		return melee.equipped()
+	for id: StringName in PRIORITY:
+		if id != TORCH and inventory.has(id) and melee.equip(id):
+			break
+	return melee.equipped()

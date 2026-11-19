@@ -75,7 +75,19 @@
 		"kind": "tool",
 		"lore": "A borrowed flame. It burns a little faster the closer you carry it to the drained pond.",
 		"slot": "weapon",
-		"order": 3
+		"order": 3,
+		"light": {
+			"_comment": "S1-N. The carried light, read by TorchFlame. burn_seconds 0 = it never burns out; set it above 0 (try 300) and the torch burns for that many seconds in the hand, gutters over the last gutter_share of them and goes dark until it is carried within relight_radius metres of any lit fire. shadows true makes it cast shadows, which is the expensive setting: read docs/reports/S1-N.md before turning it on.",
+			"energy": 2.2,
+			"range": 11.0,
+			"color": [1.0, 0.72, 0.42],
+			"flicker": 0.12,
+			"flame": 0.22,
+			"shadows": false,
+			"burn_seconds": 0,
+			"gutter_share": 0.15,
+			"relight_radius": 3.5
+		}
 	},
 	"hammer": {
 		"name": "Hammer",

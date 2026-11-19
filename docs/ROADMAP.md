@@ -77,16 +77,44 @@ of the data files found the new world is not reachable or even wet:
 - **Exit:** suite green, 0 script errors, load time written down, committed, build exported.
   **Then the owner plays it** — first sight of the sea, swimming and the boat.
 
-### Sprint 1 — Make the new world reachable and visible *(PLAN_W22 Wave 2)*
-- Sea rendering and shorelines; fog and view distance retuned for a sea horizon.
-- The **broken causeway** to the Farrow on the corridor already cut for it; the way down the Vale's
-  107 m sea cliff to reach it.
-- Moor the **skiff** on the south shore; place the boat as a site.
-- Map and `places.json` extended to the coast (the map still assumes a 1,100 m world).
-- Far terrain chunks sampled at 7×7 instead of 35×35 (about 25× cheaper for ground only ever seen
-  at lowest detail).
-- **Exit:** walk, swim and sail from the Vale to all three islands in one session, no loading
-  screen. **Cut first:** the Spine.
+### Sprint 1 — The way out is the river *(revised 20 November to the owner's design)*
+
+The owner's instruction, and it is a better idea than the one it replaces: **the ring of hills is low
+in one place and water flows through it.** The Vale's river does not stop — it runs out through that
+gap to the sea, and that gap is the way to the islands. Keep the islands themselves separate and
+untouched; what changes is that there is now a way to reach them.
+
+Why this beats the dry gorge that was half-built (`wayout*` in `vale.json`, uncommitted):
+
+- **It explains itself.** A player who sees a river leaving a valley knows where it goes. A dry slot
+  cut through a mountain needs a reason, and we had none.
+- **It makes the skiff the point.** The channel is water, so the boat stops being a curiosity on a
+  river and becomes how you leave. Swimming it should be possible and costly; sailing it should be
+  the good answer. That is a reward for finding the boat, not a tax for missing it.
+- **It is a secret, honestly.** A gap where water leaves is hidden by the hills around it rather than
+  by an invisible wall. Nothing need be signposted.
+- **It costs no new system.** Rivers, wade/swim/drown, the boat and terrain cuts all exist and are
+  tested. This is data plus a channel, not a feature.
+
+**S1-W — the river mouth.** Lower the ridge where the river already runs west and carry the channel
+through it to the sea. **It must be survivable on foot**: a continuous swim longer than one stamina
+gauge (about 96 m) is a drowning, so the channel needs wadeable shallows or banks to rest on, and the
+report must say how long the worst unbroken swim is. Sailable end to end for the skiff.
+
+**S1-N — night, and a light to carry.** The owner cannot see at night. Two parts: **moonlight**, so an
+unlit night is navigable rather than black, and a **torch the player holds**, which is the Souls-like
+answer and also the first real use for the fire that is already in the game. This is the one item here
+that is not about the sea, and it is the one he asked for twice.
+
+**S1-C — the coast and the mooring.** Move the skiff from its river berth to the mouth, where it is
+found on the way out. Sea rendering and fog retuned for a sea horizon.
+
+**Exit:** leave the Vale by water, reach at least one island, and come back. **Cut first:** the fog
+and sea-rendering polish in S1-C; the route matters more than how it looks.
+
+**Still true, and now visible in the 19 November recording:** the ridge's inner face reads as a vast
+bare brown slope with no rock, no detail and grass stopping dead at its foot. That is a Sprint 4 look
+problem, but it is the first thing the eye lands on when you walk to the edge of the world.
 
 ### Sprint 2 — Things to find *(PLAN_W22 Wave 3)*
 - The Farrow's **rock-walled drowned village**, its wells and the **catacomb** beneath (terrain
