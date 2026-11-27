@@ -1,0 +1,12 @@
+{
+	"_comment": "The Keel fort's gate (S2-K2): what is left of the curtain wall on the side the way up arrives from. Origin under the arch; the wall runs along X, +Z is outside (toward the head of the ladders), -Z is the ward. The arch is open (2.6 m wide, 3.6 m to its crown), so the walk from the ladders onto the crown passes through it or round either broken end. Placed with ground \"min\": the wall feet are in the ground, never above it.",
+	"name": "keel_gate",
+	"pieces": [
+		{"name": "gate_arch", "kind": "arch", "at": [0, 0, 0], "yaw": 0, "params": {"w": 6.0, "h": 5.6, "t": 1.1, "ow": 2.6, "oh": 3.6, "mat": "castle_wall"}},
+		{"name": "curtain_left", "kind": "wall", "at": [-6.5, 0, 0], "yaw": 0, "params": {"w": 7.0, "h": 4.4, "t": 0.9, "mat": "castle_wall", "plinth": {"h": 0.45, "out": 0.14}}},
+		{"name": "curtain_left_end", "kind": "broken_wall", "at": [-13.0, 0, 0], "yaw": 0, "params": {"w": 6.0, "h": 4.4, "t": 0.9, "mat": "castle_wall", "seed": 611, "keep": 0.3}},
+		{"name": "curtain_right", "kind": "broken_wall", "at": [7.0, 0, 0], "yaw": 0, "params": {"w": 8.0, "h": 4.4, "t": 0.9, "mat": "castle_wall", "seed": 612, "keep": 0.5}},
+		{"name": "gate_buttress", "kind": "buttress", "repeat": [[-6.5, 0, 0.45, 0], [4.4, 0, 0.45, 0]], "params": {"w": 1.2, "h": 3.2, "depth": 1.4, "mat": "castle_wall"}},
+		{"name": "gate_rubble", "kind": "rubble", "at": [9.5, 0, -2.2], "yaw": 0, "params": {"radius": 2.6, "count": 8, "mat": "castle_wall", "seed": 613}}
+	]
+}

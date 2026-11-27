@@ -1,0 +1,12 @@
+{
+	"_comment": "The Tally Perch (S2-K2): a lookout on stilts at the top of the Tally Wood, where the shoulder's ground climbs into the stack. Origin at the middle of the four stone feet; -Z is uphill. Placed with ground \"min\" like the landings of the way up: the floor is the lowest ground under the feet and the deck's top is 4.6 m above it. The deck is open on its +Z (downhill) edge, where the site's ladder prop arrives; plank rails close the other three sides and a small roof stands on its own frame. The feet are the only pieces in the ground band.",
+	"name": "keel_perch",
+	"pieces": [
+		{"name": "feet", "kind": "block", "repeat": [[-1.0, 0, -1.0], [1.0, 0, -1.0], [-1.0, 0, 1.0], [1.0, 0, 1.0]], "params": {"w": 0.5, "h": 0.4, "d": 0.5, "mat": "stone"}},
+		{"name": "stilts", "kind": "timber_frame", "at": [0, 0.2, 0], "yaw": 0, "params": {"w": 2.2, "h": 4.2, "d": 2.2, "beam": 0.2, "mat": "planks"}},
+		{"name": "deck", "kind": "floor_slab", "at": [0, 4.4, 0], "yaw": 0, "params": {"w": 3.4, "d": 3.4, "t": 0.2, "mat": "planks"}},
+		{"name": "rails", "kind": "wall", "repeat": [[-1.64, 4.6, 0, 90], [1.64, 4.6, 0, -90], [0, 4.6, -1.64, 0]], "params": {"w": 3.4, "h": 1.0, "t": 0.12, "mat": "planks"}},
+		{"name": "roof_frame", "kind": "timber_frame", "at": [0, 4.6, -0.2], "yaw": 0, "params": {"w": 3.2, "h": 2.1, "d": 2.8, "beam": 0.14, "mat": "planks"}},
+		{"name": "roof", "kind": "pitched_roof", "at": [0, 6.7, -0.2], "yaw": 0, "params": {"w": 3.2, "d": 2.8, "rise": 0.9, "t": 0.1, "mat": "planks", "overhang": 0.3}}
+	]
+}

@@ -1,0 +1,10 @@
+{
+	"_comment": "A stretch of the Keel fort's broken curtain wall (S2-K2), placed three times round the ward. The wall runs along X with a 2.5 m breach in it; +Z is outside. Ground \"min\".",
+	"name": "keel_curtain",
+	"pieces": [
+		{"name": "curtain_long", "kind": "broken_wall", "at": [-5.0, 0, 0], "yaw": 0, "params": {"w": 9.0, "h": 4.2, "t": 0.9, "mat": "castle_wall", "seed": 621, "keep": 0.65}},
+		{"name": "curtain_short", "kind": "broken_wall", "at": [5.5, 0, 0], "yaw": 0, "params": {"w": 7.0, "h": 4.2, "t": 0.9, "mat": "castle_wall", "seed": 622, "keep": 0.3}},
+		{"name": "curtain_buttress", "kind": "buttress", "at": [-6.0, 0, 0.45], "yaw": 0, "params": {"w": 1.2, "h": 3.0, "depth": 1.4, "mat": "castle_wall"}},
+		{"name": "curtain_rubble", "kind": "rubble", "at": [1.0, 0, 1.6], "yaw": 0, "params": {"radius": 2.5, "count": 8, "mat": "castle_wall", "seed": 623}}
+	]
+}

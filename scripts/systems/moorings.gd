@@ -32,6 +32,10 @@ const FAR := Vector3(INF, INF, INF)
 @export var free_radius: float = 450.0
 ## How far the centre moves before the berths are checked again.
 @export var stream_step: float = 8.0
+## A second list in the same file, same shape as `moorings`: the berths off the islands (S2-K2). Empty reads
+## none, so a Moorings made in code holds the Vale's two berths and nothing else, which is what
+## tests/test_s1c_berths.gd and test_s1c_moorings.gd pin; the level's node sets it (scenes/levels/vale.tscn).
+@export var island_key: String = ""
 
 ## (x, z) -> the water surface there, -INF for none. Unset, the level's Water is found by group.
 var surface_at: Callable = Callable()
@@ -65,15 +69,15 @@ func _process(_delta: float) -> void:
 
 ## The berths of a boat file: [{"id": String, "at": Vector2 (x, z), "yaw": radians}]. Rows without an id
 ## or a two-number `at`, and a second row with an id already taken, are dropped.
-static func load_berths(path: String = PATH) -> Array[Dictionary]:
+static func load_berths(path: String = PATH, key: String = "moorings") -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if not FileAccess.file_exists(path):
 		return out
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if not data is Dictionary or not (data as Dictionary).get("moorings", null) is Array:
+	if not data is Dictionary or not (data as Dictionary).get(key, null) is Array:
 		return out
 	var seen: Dictionary = {}
-	for raw: Variant in (data as Dictionary)["moorings"]:
+	for raw: Variant in (data as Dictionary)[key]:
 		if not raw is Dictionary:
 			continue
 		var id: String = str((raw as Dictionary).get("id", ""))
@@ -92,6 +96,10 @@ func prepare() -> void:
 		_free_boat(id)
 	_boats.clear()
 	_berths = load_berths(data_path)
+	if island_key != "":
+		for berth: Dictionary in load_berths(data_path, island_key):
+			if not _berths.any(func(b: Dictionary) -> bool: return b["id"] == berth["id"]):
+				_berths.append(berth)
 	_draft = float(Boat.load_tuning(data_path, false).get("draft", _draft))
 	_last_centre = FAR
 

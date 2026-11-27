@@ -1,0 +1,13 @@
+{
+	"_comment": "The Keel fort's hold (S2-K2): a low vaulted storeroom standing on the crown's ground, 4.6 by 6.6 m inside under a 2.7 m roof. The doorway is the arch in the +Z wall (1.4 m wide, 2.4 m to its crown: 2.3 m of headroom across a 0.7 m body); two arched ribs carry the roof slab. Built at ground level, not sunk: the terrain has no hole here and tests/test_terrain_holes.gd pins the two that exist.",
+	"name": "keel_hold",
+	"pieces": [
+		{"name": "floor", "kind": "floor_slab", "at": [0, -0.2, 0], "yaw": 0, "params": {"w": 4.6, "d": 6.6, "t": 0.2, "mat": "blocks"}},
+		{"name": "side_walls", "kind": "wall", "repeat": [[-2.65, 0, 0, 90], [2.65, 0, 0, -90]], "params": {"w": 7.3, "h": 2.7, "t": 0.7, "mat": "castle_wall"}},
+		{"name": "back_wall", "kind": "wall", "at": [0, 0, -3.65], "yaw": 0, "params": {"w": 6.0, "h": 2.7, "t": 0.7, "mat": "castle_wall"}},
+		{"name": "doorway", "kind": "arch", "at": [0, 0, 3.65], "yaw": 0, "params": {"w": 6.0, "h": 2.7, "t": 0.7, "ow": 1.4, "oh": 2.4, "mat": "castle_wall"}},
+		{"name": "ribs", "kind": "arch", "repeat": [[0, 0, -1.2, 0], [0, 0, 1.2, 0]], "params": {"w": 4.6, "h": 2.7, "t": 0.4, "ow": 3.4, "oh": 2.45, "mat": "blocks"}},
+		{"name": "roof", "kind": "floor_slab", "at": [0, 2.7, 0], "yaw": 0, "params": {"w": 6.4, "d": 8.0, "t": 0.4, "mat": "castle_wall"}},
+		{"name": "hold_rubble", "kind": "rubble", "at": [3.9, 0, 2.6], "yaw": 0, "params": {"radius": 1.8, "count": 6, "mat": "castle_wall", "seed": 641}}
+	]
+}

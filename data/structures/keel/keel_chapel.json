@@ -1,0 +1,13 @@
+{
+	"_comment": "The Keel fort's chapel (S2-K2): one room, 5 by 7.4 m inside, door in the +Z wall, a window over the altar at the -Z end and one in the +X wall, under a pitched roof whose ridge runs along Z.",
+	"name": "keel_chapel",
+	"pieces": [
+		{"name": "floor", "kind": "floor_slab", "at": [0, -0.2, 0], "yaw": 0, "params": {"w": 5.0, "d": 7.4, "t": 0.2, "mat": "blocks"}},
+		{"name": "wall_west", "kind": "wall", "at": [-2.75, 0, 0], "yaw": 90, "params": {"w": 8.0, "h": 3.2, "t": 0.5, "mat": "castle_wall", "plinth": {"h": 0.45, "out": 0.14}}},
+		{"name": "wall_east", "kind": "wall", "at": [2.75, 0, 0], "yaw": -90, "params": {"w": 8.0, "h": 3.2, "t": 0.5, "mat": "castle_wall", "plinth": {"h": 0.45, "out": 0.14}, "opening": {"width": 0.7, "height": 1.4, "sill": 1.2}}},
+		{"name": "wall_altar", "kind": "wall", "at": [0, 0, -3.95], "yaw": 0, "params": {"w": 6.0, "h": 3.2, "t": 0.5, "mat": "castle_wall", "plinth": {"h": 0.45, "out": 0.14}, "opening": {"width": 0.7, "height": 1.4, "sill": 1.4}}},
+		{"name": "wall_door", "kind": "wall", "at": [0, 0, 3.95], "yaw": 180, "params": {"w": 6.0, "h": 3.2, "t": 0.5, "mat": "castle_wall", "plinth": {"h": 0.45, "out": 0.14}, "opening": {"width": 1.3, "height": 2.3}}},
+		{"name": "altar", "kind": "block", "at": [0, 0, -2.9], "yaw": 0, "params": {"w": 1.5, "h": 0.9, "d": 0.7, "mat": "blocks"}},
+		{"name": "roof", "kind": "pitched_roof", "at": [0, 3.2, 0], "yaw": 90, "params": {"w": 8.4, "d": 6.0, "rise": 1.8, "t": 0.14, "mat": "planks", "overhang": 0.3}}
+	]
+}
