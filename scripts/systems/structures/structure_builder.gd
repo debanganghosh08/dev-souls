@@ -14,6 +14,7 @@ extends Node3D
 @export var share_pieces: bool = false
 
 static var _shared: Dictionary = {}
+const KitLadder := preload("res://scripts/systems/structures/kit_ladder.gd")
 
 ## Terrain height at a world (x, z), for a piece that reaches for the ground: a bridge approach is a flight
 ## of stairs whose length nobody can write into a layout, because the bank stands at a different height at
@@ -160,6 +161,8 @@ static func make_piece(kind: String, p: Dictionary, name: String = "") -> Dictio
 	if extra.is_empty():
 		extra = StructureKitFire.make(kind, p, name)
 	if extra.is_empty():
+		extra = KitLadder.make(kind, p, name)
+	if extra.is_empty():
 		extra = StructureKitProps.make(kind, p, name)
 	if not extra.is_empty():
 		return extra
@@ -182,9 +185,11 @@ func _spawn(entry: Dictionary, index: int) -> void:
 	if transforms.size() == 1:
 		node = StructureKit.make_node(piece, name)
 		node.transform = transforms[0]
+		KitLadder.attach(node, piece, [Transform3D.IDENTITY])
 		_stats["meshes"] += 1
 	else:
 		node = StructureKit.make_multi(piece, transforms, name)
+		KitLadder.attach(node, piece, transforms)
 		_stats["multimeshes"] += 1
 	_attach(node, entry, piece, transforms.size())
 

@@ -1,0 +1,11 @@
+{
+	"_comment": "S2-A climb tuning, read by PlayerClimb over its DEFAULTS (scripts/systems/player_climb.gd); unknown keys are ignored. Speeds are metres per second along the ladder against a 4.2 walk: a 14 m pier ladder is about 9 s up. standoff is how far the body's axis hangs off the ladder's line (the capsule's radius is 0.35 and the ladder's collider is 0.1 thick, so keep it above 0.45). top_start is how far below the top a climber who mounts from the landing begins; input_lock is the time after mounting in which the move keys are ignored, so the key that walked them to the ladder does not climb them straight back off it. let_go_push is the shove away from the rungs on a jump or dodge. exit_lift is how far above the landing the capsule is tried before it settles. THESE ARE FIRST NUMBERS, NOT TUNED BY FEEL: the owner's to change after climbing one.",
+	"climb_speed": 1.6,
+	"descend_speed": 2.2,
+	"standoff": 0.5,
+	"top_start": 0.9,
+	"input_lock": 0.25,
+	"let_go_push": 1.2,
+	"exit_lift": 0.25,
+	"floor_normal_y": 0.7
+}

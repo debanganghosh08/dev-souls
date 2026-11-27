@@ -104,7 +104,7 @@ func _physics_process(delta: float) -> void:
 	_rig.set_locomotion(_blend, _time_scale)
 	# The controller (this node's parent) has already moved this frame, so is_on_floor() is current. A
 	# swimmer or a boat's rider has no floor either, but the water or the hull holds them: not a fall (W22-D).
-	var on_floor: bool = _controller.is_on_floor() or _controller.is_afloat()
+	var on_floor: bool = (_controller.is_on_floor() or _controller.is_afloat()) and not _controller.get_climb().active
 	_off_floor = 0.0 if on_floor else _off_floor + delta
 	_set_airborne(airborne_now(_airborne, on_floor, _off_floor, air_delay))
 	_air_blend = move_toward(_air_blend, 1.0 if _airborne else 0.0, delta / maxf(air_fade, 0.001))

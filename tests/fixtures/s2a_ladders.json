@@ -1,0 +1,8 @@
+{
+	"_comment": "Test fixture for tests/test_s2a_ladder.gd: a 3 m wooden ladder placed once, and a 5 m iron one placed twice by `repeat`, so the kit kind `ladder` is built both as a single node and as a MultiMesh and each placement's Climb mount can be checked against a transform that is known.",
+	"name": "s2a_ladders",
+	"pieces": [
+		{"name": "one", "kind": "ladder", "at": [2, 0.5, -1], "yaw": 90, "params": {"h": 3.0}},
+		{"name": "pair", "kind": "ladder", "repeat": [[-4, 0, 0, 0], [6, 1, 3, 180]], "params": {"h": 5.0, "style": "iron", "lean": 1.0}}
+	]
+}

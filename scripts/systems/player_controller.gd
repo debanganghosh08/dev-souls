@@ -24,6 +24,7 @@ signal disembarked()
 
 ## Frames between looks for a Water node when the level has none yet (or none at all).
 const WATER_RETRY_FRAMES := 60
+const Climb := preload("res://scripts/systems/player_climb.gd")
 
 @export_group("Movement")
 @export var walk_speed: float = 4.2
@@ -86,6 +87,7 @@ var _fall: PlayerFallTracker = PlayerFallTracker.new()
 var _dodge: PlayerDodge = PlayerDodge.new()
 var _jump: PlayerJump = PlayerJump.new()
 var _swim: PlayerSwim = PlayerSwim.new()
+var _climb: Climb = Climb.new()
 var _water: Water = null
 var _water_wait: int = 0
 var _boat: Node3D = null
@@ -135,6 +137,9 @@ func _physics_process(delta: float) -> void:
 	_check_boat()
 	if _boat != null:
 		_update_mounted(delta)
+		return
+	if _climb.active:
+		_climb.drive(self, delta)
 		return
 	var playing: bool = _is_playing()
 	_update_water(_water_depth(), is_on_floor(), delta, playing)
@@ -200,6 +205,11 @@ func get_melee() -> Melee:
 
 func get_swim() -> PlayerSwim:
 	return _swim
+
+
+## The ladder state (S2-A); `active` while on one.
+func get_climb() -> Climb:
+	return _climb
 
 
 ## PlayerSwim.Band this frame.
@@ -410,7 +420,7 @@ func fall_damage_for(drop: float) -> float:
 ## Step aboard: the boat calls this from its mount. Refused mid-roll, dead, paused or already aboard. Aboard,
 ## the body is pinned to the seat each frame and the move input steers the hull (see _update_mounted).
 func board(boat: Node3D) -> bool:
-	if boat == null or _boat != null or is_dodging or not _is_playing():
+	if boat == null or _boat != null or is_dodging or _climb.active or not _is_playing():
 		return false
 	_boat = boat
 	_aboard = true
@@ -530,6 +540,7 @@ func _on_respawned() -> void:
 	_fall.reset()
 	_jump.reset()
 	_swim.reset()
+	_climb.reset()
 	_reported_band = PlayerSwim.Band.WALK
 	_stamina.reset()
 	_health.reset()

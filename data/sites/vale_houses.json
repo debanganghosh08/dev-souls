@@ -502,6 +502,19 @@
 						"prompt": "Take the ledger"
 					},
 					"yaw": 0.0
+				},
+				{
+					"at": [
+						-0.8,
+						-0.13,
+						-1.86
+					],
+					"scene": "res://scenes/props/ladder.tscn",
+					"set": {
+						"height": 3.25,
+						"id": "castle_foot_ladder"
+					},
+					"yaw": 180.0
 				}
 			],
 			"yaw": -143.0
