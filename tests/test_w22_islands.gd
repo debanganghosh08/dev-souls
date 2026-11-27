@@ -26,6 +26,9 @@ const DIRECTIONS := 36
 const NEW_CRESTS: Array[String] = ["farrow_rim", "farrow_lagoon", "keel_shoulder", "spine_stack_1", "spine_stack_2",
 	"spine_stack_3", "causeway_shelf", "causeway_stack_1", "causeway_stack_2", "causeway_stack_3"]
 const OLD_CRESTS: Array[String] = ["hidden_ring", "hill_1", "hill_2", "wide_water_shoulder"]
+## S1-W: the river mouth lowers the ridge with four negative crests. They reach into the Vale on purpose, so they
+## are Vale-side crests, pinned by name after the four the Vale paid for before W22 (owner approved, 27 Nov).
+const GAP_CRESTS: Array[String] = ["river_gap_1", "river_gap_2", "river_gap_3", "river_gap_4"]
 
 var _data: Dictionary = {}
 var _hf: Heightfield
@@ -282,10 +285,10 @@ func test_every_sea_feature_is_boxed_and_clear_of_the_vale() -> void:
 	for n: String in NEW_CRESTS:
 		assert_true(names.has(n), "%s is a sea crest" % n)
 	var vale_side: Array[String] = []
-	for crest: Dictionary in _hf.crests().slice(0, OLD_CRESTS.size()):
+	for crest: Dictionary in _hf.crests().slice(0, OLD_CRESTS.size() + GAP_CRESTS.size()):
 		vale_side.append(crest["name"])
-	assert_eq(vale_side, OLD_CRESTS, "the Vale still pays for exactly the four crest boxes it paid for before W22")
-	assert_eq(_hf.crests().size(), OLD_CRESTS.size() + NEW_CRESTS.size(), "crests() still reports every crest in the data")
+	assert_eq(vale_side, OLD_CRESTS + GAP_CRESTS, "the Vale pays for its four pre-W22 crest boxes and the river mouth's four, no more")
+	assert_eq(_hf.crests().size(), OLD_CRESTS.size() + GAP_CRESTS.size() + NEW_CRESTS.size(), "crests() still reports every crest in the data")
 	# Far from every island the islands are not consulted: take them out and nothing moves there, while
 	# at an island's centre everything does.
 	var none: Dictionary = _data.duplicate(true)

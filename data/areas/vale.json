@@ -343,6 +343,74 @@
 					-547.3
 				]
 			]
+		},
+		{
+			"_comment": "The gap in the ridge where the river leaves the Vale (S1-W): four negative crests, river_gap_1..4. A cut is absolute and can dig the channel, but tests/test_w10_village.gd asks that the river's banks rise less than 0.85 m per m at every point of the row, and through a 95 m ridge they rise 3.9; so the ridge itself is lowered here and the river runs through low ground. Each crest is a spoke running outward from r 519.9: `blend` near the ridge's own 110 m rise (inner_radius 410 to outer_radius 520) makes the amount taken off fall away inward as the ridge does, which leaves a floor a few metres above the river instead of a pit. This one is the north bank, 40 m off the river's line. Each has a point inside r 520 on purpose: tests/test_w22_islands.gd keeps such crests in its legacy heightfield, so the byte-identical check still compares like with like. Each box stays inside coast_reach() 676 (tests/test_s1_map.gd).",
+			"name": "river_gap_1",
+			"height": -88.0,
+			"half_width": 0.5,
+			"blend": 96.0,
+			"points": [
+				[
+					-502.4,
+					-133.6
+				],
+				[
+					-526.7,
+					-140.1
+				]
+			]
+		},
+		{
+			"_comment": "The river's own line through the gap (S1-W); see river_gap_1.",
+			"name": "river_gap_2",
+			"height": -84.0,
+			"half_width": 0.5,
+			"blend": 100.0,
+			"points": [
+				[
+					-490.7,
+					-171.8
+				],
+				[
+					-507.8,
+					-177.8
+				]
+			]
+		},
+		{
+			"_comment": "The south bank of the gap, 40 m off the river's line (S1-W); see river_gap_1. Blend 100, not 110, to keep its box inside coast_reach().",
+			"name": "river_gap_3",
+			"height": -90.0,
+			"half_width": 0.5,
+			"blend": 100.0,
+			"points": [
+				[
+					-476.0,
+					-209.0
+				],
+				[
+					-489.9,
+					-215.1
+				]
+			]
+		},
+		{
+			"_comment": "The south bank's seaward shoulder (S1-W): the same spoke carried out to r 580 on a 60 m blend, because the hill it leaves standing at r 590-610 put the river's bank over the 0.85 limit at its last inland point. Deepest crest wins, so inside r 520 the 100 m spoke above it decides and this one changes nothing there.",
+			"name": "river_gap_4",
+			"height": -96.0,
+			"half_width": 0.5,
+			"blend": 60.0,
+			"points": [
+				[
+					-476.0,
+					-209.0
+				],
+				[
+					-531.1,
+					-233.2
+				]
+			]
 		}
 	],
 	"holes": [
@@ -588,7 +656,7 @@
 	"water_level": -5.0,
 	"waters": [
 		{
-			"_comment": "The water itself, on exactly the line the cuts below dig for it: same points, same elevations. The surface and the bed cannot drift apart because they are the same numbers. W21: `half_width` is the channel (the map draws it); `spread` is how much further the SHEET runs out over the bank, equal to the cut's bank, so the water meets the ground wherever the sloping bank crosses the surface instead of stopping 10-20 m short of it on bare bed. The kill volume is as wide as the sheet but starts Water.WADE_DEPTH under the surface, so the shallows are wadeable and the bank is dry.",
+			"_comment": "The water itself, on exactly the line the cuts below dig for it: same points, same elevations. The surface and the bed cannot drift apart because they are the same numbers. W21: `half_width` is the channel (the map draws it); `spread` is how much further the SHEET runs out over the bank, equal to the cut's bank, so the water meets the ground wherever the sloping bank crosses the surface instead of stopping 10-20 m short of it on bare bed. The kill volume is as wide as the sheet but starts Water.WADE_DEPTH under the surface, so the shallows are wadeable and the bank is dry. S1-W: five more points, the same five the cut gained, take the water out through the gap in the ridge to the sea.",
 			"name": "river",
 			"half_width": 9.0,
 			"spread": 28.0,
@@ -644,6 +712,31 @@
 					-350.0,
 					-168.0,
 					-7.5
+				],
+				[
+					-380.4,
+					-150.6,
+					-7.6
+				],
+				[
+					-420.2,
+					-147.1,
+					-7.8
+				],
+				[
+					-502.1,
+					-175.8,
+					-8.8
+				],
+				[
+					-574.8,
+					-201.2,
+					-10.9
+				],
+				[
+					-594.6,
+					-208.2,
+					-12.0
 				]
 			]
 		},
@@ -686,7 +779,7 @@
 	],
 	"cuts": [
 		{
-			"_comment": "The river bed (W20). ABSOLUTE, not relative: the bed is cut to the water surface less `depth` whatever the ground was doing, and the ground is only ever lowered. The old river was a crest of fixed depth and the land along this line rises to +13 m, so the channel climbed with it while the water sat at -2.3 -- the owner filmed a river that was dry for 22 of its 31 steps, with the surface floating above sunken banks so you could walk underneath it. The surface falls from -4.2 m at the eastern rim to -7.5 m at the western one, a 0.4 % gradient over 863 m and never rises, so where the land is high the river runs in a gorge and where it is low it runs in a shallow trough.",
+			"_comment": "The river bed (W20). ABSOLUTE, not relative: the bed is cut to the water surface less `depth` whatever the ground was doing, and the ground is only ever lowered. The old river was a crest of fixed depth and the land along this line rises to +13 m, so the channel climbed with it while the water sat at -2.3 -- the owner filmed a river that was dry for 22 of its 31 steps, with the surface floating above sunken banks so you could walk underneath it. The surface falls from -4.2 m at the eastern rim to -7.5 m at the western one, a 0.4 % gradient over 863 m and never rises, so where the land is high the river runs in a gorge and where it is low it runs in a shallow trough. S1-W: the river no longer stops against the ridge at (-350, -168). Five more points carry it 45 m on along its own heading and then out through the gap the river_gap crests lower in the ridge, to the sea at (-594.6, -208.2), r 630. The level holds above -9.2 inside r 526 so the bed (level less 2.4) stays above the pond floor at -11.609 (tests/test_s0_sea.gd), reaches -10.9 at r 609 and falls the last 1.1 m to the -12.0 of the sea in the final 21 m, inside the mouth the bank census leaves out (tests/test_w21_bridges.gd).",
 			"name": "river",
 			"half_width": 9.0,
 			"bank": 28.0,
@@ -741,6 +834,31 @@
 					-350.0,
 					-168.0,
 					-7.5
+				],
+				[
+					-380.4,
+					-150.6,
+					-7.6
+				],
+				[
+					-420.2,
+					-147.1,
+					-7.8
+				],
+				[
+					-502.1,
+					-175.8,
+					-8.8
+				],
+				[
+					-574.8,
+					-201.2,
+					-10.9
+				],
+				[
+					-594.6,
+					-208.2,
+					-12.0
 				]
 			]
 		},
@@ -770,6 +888,45 @@
 					-200.0,
 					-312.0,
 					-6.7
+				]
+			]
+		},
+		{
+			"_comment": "The shallows of the river's mouth (S1-W). The same line and levels as the river's last five legs, cut 1.2 m under the surface for 20 m either side where the river's own bed is 2.4 m under it for 9: a wading shelf along both banks of a channel deep enough to sail, so a swimmer in the 260 m between the Vale and the sea is never more than a few strokes from ground to stand on (a full gauge buys about 96 m of swimming, data/swim.json). It carries no water row of its own: the river's sheet reaches 37 m and so does this. half_width + bank is 37, under the 45 the Wide Water sets, so reach_of_cuts() does not move. Rows stay after the two rivers: the river tests take cuts[0] to be the river.",
+			"name": "river_shallows",
+			"half_width": 20.0,
+			"bank": 17.0,
+			"depth": 1.2,
+			"points": [
+				[
+					-350.0,
+					-168.0,
+					-7.5
+				],
+				[
+					-380.4,
+					-150.6,
+					-7.6
+				],
+				[
+					-420.2,
+					-147.1,
+					-7.8
+				],
+				[
+					-502.1,
+					-175.8,
+					-8.8
+				],
+				[
+					-574.8,
+					-201.2,
+					-10.9
+				],
+				[
+					-594.6,
+					-208.2,
+					-12.0
 				]
 			]
 		}
