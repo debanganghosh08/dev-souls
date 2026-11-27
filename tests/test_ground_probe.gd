@@ -56,6 +56,9 @@ func test_it_agrees_with_the_suite_about_every_site_already_built() -> void:
 	for site: Dictionary in _sites:
 		if bool(site.get("fixed", false)) or str(site.get("layout", "")).contains("bridge"):
 			continue
+		# Sprint 2: island sites are outside the ridge by design; test_site_placement holds them to their island.
+		if site.has("island"):
+			continue
 		var at: Vector2 = SiteRegistry.at_of(site)
 		var row: Dictionary = GroundProbe.report(_hf, _road, _sites, at, 7.0, _ridge)
 		checked += 1

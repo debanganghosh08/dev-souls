@@ -68,7 +68,30 @@ func test_every_site_stands_on_dry_ground_inside_the_ridge() -> void:
 		var span: Vector2 = Settlements.ground_span(site, _hf)
 		assert_true(span.x > _hf.water_level() + 0.5, "%s is out of the water (lowest %.2f)" % [site["id"], span.x])
 		var at: Vector2 = SiteRegistry.at_of(site)
-		assert_true(at.length() < _hf.ridge_inner_radius() - RIDGE_CLEARANCE, "%s is inside the ridge" % site["id"])
+		if site.has("island"):
+			# Sprint 2: a site that names an island stands on that island, not in the Vale.
+			assert_true(_on_island(at, str(site["island"])), "%s stands on the island it names (%s)" % [site["id"], site["island"]])
+		else:
+			assert_true(at.length() < _hf.ridge_inner_radius() - RIDGE_CLEARANCE, "%s is inside the ridge" % site["id"])
+
+
+## True when `at` lies within the named island's radius plus its shore, the dome's dry ground and its slope.
+func _on_island(at: Vector2, island: String) -> bool:
+	for row: Dictionary in _hf.islands():
+		if str(row["name"]) == island:
+			return at.distance_to(row["centre"]) <= float(row["radius"]) + float(row["shore"])
+	return false
+
+
+func test_an_island_site_must_stand_on_the_island_it_names() -> void:
+	# Negative controls for the island branch above: open sea and a wrong name are refused, the Keel's crown
+	# is accepted, and nothing outside the ridge passes without naming an island.
+	assert_true(_on_island(Vector2(-330.0, 840.0), "keel"), "the Keel's crown is on the Keel")
+	assert_false(_on_island(Vector2(0.0, 700.0), "keel"), "open sea 700 m south is not on the Keel")
+	assert_false(_on_island(Vector2(-330.0, 840.0), "spine"), "the Keel's crown is not on the Spine")
+	assert_false(_on_island(Vector2(-330.0, 840.0), "nowhere"), "an island that does not exist holds nothing")
+	assert_false(Vector2(-330.0, 840.0).length() < _hf.ridge_inner_radius() - RIDGE_CLEARANCE,
+			"and the crown fails the ridge rule, so an island site that forgot its key would fail")
 
 
 func test_every_site_stands_on_ground_its_foundation_can_cover() -> void:
