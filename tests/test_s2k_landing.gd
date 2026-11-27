@@ -80,7 +80,7 @@ func test_keel_landing_floats_a_hull_a_wader_can_reach() -> void:
 	for b: Dictionary in m.berths():
 		if b["id"] == BERTH:
 			row = b
-	assert_true(m.berths().size() == 3 and not row.is_empty(), "with island_key it also holds keel_landing")
+	assert_true(m.berths().size() >= 3 and not row.is_empty(), "with island_key it also holds keel_landing (later islands may add more)")
 	assert_true(FileAccess.get_file_as_string("res://scenes/levels/vale.tscn").contains("script = ExtResource(\"21_moorings\")\nisland_key = \"island_moorings\"\n"), "and the level's Moorings node names that list")
 	var at: Vector2 = row.get("at", Vector2.ZERO)
 	var yaw: float = float(row.get("yaw", 0.0))

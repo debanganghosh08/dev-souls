@@ -1,0 +1,366 @@
+{
+	"_comment": "The Farrow causeway (S2-F1): the built road from the Vale's north-west cliff foot to the Farrow's foreshore, riding the three causeway stacks. The origin stands on the foreshore where the ground is 2.0 m, on the line x = z, 810.1 m from the world origin; the site is yawed 45 so +Z runs back to the Vale and z = 810.1 - r. It is floored at an absolute -12 (the sea), so every y here is metres above the sea: the deck top is 14 (world 2.0), the piers start at -7 (world -19, under the bed). NOTHING here may sit in Footprint's ground band (y -0.1 to 0.5) and there is no keep_out: the site then has no ground footprint, the placement rules sample its origin alone, and the road may stand over the sea without being a `bridge` (tests/test_w21_bridges.gd pins those to the river's four). The span between stack 2 and stack 3 is the collapsed one: the deck stops at the two pier heads (r 741.5 and r 753.7) and 12.2 m of sea 6 m deep lies between; tests/test_s2f_causeway.gd holds it open. The four ladders are props of the site (data/sites/vale_farrow.json): one on each pier head's face, one on a stage beside the deck off stack 1 and one on a stage at the Vale end, each from 1.5 m under the surface to the deck. vale_stair is a flight down the Vale side to the strip of ground at the cliff foot.",
+	"name": "farrow_causeway",
+	"pieces": [
+		{
+			"name": "deck_vale",
+			"kind": "floor_slab",
+			"at": [
+				0,
+				13.5,
+				125.35
+			],
+			"yaw": 0,
+			"params": {
+				"w": 5.0,
+				"d": 113.5,
+				"t": 0.5,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "deck_farrow",
+			"kind": "floor_slab",
+			"at": [
+				0,
+				13.5,
+				27.25
+			],
+			"yaw": 0,
+			"params": {
+				"w": 5.0,
+				"d": 58.3,
+				"t": 0.5,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "piers",
+			"kind": "block",
+			"repeat": [
+				[
+					0,
+					-7,
+					170.1,
+					0
+				],
+				[
+					0,
+					-7,
+					160.1,
+					0
+				],
+				[
+					0,
+					-7,
+					150.1,
+					0
+				],
+				[
+					0,
+					-7,
+					138.1,
+					0
+				],
+				[
+					0,
+					-7,
+					122.1,
+					0
+				],
+				[
+					0,
+					-7,
+					108.1,
+					0
+				],
+				[
+					0,
+					-7,
+					94.1,
+					0
+				],
+				[
+					0,
+					-7,
+					84.1,
+					0
+				],
+				[
+					0,
+					-7,
+					42.1,
+					0
+				],
+				[
+					0,
+					-7,
+					21.1,
+					0
+				],
+				[
+					0,
+					-7,
+					11.1,
+					0
+				]
+			],
+			"params": {
+				"w": 4.0,
+				"h": 20.5,
+				"d": 2.4,
+				"mat": "stone",
+				"plinth": {
+					"h": 13.0,
+					"out": 0.2
+				}
+			}
+		},
+		{
+			"name": "pier_heads",
+			"kind": "block",
+			"repeat": [
+				[
+					0,
+					-7,
+					72.8,
+					0
+				],
+				[
+					0,
+					-7,
+					52.2,
+					0
+				]
+			],
+			"params": {
+				"w": 5.0,
+				"h": 20.5,
+				"d": 8.4,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "abutment_vale",
+			"kind": "block",
+			"at": [
+				0,
+				4.0,
+				179.1
+			],
+			"yaw": 0,
+			"params": {
+				"w": 5.0,
+				"h": 9.5,
+				"d": 6.0,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "stages",
+			"kind": "block",
+			"repeat": [
+				[
+					3.3,
+					-7,
+					110.6,
+					0
+				],
+				[
+					3.3,
+					-7,
+					159.1,
+					0
+				]
+			],
+			"params": {
+				"w": 1.6,
+				"h": 21.0,
+				"d": 2.4,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "stair_head",
+			"kind": "block",
+			"at": [
+				-3.3,
+				-7,
+				159.3
+			],
+			"yaw": 0,
+			"params": {
+				"w": 1.6,
+				"h": 21.0,
+				"d": 1.6,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "vale_stair",
+			"kind": "stairs",
+			"at": [
+				-3.3,
+				14.0,
+				160.1
+			],
+			"yaw": 0,
+			"reach": "ground",
+			"params": {
+				"w": 1.6,
+				"skirt": 10.0,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "parapet_w_0",
+			"kind": "wall",
+			"at": [
+				-2.325,
+				14.0,
+				115.55
+			],
+			"yaw": 90,
+			"params": {
+				"w": 85.9,
+				"h": 0.95,
+				"t": 0.35,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "parapet_w_1",
+			"kind": "wall",
+			"at": [
+				-2.325,
+				14.0,
+				171.1
+			],
+			"yaw": 90,
+			"params": {
+				"w": 22.0,
+				"h": 0.95,
+				"t": 0.35,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "parapet_w_2",
+			"kind": "wall",
+			"at": [
+				-2.325,
+				14.0,
+				26.7
+			],
+			"yaw": 90,
+			"params": {
+				"w": 51.4,
+				"h": 0.95,
+				"t": 0.35,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "parapet_e_0",
+			"kind": "wall",
+			"at": [
+				2.325,
+				14.0,
+				91.0
+			],
+			"yaw": 90,
+			"params": {
+				"w": 36.8,
+				"h": 0.95,
+				"t": 0.35,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "parapet_e_1",
+			"kind": "wall",
+			"at": [
+				2.325,
+				14.0,
+				134.85
+			],
+			"yaw": 90,
+			"params": {
+				"w": 46.1,
+				"h": 0.95,
+				"t": 0.35,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "parapet_e_2",
+			"kind": "wall",
+			"at": [
+				2.325,
+				14.0,
+				171.2
+			],
+			"yaw": 90,
+			"params": {
+				"w": 21.8,
+				"h": 0.95,
+				"t": 0.35,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "parapet_e_3",
+			"kind": "wall",
+			"at": [
+				2.325,
+				14.0,
+				26.7
+			],
+			"yaw": 90,
+			"params": {
+				"w": 51.4,
+				"h": 0.95,
+				"t": 0.35,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "parapet_broken",
+			"kind": "broken_wall",
+			"repeat": [
+				[
+					-2.325,
+					14.0,
+					70.6,
+					90
+				],
+				[
+					-2.325,
+					14.0,
+					54.4,
+					90
+				],
+				[
+					2.325,
+					14.0,
+					70.6,
+					90
+				],
+				[
+					2.325,
+					14.0,
+					54.4,
+					90
+				]
+			],
+			"params": {
+				"w": 4.0,
+				"h": 0.95,
+				"t": 0.35,
+				"mat": "stone",
+				"seed": 311,
+				"keep": 0.35
+			}
+		}
+	]
+}

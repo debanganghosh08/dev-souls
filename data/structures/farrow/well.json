@@ -1,0 +1,39 @@
+{
+	"_comment": "One of the Nine Wells of Farrowdeep (S2-F1): the kit's well head (a stone ring, two posts, a crossbar, a cap and a bucket) with a trough beside it. No ground footprint: the placement rules sample its origin.",
+	"name": "well",
+	"pieces": [
+		{
+			"name": "well",
+			"kind": "well",
+			"at": [
+				0,
+				0,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"radius": 0.9,
+				"h": 1.0,
+				"post_h": 2.3,
+				"mat": "stone",
+				"wood": "planks"
+			}
+		},
+		{
+			"name": "trough",
+			"kind": "trough",
+			"at": [
+				2.2,
+				0,
+				0.3
+			],
+			"yaw": 0,
+			"params": {
+				"w": 1.6,
+				"d": 0.6,
+				"h": 0.5,
+				"mat": "planks"
+			}
+		}
+	]
+}

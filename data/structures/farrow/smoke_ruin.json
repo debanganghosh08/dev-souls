@@ -1,0 +1,181 @@
+{
+	"_comment": "A smokehouse (S2-F1), ruined: 3.4 m square of stone standing 3.6 m, the door in the front wall (+Z), a cold hearth against the back wall with its stack outside, one side broken, no roof left. No fire. Stone foundation 2 m down and a doorstep descending 1.6 m from the threshold; keep_out masks the doorstep's ground.",
+	"name": "smoke_ruin",
+	"keep_out": [
+		[
+			-0.7,
+			1.7,
+			1.4,
+			2.1
+		]
+	],
+	"pieces": [
+		{
+			"name": "floor",
+			"kind": "floor_slab",
+			"at": [
+				0,
+				0,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"w": 3.4,
+				"d": 3.4,
+				"t": 0.12,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "foundation",
+			"kind": "block",
+			"at": [
+				0,
+				-2,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"w": 3.6,
+				"h": 2,
+				"d": 3.6,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "front",
+			"kind": "wall",
+			"at": [
+				0,
+				0,
+				1.5
+			],
+			"yaw": 0,
+			"params": {
+				"w": 3.4,
+				"h": 3.6,
+				"t": 0.4,
+				"mat": "stone",
+				"opening": {
+					"width": 1.1,
+					"height": 2.2
+				}
+			}
+		},
+		{
+			"name": "east",
+			"kind": "wall",
+			"at": [
+				1.5,
+				0,
+				0
+			],
+			"yaw": 90,
+			"params": {
+				"w": 3.4,
+				"h": 3.6,
+				"t": 0.4,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "back",
+			"kind": "wall",
+			"at": [
+				0,
+				0,
+				-1.5
+			],
+			"yaw": 0,
+			"params": {
+				"w": 3.4,
+				"h": 3.6,
+				"t": 0.4,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "west",
+			"kind": "broken_wall",
+			"at": [
+				-1.5,
+				0,
+				0
+			],
+			"yaw": 90,
+			"params": {
+				"w": 3.4,
+				"h": 3.6,
+				"t": 0.4,
+				"mat": "stone",
+				"seed": 421,
+				"keep": 0.5
+			}
+		},
+		{
+			"name": "hearth",
+			"kind": "block",
+			"at": [
+				0,
+				0.12,
+				-0.95
+			],
+			"yaw": 0,
+			"params": {
+				"w": 1.2,
+				"h": 0.5,
+				"d": 0.6,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "stack",
+			"kind": "block",
+			"at": [
+				0,
+				0,
+				-2.05
+			],
+			"yaw": 0,
+			"params": {
+				"w": 1.0,
+				"h": 5.2,
+				"d": 0.7,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "rubble",
+			"kind": "rubble",
+			"at": [
+				-0.8,
+				0,
+				0.5
+			],
+			"yaw": 0,
+			"params": {
+				"radius": 0.7,
+				"count": 4,
+				"mat": "stone",
+				"seed": 422
+			}
+		},
+		{
+			"name": "doorstep",
+			"kind": "stairs",
+			"at": [
+				0,
+				-1.6,
+				3.8
+			],
+			"yaw": 0,
+			"params": {
+				"w": 1.4,
+				"rise": 1.72,
+				"riser": 0.3,
+				"tread": 0.35,
+				"mat": "stone"
+			}
+		}
+	]
+}

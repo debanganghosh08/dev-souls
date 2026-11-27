@@ -1,0 +1,199 @@
+{
+	"_comment": "A boat shed (S2-F1), ruined: about 5 x 9 m, a timber frame with plank walls, the wide door in the front gable end (+Z) with its leaves gone, one side whole, the other side and the back broken, the roof fallen in. A hand cart and an oar rack inside. No fire. Stone foundation 2 m down and a wide doorstep descending 1.6 m from the threshold; keep_out masks the doorstep's ground.",
+	"name": "long_ruin",
+	"keep_out": [
+		[
+			-1.6,
+			4.56,
+			3.2,
+			2.1
+		]
+	],
+	"pieces": [
+		{
+			"name": "floor",
+			"kind": "floor_slab",
+			"at": [
+				0,
+				0,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"w": 5.12,
+				"d": 9.12,
+				"t": 0.12,
+				"mat": "planks"
+			}
+		},
+		{
+			"name": "foundation",
+			"kind": "block",
+			"at": [
+				0,
+				-2,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"w": 5.32,
+				"h": 2,
+				"d": 9.32,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "frame",
+			"kind": "timber_frame",
+			"at": [
+				0,
+				0,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"w": 5.24,
+				"h": 3.2,
+				"d": 9.24,
+				"beam": 0.22,
+				"mat": "planks"
+			}
+		},
+		{
+			"name": "front",
+			"kind": "wall",
+			"at": [
+				0,
+				0,
+				4.5
+			],
+			"yaw": 0,
+			"params": {
+				"w": 5.12,
+				"h": 3.2,
+				"t": 0.12,
+				"mat": "planks",
+				"opening": {
+					"width": 3.0,
+					"height": 2.8
+				}
+			}
+		},
+		{
+			"name": "east",
+			"kind": "wall",
+			"at": [
+				2.5,
+				0,
+				0
+			],
+			"yaw": 90,
+			"params": {
+				"w": 9.12,
+				"h": 3.2,
+				"t": 0.12,
+				"mat": "planks"
+			}
+		},
+		{
+			"name": "west",
+			"kind": "broken_wall",
+			"at": [
+				-2.5,
+				0,
+				0
+			],
+			"yaw": 90,
+			"params": {
+				"w": 9.12,
+				"h": 3.2,
+				"t": 0.12,
+				"mat": "planks",
+				"seed": 411,
+				"keep": 0.35
+			}
+		},
+		{
+			"name": "back",
+			"kind": "broken_wall",
+			"at": [
+				0,
+				0,
+				-4.5
+			],
+			"yaw": 0,
+			"params": {
+				"w": 5.12,
+				"h": 3.2,
+				"t": 0.12,
+				"mat": "planks",
+				"seed": 412,
+				"keep": 0.5
+			}
+		},
+		{
+			"name": "roof",
+			"kind": "collapsed_roof",
+			"at": [
+				0,
+				3.2,
+				0
+			],
+			"yaw": -90,
+			"params": {
+				"w": 9.0,
+				"d": 5.0,
+				"rise": 1.6,
+				"t": 0.12,
+				"mat": "roof",
+				"seed": 413
+			}
+		},
+		{
+			"name": "cart",
+			"kind": "cart",
+			"at": [
+				0.9,
+				0.12,
+				-2.4
+			],
+			"yaw": 20,
+			"params": {
+				"w": 2.2,
+				"d": 1.2,
+				"wheel": 0.5,
+				"mat": "planks"
+			}
+		},
+		{
+			"name": "oar_rack",
+			"kind": "weapon_rack",
+			"at": [
+				-1.9,
+				0.12,
+				2.6
+			],
+			"yaw": 90,
+			"params": {
+				"mat": "planks"
+			}
+		},
+		{
+			"name": "doorstep",
+			"kind": "stairs",
+			"at": [
+				0,
+				-1.6,
+				6.66
+			],
+			"yaw": 0,
+			"params": {
+				"w": 3.2,
+				"rise": 1.72,
+				"riser": 0.3,
+				"tread": 0.35,
+				"mat": "stone"
+			}
+		}
+	]
+}

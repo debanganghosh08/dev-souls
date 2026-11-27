@@ -1,0 +1,96 @@
+{
+	"_comment": "Twenty metres of a Farrowdeep lane (S2-F1), running along Z: two broken kerbs 3.8 m apart, sunk 0.3 m so they follow gently falling ground, and a net rack beside it. Every piece starts below Footprint's ground band, so the lane has no footprint and the placement rules sample its origin.",
+	"name": "lane",
+	"pieces": [
+		{
+			"name": "kerb_a",
+			"kind": "broken_wall",
+			"repeat": [
+				[
+					-1.9,
+					-0.3,
+					-5.2,
+					90
+				],
+				[
+					1.9,
+					-0.3,
+					5.0,
+					90
+				]
+			],
+			"params": {
+				"h": 0.6,
+				"t": 0.4,
+				"mat": "stone",
+				"w": 9.0,
+				"seed": 431,
+				"keep": 0.7
+			}
+		},
+		{
+			"name": "kerb_b",
+			"kind": "broken_wall",
+			"repeat": [
+				[
+					-1.9,
+					-0.3,
+					5.8,
+					90
+				],
+				[
+					1.9,
+					-0.3,
+					-5.6,
+					90
+				]
+			],
+			"params": {
+				"h": 0.6,
+				"t": 0.4,
+				"mat": "stone",
+				"w": 7.0,
+				"seed": 432,
+				"keep": 0.5
+			}
+		},
+		{
+			"name": "rack",
+			"kind": "fence",
+			"at": [
+				3.4,
+				-0.2,
+				-1.0
+			],
+			"yaw": 90,
+			"params": {
+				"length": 6.0,
+				"h": 1.7,
+				"spacing": 2.0,
+				"rails": 3,
+				"broken": true,
+				"seed": 433,
+				"mat": "planks",
+				"sink": 1.8
+			}
+		},
+		{
+			"name": "marker",
+			"kind": "cairn",
+			"at": [
+				-2.8,
+				-0.2,
+				9.2
+			],
+			"yaw": 0,
+			"params": {
+				"radius": 0.4,
+				"h": 0.9,
+				"count": 5,
+				"seed": 434,
+				"mat": "stone",
+				"sink": 1.0
+			}
+		}
+	]
+}

@@ -36,6 +36,9 @@ const FAR := Vector3(INF, INF, INF)
 ## none, so a Moorings made in code holds the Vale's two berths and nothing else, which is what
 ## tests/test_s1c_berths.gd and test_s1c_moorings.gd pin; the level's node sets it (scenes/levels/vale.tscn).
 @export var island_key: String = ""
+## Further lists of the same shape, read after island_key (S2-F1: `farrow_moorings`). A list of their own
+## because tests/test_s2k_landing.gd pins `island_moorings` to the Keel's one berth.
+@export var more_keys: PackedStringArray = PackedStringArray()
 
 ## (x, z) -> the water surface there, -INF for none. Unset, the level's Water is found by group.
 var surface_at: Callable = Callable()
@@ -96,8 +99,12 @@ func prepare() -> void:
 		_free_boat(id)
 	_boats.clear()
 	_berths = load_berths(data_path)
-	if island_key != "":
-		for berth: Dictionary in load_berths(data_path, island_key):
+	var keys := PackedStringArray([island_key])
+	keys.append_array(more_keys)
+	for key: String in keys:
+		if key == "":
+			continue
+		for berth: Dictionary in load_berths(data_path, key):
 			if not _berths.any(func(b: Dictionary) -> bool: return b["id"] == berth["id"]):
 				_berths.append(berth)
 	_draft = float(Boat.load_tuning(data_path, false).get("draft", _draft))

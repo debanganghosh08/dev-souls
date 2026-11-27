@@ -1,0 +1,72 @@
+{
+	"_comment": "The open well of the Nine (S2-F1): the well S2-F2 sinks a stair and the catacomb under. For now a well head with a LID and no hole: a wider ring than the other eight on a stone apron, its mouth shut by a plank lid at the ring's top. The apron (4 m square) is the only ground footprint; nothing else on the Farrow stands within 8 m of the site's origin and the 12 m square about it is level ground (tests/test_s2f_village.gd).",
+	"name": "open_well",
+	"pieces": [
+		{
+			"name": "apron",
+			"kind": "floor_slab",
+			"at": [
+				0,
+				0,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"w": 4.0,
+				"d": 4.0,
+				"t": 0.15,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "apron_footing",
+			"kind": "block",
+			"at": [
+				0,
+				-1.5,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"w": 4.0,
+				"h": 1.5,
+				"d": 4.0,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "well",
+			"kind": "well",
+			"at": [
+				0,
+				0.15,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"radius": 1.2,
+				"h": 1.1,
+				"post_h": 2.6,
+				"mat": "stone",
+				"wood": "planks",
+				"sink": 0.0
+			}
+		},
+		{
+			"name": "lid",
+			"kind": "pillar",
+			"at": [
+				0,
+				1.25,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"radius": 1.0,
+				"h": 0.14,
+				"mat": "planks",
+				"sides": 12
+			}
+		}
+	]
+}

@@ -103,6 +103,7 @@ script = ExtResource("11_settlements")
 unique_name_in_owner = true
 script = ExtResource("21_moorings")
 island_key = "island_moorings"
+more_keys = PackedStringArray("farrow_moorings")
 
 [node name="Player" parent="." instance=ExtResource("6_player")]
 unique_name_in_owner = true

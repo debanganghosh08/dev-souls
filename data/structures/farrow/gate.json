@@ -1,0 +1,204 @@
+{
+	"_comment": "The Farrow Gate (S2-F1): what is left of the gatehouse in the rim's one opening, which is 20 m of level ground between two 50 degree rock faces. Origin under the arch; the wall runs along X across the gap, +Z is outside (the foreshore and the causeway), -Z is the bowl. The arch is open, 3.2 m wide and 4.2 m to its crown, and is the only way through: a tower stub stands either side of it (one near its height, one fallen to half) and the curtain runs on from each into the rock, whole by the towers and broken-topped at the ends, nowhere low enough to get over. The arch and its two buttresses are the ground footprint; towers and curtain start below Footprint's ground band, sunk into ground that rises toward the rock.",
+	"name": "gate",
+	"pieces": [
+		{
+			"name": "gate_arch",
+			"kind": "arch",
+			"at": [
+				0,
+				0,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"w": 7.0,
+				"h": 6.4,
+				"t": 1.6,
+				"ow": 3.2,
+				"oh": 4.2,
+				"mat": "castle_wall"
+			}
+		},
+		{
+			"name": "gate_footing",
+			"kind": "block",
+			"repeat": [
+				[
+					-2.55,
+					-2.0,
+					0,
+					0
+				],
+				[
+					2.55,
+					-2.0,
+					0,
+					0
+				]
+			],
+			"params": {
+				"w": 1.9,
+				"h": 2.0,
+				"d": 1.6,
+				"mat": "castle_wall"
+			}
+		},
+		{
+			"name": "gate_buttress",
+			"kind": "buttress",
+			"repeat": [
+				[
+					-2.6,
+					0,
+					0.8,
+					0
+				],
+				[
+					2.6,
+					0,
+					0.8,
+					0
+				]
+			],
+			"params": {
+				"w": 1.3,
+				"h": 3.6,
+				"depth": 1.5,
+				"mat": "castle_wall"
+			}
+		},
+		{
+			"name": "tower_west",
+			"kind": "block",
+			"at": [
+				-5.2,
+				-1.5,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"w": 3.4,
+				"h": 9.6,
+				"d": 3.8,
+				"mat": "castle_wall",
+				"plinth": {
+					"h": 2.1,
+					"out": 0.15
+				}
+			}
+		},
+		{
+			"name": "tower_east",
+			"kind": "block",
+			"at": [
+				5.2,
+				-1.5,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"w": 3.4,
+				"h": 5.4,
+				"d": 3.8,
+				"mat": "castle_wall",
+				"plinth": {
+					"h": 2.1,
+					"out": 0.15
+				}
+			}
+		},
+		{
+			"name": "tower_east_break",
+			"kind": "broken_wall",
+			"repeat": [
+				[
+					5.2,
+					3.9,
+					1.45,
+					0
+				],
+				[
+					6.45,
+					3.9,
+					0,
+					90
+				]
+			],
+			"params": {
+				"w": 3.4,
+				"h": 3.4,
+				"t": 0.9,
+				"mat": "castle_wall",
+				"seed": 451,
+				"keep": 0.3
+			}
+		},
+		{
+			"name": "curtain",
+			"kind": "wall",
+			"repeat": [
+				[
+					-9.1,
+					-1.2,
+					0,
+					0
+				],
+				[
+					9.1,
+					-1.2,
+					0,
+					0
+				]
+			],
+			"params": {
+				"w": 4.4,
+				"h": 6.6,
+				"t": 1.2,
+				"mat": "castle_wall"
+			}
+		},
+		{
+			"name": "curtain_end",
+			"kind": "broken_wall",
+			"repeat": [
+				[
+					-14.0,
+					-0.3,
+					0,
+					0
+				],
+				[
+					14.0,
+					-0.3,
+					0,
+					180
+				]
+			],
+			"params": {
+				"w": 5.4,
+				"h": 9.5,
+				"t": 1.2,
+				"mat": "castle_wall",
+				"seed": 452,
+				"keep": 0.85
+			}
+		},
+		{
+			"name": "gate_rubble",
+			"kind": "rubble",
+			"at": [
+				8.4,
+				0,
+				-3.4
+			],
+			"yaw": 0,
+			"params": {
+				"radius": 2.2,
+				"count": 9,
+				"mat": "castle_wall",
+				"seed": 453
+			}
+		}
+	]
+}
