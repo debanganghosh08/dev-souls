@@ -4,6 +4,8 @@ extends Node
 const SAVE_VERSION := 1
 const SAVE_PATH := "user://save_slot_0.json"
 const TMP_PATH := "user://save_slot_0.tmp"
+## Where every headless process saves instead (see _ready).
+const HEADLESS_SLOT := "user://headless_slot.json"
 const AUTOSAVE_INTERVAL_SEC := 5.0
 
 # Tests and headless probes must never touch the player's real slot, so the path is redirectable.
@@ -22,6 +24,11 @@ var _autosave_timer: float = 0.0
 
 
 func _ready() -> void:
+	# A headless process is the test runner, a probe, or a child run a test launched (OS.execute of a level
+	# with --probe-*); the player's game never runs headless. Until 27 Nov those children autosaved a blank
+	# new-game state over the real slot on every suite run. Decided here, once, so no caller can forget.
+	if DisplayServer.get_name() == "headless" and slot_path == SAVE_PATH:
+		use_slot_path(HEADLESS_SLOT)
 	if _flags == null:
 		_inject(get_node_or_null("/root/Flags"), get_node_or_null("/root/Inventory"), get_node_or_null("/root/Game"))
 

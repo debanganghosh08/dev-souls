@@ -4,7 +4,18 @@ extends SceneTree
 const TESTS_DIR := "res://tests"
 
 
-func _init() -> void:
+## _initialize, not _init: the autoloads are added to root after the main loop is constructed, so in _init
+## SaveGame does not exist yet and cannot be redirected.
+func _initialize() -> void:
+	# The autoloads exist under --script, and every Interactable.interact() autosaves through SaveGame. Before
+	# 27 Nov this runner wrote a blank new-game state over the player's real user://save_slot_0.json on every
+	# run. Point SaveGame at a scratch slot first, and say so, so the suite can never touch the owner's save.
+	var save: Node = root.get_node_or_null(^"SaveGame")
+	if save != null and save.has_method(&"use_slot_path"):
+		save.call(&"use_slot_path", "user://test_runner_slot.json")
+		print("run_tests: SaveGame slot redirected to %s" % str(save.get(&"slot_path")))
+	else:
+		print("run_tests: SaveGame autoload not found; the real slot is not redirected")
 	var passed: int = 0
 	var failed: int = 0
 	for path: String in _find_test_files():
