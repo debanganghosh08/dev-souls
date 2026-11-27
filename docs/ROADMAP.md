@@ -117,6 +117,10 @@ bare brown slope with no rock, no detail and grass stopping dead at its foot. Th
 problem, but it is the first thing the eye lands on when you walk to the edge of the world.
 
 ### Sprint 2 — Things to find *(PLAN_W22 Wave 3)*
+**Status 27 November: paused by the owner after S2-A.** Done: ladders (`b622396`) and the lore plan
+(`docs/LORE_S2.md`, ten questions waiting on the owner). Next when resumed: S2-K, the Keel, per
+`docs/BRIEF_S2.md`. Sprint 1 closed first: river mouth `2fdc9ea`, moorings `01eb707`, rest rocks `2977313`.
+
 - The Farrow's **rock-walled drowned village**, its wells and the **catacomb** beneath (terrain
   holes already work — the crypt proves it).
 - The Keel's **small castle** on the crown and the **treehouse** you climb in the wood on its
