@@ -1,0 +1,7 @@
+{
+	"_comment": "The foot of the Keel's way up (S2-K1): one threshold stone on the shoulder's ground, where the first flight stands. Placed with ground \"min\": its downhill edge sits on the ground and its uphill edge is in it. The ladder is the site's prop.",
+	"name": "keel_foot",
+	"pieces": [
+		{"name": "threshold", "kind": "block", "params": {"w": 1.4, "h": 0.3, "d": 0.9, "mat": "stone"}, "at": [0.0, 0.0, 0.0]}
+	]
+}

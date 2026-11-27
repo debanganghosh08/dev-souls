@@ -1,0 +1,140 @@
+{
+	"_comment": "The Keel's way up (S2-K1): four wooden flights from the shoulder to the crown, straight up the saddle where the shoulder joins the stack (the line from the crown toward the shoulder crest's near end, where the ground is symmetric to either side and the fall line runs true). keel_way_foot is a threshold stone on the shoulder's ground at r 114; three trestle landings stand out of the flank at r 107.6, 101.0 and 93.1; keel_way_head is the same landing at r 82.7, its deck running 7 m back onto the 30 degree ground under the crown. Every site is yawed -126.87 so its -Z is uphill, is placed with ground \"min\" (the floor is the lowest ground under its stone feet; a deck's top is 4.0 m above that), and carries the flight that LEAVES it as a prop: at is the flight's foot, height its rise to the next deck, lean how far its top stands uphill, so each ladder leans with the flank (52 to 64 degrees). Flights alternate between x -1 and x +1 of the line, so the top of one and the foot of the next are over 2 m apart on a deck (both are still inside the detector's 3.2 m reach from a landing; which it offers depends on where the camera looks). landing 1.0 and overrun 0.6 keep the leaning rails out of the place the climber is put down. The numbers were solved on the real Heightfield and climbed in physics on the real terrain collision (docs/reports/S2-K1.md); tests/test_s2k_route.gd holds them. Moving a site moves its floor: re-solve the flights either side of it.",
+	"sites": [
+		{
+			"at": [
+				-420.6,
+				770.8
+			],
+			"ground": "min",
+			"id": "keel_way_foot",
+			"island": "keel",
+			"layout": "res://data/structures/keel/keel_foot.json",
+			"props": [
+				{
+					"at": [
+						0.0,
+						0.56,
+						-0.5
+					],
+					"scene": "res://scenes/props/ladder.tscn",
+					"set": {
+						"height": 9.75,
+						"id": "keel_way_flight_1",
+						"landing": 1.0,
+						"lean": 5.77,
+						"overrun": 0.6,
+						"sink": 0.6,
+						"style": "wood"
+					},
+					"yaw": 0.0
+				}
+			],
+			"yaw": -126.87
+		},
+		{
+			"at": [
+				-416.06,
+				775.45
+			],
+			"ground": "min",
+			"id": "keel_way_stage_1",
+			"island": "keel",
+			"layout": "res://data/structures/keel/keel_stage.json",
+			"props": [
+				{
+					"at": [
+						1.0,
+						4.0,
+						-1.64
+					],
+					"scene": "res://scenes/props/ladder.tscn",
+					"set": {
+						"height": 9.74,
+						"id": "keel_way_flight_2",
+						"landing": 1.0,
+						"lean": 4.78,
+						"overrun": 0.6,
+						"sink": 0.0,
+						"style": "wood"
+					},
+					"yaw": 0.0
+				}
+			],
+			"yaw": -126.87
+		},
+		{
+			"at": [
+				-410.81,
+				779.4
+			],
+			"ground": "min",
+			"id": "keel_way_stage_2",
+			"island": "keel",
+			"layout": "res://data/structures/keel/keel_stage.json",
+			"props": [
+				{
+					"at": [
+						-1.0,
+						4.0,
+						-1.82
+					],
+					"scene": "res://scenes/props/ladder.tscn",
+					"set": {
+						"height": 9.74,
+						"id": "keel_way_flight_3",
+						"landing": 1.0,
+						"lean": 5.9,
+						"overrun": 0.6,
+						"sink": 0.0,
+						"style": "wood"
+					},
+					"yaw": 0.0
+				}
+			],
+			"yaw": -126.87
+		},
+		{
+			"at": [
+				-404.51,
+				784.12
+			],
+			"ground": "min",
+			"id": "keel_way_stage_3",
+			"island": "keel",
+			"layout": "res://data/structures/keel/keel_stage.json",
+			"props": [
+				{
+					"at": [
+						1.0,
+						4.0,
+						-2.64
+					],
+					"scene": "res://scenes/props/ladder.tscn",
+					"set": {
+						"height": 9.74,
+						"id": "keel_way_flight_4",
+						"landing": 1.0,
+						"lean": 7.65,
+						"overrun": 0.6,
+						"sink": 0.0,
+						"style": "wood"
+					},
+					"yaw": 0.0
+				}
+			],
+			"yaw": -126.87
+		},
+		{
+			"at": [
+				-396.16,
+				790.38
+			],
+			"ground": "min",
+			"id": "keel_way_head",
+			"island": "keel",
+			"layout": "res://data/structures/keel/keel_stage.json",
+			"yaw": -126.87
+		}
+	]
+}

@@ -1,0 +1,9 @@
+{
+	"_comment": "A landing on the Keel's way up (S2-K1): a plank deck on a timber trestle, standing out of the flank of the stack. Origin on the line of the two outer posts; -Z is into the rock. The site is placed with ground \"min\", so the floor is the lowest ground under the two stone feet and the deck's top is 4.0 m above it, whatever the slope. The deck runs 8 m back so that it always meets the rising rock (2.5 m in on a 57 degree flank; 7 m on the 30 degree ground under the crown, where the same piece is the gangway onto the crown); what lies behind that line is inside the hill and never seen. A flight arrives at the outer edge (z +0.2) and the next one stands on the deck near the rock; both are props of the sites, because every flight has its own rise (data/sites/vale_keel.json). The feet are the only pieces in the ground band, so they are what tests/test_site_placement.gd measures: 0.6 m of fall line each.",
+	"name": "keel_stage",
+	"pieces": [
+		{"name": "feet", "kind": "block", "params": {"w": 0.6, "h": 0.5, "d": 0.6, "mat": "stone"}, "repeat": [[-1.7, 0.0, 0.0], [1.7, 0.0, 0.0]]},
+		{"name": "trestle", "kind": "timber_frame", "params": {"w": 3.6, "h": 3.3, "d": 1.8, "beam": 0.2, "mat": "planks"}, "at": [0.0, 0.5, -0.8]},
+		{"name": "deck", "kind": "floor_slab", "params": {"w": 4.0, "d": 8.0, "t": 0.2, "mat": "planks"}, "at": [0.0, 3.8, -3.8]}
+	]
+}
