@@ -24,7 +24,9 @@ const TERRACE_RUN := 3
 const TERRACE_DROP := 0.01
 const DIRECTIONS := 36
 const NEW_CRESTS: Array[String] = ["farrow_rim", "farrow_lagoon", "keel_shoulder", "spine_stack_1", "spine_stack_2",
-	"spine_stack_3", "causeway_shelf", "causeway_stack_1", "causeway_stack_2", "causeway_stack_3"]
+	"spine_stack_3", "causeway_shelf", "causeway_stack_1", "causeway_stack_2", "causeway_stack_3",
+	# S1-C's rest rocks, applied in Sprint 2: skerries that cap the Keel and Spine swims near 52 m.
+	"keel_rest_1", "keel_rest_2", "spine_rest_1"]
 const OLD_CRESTS: Array[String] = ["hidden_ring", "hill_1", "hill_2", "wide_water_shoulder"]
 ## S1-W: the river mouth lowers the ridge with four negative crests. They reach into the Vale on purpose, so they
 ## are Vale-side crests, pinned by name after the four the Vale paid for before W22 (owner approved, 27 Nov).

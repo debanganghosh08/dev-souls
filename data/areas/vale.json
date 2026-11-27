@@ -411,7 +411,10 @@
 					-233.2
 				]
 			]
-		}
+		},
+		{"_comment": "Rest rocks (S1-C, applied S2), each a flat top about 0.2 m out of the sea, so no crossing is a longer unbroken swim than about 52 m against the 96 m stamina gauge. Three skerries: two on the way from the Vale's south cliff foot to the Keel's shoulder, one between the east cliff foot and the Spine. Measured on the real Heightfield (docs/reports/S1-C.md): Keel 51.6 m, Spine 52.0 m. The causeway gets none: its broken spans stay open water by design (test_w22_islands), and a swimmer climbs its piers by ladder instead (S2). All are sea crests: their boxes are clear of the 520 m ridge disc.", "name": "keel_rest_1", "height": 14.7, "half_width": 4.0, "blend": 14.0, "points": [[-419.0, 554.0], [-417.0, 554.0]]},
+		{"name": "keel_rest_2", "height": 12.6, "half_width": 4.0, "blend": 14.0, "points": [[-453.0, 602.0], [-451.0, 602.0]]},
+		{"name": "spine_rest_1", "height": 11.1, "half_width": 4.0, "blend": 14.0, "points": [[687.0, 50.0], [689.0, 50.0]]}
 	],
 	"holes": [
 		[
