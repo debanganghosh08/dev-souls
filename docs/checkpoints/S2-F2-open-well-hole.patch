@@ -1,0 +1,69 @@
+diff --git a/data/areas/vale.json b/data/areas/vale.json
+index 09ecec4..99bb6aa 100644
+--- a/data/areas/vale.json
++++ b/data/areas/vale.json
+@@ -1,6 +1,6 @@
+ {
+ 	"_comment": "Ashen Vale landform, read by Heightfield.from_dict. Metres, world XZ with the Mirror Pond at the origin. Layers compose in this order: noise hills -> valley-floor channel (calms the noise) -> pond basin -> boundary ridge -> plateaus. Slope targets: valley floor and routes <= 30 deg (player floor_max_angle is 45), ridge upper half > 45 so it reads as a wall. W22: past the ridge the world is sea. The ridge top is lerped down to a seabed below `sea_level` across the coast (`seabed`), `islands` rise from that seabed as domes, and crests whose box lies wholly outside the ridge (the rim, the stacks, the causeway shelf) sculpt them. The sea layer composes between the ridge and the crests and returns its input untouched inside coast_from - wobble, so the Vale inside its ridge is byte-identical (tests/test_w22_islands.gd).",
+-	"_comment_holes": "World XZ rects [x, z, w, h] where the terrain mesh AND collision are omitted so built structures can go underground. First: the castle crypt stairwell (tests/test_crypt_mouth.gd). Second: the stairwell down to the Hearth's chamber under the Mirror Pond, snapping to x -4..4, z -6..6 (tests/test_hearth_mouth.gd). Whatever is built must floor the SNAPPED hole, not the authored rect (D-014).",
++	"_comment_holes": "World XZ rects [x, z, w, h] where the terrain mesh AND collision are omitted so built structures can go underground. First: the castle crypt stairwell (tests/test_crypt_mouth.gd). Second: the stairwell down to the Hearth's chamber under the Mirror Pond, snapping to x -4..4, z -6..6 (tests/test_hearth_mouth.gd). Third (S2-F2): the shaft down the Farrow's open well into the catacomb, centred on farrow_open_well (-700, -700), on the 2 m terrain grid, inside the 12 m clear square S2-F1 left round it. Whatever is built must floor the SNAPPED hole, not the authored rect (D-014).",
+ 	"crests": [
+ 		{
+ 			"_comment": "The wall round the hidden valley (W12): a ring of high ground with one gap in it. The gap is the only way in, which is the whole point of the place.",
+@@ -428,6 +428,12 @@
+ 			-5.0,
+ 			8.0,
+ 			10.0
++		],
++		[
++			-702.0,
++			-702.0,
++			4.0,
++			4.0
+ 		]
+ 	],
+ 	"material": {
+diff --git a/tests/test_terrain_holes.gd b/tests/test_terrain_holes.gd
+index 8e09a8c..a870442 100644
+--- a/tests/test_terrain_holes.gd
++++ b/tests/test_terrain_holes.gd
+@@ -88,7 +88,7 @@ func test_every_real_vale_hole_sits_under_a_structure_that_floors_it() -> void:
+ 		return
+ 	var vale: Heightfield = HeightfieldScript.from_dict(data)
+ 	var holes: Array[Rect2] = vale.holes()
+-	assert_eq(holes.size(), 2, "the vale defines the crypt hole and the pond hole")
++	assert_eq(holes.size(), 3, "the vale defines the crypt hole, the pond hole and the Farrow's open-well shaft (S2-F2)")
+ 	var sites: Array[Dictionary] = []
+ 	for raw: Variant in (data as Dictionary).get("plateaus", []):
+ 		if raw is Dictionary and str((raw as Dictionary).get("name", "")) == "castle":
+@@ -99,6 +99,12 @@ func test_every_real_vale_hole_sits_under_a_structure_that_floors_it() -> void:
+ 		sites.append({"name": "pond", "centre": Vector2(float(pond["centre"][0]), float(pond["centre"][1])),
+ 				"radius": float(pond["radius"])})
+ 	assert_eq(sites.size(), 2, "the vale has a castle plateau and a Mirror Pond")
++	# S2-F2: the third housing is the Farrow's open well. S2-F1 left a level 12 m square clear round it,
++	# so its housing is the 6 m circle inside that square, centred on the site the catacomb is entered from.
++	for site: Dictionary in SiteRegistry.load_area("vale"):
++		if str(site.get("id", "")) == "farrow_open_well":
++			sites.append({"name": "farrow_open_well", "centre": SiteRegistry.at_of(site), "radius": 6.0})
++	assert_eq(sites.size(), 3, "and the Farrow's open well is a site")
+ 	for r: Rect2 in holes:
+ 		var housed: bool = false
+ 		for site: Dictionary in sites:
+@@ -106,7 +112,16 @@ func test_every_real_vale_hole_sits_under_a_structure_that_floors_it() -> void:
+ 			for corner: Vector2 in [r.position, r.end, Vector2(r.position.x, r.end.y), Vector2(r.end.x, r.position.y)]:
+ 				inside = inside and corner.distance_to(site["centre"]) < float(site["radius"])
+ 			housed = housed or inside
+-		assert_true(housed, "hole %s lies wholly inside the castle plateau or the pond basin" % r)
++		assert_true(housed, "hole %s lies wholly inside the castle plateau, the pond basin or the open well's clear zone" % r)
++	# Negative control for the new housing: the same shaft 6 m off the well is housed by nothing.
++	var stray := Rect2(-696.0, -702.0, 4.0, 4.0)
++	var stray_housed: bool = false
++	for site: Dictionary in sites:
++		var inside: bool = true
++		for corner: Vector2 in [stray.position, stray.end, Vector2(stray.position.x, stray.end.y), Vector2(stray.end.x, stray.position.y)]:
++			inside = inside and corner.distance_to(site["centre"]) < float(site["radius"])
++		stray_housed = stray_housed or inside
++	assert_false(stray_housed, "negative control: a shaft 6 m off the well lies in no housing")
+ 
+ 
+ func _indices(holes: Array[Rect2], step: int = 1) -> int:
