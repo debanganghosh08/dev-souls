@@ -20,19 +20,7 @@
 				-315.1
 			],
 			"yaw": 165.8,
-			"_comment": "S0-R: the skiff is moored here, as this crossing's one prop, 8 m downstream of the deck's centre line off the south bank (the Wide Water camp's side) in 1.0 m of water. It hangs off a crossing because nothing else can hold it: an ordinary site must keep its footprint and a 7 m square round its `at` above water_level + 0.5 (tests/test_site_placement.gd, tests/test_ground_probe.gd), a prop must be within 4 m of its site's footprint, and the boat needs ground 0.7 m under the river -- no bank on this river satisfies all three, and the river file is pinned to its seven scenery sites (tests/test_w21_content.gd). A crossing is exempt from the dry rules and its footprint spans the water. The prop y is only a starting height: the hull floats itself to the surface less its draft. yaw -90 puts the bow downstream (west). The site is yawed 165.8 and the hull is its child, which is what found boat.gd steering by local yaw; Boat.turn now eases the WORLD yaw (tests/test_w22_boat.gd). KNOWN LIMIT: Settlements frees a site with its props 450 m from its `at`, so the skiff is freed if it is sailed past about x = -320, the river's last 80 m, and its rider is put overboard to swim (PlayerController._check_boat); see docs/reports/S0-R.md.",
-			"props": [
-				{
-					"scene": "res://scenes/props/boat.tscn",
-					"at": [
-						8.0,
-						-7.55,
-						-27.5
-					],
-					"yaw": -90.0,
-					"set": {}
-				}
-			]
+			"_comment": "S1-C: the skiff no longer hangs off this crossing as a prop. S0-R moored it here because no bank site can legally hold a boat; as a prop it was freed with the bridge 450 m away, even with a rider aboard. It is now a berth in data/boat.json (`moorings`, id wide_water) at the same world spot, (106.4, -290.4), 8 m downstream of the deck off the south bank, built and kept by scripts/systems/moorings.gd. Do not add a boat prop back: there would be two skiffs (tests/test_s1c_moorings.gd)."
 		},
 		{
 			"id": "crossing_riverend",
