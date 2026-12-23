@@ -143,17 +143,15 @@ func test_darkness_follows_the_sun() -> void:
 	assert_true(FireLight.darkness_at(7.0) > FireLight.darkness_at(9.0), "it keeps lightening after sunrise")
 
 
-func test_the_flame_texture_is_a_teardrop() -> void:
-	var tex: ImageTexture = FireLight.flame_texture()
-	var img: Image = tex.get_image()
-	var size: int = img.get_width()
-	var base: Color = img.get_pixel(size / 2, size - 2)
-	var top_edge: Color = img.get_pixel(2, 2)
-	var tip: Color = img.get_pixel(size / 2, 0)
-	assert_true(base.a > 0.5, "the core at the base is bright (%.2f)" % base.a)
-	assert_true(top_edge.a < 0.05, "the top corners are empty (%.2f)" % top_edge.a)
-	assert_true(tip.a < base.a, "it narrows to a tip (%.2f vs %.2f)" % [tip.a, base.a])
-	assert_true(base.r > base.b, "a flame is warm, not grey")
+func test_the_flame_fits_its_card_and_stands_on_its_foot() -> void:
+	var mesh: QuadMesh = FireLight.flame_mesh()
+	var foot: float = mesh.center_offset.y - mesh.size.y * 0.5
+	assert_true(is_equal_approx(foot, -0.5), "the card starts at the flame's foot, half a flame below its middle (%.2f)" % foot)
+	assert_true(mesh.size.x > 1.0 and mesh.size.y > 1.0, "with room round the flame for a tongue to lean out")
+	var code: String = FireLight.flame_material().shader.code
+	assert_true(code.contains("CARD = vec2(%.1f, %.1f)" % [mesh.size.x, mesh.size.y]), "the shader draws on a card of the same size")
+	assert_true(code.contains("TIME"), "and the flame moves")
+	assert_eq(FireLight.flame_material(), FireLight.flame_material(), "every fire shares one material")
 
 
 # --- where the fires stand --------------------------------------------------------------------------------

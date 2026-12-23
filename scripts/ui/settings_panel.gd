@@ -17,6 +17,7 @@ const FPS_CAPS: Array[int] = [30, 60, 120, 144, GameSettings.FPS_CAP_UNLIMITED]
 @onready var _fullscreen: CheckBox = %FullscreenCheck
 @onready var _vsync: CheckBox = %VsyncCheck
 @onready var _fps: OptionButton = %FpsOption
+@onready var _quality: OptionButton = %QualityOption
 @onready var _reset: Button = %Reset
 @onready var _back: Button = %Back
 
@@ -35,6 +36,7 @@ func _ready() -> void:
 	%FullscreenLabel.text = UiText.text("fullscreen")
 	%VsyncLabel.text = UiText.text("vsync")
 	%FpsLabel.text = UiText.text("fps_cap")
+	%QualityLabel.text = UiText.text("quality")
 	_reset.text = UiText.text("reset_defaults")
 	_back.text = UiText.text("back")
 	_sensitivity.min_value = GameSettings.SENSITIVITY_MIN
@@ -42,6 +44,9 @@ func _ready() -> void:
 	_fps.clear()
 	for cap: int in FPS_CAPS:
 		_fps.add_item(UiText.text("fps_unlimited") if cap == GameSettings.FPS_CAP_UNLIMITED else str(cap))
+	_quality.clear()
+	for key: String in GraphicsQuality.NAMES:
+		_quality.add_item(UiText.text(key))
 	_master.value_changed.connect(_on_edited)
 	_music.value_changed.connect(_on_edited)
 	_sfx.value_changed.connect(_on_edited)
@@ -50,6 +55,7 @@ func _ready() -> void:
 	_fullscreen.toggled.connect(_on_edited)
 	_vsync.toggled.connect(_on_edited)
 	_fps.item_selected.connect(_on_edited)
+	_quality.item_selected.connect(_on_edited)
 	_reset.pressed.connect(_on_reset_pressed)
 	_back.pressed.connect(close)
 
@@ -79,6 +85,7 @@ func _fill() -> void:
 	_vsync.button_pressed = _settings.vsync
 	var index: int = FPS_CAPS.find(_settings.fps_cap)
 	_fps.selected = index if index >= 0 else FPS_CAPS.find(60)
+	_quality.selected = GraphicsQuality.clamp_tier(_settings.quality)
 	_filling = false
 
 
@@ -94,6 +101,7 @@ func _on_edited(_value: Variant) -> void:
 	_settings.fullscreen = _fullscreen.button_pressed
 	_settings.vsync = _vsync.button_pressed
 	_settings.fps_cap = FPS_CAPS[_fps.selected] if _fps.selected >= 0 else 60
+	_settings.quality = GraphicsQuality.clamp_tier(_quality.selected)
 	_settings.apply()
 	changed.emit()
 

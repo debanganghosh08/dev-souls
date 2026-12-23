@@ -6,6 +6,7 @@ class_name Hud
 ## by group. The whole %Overlay hides whenever Game.state is not PLAYING.
 
 const PLAYER_GROUP := &"player"
+const HudQuick := preload("res://scripts/ui/hud_quick.gd")
 const VIGNETTE_PARAM := HudGauges.VIGNETTE_PARAM
 
 @onready var _overlay: Control = %Overlay
@@ -18,11 +19,15 @@ var _game: Node
 var _inventory: Node
 var _player: Node
 var _detector: InteractionDetector
+var _quick: HudQuick
+var _gear: Node
 
 
 func _ready() -> void:
 	_game = get_node_or_null(^"/root/Game")
 	_inventory = get_node_or_null(^"/root/Inventory")
+	_quick = HudQuick.new()
+	_overlay.add_child(_quick)
 	if _game != null:
 		_game.state_changed.connect(_on_state_changed)
 		_game.respawned.connect(_sync_from_player)
@@ -78,6 +83,11 @@ func _unbind_player() -> void:
 	_player = null
 	if _gauges != null:
 		_gauges.bind(null, null)
+	if _gear != null and is_instance_valid(_gear) and _gear.is_connected(&"notice", _on_interaction_refused):
+		_gear.disconnect(&"notice", _on_interaction_refused)
+	_gear = null
+	if _quick != null:
+		_quick.bind(null)
 
 
 func _player_hooks() -> Array[Array]:
@@ -92,6 +102,10 @@ func _player_hooks() -> Array[Array]:
 func _bind_gauges() -> void:
 	var melee: Melee = _player.get_melee() if _player != null and _player.has_method(&"get_melee") else null
 	_gauges.bind(_player, melee)
+	_gear = _player.get_gear() if _player != null and _player.has_method(&"get_gear") else null
+	_quick.bind(_gear)
+	if _gear != null and not _gear.is_connected(&"notice", _on_interaction_refused):
+		_gear.connect(&"notice", _on_interaction_refused)
 	_sync_from_player()
 
 

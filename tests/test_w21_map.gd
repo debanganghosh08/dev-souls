@@ -160,7 +160,8 @@ func test_the_islands_and_the_causeway_are_named_where_they_stand() -> void:
 	var by_name: Dictionary = {}
 	for row: Variant in places["regions"]:
 		by_name[str((row as Dictionary)["name"])] = row
-	var names: Dictionary = {"farrow": "The Farrow", "keel": "The Keel", "spine": "The Spine"}
+	var names: Dictionary = {"farrow": "The Farrow", "keel": "The Keel", "spine": "The Spine",
+			"cinder": "The Cinder", "sallow": "The Sallow", "hoar": "The Hoar", "between": "The Between"}
 	for island: Dictionary in hf.islands():
 		var name: String = names.get(str(island["name"]), "")
 		assert_true(by_name.has(name), "the island '%s' has a name on the map" % island["name"])

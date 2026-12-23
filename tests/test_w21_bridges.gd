@@ -253,10 +253,10 @@ func test_the_river_is_one_sheet_that_runs_from_bank_to_bank() -> void:
 	var names: Array[String] = []
 	for body: Water.Body in water.bodies():
 		names.append(body.name)
-	assert_eq(", ".join(names), "river, sea", "two bodies of water: the river (the Wide Water folded into it) and the sea")
+	assert_eq(", ".join(names), "river, sea, sallow_mire", "three bodies: the river (the Wide Water folded into it), the sea and the Sallow's mire")
 	assert_null(water.get_node_or_null("Water_river_wide"), "the river is one sheet: the Wide Water folds into it instead of fighting it")
 	assert_not_null(water.get_node_or_null("Water_sea"), "and the sea is the other surface")
-	assert_eq(int(stats["surfaces"]), names.size(), "one surface per body and no more (river + sea = 2)")
+	assert_eq(int(stats["surfaces"]), names.size(), "one surface per body and no more (river + sea + mire = 3)")
 	assert_eq(int(stats["volumes"]), names.size(), "and one body per surface")
 	var mesh: ArrayMesh = (water.get_node("Water_river") as MeshInstance3D).mesh
 	var verts: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]

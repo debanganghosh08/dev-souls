@@ -1,0 +1,964 @@
+{
+	"_comment": "C-CAST. Everybody who will talk. `people`: look as in data/enemies.json; idle = clips taken in turn; lines = one per visit, in order; after = flag -> lines that replace them; hours = [from, to] when they are there; round = [x, z, clip, seconds] stops walked in turn; still = never turns; seat = a model put under them. Where they stand is data/spawns/<area>.json `people`.",
+	"people": {
+		"maren": {
+			"name": "Old Maren, Gravekeeper",
+			"look": {
+				"model": "characters/woman_dress.glb",
+				"scale": 0.9,
+				"paint": {
+					"LimeGreen": "#35342f cloth",
+					"Red": "#2b241f leather",
+					"Formad_Head/Red": "#7c7870 bone",
+					"Formad_Head/Brown": "#7c7870 bone",
+					"Gold": "#4a4132 leather",
+					"Skin": "#8a7565"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "hood",
+				"hat_colour": "#2f2e2b cloth",
+				"wear": {
+					"robe": "#35342f cloth",
+					"mantle": "#43403a cloth"
+				},
+				"left": "lantern"
+			},
+			"idle": [
+				"Idle_Lantern",
+				"Idle_Lantern",
+				"Nod"
+			],
+			"lines": [
+				"You are up. Most of them do not manage that.",
+				"The dead keep good order. They were laid down one after another, and they remember who came first. The living could learn it.",
+				"A fire will have you, if you sit. The night goes quicker. So does everything you killed, I should say: they get up again too.",
+				"When it swings, be elsewhere. That is the whole of the art. I have buried the ones who knew more.",
+				"I dug a tenth, ahead of need. No, not for you. You would have to ask."
+			],
+			"after": {
+				"boss_unlaid_down": [
+					"So the tenth is lying down at last. I shall cut the stone. What was it called? No. Nor did I ever ask.",
+					"The dead keep good order. Better, today."
+				]
+			}
+		},
+		"aldous": {
+			"name": "Ser Aldous",
+			"look": {
+				"model": "characters/knight_crowned.glb",
+				"scale": 1.02,
+				"paint": {
+					"Metal": "#585b5e metal",
+					"Metal_Dark": "#3d3f41 metal",
+					"Blue": "#4a4641 cloth",
+					"Beige": "#5d5445 cloth",
+					"Hair_White": "#6f6a61 bone",
+					"Skin": "#8a7260"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"drop": [
+					"King_Head/Gold"
+				],
+				"wear": {
+					"halfcloak": "#3d3a36 cloth",
+					"skirt": "#4a4641 cloth"
+				},
+				"rust": 0.55,
+				"right": "sword"
+			},
+			"idle": [
+				"Fold_Arms",
+				"Fold_Arms",
+				"Shake_Head"
+			],
+			"lines": [
+				"I swore to hold this gate. Then I swore to the man who came through it. One of those was a lie, and I am still looking for which.",
+				"My helm? I set it down to be recognised. Nobody came who could.",
+				"The guard inside still walk their rounds. Do not call them loyal. A door is also loyal.",
+				"They hide behind the shield. A heavy hand opens it. A clever one goes round.",
+				"A key is only an oath made of iron. Look where a sworn man would be ashamed to leave one."
+			]
+		},
+		"bell_ringer": {
+			"name": "The Bell-Ringer",
+			"look": {
+				"model": "characters/man_tunic.glb",
+				"scale": 1.0,
+				"paint": {
+					"LightBrown": "#9aa2a6 cloth",
+					"LightBlue": "#828a90 cloth",
+					"Skin": "#a8b0b4 skin",
+					"Hair": "#8b9398 bone"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "hood",
+				"hat_colour": "#8f979c cloth",
+				"wear": {
+					"robe": "#8b9398 cloth"
+				},
+				"ghost": true
+			},
+			"idle": [
+				"Stand",
+				"Harvest"
+			],
+			"lines": [
+				"(Humming.) The great one first. Then the small. Then... no. The small one first. I had it. I had it when I had hands.",
+				"(Humming.) Do not learn it from me. I have been wrong every night since.",
+				"They wrote it on the stones, for whoever came after. I never could read. I only pulled."
+			],
+			"hours": [
+				20.5,
+				5.0
+			],
+			"walk": "Walk_Formal",
+			"talk": "Shake_Head"
+		},
+		"pell": {
+			"name": "Pell",
+			"look": {
+				"model": "characters/youth_hood.glb",
+				"scale": 0.7,
+				"paint": {
+					"Purple": "#5b5346 cloth",
+					"LightBlue": "#4a4235 cloth",
+					"Casual_Legs/Skin": "#4a4235 cloth",
+					"Casual_Feet/White": "#3a3027 leather",
+					"Casual_Feet/Purple": "#3a3027 leather",
+					"Skin": "#93796a",
+					"Hair": "#5a4630 bone"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"wear": {
+					"skirt": "#5b5346 cloth"
+				},
+				"hat": "hood",
+				"hat_colour": "#6d5a43 cloth",
+				"shrink": {
+					"Head": 1.12
+				}
+			},
+			"idle": [
+				"Crouch",
+				"Crouch",
+				"Stand"
+			],
+			"lines": [
+				"Something warm lives under the water. I put my hand in. It is only cold at the top.",
+				"The fish go round and round it. I named one. Then it was a different one.",
+				"Mother said wait by the pond. She did not say how long, so I am doing it right so far.",
+				"If you stand on the big stone you can see your face, and behind it a stair."
+			],
+			"prompt": "Speak"
+		},
+		"oduya": {
+			"name": "Oduya, Hermit",
+			"look": {
+				"model": "characters/woman_ranger.glb",
+				"scale": 0.98,
+				"paint": {
+					"LightGreen": "#4c4a3c cloth",
+					"Green": "#3f3a2f cloth",
+					"Adventurer_Body/White": "#6b6353 cloth",
+					"Adventurer_Legs/White": "#4b4335 cloth",
+					"Adventurer_Legs/Skin": "#4b4335 cloth",
+					"Skin": "#4a3428",
+					"Hair_Brown": "#23201d bone"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "kerchief",
+				"hat_colour": "#6a5236 cloth",
+				"wear": {
+					"mantle": "#51493a cloth",
+					"skirt": "#4b4335 cloth"
+				},
+				"right": "staff"
+			},
+			"idle": [
+				"Stand",
+				"Stand",
+				"Nod"
+			],
+			"lines": [
+				"I moved out here for the quiet. Then everyone else had the same idea, all at once, in the eleventh year.",
+				"I have a lantern that does not mind the wind. I have no bell-rope. You see how the world leaves things lying in the wrong houses.",
+				"The hanging bridge holds if you do not apologise to it.",
+				"Do not thank me. I shall only have to remember it.",
+				"The wheel off the sluice went over the water with the monks, to the pale island in the west. They carried it up every one of those stairs. Monks."
+			]
+		},
+		"bram": {
+			"name": "Bram",
+			"look": {
+				"model": "characters/man_tunic.glb",
+				"scale": 1.05,
+				"paint": {
+					"LightBrown": "#5a5040 cloth",
+					"LightBlue": "#3d3a33 cloth",
+					"Casual2_Feet/White": "#33291f leather",
+					"Red_Dark": "#2a221b leather",
+					"Hair": "#4d3a28 bone"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "cap",
+				"hat_colour": "#4b3a2a leather",
+				"wear": {
+					"halfcloak": "#5b4733 cloth",
+					"skirt": "#5a5040 cloth"
+				},
+				"right": "staff"
+			},
+			"idle": [
+				"Stand",
+				"Shake_Head",
+				"Fold_Arms"
+			],
+			"lines": [
+				"Have you seen a man with my face? He wears it better. Tam. My brother.",
+				"We were born in the same hour. He has told four different people he was first.",
+				"He said he would wait at the watchtower. That is how I know which tower to leave out.",
+				"If he tells you he is well, come and find me quickly."
+			]
+		},
+		"bog_fisher": {
+			"name": "The Bog Fisher",
+			"look": {
+				"model": "characters/farmer.glb",
+				"scale": 1.0,
+				"paint": {
+					"Farmer_Head/Beige": "#5a5442 leather",
+					"Red": "#4a4335 cloth",
+					"Beige": "#565142 cloth",
+					"Brown": "#3b3429 leather",
+					"LightBlue": "#3a3d38 cloth",
+					"Skin": "#7f6a58"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"damp": 0.45,
+				"wear": {
+					"mantle": "#3f4138 leather"
+				},
+				"right": "spear"
+			},
+			"idle": [
+				"Stand",
+				"Stand",
+				"Lean_Rail",
+				"Nod"
+			],
+			"lines": [
+				"Shallow water is honest. Where it goes green, it is only being polite.",
+				"Past your chest it stops being water and starts being a decision.",
+				"The drowned ones are slow. That is all the kindness there is in them. Do not stand still to admire it.",
+				"I caught a boot last week. It was not empty. I have gone off boots."
+			]
+		},
+		"deer_speaker": {
+			"name": "The Deer-Speaker",
+			"look": {
+				"model": "characters/woman_tunic.glb",
+				"scale": 0.97,
+				"paint": {
+					"Casual_Body/White": "#625c4b cloth",
+					"Orange": "#4d4636 cloth",
+					"Grey": "#2f281f leather",
+					"Hair_Blond": "#6d5f45 bone",
+					"Hair_Brown": "#5a4c37 bone",
+					"Skin": "#8c7462"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "hood",
+				"hat_colour": "#5b4a35 leather",
+				"wear": {
+					"cloak": "#57452f leather",
+					"skirt": "#4d4636 cloth"
+				}
+			},
+			"idle": [
+				"Stand",
+				"Crouch",
+				"Stand"
+			],
+			"lines": [
+				"Softly. They are deciding about you.",
+				"The deer never get wet. Look where they walk, and think about why.",
+				"They told me a thing about you. I am not to repeat it. It was mostly about your boots.",
+				"A wolf is a deer that was asked once too often."
+			],
+			"prompt": "Speak softly"
+		},
+		"salt_merchant": {
+			"name": "The Salt Merchant",
+			"look": {
+				"model": "characters/traveller_pack.glb",
+				"scale": 1.0,
+				"paint": {
+					"Green": "#5a4b36 cloth",
+					"LightGreen": "#6b5a41 cloth",
+					"Brown": "#4a3a2a leather",
+					"Brown2": "#3c3025 leather",
+					"Gold": "#6b5a3a metal",
+					"Black": "#221d18 leather",
+					"Grey": "#2e2a25 leather"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "wide",
+				"hat_colour": "#54452f leather",
+				"wear": {
+					"skirt": "#5a4b36 cloth"
+				}
+			},
+			"idle": [
+				"Stand",
+				"Talk",
+				"Fold_Arms"
+			],
+			"lines": [
+				"Salt! None left. Has not been any since the sea stopped coming. I keep the hours, though.",
+				"I sell nothing. You would be amazed how the prices hold.",
+				"There was good rope on the windmill once. A man could hang a whole harvest from it, or just himself. Depends on the year.",
+				"No refunds.",
+				"I did sell a stick once, red at one end, to the smiths on the ash island. It would not burn for them. It lies in front of their forge yet, being looked at."
+			],
+			"prompt": "Browse"
+		},
+		"vesna": {
+			"name": "Vesna, Cartographer",
+			"look": {
+				"model": "characters/woman_dress.glb",
+				"scale": 0.98,
+				"paint": {
+					"LimeGreen": "#3f4347 cloth",
+					"Formad_Head/Red": "#2f2621 bone",
+					"Formad_Head/Brown": "#2f2621 bone",
+					"Red": "#2b2622 leather",
+					"Gold": "#5d533c metal",
+					"Skin": "#8f7967"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "blindfold",
+				"hat_colour": "#8a8371 cloth",
+				"wear": {
+					"robe": "#3f4347 cloth",
+					"halfcloak": "#4b4a45 cloth"
+				},
+				"left": "staff"
+			},
+			"idle": [
+				"Stand",
+				"Harvest",
+				"Nod"
+			],
+			"lines": [
+				"I drew every road in the Vale. Then they put my eyes out, for the accuracy.",
+				"You walk like somebody holding my map upside down. North is the cold side of your face.",
+				"There is a house I have drawn eleven times and nobody has reached. I no longer think the fault is in the drawing.",
+				"Three islands have moved since I began. I do not move them back. It would be rude.",
+				"A stone arch stands on every island, and one by the road here. Through a lit one you come to the Between. It is not on my map. I would not know which side to put it."
+			]
+		},
+		"prophet": {
+			"name": "The Sun-Mad Prophet",
+			"look": {
+				"model": "characters/man_barechest.glb",
+				"scale": 1.02,
+				"paint": {
+					"LightBrown": "#6b5a3c cloth",
+					"Red_Dark": "#4d3a29 leather",
+					"Beach_Legs/White": "#6b5a3c cloth",
+					"Beach_Legs/Skin": "#5d4f37 cloth",
+					"Skin": "#7d5740 skin",
+					"Hair": "#8d8778 bone"
+				},
+				"grime": 0.6,
+				"rim": 0.4,
+				"hat": "kerchief",
+				"hat_colour": "#7a6234 cloth",
+				"wear": {
+					"skirt": "#6b5a3c cloth"
+				},
+				"right": "staff"
+			},
+			"idle": [
+				"Talk",
+				"Shake_Head",
+				"Throw",
+				"Talk"
+			],
+			"lines": [
+				"The sun is a coin! And who was it paid to? Ask the ferryman! There is no ferryman!",
+				"I ate a candle and saw noon! Seven noons! They were all the same noon!",
+				"Teeth! The hills are teeth! That one there is a molar! Do not climb the molar!",
+				"Three fires went out and one was only covered. ... Birds! Birds are the hats of heaven!",
+				"Green wood! There is green wood under the marsh chapel, down, down, and the man beside it was never laid to rest! He was only put away!"
+			],
+			"prompt": "Endure"
+		},
+		"tam": {
+			"name": "Tam",
+			"look": {
+				"model": "characters/man_tunic.glb",
+				"scale": 1.05,
+				"paint": {
+					"LightBrown": "#414a4a cloth",
+					"LightBlue": "#34332f cloth",
+					"Casual2_Feet/White": "#33291f leather",
+					"Red_Dark": "#2a221b leather",
+					"Hair": "#4d3a28 bone"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "cap",
+				"hat_colour": "#2f3433 leather",
+				"wear": {
+					"halfcloak": "#343b3b cloth",
+					"skirt": "#414a4a cloth"
+				}
+			},
+			"idle": [
+				"Fold_Arms",
+				"Lean_Rail",
+				"Nod"
+			],
+			"lines": [
+				"I have no brother, and I miss him not at all.",
+				"This is a safe road. You will meet nothing on it, and nobody has.",
+				"I have never told a lie. I was born second.",
+				"There is nothing worth climbing for at the top of this tower.",
+				"I am exactly where I said I would be."
+			]
+		},
+		"pilgrim": {
+			"name": "The Pilgrim",
+			"look": {
+				"model": "characters/wick.glb",
+				"scale": 1.0,
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "hood",
+				"hat_colour": "#5a564c cloth",
+				"wear": {
+					"cloak": "#5a564c cloth"
+				},
+				"right": "staff"
+			},
+			"idle": [
+				"Stand",
+				"Stand",
+				"Lean_Rail"
+			],
+			"lines": [
+				"You as well, then. I had thought I was the last with somewhere to be.",
+				"I asked a gravekeeper to dig ahead for me. It seemed polite. I have been late for it ever since.",
+				"Do you find that the road gets shorter, or only you?",
+				"If we meet again I shall be further on. If we do not, I shall be further on.",
+				"I lit a candle in the chapel on the marsh, south and east, and pressed a piece of a name in the wax. It was not mine. I had carried it far enough."
+			]
+		},
+		"sweeper": {
+			"name": "A Sweeper",
+			"look": {
+				"model": "characters/woman_tunic.glb",
+				"scale": 0.94,
+				"paint": {
+					"Casual_Body/White": "#6b6455 cloth",
+					"Orange": "#4c4438 cloth",
+					"Grey": "#2f281f leather",
+					"Hair_Blond": "#58493a bone"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "kerchief",
+				"hat_colour": "#75694f cloth",
+				"wear": {
+					"skirt": "#4c4438 cloth"
+				}
+			},
+			"idle": [
+				"Harvest"
+			],
+			"lines": [
+				"Ash again. It comes down as fast as I can be proud of it."
+			],
+			"round": [
+				[
+					-122,
+					244,
+					"Harvest",
+					7
+				],
+				[
+					-114,
+					246,
+					"Harvest",
+					6
+				],
+				[
+					-113,
+					256,
+					"Stand",
+					5
+				]
+			]
+		},
+		"water_carrier": {
+			"name": "A Water Carrier",
+			"look": {
+				"model": "characters/farmer.glb",
+				"scale": 0.97,
+				"paint": {
+					"Red": "#4d4538 cloth",
+					"Beige": "#5f5745 cloth",
+					"Brown": "#3b3023 leather",
+					"LightBlue": "#45443d cloth"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"wear": {}
+			},
+			"idle": [
+				"Stand"
+			],
+			"lines": [
+				"Two buckets out, one and a half home. The road drinks."
+			],
+			"walk": "Carry_Walk",
+			"round": [
+				[
+					-120,
+					240,
+					"Kneel_Work",
+					8
+				],
+				[
+					-123,
+					256,
+					"Stand",
+					4
+				],
+				[
+					-111,
+					257,
+					"Plant",
+					6
+				]
+			]
+		},
+		"old_talker": {
+			"name": "An Old Man",
+			"look": {
+				"model": "characters/man_tunic.glb",
+				"scale": 0.95,
+				"paint": {
+					"LightBrown": "#5b564a cloth",
+					"LightBlue": "#403d36 cloth",
+					"Casual2_Feet/White": "#33291f leather",
+					"Red_Dark": "#2a221b leather",
+					"Hair": "#8d8778 bone"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "wide",
+				"hat_colour": "#4a4233 leather",
+				"wear": {
+					"mantle": "#4b463b cloth"
+				}
+			},
+			"idle": [
+				"Sit_Talk",
+				"Sit_Talk",
+				"Sit"
+			],
+			"lines": [
+				"I was telling them about the bell. They have heard it. Sit down, you have not."
+			],
+			"still": true,
+			"seat": "res://assets/models/props/wooden_stool_01.glb",
+			"talk": "Sit_Talk"
+		},
+		"old_listener": {
+			"name": "An Old Woman",
+			"look": {
+				"model": "characters/woman_dress.glb",
+				"scale": 0.9,
+				"paint": {
+					"LimeGreen": "#453f3d cloth",
+					"Formad_Head/Red": "#807b71 bone",
+					"Formad_Head/Brown": "#807b71 bone",
+					"Red": "#2b241f leather",
+					"Gold": "#4a4132 leather"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "kerchief",
+				"hat_colour": "#5d5650 cloth",
+				"wear": {
+					"skirt": "#453f3d cloth"
+				}
+			},
+			"idle": [
+				"Sit"
+			],
+			"lines": [
+				"He tells it better each year. It was a much smaller bell."
+			],
+			"still": true,
+			"seat": "res://assets/models/props/wooden_stool_01.glb",
+			"talk": "Sit"
+		},
+		"smith_hand": {
+			"name": "The Smith's Hand",
+			"look": {
+				"model": "characters/man_barechest.glb",
+				"scale": 1.0,
+				"paint": {
+					"LightBrown": "#4a3a2a leather",
+					"Red_Dark": "#3a2c20 leather",
+					"Beach_Legs/White": "#3f382d cloth",
+					"Beach_Legs/Skin": "#3f382d cloth"
+				},
+				"grime": 0.75,
+				"rim": 0.4,
+				"wear": {
+					"skirt": "#3b2d20 leather"
+				},
+				"right": "axe"
+			},
+			"idle": [
+				"Chop",
+				"Chop",
+				"Stand"
+			],
+			"lines": [
+				"Fire is low, so I hit it cold and swear. It amounts to the same nail."
+			]
+		},
+		"gate_watch": {
+			"name": "A Gate Watch",
+			"look": {
+				"model": "characters/man_tunic.glb",
+				"scale": 1.02,
+				"paint": {
+					"LightBrown": "#55524a leather",
+					"LightBlue": "#38352f cloth",
+					"Casual2_Feet/White": "#33291f leather",
+					"Red_Dark": "#2a221b leather"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "kettle",
+				"hat_colour": "#55585a metal",
+				"wear": {
+					"skirt": "#46423a cloth"
+				},
+				"right": "spear"
+			},
+			"idle": [
+				"Stand",
+				"Stand",
+				"Shake_Head"
+			],
+			"lines": [
+				"You may come in. You may also go out. I am only here to notice."
+			]
+		},
+		"reaper": {
+			"name": "A Reaper",
+			"look": {
+				"model": "characters/farmer.glb",
+				"scale": 1.0,
+				"paint": {
+					"Red": "#51492f cloth",
+					"Beige": "#6a5f45 cloth",
+					"Brown": "#453523 leather",
+					"LightBlue": "#3d3b34 cloth"
+				},
+				"grime": 0.4,
+				"rim": 0.4
+			},
+			"idle": [
+				"Harvest"
+			],
+			"lines": [
+				"Third year of the same field. It is not that it grows back. It never quite dies."
+			],
+			"round": [
+				[
+					-170,
+					296,
+					"Harvest",
+					9
+				],
+				[
+					-177,
+					303,
+					"Harvest",
+					9
+				],
+				[
+					-168,
+					306,
+					"Drink",
+					3
+				]
+			]
+		},
+		"planter": {
+			"name": "A Planter",
+			"look": {
+				"model": "characters/woman_ranger.glb",
+				"scale": 0.95,
+				"paint": {
+					"LightGreen": "#565039 cloth",
+					"Green": "#453d2c cloth",
+					"Adventurer_Body/White": "#6f6750 cloth",
+					"Adventurer_Legs/White": "#4f4634 cloth",
+					"Adventurer_Legs/Skin": "#4f4634 cloth"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "wide",
+				"hat_colour": "#6a5a3c leather",
+				"wear": {
+					"skirt": "#4f4634 cloth"
+				}
+			},
+			"idle": [
+				"Plant"
+			],
+			"lines": [
+				"Turnips. If anything asks, we never had any."
+			],
+			"round": [
+				[
+					-160,
+					300,
+					"Plant",
+					8
+				],
+				[
+					-163,
+					308,
+					"Plant",
+					8
+				]
+			]
+		},
+		"fold_boy": {
+			"name": "A Fold Boy",
+			"look": {
+				"model": "characters/youth_hood.glb",
+				"scale": 0.78,
+				"paint": {
+					"Purple": "#4f4a3b cloth",
+					"LightBlue": "#443c2f cloth",
+					"Casual_Legs/Skin": "#443c2f cloth",
+					"Casual_Feet/White": "#33291f leather",
+					"Casual_Feet/Purple": "#33291f leather"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "cap",
+				"hat_colour": "#5a4a33 leather",
+				"wear": {
+					"skirt": "#4f4a3b cloth"
+				}
+			},
+			"idle": [
+				"Lean_Rail",
+				"Stand"
+			],
+			"lines": [
+				"Nine sheep. I count them twice, in case one of them is something else."
+			]
+		},
+		"wood_carrier": {
+			"name": "A Wood Carrier",
+			"look": {
+				"model": "characters/traveller_pack.glb",
+				"scale": 0.98,
+				"paint": {
+					"Green": "#46402f cloth",
+					"LightGreen": "#504a38 cloth",
+					"Brown": "#443524 leather",
+					"Brown2": "#382b1f leather"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "hood",
+				"hat_colour": "#4a4232 cloth"
+			},
+			"idle": [
+				"Stand"
+			],
+			"lines": [
+				"Thornhollow burns a great deal of wood for a place that is never warm."
+			],
+			"walk": "Carry_Walk",
+			"round": [
+				[
+					-203,
+					-206,
+					"Harvest",
+					7
+				],
+				[
+					-206,
+					-196,
+					"Stand",
+					4
+				],
+				[
+					-214,
+					-200,
+					"Plant",
+					6
+				]
+			]
+		},
+		"pyre_keeper": {
+			"name": "A Pyre Keeper",
+			"look": {
+				"model": "characters/man_tunic.glb",
+				"scale": 1.0,
+				"paint": {
+					"LightBrown": "#48423a cloth",
+					"LightBlue": "#403d36 cloth",
+					"Casual2_Feet/White": "#33291f leather",
+					"Red_Dark": "#2a221b leather"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "hood",
+				"hat_colour": "#332f2a cloth",
+				"wear": {
+					"robe": "#3a352e cloth"
+				},
+				"left": "lantern"
+			},
+			"idle": [
+				"Idle_Lantern",
+				"Stand"
+			],
+			"lines": [
+				"We light it so that whatever is out there has something to look at that is not us."
+			]
+		},
+		"ferry_wife": {
+			"name": "A Riverend Wife",
+			"look": {
+				"model": "characters/woman_tunic.glb",
+				"scale": 0.96,
+				"paint": {
+					"Casual_Body/White": "#565b5a cloth",
+					"Orange": "#3e4142 cloth",
+					"Grey": "#2f281f leather",
+					"Hair_Blond": "#4c3f31 bone"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "kerchief",
+				"hat_colour": "#4f5a5c cloth",
+				"wear": {
+					"skirt": "#3e4142 cloth",
+					"mantle": "#585346 cloth"
+				}
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"lines": [
+				"The river gives things back here. We have stopped asking it to."
+			]
+		},
+		"net_mender": {
+			"name": "A Net Mender",
+			"look": {
+				"model": "characters/farmer.glb",
+				"scale": 0.98,
+				"paint": {
+					"Red": "#3f4442 cloth",
+					"Beige": "#54564c cloth",
+					"Brown": "#3b3429 leather",
+					"LightBlue": "#3a3f40 cloth"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"damp": 0.3
+			},
+			"idle": [
+				"Kneel_Work"
+			],
+			"lines": [
+				"Hole here. Hole here. It is mostly a matter of tying the holes together."
+			],
+			"still": true,
+			"talk": "Kneel_Work"
+		},
+		"market_wife": {
+			"name": "A Stallholder",
+			"look": {
+				"model": "characters/woman_dress.glb",
+				"scale": 0.96,
+				"paint": {
+					"LimeGreen": "#4b3f38 cloth",
+					"Formad_Head/Red": "#3a2c22 bone",
+					"Formad_Head/Brown": "#3a2c22 bone",
+					"Red": "#2b241f leather"
+				},
+				"grime": 0.4,
+				"rim": 0.4,
+				"hat": "kerchief",
+				"hat_colour": "#7b7059 cloth",
+				"wear": {
+					"skirt": "#6b6352 cloth"
+				}
+			},
+			"idle": [
+				"Talk",
+				"Stand",
+				"Nod"
+			],
+			"lines": [
+				"Onions, or the memory of onions. Same price."
+			]
+		},
+		"drunk": {
+			"name": "A Man Off His Feet",
+			"look": {
+				"model": "characters/man_tunic.glb",
+				"scale": 1.0,
+				"paint": {
+					"LightBrown": "#574839 cloth",
+					"LightBlue": "#403d36 cloth",
+					"Casual2_Feet/White": "#33291f leather",
+					"Red_Dark": "#2a221b leather"
+				},
+				"grime": 0.7,
+				"rim": 0.4,
+				"wear": {
+					"skirt": "#574839 cloth"
+				}
+			},
+			"idle": [
+				"Drink",
+				"Stand",
+				"Shake_Head"
+			],
+			"lines": [
+				"To the king! Which one? ... Exactly. To him."
+			]
+		}
+	}
+}

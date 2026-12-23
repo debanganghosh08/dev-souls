@@ -11,6 +11,9 @@ signal died(from: Node)
 @export var max_health: float = 50.0
 
 var health: Health = Health.new()
+## Metres of body beyond a man's: a blow reaches a wide thing that much sooner, for its middle is farther in
+## than its hide. 0 for everything man-sized.
+var girth: float = 0.0
 
 
 func _ready() -> void:

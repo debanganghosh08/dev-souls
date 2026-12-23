@@ -19,12 +19,34 @@ class_name LevelDressing
 ## centres on the placement) or meshes (several names: their offsets are kept so a multi-part prop assembles)
 ## · y · scale [min, max] for scatter · place [{at: [x, z], yaw, scale}] · scatter [{zone: {min, max},
 ## count, min_gap}] · range_end · shadows · collide.
+##
+## G-SCATTER adds rule-driven sets, planned by scripts/systems/dressing_rules.gd (zones, rules and the
+## transform keys are documented there). Such a set has `zones` (+ spacing, chance, rules) or `around`
+## {set, count [lo, hi], radius [lo, hi]} (satellites of an earlier set), and rolls its own RNG seeded from
+## the file seed and its name, so adding or retuning one never moves another. It skips the level's
+## placement_filter (which refuses every cliff and every sea shore) and is fenced instead by the file's
+## keep_out, keep_clear [{at, radius}], corridors [{points, half_width}], the area's road and the `sites`
+## footprints. Further keys, for any set:
+## · lods [end0, end1, ..]: the meshes <mesh>_L0, _L1, .. (tools/blender/make_lods.py) each drawn to its
+##   end, overlapping the next by LOD_OVERLAP, no fade. `far` N: one more LOD, drawn from the last end out
+##   to N from cells that are built once and never streamed, so a crag is still on the ridge at 800 m
+##   without every fern cell between here and there being resident.
+## · block N: bucket the set by N x N cells, one multimesh per group and LOD (fewer draws for big rock).
+## · collide true (box), "hull" (convex hull of the coarsest LOD) or "trunk" (a cylinder, `trunk` [radius,
+##   height] at scale 1, for a tree whose canopy must not be a wall) · shadow_lods N (only the first N
+##   levels cast) · rock {tint, saturation, moss} (opaque scans greyed and mossed on top,
+##   dressing_rock.gdshader) · tint [r, g, b] (plant cards). scripts/systems/dressing_materials.gd wires both.
 
 const WORLD_LAYER := 1
 const DEFAULT_RANGE_END := 90.0
 const COLLIDER_SHRINK := 0.85
 const SCATTER_TRIES := 30
 const FAR := Vector3(INF, INF, INF)
+const LOD_OVERLAP := 4.0
+const LOD_HYSTERESIS := 2.0
+const HULL_SHRINK := 0.92
+const Rules := preload("res://scripts/systems/dressing_rules.gd")
+const Mats := preload("res://scripts/systems/dressing_materials.gd")
 
 ## Fired after a build, update or settle that built or freed at least one cell.
 signal residency_changed()
@@ -77,6 +99,13 @@ var _frees: int = 0
 var _plan_usec: int = 0
 var _mesh_usec: int = 0
 var _build_usec: int = 0
+var _rules: Rules = null
+var _seed: int = 1
+var _placed: Dictionary = {}
+var _far_plan: Dictionary = {}
+var _far_nodes: Array[Node] = []
+var _far_multimeshes: int = 0
+var _requested: Dictionary = {}
 
 
 func _ready() -> void:
@@ -108,8 +137,32 @@ func stats() -> Dictionary:
 		"planned_chunks": _chunk_plan.size(), "ever_instances": ever, "ever_chunks": _chunk_counts.size(),
 		"nodes": _multimeshes + _colliders * 2, "mismatches": _mismatches, "builds": _builds, "frees": _frees,
 		"pending": _pending.size(), "plan_ms": float(_plan_usec) / 1000.0, "mesh_ms": float(_mesh_usec) / 1000.0,
-		"build_ms": float(_build_usec) / 1000.0,
+		"build_ms": float(_build_usec) / 1000.0, "far_multimeshes": _far_multimeshes, "sets": _sets.size(),
 	}
+
+
+## Planned transforms of one set by name (empty when the set planned nothing), for tests and reports.
+func set_transforms(set_name: String) -> Array[Transform3D]:
+	var out: Array[Transform3D] = []
+	if _placed.has(set_name):
+		out.assign((_placed[set_name] as Dictionary)["xforms"])
+	return out
+
+
+## Microseconds the last build spent placing one set.
+func set_plan_usec(set_name: String) -> int:
+	return int((_placed[set_name] as Dictionary)["usec"]) if _placed.has(set_name) else 0
+
+
+func set_names() -> Array[String]:
+	var out: Array[String] = []
+	out.assign(_placed.keys())
+	return out
+
+
+## The fences and rules of the last build (scripts/systems/dressing_rules.gd), for tests and reports.
+func rules() -> RefCounted:
+	return _rules
 
 
 ## World origin of every PLANNED instance, kept CPU-side: a headless (dummy) renderer discards MultiMesh
@@ -134,7 +187,8 @@ static func max_range_end(data: Dictionary) -> float:
 	var best: float = 0.0
 	for set: Variant in data.get("sets", []):
 		if set is Dictionary:
-			best = maxf(best, float((set as Dictionary).get("range_end", DEFAULT_RANGE_END)))
+			var ends: Array = (set as Dictionary).get("lods", [])
+			best = maxf(best, float(ends[-1]) if not ends.is_empty() else float((set as Dictionary).get("range_end", DEFAULT_RANGE_END)))
 	return best
 
 
@@ -181,6 +235,13 @@ static func scatter_points(zone: Dictionary, count: int, min_gap: float, keep_ou
 func build(data: Dictionary) -> void:
 	for key: Vector2i in _chunk_nodes.keys():
 		_free_chunk(key)
+	for node: Node in _far_nodes:
+		remove_child(node)
+		node.free()
+	_far_nodes.clear()
+	_far_plan.clear()
+	_far_multimeshes = 0
+	_placed.clear()
 	_sets.clear()
 	_chunk_plan.clear()
 	_chunk_prints.clear()
@@ -199,13 +260,40 @@ func build(data: Dictionary) -> void:
 	var started: int = Time.get_ticks_usec()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(data.get("seed", 1))
+	_seed = int(data.get("seed", 1))
+	_rules = Rules.new()
+	_rules.setup(data, height_sampler)
 	_align_default = float(data.get("align_default", 0.5))
 	_sink_default = float(data.get("sink_default", 0.0))
 	var keep_out: Array = data.get("keep_out", [])
+	# Every model asked for at once, on the loader's threads, before the first is needed: fifty scans and
+	# their textures read one after another on the main thread was most of the dressing's load time.
+	# Not headless: threaded loads against the dummy renderer are the suspect for a crash in headless test runs,
+	# so there _mesh_for() falls back to a plain load().
+	var threaded: bool = DisplayServer.get_name() != "headless"
+	for set: Variant in data.get("sets", []):
+		var model: String = str((set as Dictionary).get("model", "")) if set is Dictionary else ""
+		if threaded and model != "" and not _requested.has(model) and not ResourceLoader.has_cached(model) and ResourceLoader.exists(model):
+			if ResourceLoader.load_threaded_request(model, "", true) == OK:
+				_requested[model] = true
+	# Meshes first (a rule set needs its piece's size), then the old sets in file order on the one shared
+	# RNG, then the rule sets on the worker threads, then everything registered in file order.
+	var specs: Array[Dictionary] = []
 	for set: Variant in data.get("sets", []):
 		if set is Dictionary:
-			_plan_set(set, keep_out, rng)
+			var spec: Dictionary = _resolve_set(set)
+			if not spec.is_empty():
+				specs.append(spec)
+	for spec: Dictionary in specs:
+		if not bool(spec["rule"]):
+			var began: int = Time.get_ticks_usec()
+			spec["transforms"] = _transforms_for(spec["set"], keep_out, rng)
+			_note_placed(spec, Time.get_ticks_usec() - began)
+	_plan_rule_sets(specs)
+	for spec: Dictionary in specs:
+		_register_set(spec)
 	_plan_usec = Time.get_ticks_usec() - started - _mesh_usec
+	_build_far()
 	if stream_build_radius <= 0.0:
 		settle(Vector3.ZERO)
 	else:
@@ -298,38 +386,108 @@ static func _collect(node: Node, into: Array) -> void:
 		_collect(child, into)
 
 
-func _plan_set(set: Dictionary, keep_out: Array, rng: RandomNumberGenerator) -> void:
+# Loads a set's meshes, one list of parts per LOD. Empty when a mesh is missing.
+func _resolve_set(set: Dictionary) -> Dictionary:
 	var model: String = str(set.get("model", ""))
-	var parts: Array[Dictionary] = []
-	if set.has("meshes"):
-		for mesh_name: Variant in set["meshes"]:
-			var part: Dictionary = _mesh_for(model, str(mesh_name), true)
-			if not part.is_empty():
-				parts.append(part)
+	var rock: Dictionary = set.get("rock", {})
+	var ends: Array = set.get("lods", [])
+	var shadows: bool = bool(set.get("shadows", true))
+	var levels: Array[Dictionary] = []
+	if ends.is_empty():
+		levels.append({"parts": _parts_for(set, model, "", rock), "begin": 0.0, "end": float(set.get("range_end", DEFAULT_RANGE_END)), "fade": true, "shadows": shadows})
 	else:
-		var part: Dictionary = _mesh_for(model, str(set.get("mesh", "")), false)
-		if not part.is_empty():
-			parts.append(part)
-	if parts.is_empty():
-		return
-	var transforms: Array[Transform3D] = _transforms_for(set, keep_out, rng)
+		var begin: float = 0.0
+		for i: int in ends.size() + (1 if set.has("far") else 0):
+			var end: float = float(ends[i]) if i < ends.size() else float(set["far"])
+			levels.append({"parts": _parts_for(set, model, "_L%d" % i, rock), "begin": begin, "end": end, "fade": false,
+					"shadows": shadows and i < int(set.get("shadow_lods", 99))})
+			begin = end - LOD_OVERLAP
+	for level: Dictionary in levels:
+		if (level["parts"] as Array).is_empty():
+			return {}
+	var far: Dictionary = levels.pop_back() if set.has("far") and levels.size() > 1 else {}
+	var parts: Array[Dictionary] = levels[0]["parts"]
+	return {"set": set, "name": str(set.get("name", parts[0]["name"])), "levels": levels, "far": far, "aabb": parts[0]["aabb"],
+			"rule": set.has("zones") or set.has("around"), "transforms": [] as Array[Transform3D]}
+
+
+func _note_placed(spec: Dictionary, usec: int) -> void:
+	var aabb: AABB = spec["aabb"]
+	_placed[spec["name"]] = {"xforms": spec["transforms"], "radius": maxf(aabb.size.x, aabb.size.z) * 0.5, "usec": usec}
+
+
+# Rule sets are independent of one another (own RNG, read-only world), so they are planned on the worker
+# threads; a satellite set waits for the round after its parent's. Without an area heightfield of its own
+# the rules would call back into the level from a thread, so then it is done here, one by one.
+func _plan_rule_sets(specs: Array[Dictionary]) -> void:
+	var pending: Array[Dictionary] = []
+	var names: Dictionary = {}
+	for spec: Dictionary in specs:
+		names[spec["name"]] = true
+		if bool(spec["rule"]):
+			pending.append(spec)
+			_rules.prime(spec["set"])
+	while not pending.is_empty():
+		var ready: Array[Dictionary] = []
+		var later: Array[Dictionary] = []
+		for spec: Dictionary in pending:
+			var parent: String = str(((spec["set"] as Dictionary).get("around", {}) as Dictionary).get("set", ""))
+			if parent == "" or _placed.has(parent) or not names.has(parent):
+				ready.append(spec)
+			else:
+				later.append(spec)
+		if ready.is_empty():
+			push_error("LevelDressing: `around` sets wait on each other: %s" % [later.map(func(s: Dictionary) -> String: return s["name"])])
+			return
+		if _rules.hf != null and ready.size() > 1:
+			var task: int = WorkerThreadPool.add_group_task(func(i: int) -> void: _plan_rule_set(ready[i]), ready.size())
+			WorkerThreadPool.wait_for_group_task_completion(task)
+		else:
+			for spec: Dictionary in ready:
+				_plan_rule_set(spec)
+		for spec: Dictionary in ready:
+			_note_placed(spec, int(spec["usec"]))
+		pending = later
+
+
+func _plan_rule_set(spec: Dictionary) -> void:
+	var began: int = Time.get_ticks_usec()
+	spec["transforms"] = _rule_transforms(spec["set"], spec["aabb"])
+	spec["usec"] = Time.get_ticks_usec() - began
+
+
+func _register_set(spec: Dictionary) -> void:
+	var set: Dictionary = spec["set"]
+	var levels: Array[Dictionary] = spec["levels"]
+	var far: Dictionary = spec["far"]
+	var parts: Array[Dictionary] = levels[0]["parts"]
+	var transforms: Array[Transform3D] = spec["transforms"]
 	if transforms.is_empty():
 		return
+	var collide: Variant = set.get("collide", false)
+	var mode: String = str(collide) if collide is String else ("box" if bool(collide) else "")
 	var index: int = _sets.size()
 	_sets.append({
-		"name": str(set.get("name", parts[0]["name"])),
-		"parts": parts,
-		"range_end": float(set.get("range_end", DEFAULT_RANGE_END)),
-		"shadows": bool(set.get("shadows", true)),
-		"collide": bool(set.get("collide", false)),
+		"name": spec["name"],
+		"levels": levels,
+		"far": far,
+		"collide": mode,
+		"hull": _hull_points((far if not far.is_empty() else levels[-1])["parts"][0]) if mode == "hull" else PackedVector3Array(),
+		"tint": set.get("tint", null),
+		"trunk": set.get("trunk", [0.3, 4.0]),
 	})
 	for part: Dictionary in parts:
 		_triangles += int(part["triangles"]) * transforms.size()
 	_instances += transforms.size()
+	# `block` N groups a set by N x N cells (keyed by the cell at the group's middle): a third of the draws
+	# for big rock. Its LODs then switch by the group's centre, so keep N * chunk_size * 0.71 under lods[0].
+	var block: float = chunk_size * maxf(float(set.get("block", 1.0)), 1.0)
 	var per_cell: Dictionary = {}
 	for t: Transform3D in transforms:
 		_origins.append(t.origin)
 		var key: Vector2i = chunk_key(t.origin, chunk_size)
+		if block > chunk_size:
+			key = chunk_key(Vector3((floorf(t.origin.x / block) + 0.5) * block, 0.0, (floorf(t.origin.z / block) + 0.5) * block), chunk_size)
 		if not per_cell.has(key):
 			per_cell[key] = [] as Array[Transform3D]
 		(per_cell[key] as Array[Transform3D]).append(t)
@@ -337,6 +495,66 @@ func _plan_set(set: Dictionary, keep_out: Array, rng: RandomNumberGenerator) -> 
 		if not _chunk_plan.has(key):
 			_chunk_plan[key] = []
 		(_chunk_plan[key] as Array).append({"set": index, "xforms": per_cell[key]})
+		if not far.is_empty():
+			if not _far_plan.has(key):
+				_far_plan[key] = []
+			(_far_plan[key] as Array).append({"set": index, "xforms": per_cell[key]})
+
+
+func _parts_for(set: Dictionary, model: String, suffix: String, rock: Dictionary) -> Array[Dictionary]:
+	var parts: Array[Dictionary] = []
+	if set.has("meshes"):
+		for mesh_name: Variant in set["meshes"]:
+			var part: Dictionary = _mesh_for(model, str(mesh_name) + suffix, true, rock)
+			if not part.is_empty():
+				parts.append(part)
+	else:
+		var part: Dictionary = _mesh_for(model, str(set.get("mesh", "")) + suffix, false, rock)
+		if not part.is_empty():
+			parts.append(part)
+	return parts
+
+
+# A rule-driven set: its own RNG, the rules' candidates (or satellites of an earlier set), then `place`.
+func _rule_transforms(set: Dictionary, aabb: AABB) -> Array[Transform3D]:
+	var out: Array[Transform3D] = []
+	var own := RandomNumberGenerator.new()
+	own.seed = hash([_seed, str(set.get("name", ""))])
+	var scale_range: Array = set.get("scale", [1.0, 1.0])
+	var radius: float = maxf(aabb.size.x, aabb.size.z) * 0.5 * float(scale_range[1]) * float(set.get("clearance", 0.6))
+	var found: Array[Array] = []
+	if set.has("around"):
+		var parent: Dictionary = _placed.get(str((set["around"] as Dictionary).get("set", "")), {})
+		if not parent.is_empty():
+			found = _rules.around(set, parent["xforms"], float(parent["radius"]), radius, own)
+	else:
+		found = _rules.candidates(set, radius, own)
+	for c: Array in found:
+		out.append(Rules.transform_for(set, c, aabb.size.z, own))
+	for placed: Variant in set.get("place", []):
+		if placed is Dictionary:
+			var at: Array = placed.get("at", [0, 0])
+			out.append(_make_transform(GroundPlacement.ground(float(at[0]), float(at[1]), float(set.get("y", 0.0)) - float(set.get("sink", 0.0)) * float(placed.get("scale", 1.0)), _rules.ground), float(placed.get("yaw", 0.0)), float(placed.get("scale", 1.0))))
+	return out
+
+
+static func _colour(v: Variant) -> Color:
+	if v is Array and (v as Array).size() >= 3:
+		return Color(float(v[0]), float(v[1]), float(v[2]))
+	return Color.WHITE
+
+
+# Convex hull of a part's mesh in the piece's own space, pulled in a little so the player's capsule meets
+# rock where rock is drawn. Empty when the mesh gives no hull (then the set gets no collider).
+func _hull_points(part: Dictionary) -> PackedVector3Array:
+	var shape: ConvexPolygonShape3D = (part["mesh"] as Mesh).create_convex_shape(true, true)
+	var out := PackedVector3Array()
+	if shape == null:
+		return out
+	var local: Transform3D = part["local"]
+	for p: Vector3 in shape.points:
+		out.append(local * p * HULL_SHRINK)
+	return out
 
 
 func _transforms_for(set: Dictionary, keep_out: Array, rng: RandomNumberGenerator) -> Array[Transform3D]:
@@ -411,17 +629,18 @@ func _build_chunk(key: Vector2i) -> void:
 	for entry: Dictionary in _chunk_plan[key] as Array:
 		var set: Dictionary = _sets[int(entry["set"])]
 		var xforms: Array[Transform3D] = entry["xforms"]
-		var parts: Array[Dictionary] = set["parts"]
-		for part: Dictionary in parts:
-			var local: Transform3D = part["local"]
-			var placed: Array[Transform3D] = []
-			for t: Transform3D in xforms:
-				placed.append(t * local)
-			_add_multimesh(nodes, "%s_%s_%d_%d" % [set["name"], part["name"], key.x, key.y], part["mesh"], placed,
-					float(set["range_end"]), bool(set["shadows"]))
-		if bool(set["collide"]):
+		var parts: Array[Dictionary] = (set["levels"] as Array)[0]["parts"]
+		for level: Dictionary in set["levels"]:
+			_add_level(nodes, set, level, key, xforms, bool(level["shadows"]), false)
+		if set["collide"] == "box":
 			for j: int in xforms.size():
 				_add_collider(nodes, "%s_collider_%d_%d_%d" % [set["name"], key.x, key.y, j], xforms[j], parts[0]["aabb"], parts[0]["local"])
+		elif set["collide"] == "trunk":
+			for j: int in xforms.size():
+				_add_trunk(nodes, "%s_collider_%d_%d_%d" % [set["name"], key.x, key.y, j], xforms[j], set["trunk"])
+		elif set["collide"] == "hull" and not (set["hull"] as PackedVector3Array).is_empty():
+			for j: int in xforms.size():
+				_add_hull(nodes, "%s_collider_%d_%d_%d" % [set["name"], key.x, key.y, j], xforms[j], set["hull"])
 		instances += xforms.size()
 	_chunk_nodes[key] = nodes
 	_resident_instances += instances
@@ -462,7 +681,43 @@ func _free_chunk(key: Vector2i) -> void:
 	_frees += 1
 
 
-func _add_multimesh(into: Array[Node], node_name: String, mesh: Mesh, transforms: Array[Transform3D], range_end: float, shadows: bool) -> void:
+# One LOD of one set in one cell: a multimesh per part, drawn between the level's begin and end.
+func _add_level(into: Array[Node], set: Dictionary, level: Dictionary, key: Vector2i, xforms: Array[Transform3D], shadows: bool, far: bool) -> void:
+	for part: Dictionary in level["parts"]:
+		var local: Transform3D = part["local"]
+		var placed: Array[Transform3D] = []
+		for t: Transform3D in xforms:
+			placed.append(t * local)
+		var instance: MultiMeshInstance3D = _add_multimesh(into, "%s_%s_%d_%d" % [set["name"], part["name"], key.x, key.y], part["mesh"], placed,
+				float(level["end"]), shadows)
+		if not bool(level["fade"]):
+			instance.visibility_range_begin = float(level["begin"])
+			instance.visibility_range_begin_margin = LOD_HYSTERESIS if float(level["begin"]) > 0.0 else 0.0
+			instance.visibility_range_end_margin = LOD_HYSTERESIS
+			instance.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
+		if part["override"] != null:
+			instance.material_override = part["override"]
+		if set["tint"] != null:
+			instance.set_instance_shader_parameter(&"tint", _colour(set["tint"]))
+		if far:
+			_multimeshes -= 1
+			_far_multimeshes += 1
+
+
+# The far LODs: every cell of every set that has one, built once and kept. They are not streamed cells and
+# appear in none of the chunk bookkeeping.
+func _build_far() -> void:
+	var started: int = Time.get_ticks_usec()
+	var keys: Array = _far_plan.keys()
+	keys.sort()
+	for key: Vector2i in keys:
+		for entry: Dictionary in _far_plan[key] as Array:
+			var set: Dictionary = _sets[int(entry["set"])]
+			_add_level(_far_nodes, set, set["far"], key, entry["xforms"], false, true)
+	_build_usec += Time.get_ticks_usec() - started
+
+
+func _add_multimesh(into: Array[Node], node_name: String, mesh: Mesh, transforms: Array[Transform3D], range_end: float, shadows: bool) -> MultiMeshInstance3D:
 	var multimesh := MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.mesh = mesh
@@ -479,6 +734,46 @@ func _add_multimesh(into: Array[Node], node_name: String, mesh: Mesh, transforms
 	add_child(instance)
 	into.append(instance)
 	_multimeshes += 1
+	return instance
+
+
+func _add_trunk(into: Array[Node], node_name: String, t: Transform3D, trunk: Array) -> void:
+	var body := StaticBody3D.new()
+	body.name = node_name
+	body.collision_layer = WORLD_LAYER
+	body.collision_mask = 0
+	var scale: Vector3 = t.basis.get_scale()
+	body.transform = Transform3D(t.basis.orthonormalized(), t.origin)
+	var shape := CollisionShape3D.new()
+	var cylinder := CylinderShape3D.new()
+	cylinder.radius = float(trunk[0]) * scale.x
+	cylinder.height = float(trunk[1]) * scale.y
+	shape.shape = cylinder
+	shape.position = Vector3(0.0, cylinder.height * 0.5, 0.0)
+	body.add_child(shape)
+	add_child(body)
+	into.append(body)
+	_colliders += 1
+
+
+func _add_hull(into: Array[Node], node_name: String, t: Transform3D, points: PackedVector3Array) -> void:
+	var body := StaticBody3D.new()
+	body.name = node_name
+	body.collision_layer = WORLD_LAYER
+	body.collision_mask = 0
+	var scale: Vector3 = t.basis.get_scale()
+	body.transform = Transform3D(t.basis.orthonormalized(), t.origin)
+	var scaled := PackedVector3Array()
+	for p: Vector3 in points:
+		scaled.append(p * scale)
+	var shape := CollisionShape3D.new()
+	var hull := ConvexPolygonShape3D.new()
+	hull.points = scaled
+	shape.shape = hull
+	body.add_child(shape)
+	add_child(body)
+	into.append(body)
+	_colliders += 1
 
 
 func _add_collider(into: Array[Node], node_name: String, t: Transform3D, aabb: AABB, local: Transform3D) -> void:
@@ -502,12 +797,17 @@ func _add_collider(into: Array[Node], node_name: String, t: Transform3D, aabb: A
 # Pulls one named MeshInstance3D out of an imported model scene. Cached per (model, mesh) so a set used by
 # several entries instantiates the heavy scene once. `local` is the glTF node's own transform (scale always,
 # offset only for multi-part props) so the piece lands where the placement says.
-func _mesh_for(model: String, mesh_name: String, keep_offset: bool) -> Dictionary:
-	var key: String = "%s::%s::%s" % [model, mesh_name, keep_offset]
+func _mesh_for(model: String, mesh_name: String, keep_offset: bool, rock: Dictionary = {}) -> Dictionary:
+	var key: String = "%s::%s::%s::%s" % [model, mesh_name, keep_offset, rock]
 	if _mesh_cache.has(key):
 		return _mesh_cache[key]
 	var started: int = Time.get_ticks_usec()
-	var packed: PackedScene = load(model) as PackedScene
+	var packed: PackedScene = null
+	if _requested.has(model):
+		_requested.erase(model)
+		packed = ResourceLoader.load_threaded_get(model) as PackedScene
+	else:
+		packed = load(model) as PackedScene
 	if packed == null:
 		push_error("LevelDressing: cannot load model %s" % model)
 		_mesh_usec += Time.get_ticks_usec() - started
@@ -528,9 +828,10 @@ func _mesh_for(model: String, mesh_name: String, keep_offset: bool) -> Dictionar
 	var entry: Dictionary = {
 		"name": found.name,
 		"mesh": found.mesh,
+		"override": Mats.prepare(found.mesh, rock),
 		"local": local,
 		"aabb": found.mesh.get_aabb(),
-		"triangles": triangle_count(found.mesh),
+		"triangles": 0 if mesh_name.ends_with("_L1") or mesh_name.ends_with("_L2") else triangle_count(found.mesh),
 	}
 	scene.free()
 	_mesh_cache[key] = entry

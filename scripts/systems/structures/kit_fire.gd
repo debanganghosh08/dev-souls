@@ -166,15 +166,16 @@ static func pyre(h: float, r: float, mat: String, sink: float, p: Dictionary, na
 	var b := StructureKit.builder(mat, name)
 	var courses: int = maxi(2, roundi(h / 0.26))
 	var log_t: float = h / float(courses) * 0.9
+	var wood := RandomNumberGenerator.new()
+	wood.seed = int(p.get("seed", 1)) + 7
 	for i: int in range(courses):
 		var y: float = log_t * (float(i) + 0.5)
 		var span: float = r * 2.0 * (1.0 - 0.12 * float(i) / float(courses))
 		var along_x: bool = i % 2 == 0
 		for side: float in [-1.0, 1.0]:
 			var off: float = side * span * 0.38
-			var at: Vector3 = Vector3(off, y, 0.0) if along_x else Vector3(0.0, y, off)
-			var size: Vector3 = Vector3(span, log_t, log_t) if along_x else Vector3(log_t, log_t, span)
-			StructureKitProps.box(b, at, size, false)
+			_log(b, Vector3(0.0, y, off) if along_x else Vector3(off, y, 0.0), 0.0 if along_x else PI * 0.5,
+					span * wood.randf_range(0.94, 1.12), log_t * wood.randf_range(0.48, 0.62), wood)
 	# A buried footing under the stack: the logs themselves start at ground level, so on falling ground a
 	# pyre would otherwise stand on air at its low side (the rule every standing piece obeys).
 	StructureKitProps.box(b, Vector3(0.0, -sink * 0.5, 0.0), Vector3(r * 1.7, sink, r * 1.7), false)
@@ -191,7 +192,7 @@ static func pyre(h: float, r: float, mat: String, sink: float, p: Dictionary, na
 				Vector3(cos(a) * d, h * (0.1 + 0.42 * up), sin(a) * d)), Vector3(size, size * 0.7, size * 0.85), false)
 	StructureKitProps.collide(b, Vector3(0.0, (h - sink) * 0.5, 0.0), Vector3(r * 2.0, h + sink, r * 2.0))
 	return _lit("pyre", [[b, mat], [e, EMBER]],
-			[_light(p, Vector3(0.0, h * 0.8, 0.0), 4.2, 19.0, 1.5, 170.0)])
+			[_light(p, Vector3(0.0, h * 0.42, 0.0), 4.2, 19.0, 1.9, 170.0)])
 
 
 ## An iron fire basket on a short mast: the watch fire, put on a roof or a wall head so it carries. Its
@@ -213,6 +214,15 @@ static func beacon(h: float, r: float, mat: String, sink: float, p: Dictionary, 
 
 
 # --- helpers -----------------------------------------------------------------------------------------------
+
+## A felled log lying along X (turned by `yaw`), thicker at one end, a little askew, its ends sawn flat.
+static func _log(b: StructureMeshBuilder, at: Vector3, yaw: float, length: float, r: float, rng: RandomNumberGenerator) -> void:
+	var lie := Basis(Vector3.UP, yaw + rng.randf_range(-0.09, 0.09)) * Basis(Vector3.BACK, PI * 0.5 + rng.randf_range(-0.03, 0.03))
+	var half: float = length * 0.5
+	b.add_lathe(Transform3D(lie * Basis(Vector3.UP, rng.randf() * TAU), at), PackedVector2Array([Vector2(0.004, -half), Vector2(r * 0.9, -half),
+			Vector2(r, -half + r * 0.2), Vector2(r * 1.04, -half * 0.3), Vector2(r * 0.9, half * 0.4),
+			Vector2(r * 0.84, half - r * 0.15), Vector2(r * 0.76, half), Vector2(0.004, half)]), 11, null)
+
 
 ## A square bar from `a` to `b`, however it leans: legs, bracket stays, basket ribs.
 static func _strut(b: StructureMeshBuilder, a: Vector3, to: Vector3, thickness: float) -> void:

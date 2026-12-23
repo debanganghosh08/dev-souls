@@ -25,6 +25,7 @@ signal disembarked()
 ## Frames between looks for a Water node when the level has none yet (or none at all).
 const WATER_RETRY_FRAMES := 60
 const Climb := preload("res://scripts/systems/player_climb.gd")
+const PlayerGear := preload("res://scripts/systems/player_gear.gd")
 
 @export_group("Movement")
 @export var walk_speed: float = 4.2
@@ -83,6 +84,8 @@ var is_dodging: bool = false
 
 var _stamina: Stamina = Stamina.new()
 var _health: Health = Health.new()
+## What is worn, drunk and held in the left hand (I-ITEMS); null in tests that build a bare player.
+var _gear: PlayerGear = null
 var _fall: PlayerFallTracker = PlayerFallTracker.new()
 var _dodge: PlayerDodge = PlayerDodge.new()
 var _jump: PlayerJump = PlayerJump.new()
@@ -108,6 +111,7 @@ func _ready() -> void:
 	_stamina.reset()
 	_health.set_max(max_health, false)
 	_health.reset()
+	_gear = get_node_or_null(^"Gear") as PlayerGear
 	if _game == null:
 		_inject(get_node_or_null(^"/root/Game"), get_node_or_null(^"/root/Inventory"))
 	_auto_equip()
@@ -203,6 +207,39 @@ func get_melee() -> Melee:
 	return _melee
 
 
+func get_gear() -> PlayerGear:
+	return _gear
+
+
+## Behind a raised shield (I-ITEMS).
+func is_guarding() -> bool:
+	return _gear != null and _gear.is_guarding()
+
+
+## How well creatures notice this player; Creature multiplies its sight by it.
+func noise_factor() -> float:
+	return _gear.noise_factor() if _gear != null else 1.0
+
+
+## Returns the health actually restored.
+func heal(amount: float) -> float:
+	if _health.is_dead():
+		return 0.0
+	var restored: float = _health.heal(amount)
+	if restored > 0.0:
+		health_changed.emit(_health.fraction())
+	return restored
+
+
+## A ring can raise the pool; the share of it that is full stays what it was.
+func set_max_health(value: float) -> void:
+	if value <= 0.0 or is_equal_approx(value, _health.max_value):
+		return
+	max_health = value
+	_health.set_max(value, true)
+	health_changed.emit(_health.fraction())
+
+
 func get_swim() -> PlayerSwim:
 	return _swim
 
@@ -242,6 +279,8 @@ func current_boat() -> Node3D:
 func take_damage(amount: float, from: Node) -> float:
 	if is_invulnerable or not _is_playing():
 		return 0.0
+	if _gear != null:
+		amount = _gear.incoming(amount, from)
 	var applied: float = _health.damage(amount)
 	if applied <= 0.0:
 		return 0.0
@@ -286,7 +325,7 @@ func _water_depth() -> float:
 		if _water == null:
 			return -INF
 	var at: Vector3 = global_position
-	_swim.surface = _water.surface_level_at(at.x, at.z)
+	_swim.surface = _water.surface_over(at.x, at.y, at.z)
 	return -INF if _swim.surface == -INF else _swim.surface - at.y
 
 
@@ -305,7 +344,7 @@ func _update_water(depth: float, on_floor: bool, delta: float, playing: bool) ->
 		water_state_changed.emit(_reported_band)
 	if _swim.swimming() and playing:
 		_stamina.unlimited = false
-		if _stamina.drain(_swim.stamina_drain_per_sec, delta):
+		if _stamina.drain(_swim.stamina_drain_per_sec * _gear_stat("swim_drain"), delta):
 			_swim.drowning = false
 		else:
 			_swim.drowning = true
@@ -333,7 +372,11 @@ func _update_locomotion(delta: float) -> bool:
 	var wading: bool = _swim.in_water()
 	_sprinting = has_input and not wading and Input.is_action_pressed(&"sprint") and _stamina.drain(sprint_drain_per_sec, delta)
 	_wish_dir = wish_dir
+	if is_guarding():
+		_sprinting = false
 	var target_speed: float = _swim.speed() if wading else (sprint_speed if _sprinting else walk_speed)
+	if _gear != null:
+		target_speed *= _gear.pace()
 	var control: float = 1.0 if grounded else air_control
 	var horizontal: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
 	horizontal = PlayerMotion.steer(horizontal, wish_dir, target_speed, acceleration * control, friction * control, delta)
@@ -354,7 +397,7 @@ func _update_swimming(delta: float) -> void:
 	_sprinting = false
 	_jump.update(false, false, delta, coyote_time, jump_buffer_time)
 	var horizontal: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
-	horizontal = PlayerMotion.steer(horizontal, wish_dir, _swim.speed(), _swim.swim_acceleration, _swim.swim_friction, delta)
+	horizontal = PlayerMotion.steer(horizontal, wish_dir, _swim.speed() * _gear_stat("swim_speed"), _swim.swim_acceleration, _swim.swim_friction, delta)
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
 
@@ -414,7 +457,12 @@ func _update_fall_tracking(on_floor: bool, y: float) -> void:
 
 
 func fall_damage_for(drop: float) -> float:
-	return PlayerFallTracker.damage_for(drop, fall_damage_height, fall_damage_per_metre)
+	return PlayerFallTracker.damage_for(drop, fall_damage_height, fall_damage_per_metre) * _gear_stat("fall_damage")
+
+
+# A factor from worn gear; 1 with nothing worn or no gear node.
+func _gear_stat(key: String) -> float:
+	return _gear.stat(key) if _gear != null else 1.0
 
 
 ## Step aboard: the boat calls this from its mount. Refused mid-roll, dead, paused or already aboard. Aboard,
@@ -509,6 +557,27 @@ func _teleport(to: Vector3) -> void:
 		global_position = to
 	else:
 		position = to
+
+
+## W-GATES: arrives somewhere else outright (a waygate). Unlike a respawn nothing is healed; unlike _teleport
+## the fall, jump, swim and climb states are dropped, so stepping from a stack 70 m up to a beach is not a fall.
+## `yaw` turns the body and the camera to face away from whatever was stepped out of.
+func warp(to: Vector3, yaw: float) -> void:
+	_teleport(to)
+	rotation.y = yaw
+	velocity = Vector3.ZERO
+	is_dodging = false
+	_sprinting = false
+	_fall.reset()
+	_jump.reset()
+	_swim.reset()
+	_climb.reset()
+	_reported_band = PlayerSwim.Band.WALK
+	if _rig != null:
+		_rig.rotation.y = yaw
+		_rig.snap_to_target()
+	if _game != null:
+		_game.player_position = to
 
 
 func _on_item_added(id: StringName, _amount: int) -> void:

@@ -55,7 +55,7 @@ func _is_sea_coloured(c: Color) -> bool:
 
 func test_the_full_map_spans_the_whole_world_and_every_island() -> void:
 	assert_true(_span >= _hf.size(), "the full map is as wide as the world (%.0f m against %.0f)" % [_span, _hf.size()])
-	assert_eq((_hf.islands() as Array).size(), 3, "there are three islands to show")
+	assert_eq((_hf.islands() as Array).size(), 7, "there are seven islands to show")
 	var world_rect: Rect2 = _relief.world_rect()
 	for island: Dictionary in _hf.islands():
 		var centre: Vector2 = island["centre"]

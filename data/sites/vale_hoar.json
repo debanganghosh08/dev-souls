@@ -1,0 +1,8 @@
+{
+	"_comment": "W-GATES. The Hoar, the pale island (-840, 230): a snowed shelf, and on it a crown of cliff 28 m high. The long stair climbs the crown's east face from the shelf (its site is placed at an absolute height, see stair.json); on top, the watch-monastery, and in its court the island's waygate, which has to be climbed to. The trees on the shelf are a tree_stand prop on the stair's row.",
+	"sites": [
+		{"id": "hoar_stair", "island": "hoar", "layout": "res://data/structures/hoar/stair.json", "at": [-777.64, 230.0], "yaw": 90.0, "ground": 5.4, "props": [{"scene": "res://scenes/props/tree_stand.tscn", "at": [0, 0, 0], "yaw": 0, "set": {"centre_x": -840.0, "centre_z": 230.0, "radius": 96.0, "count": 150, "seed_value": 20261226, "min_height": 0.0, "max_slope": 26.0, "collider_count": 100, "cull_distance": 200.0, "clear": [[-846.0, 230.0, 40.0], [-846.0, 214.0, 38.0], [-846.0, 246.0, 38.0]], "lanes": [[-823.64, 230.0, -707.64, 230.0, 7.0]], "mix": {"pine": 2.0, "dead": 3.0}}}]},
+		{"id": "hoar_monastery", "island": "hoar", "layout": "res://data/structures/hoar/monastery.json", "at": [-846.0, 230.0], "yaw": 0.0},
+		{"id": "gate_hoar", "layout": "res://data/structures/gates/waygate.json", "at": [-840.0, 239.0], "yaw": 90.0, "island": "hoar", "gate": {"id": "hoar", "name": "The Hoar"}, "props": [{"scene": "res://scenes/props/waygate.tscn", "at": [0, 0.25, 0], "yaw": 0, "set": {"gate_id": "hoar"}}]}
+	]
+}

@@ -159,3 +159,9 @@ Generated from `tools/assets-manifest.json` by `node tools/fetch-assets.mjs --cr
 | Sword (`ajOJ2NLz5m`) | Quaternius | https://poly.pizza/m/ajOJ2NLz5m | CC0 1.0 | 1 (48.9 KB) |
 | Wolf (`P1gU3Qkr9r`) | Quaternius | https://poly.pizza/m/P1gU3Qkr9r | CC0 1.0 | 1 (963.6 KB) |
 | Wooden Bow (`QnpqjLSKFU`) | Quaternius | https://poly.pizza/m/QnpqjLSKFU | CC0 1.0 | 1 (38.2 KB) |
+
+## OpenGameArt (https://opengameart.org)
+
+| Asset | Author | Source | Licence | Files |
+|---|---|---|---|---|
+| Universal Animation Library 1 and 2 (43 clips, retargeted) (`universal-animation-library-1-2`) | Quaternius | https://opengameart.org/content/universal-animation-library and https://opengameart.org/content/universal-animation-library-2 | CC0 1.0 | 3 (2.5 MB) |

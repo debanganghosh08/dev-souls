@@ -23,11 +23,13 @@ const DEFAULT_GRIP := Transform3D(
 	Vector3(-0.000004, 0.000911, -0.000251),
 )
 const EMBER_NAME := &"Ember"
+const Models := preload("res://scripts/systems/item_models.gd")
 const TORCH_ACTION := &"torch"
 
 @export var hand_path: NodePath = ^"../Body/Model/RootNode/CharacterArmature/Skeleton3D/Middle1_R"
 @export var sword_path: NodePath = ^"../Body/Model/RootNode/CharacterArmature/Skeleton3D/Middle1_R/Sword"
 @export var melee_path: NodePath = ^"../Melee"
+@export var offhand_path: NodePath = ^"../OffhandTorch"
 @export_group("Materials")
 @export var wood_material: Material
 @export var iron_material: Material
@@ -36,6 +38,11 @@ const TORCH_ACTION := &"torch"
 @export var char_material: Material
 @export var ember_material: Material
 
+## Multiplies the reach of the torch held as a weapon: a ring sets it (PlayerGear).
+var light_factor: float = 1.0
+## Catalogue weapons (data/items_gear.json) built the first time they are held: id -> prop.
+var _catalogue: Dictionary = {}
+var _burning: bool = false
 var _melee: Node
 var _inventory: Node
 var _hand: Node3D
@@ -98,14 +105,24 @@ func _paint_light(f: float) -> void:
 	var glow: float = _flame.brightness()
 	_light.visible = _shown == TORCH and glow > 0.0
 	_light.light_energy = _flame.energy * glow * (1.0 + _flame.flicker * f)
-	_light.omni_range = _flame.reach * (1.0 + 0.5 * _flame.flicker * f)
+	_light.omni_range = _flame.reach * light_factor * (1.0 + 0.5 * _flame.flicker * f)
 	if _flame_quad != null:
 		_flame.shape_flame(_flame_quad, f)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if InputMap.has_action(TORCH_ACTION) and event.is_action_pressed(TORCH_ACTION):
+		press_torch()
+
+
+## The key raises and lowers the left hand's torch (OffhandTorch, I-ITEMS). Only when the torch is out as the
+## weapon does it put that one away first, as it always did.
+func press_torch() -> void:
+	var offhand: Node = get_node_or_null(offhand_path) if is_inside_tree() else null
+	if offhand == null or (_melee != null and _melee.equipped() == TORCH):
 		PlayerLoadout.toggle_torch(_melee, _inventory)
+	else:
+		offhand.toggle()
 
 
 func refresh() -> void:
@@ -116,10 +133,10 @@ func refresh() -> void:
 # Exactly one prop, or none. An id with no prop (unarmed, unknown, or sword with the node missing) empties the hand.
 func show_weapon(id: StringName) -> void:
 	var prop: Node3D = _prop_for(id)
-	for candidate: Node3D in [_sword, _hammer, _torch, _spear]:
-		if candidate != null:
-			candidate.visible = candidate == prop
+	for candidate: Node3D in _props():
+		candidate.visible = candidate == prop
 	_shown = id if prop != null else UNARMED
+	_coat(prop)
 	set_process(_shown == TORCH)
 	_paint_light(0.0)
 
@@ -130,10 +147,32 @@ func shown() -> StringName:
 
 func visible_prop_count() -> int:
 	var count: int = 0
-	for candidate: Node3D in [_sword, _hammer, _torch, _spear]:
-		if candidate != null and candidate.visible:
+	for candidate: Node3D in _props():
+		if candidate.visible:
 			count += 1
 	return count
+
+
+func _props() -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	for candidate: Variant in [_sword, _hammer, _torch, _spear] + _catalogue.values():
+		if candidate != null:
+			out.append(candidate)
+	return out
+
+
+## Resin on the blade (PlayerGear): the weapon in the hand glows like the coal it is.
+func set_burning(value: bool) -> void:
+	if value != _burning:
+		_burning = value
+		_coat(_prop_for(_shown))
+
+
+func _coat(prop: Node3D) -> void:
+	for candidate: Node3D in _props():
+		for mesh: Node in candidate.find_children("*", "MeshInstance3D", true, false) + [candidate]:
+			if mesh is MeshInstance3D:
+				(mesh as MeshInstance3D).material_overlay = Models.burning() if _burning and candidate == prop else null
 
 
 func torch_light_on() -> bool:
@@ -255,7 +294,24 @@ func _prop_for(id: StringName) -> Node3D:
 			return _torch
 		SPEAR:
 			return _spear
-	return null
+	return _catalogue_prop(id)
+
+
+func _catalogue_prop(id: StringName) -> Node3D:
+	if _catalogue.has(id):
+		return _catalogue[id]
+	if _inventory == null or not _inventory.has_method(&"definition"):
+		return null
+	var definition: Dictionary = _inventory.definition(id)
+	if str(definition.get("slot", "")) != "weapon" or not definition.has("look"):
+		return null
+	var prop: Node3D = Models.build(id, definition)
+	var grip: Transform3D = _sword.transform if _sword != null else DEFAULT_GRIP
+	prop.transform = grip.scaled_local(Vector3.ONE * HAND_METRE)
+	prop.visible = false
+	_hand.add_child(prop)
+	_catalogue[id] = prop
+	return prop
 
 
 # Eight sides is enough for a stick seen at arm's length and keeps every prop far under the 400-vertex budget.

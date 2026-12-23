@@ -92,6 +92,15 @@ func load_slot() -> bool:
 	return true
 
 
+## A new journey starts with nothing. These autoloads outlive the level, so without this a journey begun after
+## quitting to the title kept the last one's bag, opened doors and rung bells. The saved file is not touched.
+func begin_new() -> void:
+	_autosave_pending = false
+	_flags.restore([])
+	_inventory.restore({})
+	_game.playtime_seconds = 0.0
+
+
 func delete() -> void:
 	if has_save():
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(slot_path))

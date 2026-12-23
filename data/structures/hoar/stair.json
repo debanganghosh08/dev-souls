@@ -1,0 +1,14 @@
+{
+	"_comment": "The long stair on the Hoar (W-GATES): three flights and two landings, 112 risers, from the shelf up the east face of the crown to the watch-monastery. Solid masonry from the ground to each tread (skirt), so it stands as one wedge against the cliff. Origin at the foot; it climbs toward -Z. Every piece starts at y 0.6 or above: the site is placed by its origin alone, at an absolute height 0.6 under the shelf, because the cliff under the upper flights falls 28 m and no footprint rule could pass it.", "name": "hoar_stair",
+	"pieces": [
+		{"name": "flight_1", "group": "stair", "kind": "stairs", "at": [0.0, 0.6, 0.0], "yaw": 0.0, "params": {"w": 4.2, "rise": 9.33, "riser": 0.25, "tread": 0.34, "mat": "stone", "skirt": 0.5}},
+		{"name": "landing_1", "group": "stair", "kind": "block", "at": [0.0, 0.1, -14.22], "yaw": 0.0, "params": {"w": 5.800000000000001, "h": 9.83, "d": 2.6, "mat": "blocks"}},
+		{"name": "landing_posts_1", "group": "stair", "kind": "pillar", "params": {"radius": 0.28, "h": 1.5, "mat": "stone", "sides": 8}, "repeat": [[-2.6, 9.93, -14.22], [2.6, 9.93, -14.22]]},
+		{"name": "flight_2", "group": "stair", "kind": "stairs", "at": [0.0, 9.93, -15.52], "yaw": 0.0, "params": {"w": 4.2, "rise": 9.33, "riser": 0.25, "tread": 0.34, "mat": "stone", "skirt": 9.83}},
+		{"name": "landing_2", "group": "stair", "kind": "block", "at": [0.0, 0.1, -29.74], "yaw": 0.0, "params": {"w": 5.800000000000001, "h": 19.17, "d": 2.6, "mat": "blocks"}},
+		{"name": "landing_posts_2", "group": "stair", "kind": "pillar", "params": {"radius": 0.28, "h": 1.5, "mat": "stone", "sides": 8}, "repeat": [[-2.6, 19.27, -29.74], [2.6, 19.27, -29.74]]},
+		{"name": "flight_3", "group": "stair", "kind": "stairs", "at": [0.0, 19.27, -31.04], "yaw": 0.0, "params": {"w": 4.2, "rise": 9.33, "riser": 0.25, "tread": 0.34, "mat": "stone", "skirt": 19.17}},
+		{"name": "head", "group": "stair", "kind": "block", "at": [0.0, 27.4, -45.56], "yaw": 0.0, "params": {"w": 5.2, "h": 1.2, "d": 3.4, "mat": "blocks"}},
+		{"name": "foot_posts", "group": "stair", "kind": "pillar", "params": {"radius": 0.34, "h": 2.4, "mat": "stone", "sides": 8}, "repeat": [[-2.6, 0.1, 0.6], [2.6, 0.1, 0.6]]}
+	]
+}

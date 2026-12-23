@@ -18,6 +18,8 @@ extends Node3D
 signal build_finished()
 
 const WORLD_LAYER := 1
+## Metres between the points of the ground beyond the chunks: the coarsest chunk level has the same.
+const FAR_SPACING := 16.0
 const NO_CHUNK := Vector2i(1 << 30, 1 << 30)
 
 @export_file("*.json") var data_path: String = "res://data/areas/vale.json"
@@ -61,6 +63,7 @@ var _stream_centre: Vector3 = Vector3.ZERO
 var _last_player_chunk: Vector2i = NO_CHUNK
 var _material: ShaderMaterial
 var _collision_chunks: int = 0
+var _far: MeshInstance3D = null
 # Where the build's CPU time goes, in microseconds: height sampling, LOD mesh building and collision face
 # generation per chunk, the whole of _build_chunk, and the frames that built anything. build_ms is the
 # wall-clock of the first fill across frames and so includes the idle time the budget leaves; these do
@@ -118,8 +121,10 @@ func begin_build(centre: Vector3) -> void:
 	_last_player_chunk = _chunk_key(centre)
 	_collision_centre = Vector3(centre.x, 0.0, centre.z)
 	_stream_centre = _collision_centre
+	_build_far()
 	_prime()
 	_enqueue_around()
+	_open_far()
 	_build_frames += 1
 	_check_finished()
 
@@ -152,6 +157,7 @@ func update_streaming(centre: Vector3) -> void:
 	_update_collision()
 	_release_far()
 	_enqueue_around()
+	_open_far()
 
 
 ## One frame's slice of the queue: at least one chunk, then more while build_budget_ms lasts (D-018: the
@@ -167,6 +173,7 @@ func step_build() -> int:
 		_build_chunk(key)
 		n += 1
 	_build_frames += 1
+	_open_far()
 	_check_finished()
 	return n
 
@@ -245,6 +252,38 @@ func _keys_within(radius: float) -> Array[Vector2i]:
 			if key == c or _chunk_centre(key).distance_to(_stream_centre) <= radius:
 				out.append(key)
 	return out
+
+
+# Beyond the streamed chunks the land still has to be there: without it the ridge and the islands were cut off
+# at build_radius and what grows on them hung in the sky. One mesh of the whole area, FAR_SPACING between
+# points, no collision and no shadow; the shader hides it where the chunks stand.
+func _build_far() -> void:
+	if _material == null or heightfield.size() <= build_radius * 2.0:
+		return
+	var origin: Vector2 = Vector2.ONE * heightfield.size() * -0.5
+	var cells: int = ceili(heightfield.size() / FAR_SPACING)
+	var grid: PackedFloat32Array = TerrainMesh.sample_grid(heightfield, origin, cells, FAR_SPACING)
+	_far = MeshInstance3D.new()
+	_far.name = "Far"
+	_far.mesh = TerrainMesh.build_lod(grid, cells, 1, FAR_SPACING, 0.0, Vector2.ZERO, 1.0 / heightfield.size())
+	_far.mesh.surface_set_material(0, _material)
+	_far.position = Vector3(origin.x, 0.0, origin.y)
+	_far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_far)
+
+
+## How far from the stream centre the chunks stand without a gap: to the nearest one still queued, or to the
+## last ring of build_radius. The far ground begins there.
+func covered_radius() -> float:
+	var reach: float = build_radius
+	if not _queue.is_empty():
+		reach = minf(reach, _chunk_centre(_queue.back()).distance_to(_stream_centre))
+	return maxf(1.0, reach - chunk_size * 0.72)
+
+
+func _open_far() -> void:
+	if _far != null:
+		_far.set_instance_shader_parameter(&"far_hole", Vector3(_stream_centre.x, _stream_centre.z, covered_radius()))
 
 
 func _near_radius() -> float:

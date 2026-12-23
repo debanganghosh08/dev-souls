@@ -16,6 +16,7 @@ const TARGET_MASK := 24  # physics layers 4 (enemy) | 5 (animal)
 const MAX_TARGETS := 16
 const HIT_HEIGHT := 0.9
 const MIN_REACH := 0.5
+const HEAVY_STAGGER := 1.8
 # float32 Vector3 maths vs 64-bit GDScript floats: a target placed exactly at the reach or arc boundary
 # lands a hair outside without this slack, so boundaries are inclusive within EPSILON.
 const EPSILON := 0.0001
@@ -36,6 +37,8 @@ const EPSILON := 0.0001
 @export var reach: float = 2.2
 @export var arc_degrees: float = 110.0
 
+## PlayerGear, when the player has one: rings and resin change a blow (I-ITEMS). Null changes nothing.
+var gear: Node = null
 var _state: State = State.IDLE
 var _heavy: bool = false
 var _time_left: float = 0.0
@@ -107,7 +110,7 @@ func try_attack(heavy: bool) -> bool:
 
 
 func can_attack() -> bool:
-	return _state == State.IDLE and _is_playing() and not _body_is_dodging()
+	return _state == State.IDLE and _is_playing() and not _body_is_dodging() and not (gear != null and gear.is_guarding())
 
 
 func step(delta: float) -> void:
@@ -163,7 +166,28 @@ func stamina_cost(heavy: bool) -> float:
 
 
 func current_damage() -> float:
-	return damage_for(_heavy)
+	var amount: float = damage_for(_heavy)
+	if gear != null:
+		amount = (amount + gear.bonus_damage()) * gear.damage_factor()
+	return amount
+
+
+## How fast this weapon goes through its swing: 1 is the sword. The hit window itself never changes length.
+func swing_speed() -> float:
+	return maxf(weapon_stat(&"speed_multiplier", 1.0) * (gear.swing_factor() if gear != null else 1.0), 0.1)
+
+
+func windup_time(heavy: bool) -> float:
+	return (heavy_windup if heavy else light_windup) / swing_speed()
+
+
+func recovery_time(heavy: bool) -> float:
+	return (heavy_recovery if heavy else light_recovery) / swing_speed()
+
+
+## Seconds a creature is knocked out of what it was doing; a heavy blow holds it longer.
+func stagger_time(heavy: bool) -> float:
+	return weapon_stat(&"stagger", 0.0) * (HEAVY_STAGGER if heavy else 1.0)
 
 
 func effective_reach() -> float:
@@ -193,11 +217,13 @@ func apply_hits(candidates: Array, attacker_pos: Vector3, facing_dir: Vector3) -
 		var target: Damageable = candidate as Damageable
 		if target == null or target.is_dead() or _hit_this_swing.has(target):
 			continue
-		if not in_arc(attacker_pos, facing_dir, _position_of(target), swing_reach, arc_degrees):
+		if not in_arc(attacker_pos, facing_dir, _position_of(target), swing_reach + target.girth, arc_degrees):
 			continue
 		_hit_this_swing.append(target)
 		var amount: float = target.take_damage(current_damage(), _body)
 		hits += 1
+		if target.has_method(&"stagger"):
+			target.call(&"stagger", stagger_time(_heavy))
 		hit_landed.emit(target, amount)
 	return hits
 
@@ -231,12 +257,12 @@ func _enter(state: State) -> void:
 	_state = state
 	match state:
 		State.WINDUP:
-			_time_left = heavy_windup if _heavy else light_windup
+			_time_left = windup_time(_heavy)
 		State.ACTIVE:
 			_time_left = active_time
 			_sweep()
 		State.RECOVERY:
-			_time_left = heavy_recovery if _heavy else light_recovery
+			_time_left = recovery_time(_heavy)
 
 
 # Targets are gathered once per swing, on entering ACTIVE, never per frame: ACTIVE is a window for feel and

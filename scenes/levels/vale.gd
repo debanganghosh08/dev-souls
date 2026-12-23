@@ -88,6 +88,9 @@ var _drained: bool = false
 var _spawn: Vector3 = Vector3.ZERO
 var _load_ms: Dictionary = {}
 var _grass_bound: bool = false
+var _biomes_read: bool = false
+var _grass_biomes: Array[Plane] = []
+var _grass_feathers: Array[float] = []
 var _probe: bool = false
 var _probe_frames: int = 0
 var _probe_done: bool = false
@@ -131,6 +134,11 @@ func _ready() -> void:
 		_settlements.prepare(hf)
 		_settlements.settle(_spawn)
 		_settlements.track(_player)
+	# What lies about to be picked up (I-ITEMS): data/pickups/vale.json, stood up near the player.
+	var pickups: Node = get_node_or_null(^"%Pickups")
+	if pickups != null:
+		pickups.call(&"prepare", hf)
+		pickups.call(&"track", _player)
 	t = _lap("settlements", t)
 	_forest.height_sampler = _terrain.height_at
 	_forest.placement_filter = _tree_allowed
@@ -352,14 +360,37 @@ func _prop_allowed(x: float, z: float) -> bool:
 # (zero within 118 m of the castle, 81 m of the village) is gone: that was the owner's complaint (W8-G).
 func _grass_density(x: float, z: float) -> float:
 	var hf: Heightfield = _terrain.heightfield
-	if Vector2(x, z).length() > hf.ridge_inner_radius() - GRASS_RIDGE_MARGIN:
+	# W-GATES: past the ridge nothing grows except where a biome says it does (the marsh island's reeds).
+	var outside: bool = Vector2(x, z).length() > hf.ridge_inner_radius() - GRASS_RIDGE_MARGIN
+	var share: float = _biome_grass(x, z) if outside else 1.0
+	if share <= 0.0:
 		return 0.0
 	if _keep_out != null and _keep_out.blocks(x, z):
 		return 0.0
 	# Grass stops at the waterline, and the rivers carry their own waterline (W20).
 	if _is_wet(x, z):
 		return 0.0
-	return 1.0
+	return share
+
+
+## How much grass a biome circle of the area's material block lets grow at (x, z): its `grass` value inside
+## the circle, fading to nothing across its feather, 0 outside them all. Only asked beyond the ridge.
+func _biome_grass(x: float, z: float) -> float:
+	if not _biomes_read:
+		_biomes_read = true
+		var material: Variant = _terrain.heightfield.config().get("material", {})
+		for row: Dictionary in TerrainMaterial.biomes(material if material is Dictionary else {}):
+			var centre: Variant = row.get("centre", null)
+			if float(row.get("grass", 0.0)) > 0.0 and centre is Array and (centre as Array).size() >= 2:
+				_grass_biomes.append(Plane(float(centre[0]), float(centre[1]), float(row.get("radius", 0.0)), float(row["grass"])))
+				_grass_feathers.append(maxf(0.01, float(row.get("feather", 20.0))))
+	var best: float = 0.0
+	for i: int in _grass_biomes.size():
+		var b: Plane = _grass_biomes[i]
+		var d: float = Vector2(x - b.x, z - b.y).length()
+		if d < b.z:
+			best = maxf(best, b.d * clampf((b.z - d) / _grass_feathers[i], 0.0, 1.0))
+	return best
 
 
 # --- headless probe --------------------------------------------------------------------------------------

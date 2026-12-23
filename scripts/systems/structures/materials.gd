@@ -266,6 +266,18 @@ static func _build(kind: String) -> StandardMaterial3D:
 		m.uv1_scale = Vector3.ONE * 1.6
 		m.roughness = 0.95
 		return m
+	if kind == "char":
+		# Burnt wood keeps its bark: the same relief as a live trunk, nearly black, with a dull ashen sheen.
+		var bark: String = TEX_ROOT + "pine_bark/pine_bark"
+		m.albedo_texture = _tex(bark + "_diff_1k.jpg")
+		m.albedo_color = Color(0.34, 0.32, 0.32) if m.albedo_texture != null else m.albedo_color
+		m.normal_texture = _tex(bark + "_nor_gl_1k.jpg")
+		m.normal_enabled = m.normal_texture != null
+		m.normal_scale = 1.6
+		m.uv1_triplanar = true
+		m.uv1_scale = Vector3.ONE * 1.3
+		m.roughness = 0.82
+		return m
 	if not FOLDERS.has(kind):
 		return m
 	var folder: String = str(FOLDERS[kind])

@@ -13,7 +13,22 @@ static func best_weapon(inventory: Node) -> StringName:
 	if inventory == null:
 		return WeaponTable.UNARMED
 	for id: StringName in PRIORITY:
-		if inventory.has(id):
+		if id != TORCH and inventory.has(id):
+			return id
+	var found: StringName = first_catalogue_weapon(inventory)
+	if found != WeaponTable.UNARMED:
+		return found
+	return TORCH if inventory.has(TORCH) else WeaponTable.UNARMED
+
+
+## The first held weapon of the gear catalogue (data/items_gear.json) in its own order, for a player who has
+## found a club and no sword. Fakes without a catalogue have none.
+static func first_catalogue_weapon(inventory: Node) -> StringName:
+	if not inventory.has_method(&"all_definitions"):
+		return WeaponTable.UNARMED
+	var all: Dictionary = inventory.all_definitions()
+	for id: Variant in all:
+		if not PRIORITY.has(id) and str((all[id] as Dictionary).get("slot", "")) == "weapon" and inventory.has(id):
 			return id
 	return WeaponTable.UNARMED
 
@@ -41,4 +56,8 @@ static func toggle_torch(melee: Node, inventory: Node) -> StringName:
 	for id: StringName in PRIORITY:
 		if id != TORCH and inventory.has(id) and melee.equip(id):
 			break
+	if melee.equipped() == TORCH:
+		var other: StringName = first_catalogue_weapon(inventory)
+		if other != WeaponTable.UNARMED:
+			melee.equip(other)
 	return melee.equipped()

@@ -11,14 +11,14 @@ extends OmniLight3D
 ##  - the camera, the hour and the darkness are read ONCE per frame for the whole world (statics keyed on
 ##    Engine.get_frames_drawn()), not once per fire.
 ##
-## The flame is one billboarded quad wearing a teardrop texture painted in code (no fire texture exists in
-## assets/, and D-005 keeps binaries out of git), additive and unshaded, its scale driven by the same two
-## beating sines as the light so flame and glow gutter together. UNVERIFIED by eye: nobody has seen it.
+## The flame is one upright card wearing flame.gdshader (moving noise, no texture: D-005 keeps binaries out of
+## git), its scale driven by the same two beating sines as the light so flame and glow gutter together.
 
 ## Two slow sines beating against each other, as HearthSite does it, so the gutter never finds a rhythm.
 const GUTTER_A_HZ := 1.9
 const GUTTER_B_HZ := 0.37
-const FLAME_TEX := 64
+## The card is larger than the 1 x 1 flame drawn on it, so a tongue can lean out or tear off above.
+const CARD := Vector2(1.6, 1.4)
 ## Below this the flame quad is left out entirely: a light with no flame of its own, for a window glow.
 const FLAME_MIN := 0.02
 
@@ -46,7 +46,7 @@ static var _camera_at: Vector3 = Vector3.ZERO
 static var _has_camera: bool = false
 static var _darkness: float = 1.0
 static var _flame_mesh: QuadMesh = null
-static var _flame_material: StandardMaterial3D = null
+static var _flame_material: ShaderMaterial = null
 
 var _flame: MeshInstance3D = null
 var _time: float = 0.0
@@ -81,7 +81,7 @@ static func darkness_at(hour: float) -> float:
 	return clampf(1.0 - sin(deg_to_rad(elevation)) * 1.25, 0.0, 1.0)
 
 
-## Drops the shared flame mesh and material, so the next fire paints a new texture.
+## Drops the shared flame mesh and material, so the next fire builds them again.
 static func clear_shared() -> void:
 	_flame_mesh = null
 	_flame_material = null
@@ -135,7 +135,7 @@ func _process(delta: float) -> void:
 		_shape_flame(gutter)
 
 
-## The quad is 1 x 1 with its centre at its origin, so scaling the basis and lifting the origin by half a
+## The flame on the card is 1 x 1 with its centre at the origin, so scaling the basis and lifting the origin by half a
 ## height together is what makes the flame grow from its base instead of from its middle.
 func _shape_flame(gutter: float) -> void:
 	var h: float = flame_size * clampf(0.82 + 0.18 * gutter, 0.5, 1.4)
@@ -170,53 +170,18 @@ func _refresh_world() -> void:
 static func flame_mesh() -> QuadMesh:
 	if _flame_mesh == null:
 		_flame_mesh = QuadMesh.new()
-		_flame_mesh.size = Vector2.ONE
+		_flame_mesh.size = CARD
+		_flame_mesh.center_offset = Vector3(0.0, (CARD.y - 1.0) * 0.5, 0.0)
 	return _flame_mesh
 
 
-## Additive, unshaded and billboarded about Y: the flame faces the player but stays upright, which is what
-## a one-quad fire needs so it does not read as a card lying over.
-static func flame_material() -> StandardMaterial3D:
+## The moving flame every fire wears (flame.gdshader): it faces the player but stays upright, and tells one
+## fire from the next by where it stands.
+static func flame_material() -> ShaderMaterial:
 	if _flame_material == null:
-		var m := StandardMaterial3D.new()
-		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		m.cull_mode = BaseMaterial3D.CULL_DISABLED
-		m.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
-		m.billboard_keep_scale = true
-		m.disable_receive_shadows = true
-		m.disable_ambient_light = true
-		m.albedo_texture = flame_texture()
-		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		_flame_material = m
+		_flame_material = ShaderMaterial.new()
+		_flame_material.shader = preload("res://scripts/systems/structures/flame.gdshader")
 	return _flame_material
-
-
-## A teardrop painted in code: the width falls from the base to a point at the top, the core runs
-## yellow-white and the edges orange, and a fixed hash roughens the edge so it is not a smooth lozenge.
-## Alpha doubles as the brightness, because the material is additive.
-static func flame_texture() -> ImageTexture:
-	var img := Image.create(FLAME_TEX, FLAME_TEX, true, Image.FORMAT_RGBA8)
-	var edge := Color(1.0, 0.42, 0.07)
-	var core := Color(1.0, 0.95, 0.72)
-	for y: int in range(FLAME_TEX):
-		var v: float = 1.0 - (float(y) + 0.5) / float(FLAME_TEX)
-		var half: float = 0.47 * pow(maxf(0.0, 1.0 - v), 0.55)
-		for x: int in range(FLAME_TEX):
-			var u: float = (float(x) + 0.5) / float(FLAME_TEX) - 0.5
-			var t: float = 0.0
-			if half > 0.001:
-				t = clampf(1.0 - absf(u) / half, 0.0, 1.0)
-			# Softened at the very bottom edge only: the base of a flame is its brightest part, and it
-			# sits down in the coals where the seam cannot be seen anyway.
-			t = pow(t, 1.6) * (0.85 + 0.15 * smoothstep(0.0, 0.08, v))
-			t *= 0.86 + 0.14 * float((x * 1973 + y * 9277) % 101) / 100.0
-			var c: Color = edge.lerp(core, pow(t, 2.0))
-			c.a = clampf(t, 0.0, 1.0)
-			img.set_pixel(x, y, c)
-	img.generate_mipmaps()
-	return ImageTexture.create_from_image(img)
 
 
 static func _colour(value: Variant) -> Color:

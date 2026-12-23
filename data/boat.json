@@ -25,5 +25,10 @@
 	],
 	"farrow_moorings": [
 		{"id": "farrow_landing", "at": [-565.4, -540.8], "yaw": 132.0}
+	],
+	"gates_moorings": [
+		{"id": "cinder_landing", "at": [724.66, -452.66], "yaw": 50.8},
+		{"id": "sallow_landing", "at": [374.59, 719.11], "yaw": 127.8},
+		{"id": "hoar_landing", "at": [-698.8, 230.0], "yaw": -5.6}
 	]
 }

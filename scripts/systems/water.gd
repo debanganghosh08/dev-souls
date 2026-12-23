@@ -32,10 +32,13 @@ const PLAYER_GROUP := &"player"
 ## two numbers; placement filters may read either. Below WADE_DEPTH the water is scenery you walk through.
 const WADE_DEPTH := 0.5
 const SWIM_DEPTH := 1.4
+## Metres under the ground at which a body is in a room below it and no longer in the water on top of it.
+const BURIED := 1.5
 ## Two points closer than this are the same point, which is how a reach is known to belong to a river.
 const SAME_POINT := 1.0
 ## Side of the plane the sea is drawn with. It follows the player, so it only has to reach the horizon.
-const SEA_PLANE_SIZE := 1400.0
+## The far ground (Terrain) shows the other islands from any shore, so the sea has to lie under them too.
+const SEA_PLANE_SIZE := 4000.0
 ## Frames between looks for a player to follow when none is known yet.
 const TRACK_RETRY_FRAMES := 30
 
@@ -71,6 +74,9 @@ class Body extends RefCounted:
 	var halves: PackedFloat32Array = PackedFloat32Array()
 	var level: float = 0.0
 	var radius: float = 0.0
+	## A pool's dry circles (W-GATES), each (x, z, radius): ground that stands up through the pool, with
+	## rooms dug under it. The sheet has no surface there and the depth query answers "no water".
+	var dry: PackedVector3Array = PackedVector3Array()
 	var drains_with: String = ""
 	var active: bool = true
 	## A sea's ground (S0-W2); null when nobody has said what the sea lies on, and then it is everywhere.
@@ -88,6 +94,9 @@ class Body extends RefCounted:
 			# with no coast radius to keep in step with the islands.
 			return level if ground == null or ground.height_at(x, z) < level else -INF
 		if kind == "pool":
+			for hole: Vector3 in dry:
+				if Vector2(x - hole.x, z - hole.y).length_squared() <= hole.z * hole.z:
+					return -INF
 			return level if points.size() > 0 and Vector2(x, z).distance_squared_to(points[0]) <= radius * radius else -INF
 		var p := Vector2(x, z)
 		var best: float = INF
@@ -220,10 +229,19 @@ func surface_level_at(x: float, z: float) -> float:
 	return out
 
 
+## The same for somebody standing at height `y`: who is well under the ground is in a cellar or a catacomb,
+## and the marsh, the pond or the river lying on top of that ground is over the ceiling, not over them.
+func surface_over(x: float, y: float, z: float) -> float:
+	var surface: float = surface_level_at(x, z)
+	if surface > y and _ground != null and y < _ground.height_at(x, z) - BURIED:
+		return -INF
+	return surface
+
+
 ## Metres of water over a point at height `y` (the player's feet, a boat's keel); -INF when there is no
 ## water here at all, negative when the point stands above the surface.
 func depth_at(x: float, y: float, z: float) -> float:
-	var surface: float = surface_level_at(x, z)
+	var surface: float = surface_over(x, y, z)
 	return -INF if surface == -INF else surface - y
 
 
@@ -366,6 +384,57 @@ static func disc(centre: Vector2, radius: float, level: float, sides: int = 48) 
 	return mesh
 
 
+## A round pool with dry circles left out of it (W-GATES, the Sallow's mire round its one hill): rings of
+## quads about the centre, and a quad is dropped when its middle lies inside a dry circle. Same UVs as disc.
+## The dry circles must lie where the ground is over the pool's level, so the sheet's inner edge is buried.
+static func disc_with_dry(centre: Vector2, radius: float, level: float, dry: PackedVector3Array, sides: int = 64, rings: int = 16) -> ArrayMesh:
+	var mesh := ArrayMesh.new()
+	if radius <= 0.0:
+		return mesh
+	var verts := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for r: int in rings + 1:
+		for i: int in sides + 1:
+			var a: float = TAU * float(i) / float(sides)
+			var k: float = float(r) / float(rings)
+			verts.append(Vector3(centre.x + cos(a) * radius * k, level, centre.y + sin(a) * radius * k))
+			normals.append(Vector3.UP)
+			uvs.append(Vector2(0.5 + cos(a) * 0.5 * k, 0.5 + sin(a) * 0.5 * k))
+	var row: int = sides + 1
+	for r: int in rings:
+		for i: int in sides:
+			var a: float = TAU * (float(i) + 0.5) / float(sides)
+			var mid: Vector2 = centre + Vector2(cos(a), sin(a)) * radius * (float(r) + 0.5) / float(rings)
+			var skip: bool = false
+			for hole: Vector3 in dry:
+				skip = skip or Vector2(mid.x - hole.x, mid.y - hole.y).length_squared() <= hole.z * hole.z
+			if skip:
+				continue
+			var v: int = r * row + i
+			indices.append_array(PackedInt32Array([v, v + row, v + row + 1, v, v + row + 1, v + 1]))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = indices
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
+
+
+## The `dry` circles of a pool entry, junk dropped: [[x, z, radius], ...].
+static func dry_of(entry: Dictionary) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	var raw: Variant = entry.get("dry", [])
+	if raw is Array:
+		for item: Variant in raw:
+			if item is Array and (item as Array).size() >= 3 and float(item[2]) > 0.0:
+				out.append(Vector3(float(item[0]), float(item[1]), float(item[2])))
+	return out
+
+
 ## A per-point value (the level, the sheet's half width) at each walked point: the authored values of the
 ## nearest segment, blended by how far along it the point lies -- the same arithmetic as
 ## Heightfield._nearest_on, so the sheet and the bed it was cut for are the same numbers to the millimetre.
@@ -458,7 +527,11 @@ func _build_one(entry: Dictionary) -> void:
 	surface.name = "Water_" + str(entry.get("name", _surfaces))
 	var walked_levels: PackedFloat32Array = _levels_along(points, levels, walked, level)
 	var walked_halves: PackedFloat32Array = _levels_along(points, halves, walked, half)
-	surface.mesh = disc(points[0], radius, level) if radius > 0.0 else ribbon(walked, half, level, walked_levels, walked_halves)
+	var dry: PackedVector3Array = dry_of(entry) if radius > 0.0 else PackedVector3Array()
+	if radius > 0.0:
+		surface.mesh = disc(points[0], radius, level) if dry.is_empty() else disc_with_dry(points[0], radius, level, dry)
+	else:
+		surface.mesh = ribbon(walked, half, level, walked_levels, walked_halves)
 	surface.material_override = _water_material()
 	surface.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var drains: String = str(entry.get("drains_with", ""))
@@ -472,6 +545,7 @@ func _build_one(entry: Dictionary) -> void:
 	body.kind = "pool" if radius > 0.0 else "river"
 	body.points = points
 	body.radius = radius
+	body.dry = dry
 	body.level = level
 	body.drains_with = drains
 	var resolved := PackedFloat32Array()

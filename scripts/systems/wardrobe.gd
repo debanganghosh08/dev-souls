@@ -29,7 +29,13 @@ const BONES: Array[String] = ["Chest", "Spine2", "Spine_02", "spine_02", "UpperC
 ## Turned off by the tests that build a player without a model.
 @export var auto_equip: bool = true
 
+const ArmourKit := preload("res://scripts/systems/armour_kit.gd")
+const Models := preload("res://scripts/systems/item_models.gd")
+
 var _definitions: Dictionary = {}
+## piece -> the item definition it was cut for, and the meshes that show it (I-ITEMS).
+var _armour: Dictionary = {}
+var _armour_nodes: Dictionary = {}
 var _worn: StringName = &""
 var _node: Node3D = null
 var _attach: Node3D = null
@@ -39,6 +45,7 @@ var _inventory: Node = null
 func _ready() -> void:
 	_definitions = load_from()
 	_attach = _find_attachment()
+	_lift_clothes()
 	if _inventory == null and is_inside_tree():
 		_inventory = get_node_or_null(^"/root/Inventory")
 	if _inventory != null:
@@ -49,6 +56,33 @@ func _ready() -> void:
 			for id: Variant in _inventory.items():
 				if is_garment(StringName(str(id))):
 					wear(StringName(str(id)))
+
+
+## The wick's own clothes are so dark that the figure read as a black cut-out (C-CAST): paler cloth and a
+## soft edge of light. The scene's materials stay as authored; skin, wax and embers are left alone.
+const CLOTH_LIFT := 1.7
+const CLOTH_RIM := 0.4
+
+
+func _lift_clothes() -> void:
+	var skeleton: Node = get_node_or_null(skeleton_path)
+	if skeleton == null:
+		return
+	var lifted: Dictionary = {}
+	for node: Node in skeleton.find_children("*", "MeshInstance3D", false, false):
+		var part: MeshInstance3D = node as MeshInstance3D
+		for i: int in part.get_surface_override_material_count():
+			var was: StandardMaterial3D = part.get_surface_override_material(i) as StandardMaterial3D
+			if was == null or was.emission_enabled or was.albedo_color.get_luminance() > 0.5:
+				continue
+			if not lifted.has(was):
+				var now: StandardMaterial3D = was.duplicate() as StandardMaterial3D
+				now.albedo_color = Color(was.albedo_color.r * CLOTH_LIFT, was.albedo_color.g * CLOTH_LIFT, was.albedo_color.b * CLOTH_LIFT)
+				now.rim_enabled = true
+				now.rim = CLOTH_RIM
+				now.rim_tint = 0.5
+				lifted[was] = now
+			part.set_surface_override_material(i, lifted[was])
 
 
 ## Tests hand in a fake inventory the same way the melee and weapon tests do.
@@ -96,6 +130,34 @@ func wear(id: StringName) -> bool:
 
 func take_off() -> void:
 	wear(&"")
+
+
+## Armour under the cloak (I-ITEMS): `pieces` is {head|chest|hands|legs: item definition}, all of what is
+## worn. PlayerGear decides; this only dresses the body, and only the pieces that changed are cut again.
+func show_armour(pieces: Dictionary) -> void:
+	var skeleton: Skeleton3D = get_node_or_null(skeleton_path) as Skeleton3D
+	for piece: Variant in _armour.keys():
+		if pieces.get(piece, null) != _armour[piece]:
+			for node: Node in _armour_nodes.get(piece, []):
+				node.queue_free()
+			_armour_nodes.erase(piece)
+			_armour.erase(piece)
+	for piece: Variant in pieces:
+		if _armour.has(piece):
+			continue
+		var definition: Dictionary = pieces[piece]
+		_armour[piece] = definition
+		if skeleton == null:
+			continue
+		var made: Array[MeshInstance3D] = ArmourKit.make(skeleton, str(piece), definition, Models.armour_material(definition))
+		for node: MeshInstance3D in made:
+			skeleton.add_child(node)
+			node.skeleton = node.get_path_to(skeleton)
+		_armour_nodes[piece] = made
+
+
+func armour_pieces() -> Array:
+	return _armour.keys()
 
 
 ## What a metre is worth inside `host`: 1.0 under an unscaled node, 0.01 under a bone scaled by 100. Walks

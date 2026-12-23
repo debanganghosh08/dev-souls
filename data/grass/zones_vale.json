@@ -200,6 +200,7 @@
 			"flowers": 0.0,
 			"root": "#2d3226",
 			"tip": "#6e7458"
-		}
+		},
+		{"_comment": "W-GATES. The Sallow, the marsh island (480, 830): dead reeds standing in a hand of water. Grass grows out here only because the island's biome row in data/areas/vale.json says grass 1.0 (Vale._biome_grass).", "name": "sallow_reeds", "shape": {"type": "ring", "centre": [480.0, 830.0], "inner": 0, "outer": 170, "feather": 8}, "density": 0.75, "height": 1.7, "tall": 1.0, "flowers": 0.0, "root": "#2b2a1c", "tip": "#8b8054"}
 	]
 }

@@ -2,6 +2,42 @@
   "generated": "2026-12-23T20:05:44.080Z",
   "files": [
     {
+      "id": "universal-animation-library-1-2",
+      "source": "opengameart",
+      "name": "Universal Animation Library 1 and 2 (43 clips, retargeted)",
+      "author": "Quaternius",
+      "source_url": "https://opengameart.org/content/universal-animation-library and https://opengameart.org/content/universal-animation-library-2",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/retarget_ual.py and tools/build_anim.gd",
+      "bytes": 883499,
+      "sha256": "ae71013b998f90c09f1269e500a5ae98f26e0c8f537479e062dcb6dab2d71833",
+      "dest": "assets/anim/ual_a.res"
+    },
+    {
+      "id": "universal-animation-library-1-2",
+      "source": "opengameart",
+      "name": "Universal Animation Library 1 and 2 (43 clips, retargeted)",
+      "author": "Quaternius",
+      "source_url": "https://opengameart.org/content/universal-animation-library and https://opengameart.org/content/universal-animation-library-2",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/retarget_ual.py and tools/build_anim.gd",
+      "bytes": 884367,
+      "sha256": "a88d25f172980d47e561dad64f99b0eca12c40c4b828377d08b3c625c8d74618",
+      "dest": "assets/anim/ual_b.res"
+    },
+    {
+      "id": "universal-animation-library-1-2",
+      "source": "opengameart",
+      "name": "Universal Animation Library 1 and 2 (43 clips, retargeted)",
+      "author": "Quaternius",
+      "source_url": "https://opengameart.org/content/universal-animation-library and https://opengameart.org/content/universal-animation-library-2",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/retarget_ual.py and tools/build_anim.gd",
+      "bytes": 884367,
+      "sha256": "9f519b57edbcaa7719688d6f0c5e7b674b2cea75999006814e9299ee10bb36c0",
+      "dest": "assets/anim/ual_c.res"
+    },
+    {
       "id": "hNO9XvjlKa",
       "source": "polypizza",
       "name": "Bat",

@@ -1,0 +1,13 @@
+{
+	"_comment": "I-ITEMS. The torch every traveller owns, held in the LEFT hand while the right keeps its weapon (key: the `torch` action, T). Read by OffhandTorch. range is metres; shadows true costs about 1 ms on the owner's laptop (docs/reports/S1-N.md). fog is how much of the light the volumetric fog catches. by_day is the share of its strength left at noon, when eyes are used to the sun. The torch that is a weapon is a different thing: data/items.json, `torch`.",
+	"energy": 5.0,
+	"range": 14.0,
+	"attenuation": 1.05,
+	"color": [1.0, 0.66, 0.34],
+	"flicker": 0.13,
+	"fog": 2.2,
+	"shadows": true,
+	"by_day": 0.45,
+	"relight_seconds": 0.8,
+	"hint_delay_seconds": 6.0
+}

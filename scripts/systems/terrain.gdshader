@@ -79,6 +79,20 @@ uniform int road_count = 0;
 uniform float road_half = 2.5;
 uniform float road_feather = 4.0;
 
+// W-GATES biomes: up to six circles of ground with a look of their own (the ash island, the marsh, the pale
+// island, the stack the Between stands on), from the area file's material.biomes. Inside a circle the flat
+// ground is pulled to `tint` (its texture kept as light and dark), rock is multiplied by `rock`, and three
+// effects can be switched on: ember (glowing cracks in burnt ground), snow (lies wherever stone leans back)
+// and wet (a dark sheen). biome_count 0 costs one comparison and leaves every pixel exactly as it was.
+uniform vec4 biome_circle[6];  // x, z, radius, feather
+uniform vec4 biome_tint[6];    // rgb the flat ground is pulled to, a = how far (0..1)
+uniform vec4 biome_rock[6];    // rgb multiplier on rock, a = how grey the rock is first made (0..1)
+uniform vec4 biome_fx[6];      // ember, snow, wet, unused
+uniform int biome_count = 0;
+uniform vec3 ember_colour : source_color = vec3(1.0, 0.30, 0.05);
+uniform float ember_energy = 3.2;
+uniform vec3 snow_colour : source_color = vec3(0.62, 0.65, 0.70);
+
 float road_weight(vec2 p) {
 	if (road_count <= 0) {
 		return 0.0;
@@ -202,7 +216,14 @@ vec3 gully(vec3 p, float metres) {
 varying vec3 world_pos;
 varying vec3 world_normal;
 
+// The far ground (Terrain._build_far) is one coarse mesh of the whole world under the same material: it drops out
+// of sight inside this circle (x, z, radius), where the streamed chunks stand. Radius 0 is an ordinary chunk.
+instance uniform vec3 far_hole = vec3(0.0);
+
 void vertex() {
+	if (far_hole.z > 0.0) {
+		VERTEX.y -= distance((MODEL_MATRIX * vec4(VERTEX, 1.0)).xz, far_hole.xy) < far_hole.z ? 300.0 : 1.5;
+	}
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
@@ -311,10 +332,46 @@ void fragment() {
 		n_world = mix(n_world, n_geo + rock_perturb, w_rock);
 	}
 
+	// W-GATES biomes. Circles do not overlap in the data; where two ever do, the later one wins by its weight.
+	vec3 emission = vec3(0.0);
+	float bio_wet = 0.0;
+	for (int i = 0; i < biome_count; i++) {
+		float bio = 1.0 - smoothstep(biome_circle[i].z - biome_circle[i].w, biome_circle[i].z, distance(p, biome_circle[i].xy));
+		if (bio <= 0.0) {
+			continue;
+		}
+		float lum = dot(albedo, vec3(0.3, 0.59, 0.11));
+		vec3 toned = mix(biome_tint[i].rgb * (0.5 + 2.0 * lum), mix(albedo, vec3(lum), biome_rock[i].a) * biome_rock[i].rgb, w_rock);
+		albedo = mix(albedo, toned, bio * biome_tint[i].a);
+		vec3 fx = biome_fx[i].xyz * bio;
+		if (fx.y > 0.0) {
+			// Snow lies where the ground leans back, drifts by a slow noise, and never on a wall.
+			float lie = smoothstep(0.55, 0.82, n_geo.y + (vnoise(p / 6.3 + 3.3) - 0.5) * 0.3 + (vnoise(p / 1.3 + 9.0) - 0.5) * 0.12);
+			float drift = smoothstep(0.25, 0.6, vnoise(p / 17.0 + 21.0) * 0.6 + vnoise(p / 3.7 + 5.0) * 0.4 + w_rock * 0.25);
+			float snow = fx.y * lie * mix(drift, 1.0, w_rock);
+			albedo = mix(albedo, snow_colour * (0.9 + 0.2 * vnoise(p / 0.7)), snow);
+			rough = mix(rough, 0.82, snow);
+			n_world = mix(n_world, n_geo, snow * 0.7);
+		}
+		if (fx.x > 0.0) {
+			// Cracks: the ridge lines of a bent noise, at two sizes, in patches, on ground and not on cliffs.
+			vec2 q = p + (vec2(vnoise(p / 6.0 + 40.0), vnoise(p / 6.0 + 80.0)) - 0.5) * 5.0;
+			float crack = max(smoothstep(0.9, 0.99, ridged(q / 11.0)), 0.7 * smoothstep(0.93, 0.995, ridged(q / 3.4 + 13.0)));
+			float spots = smoothstep(0.34, 0.58, vnoise(p / 38.0 + 60.0));
+			float glow = crack * spots * fx.x * (1.0 - w_rock) * smoothstep(-11.0, -8.0, world_pos.y);
+			float breathe = 0.72 + 0.28 * sin(TIME * 0.7 + vnoise(p / 9.0) * 12.0);
+			albedo *= 1.0 - 0.6 * smoothstep(0.75, 0.95, ridged(q / 11.0)) * spots * fx.x;
+			emission += ember_colour * ember_energy * glow * breathe;
+		}
+		bio_wet = max(bio_wet, fx.z);
+	}
 	// Ground a hand above the water line is wet: darker and smoother.
 	float wet = 1.0 - smoothstep(mud_height - 1.7, mud_height - 0.9, world_pos.y + (vnoise(world_pos.xz / 1.7) - 0.5) * 0.4);
+	// A wet biome (the marsh) shines the same way wherever it is not rock.
+	wet = max(wet, bio_wet * (1.0 - w_rock));
 	ALBEDO = albedo * macro * mix(1.0, 0.52, wet);
 	ROUGHNESS = clamp(mix(rough, rough * 0.45, wet), 0.25, 1.0);
+	EMISSION = emission;
 	METALLIC = 0.0;
 	SPECULAR = 0.3;
 	NORMAL = normalize((VIEW_MATRIX * vec4(normalize(n_world), 0.0)).xyz);

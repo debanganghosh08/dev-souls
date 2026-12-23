@@ -42,6 +42,7 @@ var _home: Vector3 = Vector3.ZERO
 var _target: Vector3 = Vector3.ZERO
 var _timer: float = 0.0
 var _cooldown_left: float = 0.0
+var _stagger_left: float = 0.0
 var _dissolving: bool = false
 var _player: Node3D
 var _inventory: Node
@@ -82,10 +83,15 @@ func _physics_process(delta: float) -> void:
 		return
 	if _player == null:
 		_player = get_tree().get_first_node_in_group(PLAYER_GROUP) as Node3D
+	if _stagger_left > 0.0:
+		_stagger_left -= delta
+		velocity = Vector3(0.0, 0.0 if is_on_floor() else velocity.y - gravity * delta, 0.0)
+		move_and_slide()
+		return
 	var here: Vector3 = global_position
 	var to_player: float = here.distance_to(_player.global_position) if _player != null else INF
 	var to_home: float = here.distance_to(_home)
-	_apply_decision(decide(disposition, to_player, to_home, sight_range, attack_range, home_leash, false))
+	_apply_decision(decide(disposition, to_player, to_home, sight_range * _player_noise(), attack_range, home_leash, false))
 	var dir: Vector3 = Vector3.ZERO
 	var speed: float = 0.0
 	match _state:
@@ -150,6 +156,24 @@ static func decide(
 				return State.CHASE
 			return State.WANDER
 	return State.WANDER
+
+
+## Knocked out of what it was doing (I-ITEMS): it stands still for `seconds`, and a bite it was winding up
+## starts over. Repeated blows do not add up: the longest one counts.
+func stagger(seconds: float) -> void:
+	if _state == State.DEAD or seconds <= 0.0:
+		return
+	_stagger_left = maxf(_stagger_left, seconds)
+	_cooldown_left = maxf(_cooldown_left, attack_cooldown * FIRST_BITE_FRACTION)
+
+
+func stagger_left() -> float:
+	return maxf(_stagger_left, 0.0)
+
+
+# A quiet ring shortens the distance at which this one notices the player.
+func _player_noise() -> float:
+	return float(_player.call(&"noise_factor")) if _player != null and _player.has_method(&"noise_factor") else 1.0
 
 
 func state_name() -> String:

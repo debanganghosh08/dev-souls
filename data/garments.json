@@ -11,7 +11,8 @@
 		"collar": 0.11,
 		"lift": 0.06,
 		"back": 0.04,
-		"roughness": 0.92
+		"roughness": 0.92,
+		"defence": 3
 	},
 	"leather_coat": {
 		"colour": "#3b2a1d",
@@ -24,7 +25,8 @@
 		"collar": 0.14,
 		"lift": 0.05,
 		"back": 0.02,
-		"roughness": 0.6
+		"roughness": 0.6,
+		"defence": 4
 	},
 	"hunters_mantle": {
 		"colour": "#3c4432",
@@ -37,7 +39,8 @@
 		"collar": 0.09,
 		"lift": 0.08,
 		"back": 0.03,
-		"roughness": 0.88
+		"roughness": 0.88,
+		"defence": 2
 	},
 	"ashen_shroud": {
 		"colour": "#6d6a60",
@@ -50,6 +53,7 @@
 		"collar": 0.0,
 		"lift": 0.04,
 		"back": 0.05,
-		"roughness": 0.95
+		"roughness": 0.95,
+		"defence": 1
 	}
 }

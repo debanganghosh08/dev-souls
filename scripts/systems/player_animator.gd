@@ -252,9 +252,9 @@ func _on_swing_started(heavy: bool) -> void:
 	_heavy = heavy
 	var clip: StringName = _attack_clip(heavy, _melee.equipped() != WeaponTable.UNARMED)
 	var duration: float = PlayerAnimRig.swing_duration(
-		_melee.heavy_windup if heavy else _melee.light_windup,
+		_melee.windup_time(heavy),
 		_melee.active_time,
-		_melee.heavy_recovery if heavy else _melee.light_recovery,
+		_melee.recovery_time(heavy),
 	)
 	_rig.fire_attack(clip, PlayerAnimRig.fit_scale(_rig.clip_length(clip), duration))
 

@@ -121,6 +121,46 @@
 			],
 			"radius": 125.0,
 			"note": "A reef off the east coast: a line of rock stacks, and the sea washing over the ground between them."
+		},
+		{
+			"name": "The Cinder",
+			"compass": "NE",
+			"centre": [
+				832.0,
+				-560.0
+			],
+			"radius": 175.0,
+			"note": "An island of ash and black glass, still warm underfoot. A forge-temple stands before a crater that has not gone out."
+		},
+		{
+			"name": "The Sallow",
+			"compass": "SE",
+			"centre": [
+				480.0,
+				830.0
+			],
+			"radius": 180.0,
+			"note": "A drowned marsh a hand under standing water. One hill, one chapel, and the dead laid in rows beneath both."
+		},
+		{
+			"name": "The Hoar",
+			"compass": "W",
+			"centre": [
+				-840.0,
+				230.0
+			],
+			"radius": 170.0,
+			"note": "A pale island under old snow, and on its crown of cliff a watch-monastery reached by one long stair."
+		},
+		{
+			"name": "The Between",
+			"compass": "N",
+			"centre": [
+				250.0,
+				-900.0
+			],
+			"radius": 45.0,
+			"note": "A round hall on a sea stack no boat can land at. Every waygate that has been woken opens here."
 		}
 	],
 	"places": [

@@ -16,6 +16,8 @@ const MAPS := {"albedo": "diff", "normal": "nor_gl", "rough": "rough"}
 const FALLBACK := {"albedo": Color(0.45, 0.45, 0.43), "normal": Color(0.5, 0.5, 1.0), "rough": Color(0.9, 0.9, 0.9)}
 ## Matches the array in terrain.gdshader.
 const MAX_ROAD_SEGMENTS := 8
+## Matches the biome arrays in terrain.gdshader (W-GATES).
+const MAX_BIOMES := 6
 ## W21-E defaults, baked here so an area file that says nothing about them still gets unbroken tiles and a
 ## mottled field. Scales are metres. Keys of the same name in the area's "material" block override them.
 ## tile_break_metres: size of one rotation region of the planar textures. A few tiles, not one (every tile
@@ -57,6 +59,7 @@ static func get_material(settings: Dictionary, water_level: float) -> ShaderMate
 	material.set_shader_parameter("grass_tint", _colour(settings.get("grass_tint", null)))
 	_set_variation(material, settings)
 	_set_road(material, settings)
+	_set_biomes(material, settings)
 	_cached = material
 	return material
 
@@ -93,6 +96,50 @@ static func _set_road(material: ShaderMaterial, settings: Dictionary) -> void:
 	material.set_shader_parameter("road_count", mini(maxi(points.size() - 1, 0), MAX_ROAD_SEGMENTS))
 	material.set_shader_parameter("road_half", maxf(0.0, float(road.get("half_width", 2.5))))
 	material.set_shader_parameter("road_feather", maxf(0.01, float(road.get("feather", 4.0))))
+
+
+## W-GATES: ground with a look of its own, as circles. `biomes` in the area file's material block is a list of
+## {name, centre [x, z], radius, feather, tint [r, g, b], strength, rock_tint [r, g, b], ember, snow, wet};
+## the first MAX_BIOMES are sent to the shader, and an area with none looks exactly as it did. `grass` in a
+## row is not the shader's: the level reads it to let grass grow outside the ridge (see biomes()).
+static func _set_biomes(material: ShaderMaterial, settings: Dictionary) -> void:
+	var circles: Array[Plane] = []
+	var tints: Array[Plane] = []
+	var rocks: Array[Plane] = []
+	var fx: Array[Plane] = []
+	for row: Dictionary in biomes(settings):
+		if circles.size() >= MAX_BIOMES:
+			break
+		var centre: Array = row.get("centre", [0.0, 0.0])
+		var radius: float = maxf(0.0, float(row.get("radius", 0.0)))
+		if centre.size() < 2 or radius <= 0.0:
+			continue
+		var tint: Vector3 = _colour(row.get("tint", null))
+		var rock: Vector3 = _colour(row.get("rock_tint", null))
+		circles.append(Plane(float(centre[0]), float(centre[1]), radius, clampf(float(row.get("feather", 20.0)), 0.01, radius)))
+		tints.append(Plane(tint.x, tint.y, tint.z, clampf(float(row.get("strength", 0.8)), 0.0, 1.0)))
+		rocks.append(Plane(rock.x, rock.y, rock.z, clampf(float(row.get("rock_grey", 0.0)), 0.0, 1.0)))
+		fx.append(Plane(clampf(float(row.get("ember", 0.0)), 0.0, 1.0), clampf(float(row.get("snow", 0.0)), 0.0, 1.0),
+				clampf(float(row.get("wet", 0.0)), 0.0, 1.0), 0.0))
+	material.set_shader_parameter("biome_count", circles.size())
+	for list: Array[Plane] in [circles, tints, rocks, fx]:
+		while list.size() < MAX_BIOMES:
+			list.append(Plane(0.0, 0.0, 0.0, 0.0))
+	material.set_shader_parameter("biome_circle", circles)
+	material.set_shader_parameter("biome_tint", tints)
+	material.set_shader_parameter("biome_rock", rocks)
+	material.set_shader_parameter("biome_fx", fx)
+
+
+## The biome rows of an area's material block, junk dropped. Pure, so the level and the tests can ask too.
+static func biomes(settings: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var raw: Variant = settings.get("biomes", [])
+	if raw is Array:
+		for row: Variant in raw:
+			if row is Dictionary:
+				out.append(row)
+	return out
 
 
 ## [r, g, b] from the area file, `fallback` (white unless said otherwise) when absent, so an area that says

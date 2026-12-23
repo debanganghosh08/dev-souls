@@ -131,6 +131,20 @@ func test_delete_removes_file() -> void:
 	assert_false(save.has_save(), "delete twice is harmless")
 
 
+## Quitting to the title leaves these autoloads as they were, so a new journey has to empty them itself.
+func test_a_new_journey_starts_with_an_empty_bag_and_leaves_the_saved_one_alone() -> void:
+	_fill_state()
+	assert_true(save.save(), "an old journey is on disk")
+	save.request_autosave()
+	save.begin_new()
+	assert_eq(flags.all_flags(), [], "no door is open and no bell rung")
+	assert_eq(inv.items(), {}, "the bag is empty")
+	assert_eq(game.playtime_seconds, 0.0, "the clock of the journey starts again")
+	save._process(60.0)
+	assert_true(save.load_slot(), "the old journey can still be continued")
+	assert_eq(inv.items(), {&"torch": 2, &"castle_key": 1}, "with everything in it")
+
+
 func test_autosave_is_throttled() -> void:
 	_fill_state()
 	save.delete()

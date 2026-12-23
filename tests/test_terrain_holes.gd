@@ -88,7 +88,7 @@ func test_every_real_vale_hole_sits_under_a_structure_that_floors_it() -> void:
 		return
 	var vale: Heightfield = HeightfieldScript.from_dict(data)
 	var holes: Array[Rect2] = vale.holes()
-	assert_eq(holes.size(), 2, "the vale defines the crypt hole and the pond hole")
+	assert_eq(holes.size(), 3, "the vale defines the crypt hole, the pond hole and the Sallow's catacomb stair")
 	var sites: Array[Dictionary] = []
 	for raw: Variant in (data as Dictionary).get("plateaus", []):
 		if raw is Dictionary and str((raw as Dictionary).get("name", "")) == "castle":
@@ -98,7 +98,12 @@ func test_every_real_vale_hole_sits_under_a_structure_that_floors_it() -> void:
 	if not pond.is_empty():
 		sites.append({"name": "pond", "centre": Vector2(float(pond["centre"][0]), float(pond["centre"][1])),
 				"radius": float(pond["radius"])})
-	assert_eq(sites.size(), 2, "the vale has a castle plateau and a Mirror Pond")
+	for raw: Variant in (data as Dictionary).get("crests", []):
+		if raw is Dictionary and str((raw as Dictionary).get("name", "")) == "sallow_hill":
+			var ends: Array = (raw as Dictionary)["points"]
+			sites.append({"name": "sallow_hill", "radius": float(raw["half_width"]),
+					"centre": Vector2(float(ends[0][0]) + float(ends[1][0]), float(ends[0][1]) + float(ends[1][1])) * 0.5})
+	assert_eq(sites.size(), 3, "the vale has a castle plateau, a Mirror Pond and the Sallow's chapel hill")
 	for r: Rect2 in holes:
 		var housed: bool = false
 		for site: Dictionary in sites:
@@ -106,7 +111,7 @@ func test_every_real_vale_hole_sits_under_a_structure_that_floors_it() -> void:
 			for corner: Vector2 in [r.position, r.end, Vector2(r.position.x, r.end.y), Vector2(r.end.x, r.position.y)]:
 				inside = inside and corner.distance_to(site["centre"]) < float(site["radius"])
 			housed = housed or inside
-		assert_true(housed, "hole %s lies wholly inside the castle plateau or the pond basin" % r)
+		assert_true(housed, "hole %s lies wholly inside the castle plateau, the pond basin or the chapel hill" % r)
 
 
 func _indices(holes: Array[Rect2], step: int = 1) -> int:

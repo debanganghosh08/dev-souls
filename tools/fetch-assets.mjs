@@ -413,7 +413,8 @@ function saveAudit(audit) {
 function writeCredits() {
   if (!fs.existsSync(AUDIT_PATH)) die(`${AUDIT_PATH} does not exist yet. Run a fetch first (without --dry-run).`);
   const files = JSON.parse(fs.readFileSync(AUDIT_PATH, "utf8")).files || [];
-  const sources = { polyhaven: "Poly Haven (https://polyhaven.com)", polypizza: "Poly Pizza (https://poly.pizza)" };
+  const sources = { polyhaven: "Poly Haven (https://polyhaven.com)", polypizza: "Poly Pizza (https://poly.pizza)",
+    opengameart: "OpenGameArt (https://opengameart.org)" };
   const lines = [
     "# Credits", "",
     "Every third-party asset in this game is released under **CC0 1.0 Universal (public domain dedication)**",

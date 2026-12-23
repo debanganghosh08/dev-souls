@@ -3,30 +3,206 @@
 		"name": "Bare hands",
 		"damage_multiplier": 0.3,
 		"stamina_multiplier": 0.8,
-		"reach_bonus": -0.7
+		"reach_bonus": -0.7,
+		"speed_multiplier": 1.0,
+		"stagger": 0.05
 	},
 	"torch": {
 		"name": "Torch",
 		"damage_multiplier": 0.55,
 		"stamina_multiplier": 0.9,
-		"reach_bonus": -0.2
+		"reach_bonus": -0.2,
+		"speed_multiplier": 1.0,
+		"stagger": 0.15
 	},
 	"sword": {
 		"name": "Sword",
 		"damage_multiplier": 1.0,
 		"stamina_multiplier": 1.0,
-		"reach_bonus": 0.0
+		"reach_bonus": 0.0,
+		"speed_multiplier": 1.0,
+		"stagger": 0.25
 	},
 	"hammer": {
 		"name": "Hammer",
 		"damage_multiplier": 1.6,
 		"stamina_multiplier": 1.5,
-		"reach_bonus": 0.2
+		"reach_bonus": 0.2,
+		"speed_multiplier": 0.8,
+		"stagger": 0.6
 	},
 	"spear": {
 		"name": "Spear",
 		"damage_multiplier": 1.15,
 		"stamina_multiplier": 1.2,
-		"reach_bonus": 0.75
+		"reach_bonus": 0.75,
+		"speed_multiplier": 0.92,
+		"stagger": 0.3
+	},
+	"levy_shortsword": {
+		"name": "Levy Shortsword",
+		"damage_multiplier": 0.85,
+		"stamina_multiplier": 0.85,
+		"reach_bonus": -0.2,
+		"speed_multiplier": 1.2,
+		"stagger": 0.15
+	},
+	"toll_estoc": {
+		"name": "Toll-Captain's Estoc",
+		"damage_multiplier": 1.1,
+		"stamina_multiplier": 1.0,
+		"reach_bonus": 0.3,
+		"speed_multiplier": 1.05,
+		"stagger": 0.2
+	},
+	"keel_longsword": {
+		"name": "Keel Longsword",
+		"damage_multiplier": 1.2,
+		"stamina_multiplier": 1.1,
+		"reach_bonus": 0.2,
+		"speed_multiplier": 0.92,
+		"stagger": 0.32
+	},
+	"reapers_falchion": {
+		"name": "Reaper's Falchion",
+		"damage_multiplier": 1.12,
+		"stamina_multiplier": 1.05,
+		"reach_bonus": 0,
+		"speed_multiplier": 1.08,
+		"stagger": 0.22
+	},
+	"harvest_crescent": {
+		"name": "Harvest Crescent",
+		"damage_multiplier": 0.95,
+		"stamina_multiplier": 0.9,
+		"reach_bonus": -0.1,
+		"speed_multiplier": 1.28,
+		"stagger": 0.16
+	},
+	"headstone_greatsword": {
+		"name": "Headstone Greatsword",
+		"damage_multiplier": 2.0,
+		"stamina_multiplier": 1.8,
+		"reach_bonus": 0.7,
+		"speed_multiplier": 0.6,
+		"stagger": 0.85,
+		"two_handed": 1
+	},
+	"kindling_axe": {
+		"name": "Kindling Axe",
+		"damage_multiplier": 1.15,
+		"stamina_multiplier": 1.0,
+		"reach_bonus": -0.2,
+		"speed_multiplier": 1.0,
+		"stagger": 0.3
+	},
+	"bearded_axe": {
+		"name": "Bearded Axe",
+		"damage_multiplier": 1.4,
+		"stamina_multiplier": 1.25,
+		"reach_bonus": 0,
+		"speed_multiplier": 0.86,
+		"stagger": 0.45
+	},
+	"fellers_great_axe": {
+		"name": "Feller's Great Axe",
+		"damage_multiplier": 2.15,
+		"stamina_multiplier": 1.9,
+		"reach_bonus": 0.45,
+		"speed_multiplier": 0.55,
+		"stagger": 0.95,
+		"two_handed": 1
+	},
+	"abbots_mace": {
+		"name": "Abbot's Mace",
+		"damage_multiplier": 1.3,
+		"stamina_multiplier": 1.15,
+		"reach_bonus": -0.2,
+		"speed_multiplier": 0.9,
+		"stagger": 0.6
+	},
+	"castellans_hammer": {
+		"name": "Castellan's War Hammer",
+		"damage_multiplier": 1.52,
+		"stamina_multiplier": 1.35,
+		"reach_bonus": -0.1,
+		"speed_multiplier": 0.82,
+		"stagger": 0.72
+	},
+	"quarry_maul": {
+		"name": "Quarry Maul",
+		"damage_multiplier": 2.3,
+		"stamina_multiplier": 2.0,
+		"reach_bonus": 0.3,
+		"speed_multiplier": 0.5,
+		"stagger": 1.15,
+		"two_handed": 1
+	},
+	"eel_spear": {
+		"name": "Eel Spear",
+		"damage_multiplier": 1.0,
+		"stamina_multiplier": 0.95,
+		"reach_bonus": 0.8,
+		"speed_multiplier": 1.02,
+		"stagger": 0.2
+	},
+	"wall_pike": {
+		"name": "Wall Pike",
+		"damage_multiplier": 1.35,
+		"stamina_multiplier": 1.4,
+		"reach_bonus": 1.3,
+		"speed_multiplier": 0.74,
+		"stagger": 0.38,
+		"two_handed": 1
+	},
+	"candle_knife": {
+		"name": "Candle Knife",
+		"damage_multiplier": 0.6,
+		"stamina_multiplier": 0.6,
+		"reach_bonus": -0.6,
+		"speed_multiplier": 1.7,
+		"stagger": 0.08
+	},
+	"grey_bodkin": {
+		"name": "Grey Bodkin",
+		"damage_multiplier": 0.78,
+		"stamina_multiplier": 0.65,
+		"reach_bonus": -0.5,
+		"speed_multiplier": 1.5,
+		"stagger": 0.1
+	},
+	"bog_oak_club": {
+		"name": "Bog-Oak Club",
+		"damage_multiplier": 0.92,
+		"stamina_multiplier": 0.95,
+		"reach_bonus": -0.25,
+		"speed_multiplier": 0.95,
+		"stagger": 0.5
+	},
+	"keel_hammer": {
+		"name": "Hadrec's Relief",
+		"damage_multiplier": 2.45,
+		"stamina_multiplier": 2.0,
+		"reach_bonus": 0.5,
+		"speed_multiplier": 0.56,
+		"stagger": 1.3,
+		"two_handed": 1
+	},
+	"unlaid_axe": {
+		"name": "The Tenth Spade",
+		"damage_multiplier": 1.85,
+		"stamina_multiplier": 1.6,
+		"reach_bonus": 0.5,
+		"speed_multiplier": 0.74,
+		"stagger": 0.7,
+		"two_handed": 1
+	},
+	"reef_fang": {
+		"name": "Reef Fang",
+		"damage_multiplier": 1.25,
+		"stamina_multiplier": 0.95,
+		"reach_bonus": 0.1,
+		"speed_multiplier": 1.22,
+		"stagger": 0.24
 	}
 }

@@ -1,0 +1,26 @@
+{
+	"_comment": "The chapel on the Sallow's one hill (W-GATES): a nave 24 m by 10 running east-west, roofed over its west half and open at the east end, where the wall is down and one walks in. In the floor of the west half a stair 3 m wide goes down westward through the terrain hole (world x 494..502, z 812..816: local x -12..-4, z -2..2) to the catacomb (catacomb.json, same origin). Floor top at 0.2; the shaft walls stand 0.7 over it as the kerb round the opening.", "name": "sallow_chapel",
+	"pieces": [
+		{"name": "floor_n", "group": "nave", "kind": "floor_slab", "at": [-1.0, 0.0, -3.5], "yaw": 0.0, "params": {"w": 24.0, "d": 3.0, "t": 0.2, "mat": "blocks"}},
+		{"name": "floor_s", "group": "nave", "kind": "floor_slab", "at": [-1.0, 0.0, 3.5], "yaw": 0.0, "params": {"w": 24.0, "d": 3.0, "t": 0.2, "mat": "blocks"}},
+		{"name": "floor_e", "group": "nave", "kind": "floor_slab", "at": [3.5, 0.0, 0.0], "yaw": 0.0, "params": {"w": 15.0, "d": 4.0, "t": 0.2, "mat": "blocks"}},
+		{"name": "floor_w", "group": "nave", "kind": "floor_slab", "at": [-12.5, 0.0, 0.0], "yaw": 0.0, "params": {"w": 1.0, "d": 4.0, "t": 0.2, "mat": "blocks"}},
+		{"name": "wall_n_w", "group": "nave", "kind": "wall", "at": [-7.12, 0.2, -5.0], "yaw": 0.0, "params": {"w": 12.25, "h": 6.0, "t": 0.6, "mat": "castle_wall", "opening": {"width": 1.0, "height": 2.6, "offset": 0.12}, "plinth": {"h": 0.5, "out": 0.1}}},
+		{"name": "wall_n_e", "group": "nave", "kind": "broken_wall", "at": [5.0, 0.2, -5.0], "yaw": 0.0, "params": {"w": 12.0, "h": 6.0, "t": 0.6, "mat": "castle_wall", "seed": 21, "keep": 0.2}},
+		{"name": "wall_s_w", "group": "nave", "kind": "wall", "at": [-6.12, 0.2, 5.0], "yaw": 0.0, "params": {"w": 14.25, "h": 6.0, "t": 0.6, "mat": "castle_wall", "opening": {"width": 1.0, "height": 2.6, "offset": -0.88}, "plinth": {"h": 0.5, "out": 0.1}}},
+		{"name": "wall_s_e", "group": "nave", "kind": "broken_wall", "at": [6.0, 0.2, 5.0], "yaw": 0.0, "params": {"w": 10.0, "h": 6.0, "t": 0.6, "mat": "castle_wall", "seed": 22, "keep": 0.3}},
+		{"name": "wall_w", "group": "nave", "kind": "wall", "at": [-13.0, 0.2, 0.0], "yaw": 90.0, "params": {"w": 9.4, "h": 6.0, "t": 0.6, "mat": "castle_wall"}},
+		{"name": "gable_w", "group": "nave", "kind": "gable", "at": [-13.0, 6.2, 0.0], "yaw": 90.0, "params": {"w": 10.6, "rise": 3.4, "t": 0.6, "mat": "castle_wall"}},
+		{"name": "roof", "group": "nave", "kind": "pitched_roof", "at": [-7.0, 6.2, 0.0], "yaw": 90.0, "params": {"w": 10.6, "d": 12.5, "rise": 3.4, "t": 0.14, "mat": "roof", "overhang": 0.3}},
+		{"name": "roof_fallen", "group": "nave", "kind": "collapsed_roof", "at": [5.0, 6.2, 0.0], "yaw": 90.0, "params": {"w": 10.6, "d": 11.0, "rise": 3.4, "t": 0.14, "mat": "roof", "seed": 9}},
+		{"name": "buttresses", "group": "nave", "kind": "buttress", "params": {"w": 1.0, "h": 4.4, "depth": 1.2, "mat": "castle_wall"}, "repeat": [[-10.0, 0.2, -5.3, 180.0], [-3.0, 0.2, -5.3, 180.0], [-10.0, 0.2, 5.3, 0.0], [-3.0, 0.2, 5.3, 0.0]]},
+		{"name": "altar", "group": "nave", "kind": "block", "at": [8.0, 0.2, -3.2], "yaw": 0.0, "params": {"w": 2.4, "h": 1.0, "d": 1.0, "mat": "blocks"}},
+		{"name": "rubble_e", "group": "nave", "kind": "rubble", "at": [10.0, 0.2, 1.5], "yaw": 0.0, "params": {"radius": 2.2, "count": 9, "mat": "castle_wall", "seed": 23}},
+		{"name": "lamp", "group": "nave", "kind": "wall_torch", "at": [-12.6, 2.6, -3.4], "yaw": 90.0, "params": {}},
+		{"name": "stair", "group": "stair", "kind": "stairs", "at": [-21.34, -12.4, 0.0], "yaw": -90.0, "params": {"w": 3.0, "rise": 12.6, "riser": 0.25, "tread": 0.34, "mat": "stone"}},
+		{"name": "shaft_n", "group": "stair", "kind": "wall", "at": [-12.78, -12.4, -1.75], "yaw": 0.0, "params": {"w": 17.95, "h": 13.3, "t": 0.5, "mat": "stone"}},
+		{"name": "shaft_s", "group": "stair", "kind": "wall", "at": [-12.78, -12.4, 1.75], "yaw": 0.0, "params": {"w": 17.95, "h": 13.3, "t": 0.5, "mat": "stone"}},
+		{"name": "kerb_w", "group": "stair", "kind": "wall", "at": [-12.2, -0.9, 0.0], "yaw": 90.0, "params": {"w": 3.0, "h": 1.8, "t": 0.4, "mat": "stone"}},
+		{"name": "shaft_lid", "group": "stair", "kind": "floor_slab", "at": [-16.88, -0.9, 0.0], "yaw": 0.0, "params": {"w": 9.75, "d": 4.0, "t": 0.3, "mat": "stone"}}
+	]
+}

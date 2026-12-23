@@ -7,6 +7,8 @@ class_name InventoryPanel
 ## overlay may only open while the state is PLAYING, so no two of them ever hold the screen at once.
 ## Rows are built by the pure InventoryRows statics; this file is only the scene glue.
 
+const ItemPreview := preload("res://scripts/ui/item_preview.gd")
+
 signal opened()
 signal closed()
 
@@ -23,6 +25,7 @@ var _kindling: Label
 var _rows_box: VBoxContainer
 var _card: ItemCard
 var _equip: Button
+var _preview: ItemPreview
 var _hint: Label
 var _game: Node
 var _inventory: Node
@@ -40,9 +43,12 @@ func _ready() -> void:
 	if _game == null:
 		_inject(get_node_or_null(^"/root/Game"), get_node_or_null(^"/root/Inventory"))
 	_title.text = UiText.text("inventory_title")
-	_hint.text = UiText.text("inventory_hint") % [
+	_hint.text = "%s    %s" % [UiText.text("inventory_hint") % [
 		UiUtil.action_key_label(&"inventory", "Tab"), UiUtil.action_key_label(&"ui_accept", "Enter"),
-	]
+	], UiText.text("controls_hint") % [
+		UiUtil.action_key_label(&"torch", "T"), UiUtil.action_key_label(&"use_quick", "Q"),
+		UiUtil.action_key_label(&"next_quick", "R"), UiUtil.action_key_label(&"guard", "Ctrl"),
+	]]
 	_equip.pressed.connect(_on_equip_pressed)
 	_root.visible = false
 	_root.modulate.a = 0.0
@@ -110,6 +116,21 @@ func request_equip(id: StringName) -> bool:
 	return ok
 
 
+## Wears, takes off or readies anything that is not a weapon, through the player's PlayerGear.
+func request_gear(id: StringName) -> bool:
+	var gear: Node = _gear()
+	if gear == null:
+		return false
+	var ok: bool = true
+	if gear.is_worn(id) and gear.slot_for(id) != &"quick":
+		gear.take_off(id)
+	else:
+		ok = gear.equip(id)
+	if ok and _selected >= 0:
+		_select(_selected)
+	return ok
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not _open and event.is_action_pressed(&"inventory") and _game != null and _game.state == _game.State.PLAYING:
 		get_viewport().set_input_as_handled()
@@ -151,6 +172,7 @@ func _rebuild() -> void:
 			index += 1
 	if _rows.is_empty():
 		_card.fill("", "", "", "")
+		_preview.show_item(&"", {})
 		_equip.visible = false
 
 
@@ -196,9 +218,15 @@ func _select(index: int) -> void:
 	_card.fill(InventoryRows.title_for(row), kind, count_line, InventoryRows.body_for(row))
 	_card.modulate.a = 1.0 if row["held"] else unknown_alpha
 	var melee: Melee = _melee()
+	_preview.show_item(row["id"] if row["held"] else &"", _inventory.definition(row["id"]))
+	_preview.visible = row["held"]
 	var weapon: bool = InventoryRows.is_weapon(row) and row["held"] and melee != null
-	_equip.visible = weapon
-	if weapon:
+	var gear: Node = _gear()
+	_equip.visible = weapon or (InventoryRows.is_usable(row) and row["held"] and gear != null)
+	if _equip.visible and not weapon:
+		_equip.text = UiText.text(InventoryRows.action_key(row, gear.is_worn(row["id"])))
+		_equip.disabled = row["slot"] == "use" and gear.is_worn(row["id"])
+	elif weapon:
 		var is_equipped: bool = melee.equipped() == row["id"]
 		_equip.text = UiText.text("equipped") if is_equipped else UiText.text("equip")
 		_equip.disabled = is_equipped
@@ -207,14 +235,28 @@ func _select(index: int) -> void:
 func _on_row_pressed(index: int) -> void:
 	_select(index)
 	var row: Dictionary = _rows[index]
-	if InventoryRows.is_weapon(row) and row["held"]:
+	_act_on(row)
+
+
+func _act_on(row: Dictionary) -> void:
+	if not row["held"]:
+		return
+	if InventoryRows.is_weapon(row):
 		request_equip(row["id"])
+	elif InventoryRows.is_usable(row):
+		request_gear(row["id"])
 
 
 func _on_equip_pressed() -> void:
 	if _selected >= 0:
-		request_equip(_rows[_selected]["id"])
+		_act_on(_rows[_selected])
 		_focus(_selected)
+
+
+func _gear() -> Node:
+	if _player == null or not is_instance_valid(_player) or not _player.has_method(&"get_gear"):
+		return null
+	return _player.get_gear()
 
 
 func _melee() -> Melee:
@@ -248,3 +290,6 @@ func _resolve_nodes() -> void:
 	_card = %Card
 	_equip = %Equip
 	_hint = %Hint
+	_preview = ItemPreview.new()
+	_card.get_parent().add_child(_preview)
+	_card.get_parent().move_child(_preview, 0)

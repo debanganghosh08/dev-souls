@@ -47,15 +47,32 @@
 			}
 		},
 		{
-			"name": "front_wall",
+			"name": "front_wall_left",
 			"kind": "broken_wall",
 			"at": [
-				0.0,
+				-2.45,
 				0.0,
 				3.8
 			],
 			"params": {
-				"w": 6.0,
+				"w": 1.1,
+				"h": 2.8,
+				"t": 0.4,
+				"mat": "stone",
+				"seed": 10,
+				"keep": 0.5
+			}
+		},
+		{
+			"name": "front_wall_right",
+			"kind": "broken_wall",
+			"at": [
+				1.25,
+				0.0,
+				3.8
+			],
+			"params": {
+				"w": 3.5,
 				"h": 2.8,
 				"t": 0.4,
 				"mat": "stone",
@@ -170,14 +187,14 @@
 			"kind": "stairs",
 			"at": [
 				-1.2,
-				0.0,
-				4.0
+				-1.6,
+				6.1
 			],
-			"yaw": 180.0,
+			"yaw": 0.0,
 			"params": {
 				"w": 1.8,
-				"rise": 1.5,
-				"riser": 0.25,
+				"rise": 1.72,
+				"riser": 0.3,
 				"tread": 0.35,
 				"mat": "stone"
 			}

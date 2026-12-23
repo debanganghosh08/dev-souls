@@ -1,10 +1,12 @@
 extends Node
-## Item counts by id. Definitions come from data/items.json. References no other autoload.
+## Item counts by id. Definitions come from data/items.json (the story's finds) and data/items_gear.json (arms,
+## armour, food, rings and the rest; I-ITEMS). References no other autoload.
 
 signal item_added(id: StringName, amount: int)
 signal item_removed(id: StringName, amount: int)
 
 const ITEMS_PATH := "res://data/items.json"
+const GEAR_PATH := "res://data/items_gear.json"
 
 var _counts: Dictionary = {}
 var _definitions: Dictionary = {}
@@ -73,12 +75,17 @@ func restore(data: Dictionary) -> void:
 
 func _load_definitions() -> void:
 	_definitions = {}
-	if not FileAccess.file_exists(ITEMS_PATH):
-		push_error("Inventory: %s missing" % ITEMS_PATH)
+	for path: String in [ITEMS_PATH, GEAR_PATH]:
+		_load_file(path)
+
+
+func _load_file(path: String) -> void:
+	if not FileAccess.file_exists(path):
+		push_error("Inventory: %s missing" % path)
 		return
 	var json := JSON.new()
-	if json.parse(FileAccess.get_file_as_string(ITEMS_PATH)) != OK or not json.data is Dictionary:
-		push_error("Inventory: %s is not a valid JSON object" % ITEMS_PATH)
+	if json.parse(FileAccess.get_file_as_string(path)) != OK or not json.data is Dictionary:
+		push_error("Inventory: %s is not a valid JSON object" % path)
 		return
 	for key: Variant in json.data:
 		if json.data[key] is Dictionary:

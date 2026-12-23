@@ -82,6 +82,8 @@ func _begin_level(path: String, continue_save: bool) -> void:
 	if _loading_path != "":
 		return
 	_continue_after_load = continue_save
+	if not continue_save and _save != null:
+		_save.begin_new()
 	_menu.visible = false
 	_loading.visible = true
 	var err: Error = ResourceLoader.load_threaded_request(path)

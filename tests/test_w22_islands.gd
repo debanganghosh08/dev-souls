@@ -26,7 +26,10 @@ const DIRECTIONS := 36
 const NEW_CRESTS: Array[String] = ["farrow_rim", "farrow_lagoon", "keel_shoulder", "spine_stack_1", "spine_stack_2",
 	"spine_stack_3", "causeway_shelf", "causeway_stack_1", "causeway_stack_2", "causeway_stack_3",
 	# S1-C's rest rocks, applied in Sprint 2: skerries that cap the Keel and Spine swims near 52 m.
-	"keel_rest_1", "keel_rest_2", "spine_rest_1"]
+	"keel_rest_1", "keel_rest_2", "spine_rest_1",
+	# W-GATES: the Cinder's crater wall, the Sallow's bank, hill, path, knolls and pools, the Hoar's crown.
+	"cinder_rim", "sallow_rim", "sallow_hill", "sallow_causey", "sallow_knoll_1", "sallow_knoll_2", "sallow_knoll_3", "sallow_knoll_4", "sallow_knoll_5", "sallow_knoll_6",
+	"sallow_pool_1", "sallow_pool_2", "sallow_pool_3", "sallow_pool_4", "sallow_pool_5", "hoar_crown"]
 const OLD_CRESTS: Array[String] = ["hidden_ring", "hill_1", "hill_2", "wide_water_shoulder"]
 ## S1-W: the river mouth lowers the ridge with four negative crests. They reach into the Vale on purpose, so they
 ## are Vale-side crests, pinned by name after the four the Vale paid for before W22 (owner approved, 27 Nov).
@@ -170,7 +173,7 @@ func test_half_follows_size() -> void:
 
 
 func test_islands_rise_from_the_sea_and_fall_back_into_it() -> void:
-	assert_eq(_hf.islands().size(), 3, "three islands: the Farrow, the Keel, the Spine")
+	assert_eq(_hf.islands().size(), 7, "the Farrow, the Keel, the Spine, the Cinder, the Sallow, the Hoar and the Between")
 	assert_true(_hf.has_sea() and _hf.sea_level() == -12.0, "the sea stands at -12 m")
 	assert_true(_hf.sea_level() < _hf.water_level(), "the sea lies below the pond, so is_underwater keeps its old answers in the Vale")
 	for name: String in ["farrow", "keel", "spine"]:

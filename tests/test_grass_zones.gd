@@ -229,7 +229,7 @@ func test_degenerate_input_and_the_zone_table() -> void:
 	var tint: Color = _zones.tint_at(NAN, NAN)
 	assert_false(is_nan(tint.r) or is_nan(tint.g) or is_nan(tint.b), "a degenerate point still has a sane tint")
 	var w: Dictionary = _zones.weights(0.0, 150.0)
-	assert_eq(_zones.zone_names().size(), 11, "the vale has eleven zones")
+	assert_eq(_zones.zone_names().size(), 12, "the vale has twelve zones")
 	assert_true(is_equal_approx(float(w["meadow"]), 1.0), "the meadow is the base everywhere")
 	for name: String in w:
 		assert_true(float(w[name]) >= 0.0 and float(w[name]) <= 1.0, "weight of %s is 0..1 (%s)" % [name, w[name]])
@@ -296,9 +296,9 @@ func test_zoned_layers_grow_only_where_their_channel_asks_and_take_the_zone_pale
 	var mesh: ArrayMesh = GrassMesh.flower(RandomNumberGenerator.new())
 	var uv2: PackedVector2Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV2]
 	var uv: PackedVector2Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
-	assert_eq(GrassMesh.vertex_count(mesh), 14, "a flower is a stalk of six vertices and two crossed quads")
-	assert_true(is_zero_approx(uv2[0].y) and is_equal_approx(uv2[13].y, 1.0), "colour runs stalk to petal along UV2.y")
-	assert_true(uv[13].y < 0.6, "the head bends less than a blade tip (mask %.2f)" % uv[13].y)
+	assert_eq(GrassMesh.vertex_count(mesh), 51, "a tuft is three flowers: a stalk of four vertices, an eye and the twelve points of six petals")
+	assert_true(is_zero_approx(uv2[0].y) and is_equal_approx(uv2[16].y, 1.0), "colour runs stalk to petal along UV2.y")
+	assert_true(uv[16].y < 0.6, "the head bends less than a blade tip (mask %.2f)" % uv[16].y)
 
 
 ## True when `c` is one of `options` scaled by a single factor inside the per-instance shade range.

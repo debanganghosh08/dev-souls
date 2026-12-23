@@ -119,7 +119,7 @@ func relight_from(at: Vector3, fires: Array) -> bool:
 	return false
 
 
-## The flame drawn on the torch head: the same quad and painted texture every fire in the valley wears.
+## The flame drawn on the torch head: the same card every fire in the valley wears.
 func build_flame() -> MeshInstance3D:
 	if flame_size <= FireLight.FLAME_MIN:
 		return null

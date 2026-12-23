@@ -216,7 +216,8 @@ func test_the_sea_is_still_the_sea_wherever_the_ground_is_below_it() -> void:
 						lagoon += 1
 				else:
 					dry += 1
-					wrong += 0 if surface == -INF else 1
+					# The Sallow is a marsh: its own standing water (-3.9) lies over ground that is above the sea.
+					wrong += 0 if surface == -INF or is_equal_approx(surface, -3.9) else 1
 				z += 4.0
 			x += 4.0
 	assert_true(wet > 100 and dry > 100, "the islands have ground both under the sea and over it (%d under, %d over)" % [wet, dry])

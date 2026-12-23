@@ -1,0 +1,1105 @@
+{
+	"_comment": "I-ITEMS. The gear catalogue: everything the player can carry that is not one of the forty-two story items in items.json. Inventory loads both files. `listed` false = the inventory shows the row only once it is held, so the silhouettes stay a list of the story's finds. slot decides what the item does: weapon (numbers in weapons.json), shield (block, pace), wear (piece, defence), ring (effects), use (use). `look` is the model: `model` names a folder in assets/models/props and `shape` is the procedural stand-in when it is not there (ItemModels). Text is DRAFT, pending the owner's sign-off on voice.",
+	"levy_shortsword": {
+		"name": "Levy Shortsword",
+		"kind": "weapon",
+		"lore": "Issued to forty men, returned by one. The tally mark on the guard is a line through a four.",
+		"effect": "Damage 85%, speed 120%, reach 2.0 m, stagger 0.15 s.",
+		"slot": "weapon",
+		"order": 1,
+		"listed": false,
+		"look": {
+			"shape": "sword",
+			"blade": 0.52,
+			"width": 0.046
+		}
+	},
+	"toll_estoc": {
+		"name": "Toll-Captain's Estoc",
+		"kind": "weapon",
+		"lore": "A blade with no edge, only a point. It was made for finding the gap in things.",
+		"effect": "Damage 110%, speed 105%, reach 2.5 m, stagger 0.20 s.",
+		"slot": "weapon",
+		"order": 2,
+		"listed": false,
+		"look": {
+			"model": "antique_estoc",
+			"fit": {
+				"turn": [
+					180,
+					0,
+					0
+				],
+				"at": [
+					0,
+					-0.1,
+					0
+				]
+			},
+			"shape": "sword",
+			"blade": 1.0,
+			"width": 0.026
+		}
+	},
+	"keel_longsword": {
+		"name": "Keel Longsword",
+		"kind": "weapon",
+		"lore": "Salt has eaten the maker's name. The balance is still his.",
+		"effect": "Damage 120%, speed 92%, reach 2.4 m, stagger 0.32 s.",
+		"slot": "weapon",
+		"order": 3,
+		"listed": false,
+		"look": {
+			"shape": "sword",
+			"blade": 0.88,
+			"width": 0.05,
+			"grip": 0.2
+		}
+	},
+	"reapers_falchion": {
+		"name": "Reaper's Falchion",
+		"kind": "weapon",
+		"lore": "Heavy toward the end, like most work.",
+		"effect": "Damage 112%, speed 108%, reach 2.2 m, stagger 0.22 s.",
+		"slot": "weapon",
+		"order": 4,
+		"listed": false,
+		"look": {
+			"shape": "sabre",
+			"blade": 0.68,
+			"width": 0.066,
+			"curve": 0.09
+		}
+	},
+	"harvest_crescent": {
+		"name": "Harvest Crescent",
+		"kind": "weapon",
+		"lore": "A sickle with ambitions. It goes round what a straight blade meets.",
+		"effect": "Damage 95%, speed 128%, reach 2.1 m, stagger 0.16 s.",
+		"slot": "weapon",
+		"order": 5,
+		"listed": false,
+		"look": {
+			"shape": "sabre",
+			"blade": 0.62,
+			"width": 0.042,
+			"curve": 0.24
+		}
+	},
+	"headstone_greatsword": {
+		"name": "Headstone Greatsword",
+		"kind": "weapon",
+		"lore": "The flat of it has been used as a door, a table and, going by the scratches, a grave marker.",
+		"effect": "Damage 200%, speed 60%, reach 2.9 m, stagger 0.85 s. Two hands.",
+		"slot": "weapon",
+		"order": 6,
+		"listed": false,
+		"look": {
+			"shape": "sword",
+			"blade": 1.28,
+			"width": 0.096,
+			"grip": 0.34
+		}
+	},
+	"kindling_axe": {
+		"name": "Kindling Axe",
+		"kind": "weapon",
+		"lore": "For small wood. It does not know the difference.",
+		"effect": "Damage 115%, speed 100%, reach 2.0 m, stagger 0.30 s.",
+		"slot": "weapon",
+		"order": 7,
+		"listed": false,
+		"look": {
+			"model": "wooden_axe_02",
+			"fit": {
+				"turn": [
+					180,
+					90,
+					0
+				],
+				"at": [
+					0,
+					-0.16,
+					0
+				]
+			},
+			"shape": "axe",
+			"haft": 0.62,
+			"head": 0.13
+		}
+	},
+	"bearded_axe": {
+		"name": "Bearded Axe",
+		"kind": "weapon",
+		"lore": "The hooked lower edge was for pulling shields down. There are fewer shields now.",
+		"effect": "Damage 140%, speed 86%, reach 2.2 m, stagger 0.45 s.",
+		"slot": "weapon",
+		"order": 8,
+		"listed": false,
+		"look": {
+			"shape": "axe",
+			"haft": 0.74,
+			"head": 0.2,
+			"beard": 0.1
+		}
+	},
+	"fellers_great_axe": {
+		"name": "Feller's Great Axe",
+		"kind": "weapon",
+		"lore": "It took two men a morning to bring down an oak with this, and the oak is still there.",
+		"effect": "Damage 215%, speed 55%, reach 2.7 m, stagger 0.95 s. Two hands.",
+		"slot": "weapon",
+		"order": 9,
+		"listed": false,
+		"look": {
+			"shape": "axe",
+			"haft": 1.25,
+			"head": 0.29,
+			"beard": 0.12
+		}
+	},
+	"abbots_mace": {
+		"name": "Abbot's Mace",
+		"kind": "weapon",
+		"lore": "His order forbade the spilling of blood. This was the compromise.",
+		"effect": "Damage 130%, speed 90%, reach 2.0 m, stagger 0.60 s.",
+		"slot": "weapon",
+		"order": 10,
+		"listed": false,
+		"look": {
+			"model": "ornate_medieval_mace",
+			"fit": {
+				"turn": [
+					180,
+					0,
+					0
+				],
+				"at": [
+					0,
+					-0.02,
+					0
+				],
+				"scale": 1.05
+			},
+			"shape": "mace",
+			"haft": 0.6,
+			"head": 0.058
+		}
+	},
+	"castellans_hammer": {
+		"name": "Castellan's War Hammer",
+		"kind": "weapon",
+		"lore": "One face for armour, one spike for what is under it. Kept polished long after the last muster.",
+		"effect": "Damage 152%, speed 82%, reach 2.1 m, stagger 0.72 s.",
+		"slot": "weapon",
+		"order": 11,
+		"listed": false,
+		"look": {
+			"model": "ornate_war_hammer",
+			"fit": {
+				"turn": [
+					180,
+					0,
+					0
+				],
+				"at": [
+					0,
+					-0.05,
+					0
+				],
+				"scale": 1.1
+			},
+			"shape": "hammer",
+			"haft": 0.66,
+			"head": 0.16
+		}
+	},
+	"quarry_maul": {
+		"name": "Quarry Maul",
+		"kind": "weapon",
+		"lore": "It broke the stone the castle is made of. Lift it once and you will understand the castle.",
+		"effect": "Damage 230%, speed 50%, reach 2.5 m, stagger 1.15 s. Two hands.",
+		"slot": "weapon",
+		"order": 12,
+		"listed": false,
+		"look": {
+			"shape": "maul",
+			"haft": 1.05,
+			"head": 0.26
+		}
+	},
+	"eel_spear": {
+		"name": "Eel Spear",
+		"kind": "weapon",
+		"lore": "Three tines, barbed. Nothing that goes on comes off again without help.",
+		"effect": "Damage 100%, speed 102%, reach 3.0 m, stagger 0.20 s.",
+		"slot": "weapon",
+		"order": 13,
+		"listed": false,
+		"look": {
+			"shape": "trident",
+			"haft": 1.45
+		}
+	},
+	"wall_pike": {
+		"name": "Wall Pike",
+		"kind": "weapon",
+		"lore": "Too long for a corridor, and too long for a field. It was right for exactly one wall.",
+		"effect": "Damage 135%, speed 74%, reach 3.5 m, stagger 0.38 s. Two hands.",
+		"slot": "weapon",
+		"order": 14,
+		"listed": false,
+		"look": {
+			"shape": "spear",
+			"haft": 2.15,
+			"blade": 0.24
+		}
+	},
+	"candle_knife": {
+		"name": "Candle Knife",
+		"kind": "weapon",
+		"lore": "For trimming wicks. The wax never quite comes off the blade.",
+		"effect": "Damage 60%, speed 170%, reach 1.6 m, stagger 0.08 s.",
+		"slot": "weapon",
+		"order": 15,
+		"listed": false,
+		"look": {
+			"shape": "sword",
+			"blade": 0.2,
+			"width": 0.03,
+			"grip": 0.1,
+			"guard": 0.05
+		}
+	},
+	"grey_bodkin": {
+		"name": "Grey Bodkin",
+		"kind": "weapon",
+		"lore": "A narrow answer to mail. Whoever owned it kept it in a boot, and the boot is gone.",
+		"effect": "Damage 78%, speed 150%, reach 1.7 m, stagger 0.10 s.",
+		"slot": "weapon",
+		"order": 16,
+		"listed": false,
+		"look": {
+			"shape": "sword",
+			"blade": 0.3,
+			"width": 0.02,
+			"grip": 0.11,
+			"guard": 0.07
+		}
+	},
+	"bog_oak_club": {
+		"name": "Bog-Oak Club",
+		"kind": "weapon",
+		"lore": "Four thousand years under the peat made it hard. Nobody has yet found what it was a branch of.",
+		"effect": "Damage 92%, speed 95%, reach 2.0 m, stagger 0.50 s.",
+		"slot": "weapon",
+		"order": 17,
+		"listed": false,
+		"look": {
+			"shape": "club",
+			"haft": 0.72
+		}
+	},
+	"barrel_lid": {
+		"name": "Barrel-Lid Shield",
+		"kind": "shield",
+		"lore": "It kept the herring in. It will keep most things out.",
+		"effect": "Hold guard: stops 50% of a blow from the front. You walk at 80% pace behind it.",
+		"slot": "shield",
+		"order": 1,
+		"listed": false,
+		"block": 0.5,
+		"pace": 0.8,
+		"look": {
+			"shape": "round_shield",
+			"radius": 0.31
+		}
+	},
+	"keel_kite": {
+		"name": "Keel Kite Shield",
+		"kind": "shield",
+		"lore": "Long enough to hide a knee. The device has been scraped off, carefully, by its owner.",
+		"effect": "Hold guard: stops 70% of a blow from the front. You walk at 65% pace behind it.",
+		"slot": "shield",
+		"order": 2,
+		"listed": false,
+		"block": 0.7,
+		"pace": 0.65,
+		"look": {
+			"model": "kite_shield",
+			"fit": {
+				"at": [
+					0,
+					0.05,
+					0
+				],
+				"scale": 0.82
+			},
+			"shape": "kite_shield"
+		}
+	},
+	"sluice_door": {
+		"name": "Sluice-Door Pavise",
+		"kind": "shield",
+		"lore": "Somebody took a door off the water-works and put a handle on the other side.",
+		"effect": "Hold guard: stops 88% of a blow from the front. You walk at 42% pace behind it.",
+		"slot": "shield",
+		"order": 3,
+		"listed": false,
+		"block": 0.88,
+		"pace": 0.42,
+		"look": {
+			"shape": "tower_shield"
+		}
+	},
+	"mourners_hood": {
+		"name": "Mourner's Hood",
+		"kind": "armour",
+		"lore": "Black wool. It was lent, one funeral at a time, until there was nobody to give it back to.",
+		"effect": "Defence 2: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 1,
+		"listed": false,
+		"piece": "head",
+		"defence": 2,
+		"colour": "#191817",
+		"cloth": "cloth",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"kettle_helm": {
+		"name": "Kettle Helm",
+		"kind": "armour",
+		"lore": "Rain runs off the brim. So, sometimes, does other weather.",
+		"effect": "Defence 5: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 2,
+		"listed": false,
+		"piece": "head",
+		"defence": 5,
+		"colour": "#5b5a57",
+		"cloth": "iron",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"castellans_helm": {
+		"name": "Castellan's Helm",
+		"kind": "armour",
+		"lore": "He is said to have slept in it. The padding inside has been worn by a turning head.",
+		"effect": "Defence 9: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 3,
+		"listed": false,
+		"piece": "head",
+		"defence": 9,
+		"colour": "#4a4b50",
+		"cloth": "iron",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"quilted_jack": {
+		"name": "Quilted Jack",
+		"kind": "armour",
+		"lore": "Thirty layers of linen, stitched by somebody who was counting on it.",
+		"effect": "Defence 8: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 4,
+		"listed": false,
+		"piece": "chest",
+		"defence": 8,
+		"colour": "#5a4c39",
+		"cloth": "cloth",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"boiled_cuirass": {
+		"name": "Boiled Cuirass",
+		"kind": "armour",
+		"lore": "Leather, boiled until it forgot being a cow.",
+		"effect": "Defence 12: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 5,
+		"listed": false,
+		"piece": "chest",
+		"defence": 12,
+		"colour": "#38271a",
+		"cloth": "leather",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"castellans_breastplate": {
+		"name": "Castellan's Breastplate",
+		"kind": "armour",
+		"lore": "Dented once, over the heart, from the inside.",
+		"effect": "Defence 18: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 6,
+		"listed": false,
+		"piece": "chest",
+		"defence": 18,
+		"colour": "#4a4b50",
+		"cloth": "iron",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"hide_bracers": {
+		"name": "Hide Bracers",
+		"kind": "armour",
+		"lore": "Laced by someone left-handed.",
+		"effect": "Defence 2: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 7,
+		"listed": false,
+		"piece": "hands",
+		"defence": 2,
+		"colour": "#3f2d1d",
+		"cloth": "leather",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"iron_gauntlets": {
+		"name": "Iron Gauntlets",
+		"kind": "armour",
+		"lore": "The fingers close. They were not built to open again quickly.",
+		"effect": "Defence 5: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 8,
+		"listed": false,
+		"piece": "hands",
+		"defence": 5,
+		"colour": "#55544f",
+		"cloth": "iron",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"bound_gaiters": {
+		"name": "Bound Gaiters",
+		"kind": "armour",
+		"lore": "Strips of blanket, wound tight. The marsh gets in anyway.",
+		"effect": "Defence 3: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 9,
+		"listed": false,
+		"piece": "legs",
+		"defence": 3,
+		"colour": "#4c4335",
+		"cloth": "cloth",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"iron_greaves": {
+		"name": "Iron Greaves",
+		"kind": "armour",
+		"lore": "Scratched low, by brambles or by something that height.",
+		"effect": "Defence 6: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 10,
+		"listed": false,
+		"piece": "legs",
+		"defence": 6,
+		"colour": "#55544f",
+		"cloth": "iron",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"heel_of_bread": {
+		"name": "Heel of Bread",
+		"kind": "consumable",
+		"lore": "Hard enough to knock on. Someone was saving it.",
+		"effect": "Restores 20 health.",
+		"slot": "use",
+		"order": 1,
+		"listed": false,
+		"use": {
+			"effect": "heal",
+			"amount": 20
+		},
+		"look": {
+			"shape": "bread"
+		}
+	},
+	"smoked_eel": {
+		"name": "Smoked Eel",
+		"kind": "consumable",
+		"lore": "It has outlasted the smokehouse.",
+		"effect": "Restores 40 health.",
+		"slot": "use",
+		"order": 2,
+		"listed": false,
+		"use": {
+			"effect": "heal",
+			"amount": 40
+		},
+		"look": {
+			"shape": "eel"
+		}
+	},
+	"red_tincture": {
+		"name": "Red Tincture",
+		"kind": "consumable",
+		"lore": "The label says to take it with water. There is no shortage.",
+		"effect": "Restores 70 health.",
+		"slot": "use",
+		"order": 3,
+		"listed": false,
+		"use": {
+			"effect": "heal",
+			"amount": 70
+		},
+		"look": {
+			"shape": "bottle",
+			"colour": "#5c1410"
+		}
+	},
+	"hearth_draught": {
+		"name": "Hearth Draught",
+		"kind": "consumable",
+		"lore": "Warm in the glass, and it has been in the glass a hundred years.",
+		"effect": "Restores all health.",
+		"slot": "use",
+		"order": 4,
+		"listed": false,
+		"use": {
+			"effect": "heal",
+			"amount": 1000
+		},
+		"look": {
+			"shape": "bottle",
+			"colour": "#c0702a",
+			"glow": 0.6
+		}
+	},
+	"heather_honey": {
+		"name": "Heather Honey",
+		"kind": "consumable",
+		"lore": "The hives are empty and the comb is not. Nobody can explain it who wants to.",
+		"effect": "Restores 60 health over 20 seconds.",
+		"slot": "use",
+		"order": 5,
+		"listed": false,
+		"use": {
+			"effect": "regen",
+			"amount": 60,
+			"seconds": 20
+		},
+		"look": {
+			"shape": "pot",
+			"colour": "#8a5a1c"
+		}
+	},
+	"bitterroot_tonic": {
+		"name": "Bitterroot Tonic",
+		"kind": "consumable",
+		"lore": "Drink it before the cold water, not after.",
+		"effect": "Refills stamina. For 90 seconds swimming tires you half as fast.",
+		"slot": "use",
+		"order": 6,
+		"listed": false,
+		"use": {
+			"effect": "tonic",
+			"seconds": 90,
+			"swim_drain": 0.5
+		},
+		"look": {
+			"shape": "bottle",
+			"colour": "#2f3d22"
+		}
+	},
+	"fire_pot": {
+		"name": "Fire Pot",
+		"kind": "consumable",
+		"lore": "Pitch, a rag, a clay pot and poor judgement.",
+		"effect": "Thrown. 45 damage where it bursts, less out to 2.8 metres.",
+		"slot": "use",
+		"order": 7,
+		"listed": false,
+		"use": {
+			"effect": "throw",
+			"damage": 45,
+			"radius": 2.8,
+			"speed": 15,
+			"stagger": 0.6,
+			"fire": true
+		},
+		"look": {
+			"shape": "pot",
+			"colour": "#6b3a24"
+		}
+	},
+	"throwing_knife": {
+		"name": "Throwing Knife",
+		"kind": "consumable",
+		"lore": "Balanced for one journey.",
+		"effect": "Thrown. 24 damage to what it hits.",
+		"slot": "use",
+		"order": 8,
+		"listed": false,
+		"use": {
+			"effect": "throw",
+			"damage": 24,
+			"radius": 0,
+			"speed": 26,
+			"stagger": 0.12,
+			"fire": false
+		},
+		"look": {
+			"shape": "sword",
+			"blade": 0.15,
+			"width": 0.024,
+			"grip": 0.08,
+			"guard": 0.0
+		}
+	},
+	"pine_resin": {
+		"name": "Pine Resin",
+		"kind": "consumable",
+		"lore": "Bled from the east wood. The trees did not seem to mind, which is worse.",
+		"effect": "Your weapon burns for 60 seconds: 12 more damage on every blow.",
+		"slot": "use",
+		"order": 9,
+		"listed": false,
+		"use": {
+			"effect": "weapon_fire",
+			"amount": 12,
+			"seconds": 60
+		},
+		"look": {
+			"shape": "lump",
+			"colour": "#8f4a12"
+		}
+	},
+	"lamp_oil": {
+		"name": "Lamp Oil",
+		"kind": "consumable",
+		"lore": "Rendered from something that lived in the deep part.",
+		"effect": "Your torch reaches 40% further for 3 minutes.",
+		"slot": "use",
+		"order": 10,
+		"listed": false,
+		"use": {
+			"effect": "torch_oil",
+			"amount": 1.4,
+			"seconds": 180
+		},
+		"look": {
+			"shape": "bottle",
+			"colour": "#7a6a2a"
+		}
+	},
+	"ash_ward": {
+		"name": "Ward of Ash",
+		"kind": "consumable",
+		"lore": "A thumbprint on the forehead. It should be somebody else's thumb.",
+		"effect": "Defence +20 for 45 seconds.",
+		"slot": "use",
+		"order": 11,
+		"listed": false,
+		"use": {
+			"effect": "ward",
+			"amount": 20,
+			"seconds": 45
+		},
+		"look": {
+			"shape": "pouch",
+			"colour": "#5d5a55"
+		}
+	},
+	"thistledown": {
+		"name": "Bag of Thistledown",
+		"kind": "consumable",
+		"lore": "Breathe it in at the edge. Do not breathe out until the bottom.",
+		"effect": "For 60 seconds falls hurt a quarter as much.",
+		"slot": "use",
+		"order": 12,
+		"listed": false,
+		"use": {
+			"effect": "feather",
+			"amount": 0.25,
+			"seconds": 60
+		},
+		"look": {
+			"shape": "pouch",
+			"colour": "#8d8a80"
+		}
+	},
+	"ember_ring": {
+		"name": "Ember Ring",
+		"kind": "ring",
+		"lore": "Warm on the finger. On a dead one, it was warm too.",
+		"effect": "Health +25.",
+		"slot": "ring",
+		"order": 1,
+		"listed": false,
+		"effects": {
+			"max_health": 25
+		},
+		"look": {
+			"shape": "ring",
+			"stone": "#b8481a"
+		}
+	},
+	"slate_ring": {
+		"name": "Slate Ring",
+		"kind": "ring",
+		"lore": "Cut from a roof. It has kept the rain off once already.",
+		"effect": "Defence +8.",
+		"slot": "ring",
+		"order": 2,
+		"listed": false,
+		"effects": {
+			"defence": 8
+		},
+		"look": {
+			"shape": "ring",
+			"stone": "#3d434a"
+		}
+	},
+	"last_wall_ring": {
+		"name": "Ring of the Last Wall",
+		"kind": "ring",
+		"lore": "Forty-one of these were made. The other forty were not needed for long.",
+		"effect": "Below 30% health your blows land 35% harder.",
+		"slot": "ring",
+		"order": 3,
+		"listed": false,
+		"effects": {
+			"low_health_damage": 1.35
+		},
+		"look": {
+			"shape": "ring",
+			"stone": "#6d1512"
+		}
+	},
+	"lamplighters_ring": {
+		"name": "Lamplighter's Ring",
+		"kind": "ring",
+		"lore": "Soot in the setting. He never took it off to wash.",
+		"effect": "Your torch reaches 35% further.",
+		"slot": "ring",
+		"order": 4,
+		"listed": false,
+		"effects": {
+			"torch": 1.35
+		},
+		"look": {
+			"shape": "ring",
+			"stone": "#d59a3a"
+		}
+	},
+	"eel_ring": {
+		"name": "Eel Ring",
+		"kind": "ring",
+		"lore": "It will not stay still in the hand either.",
+		"effect": "You swim 35% faster.",
+		"slot": "ring",
+		"order": 5,
+		"listed": false,
+		"effects": {
+			"swim_speed": 1.35
+		},
+		"look": {
+			"shape": "ring",
+			"stone": "#25403c"
+		}
+	},
+	"drowned_ring": {
+		"name": "Ring of the Drowned",
+		"kind": "ring",
+		"lore": "Taken off a hand that had stopped holding on.",
+		"effect": "Swimming tires you half as fast.",
+		"slot": "ring",
+		"order": 6,
+		"listed": false,
+		"effects": {
+			"swim_drain": 0.5
+		},
+		"look": {
+			"shape": "ring",
+			"stone": "#1d3550"
+		}
+	},
+	"thatchers_ring": {
+		"name": "Thatcher's Ring",
+		"kind": "ring",
+		"lore": "He fell off every roof in Hollowmere and is buried under none of them.",
+		"effect": "Falls hurt half as much.",
+		"slot": "ring",
+		"order": 7,
+		"listed": false,
+		"effects": {
+			"fall_damage": 0.5
+		},
+		"look": {
+			"shape": "ring",
+			"stone": "#a08a4a"
+		}
+	},
+	"hush_ring": {
+		"name": "Hush Ring",
+		"kind": "ring",
+		"lore": "Put your ear to it. No, nothing. That is the point.",
+		"effect": "Things that hunt notice you at 60% of the distance.",
+		"slot": "ring",
+		"order": 8,
+		"listed": false,
+		"effects": {
+			"noise": 0.6
+		},
+		"look": {
+			"shape": "ring",
+			"stone": "#20222a"
+		}
+	},
+	"tick_bone_ring": {
+		"name": "Tick-Bone Ring",
+		"kind": "ring",
+		"lore": "Small, carved, and a little heavier than yesterday.",
+		"effect": "Every blow that lands gives back 3 health.",
+		"slot": "ring",
+		"order": 9,
+		"listed": false,
+		"effects": {
+			"heal_on_hit": 3
+		},
+		"look": {
+			"shape": "ring",
+			"stone": "#cfc6b0"
+		}
+	},
+	"bakers_ring": {
+		"name": "Baker's Ring",
+		"kind": "ring",
+		"lore": "Flour in the engraving. She fed the whole lane on nothing, the last winter.",
+		"effect": "What heals you heals 30% more.",
+		"slot": "ring",
+		"order": 10,
+		"listed": false,
+		"effects": {
+			"healing": 1.3
+		},
+		"look": {
+			"shape": "ring",
+			"stone": "#c9b189"
+		}
+	},
+	"thiefs_knot": {
+		"name": "Thief's Knot",
+		"kind": "ring",
+		"lore": "Not a ring. A cord, tied so it comes undone when pulled by the right person.",
+		"effect": "You swing 10% faster.",
+		"slot": "ring",
+		"order": 11,
+		"listed": false,
+		"effects": {
+			"swing_speed": 1.1
+		},
+		"look": {
+			"shape": "ring",
+			"stone": "#4a3a28"
+		}
+	},
+	"net_loft_key": {
+		"name": "Net-Loft Key",
+		"kind": "key",
+		"lore": "Brass, green at the bow. The tag says 'nets', in a hand that expected to come back for them.",
+		"effect": "Opens one locked chest.",
+		"slot": "",
+		"order": 1,
+		"listed": false,
+		"look": {
+			"shape": "key"
+		}
+	},
+	"wardens_key": {
+		"name": "Warden's Key",
+		"kind": "key",
+		"lore": "It opens one box. He wrote that on it, so nobody would waste an evening trying doors.",
+		"effect": "Opens one locked chest.",
+		"slot": "",
+		"order": 2,
+		"listed": false,
+		"look": {
+			"shape": "key"
+		}
+	},
+	"drowned_bell_clapper": {
+		"name": "Drowned Bell Clapper",
+		"kind": "curio",
+		"lore": "Pulled up in a net at Farrow. They threw the fish back and kept this, and it was the wrong way round.",
+		"slot": "",
+		"order": 1,
+		"listed": false,
+		"look": {
+			"shape": "relic",
+			"form": "clapper"
+		}
+	},
+	"saints_finger": {
+		"name": "Saint's Finger",
+		"kind": "curio",
+		"lore": "In a tin, on wool. The saint is not named, and neither is the finger.",
+		"slot": "",
+		"order": 2,
+		"listed": false,
+		"look": {
+			"shape": "relic",
+			"form": "tin"
+		}
+	},
+	"tide_glass": {
+		"name": "Tide Glass",
+		"kind": "curio",
+		"lore": "An hour-glass filled with salt. It has never run the same length twice.",
+		"slot": "",
+		"order": 3,
+		"listed": false,
+		"look": {
+			"shape": "relic",
+			"form": "glass"
+		}
+	},
+	"wax_heart": {
+		"name": "Wax Heart",
+		"kind": "curio",
+		"lore": "Left at a shrine for a cure. Somebody has warmed it since, and held it.",
+		"slot": "",
+		"order": 4,
+		"listed": false,
+		"look": {
+			"shape": "relic",
+			"form": "heart"
+		}
+	},
+	"keel_crown_nail": {
+		"name": "Crown Nail",
+		"kind": "curio",
+		"lore": "One of nine that held the crown to the king. The other eight let go.",
+		"slot": "",
+		"order": 5,
+		"listed": false,
+		"look": {
+			"shape": "relic",
+			"form": "nail"
+		}
+	},
+	"farrow_catch_book": {
+		"name": "Farrow Catch Book",
+		"kind": "writing",
+		"lore": "'Herring, nil. Eel, nil. Something, one, put back.' The next forty pages are only the date.",
+		"slot": "",
+		"order": 1,
+		"listed": false,
+		"look": {
+			"shape": "book"
+		}
+	},
+	"keel_watch_order": {
+		"name": "Keel Watch Order",
+		"kind": "writing",
+		"lore": "'No lamp is to be lit on the seaward side. If one is seen lit, do not go up to put it out.'",
+		"slot": "",
+		"order": 2,
+		"listed": false,
+		"look": {
+			"shape": "paper"
+		}
+	},
+	"lamp_boys_primer": {
+		"name": "Lamp-Boy's Primer",
+		"kind": "writing",
+		"lore": "A is for Ash. The rest of the alphabet has been used to start a fire, which is thorough.",
+		"slot": "",
+		"order": 3,
+		"listed": false,
+		"look": {
+			"shape": "book"
+		}
+	},
+	"masons_reckoning": {
+		"name": "Mason's Reckoning",
+		"kind": "writing",
+		"lore": "Stone for the wall, stone for the tower, stone for the lid. The lid is underlined, and costs more than the tower.",
+		"slot": "",
+		"order": 4,
+		"listed": false,
+		"look": {
+			"shape": "paper"
+		}
+	},
+	"ferrymans_song": {
+		"name": "Ferryman's Song",
+		"kind": "writing",
+		"lore": "Six verses about a girl on the far shore. In the seventh he has rowed there, and he does not describe it.",
+		"slot": "",
+		"order": 5,
+		"listed": false,
+		"look": {
+			"shape": "paper"
+		}
+	},
+	"cold_kitchen_note": {
+		"name": "Note from a Cold Kitchen",
+		"kind": "writing",
+		"lore": "'Gone to see why the water stopped. Soup is on the hook.' It is still on the hook.",
+		"slot": "",
+		"order": 6,
+		"listed": false,
+		"look": {
+			"shape": "paper"
+		}
+	},
+	"keel_hammer": {
+		"name": "Hadrec's Relief",
+		"kind": "weapon",
+		"lore": "He was promised a man would come to take it from him. One has.",
+		"effect": "Damage 245%, speed 56%, reach 2.7 m, stagger 1.30 s. Two hands.",
+		"slot": "weapon",
+		"order": 18,
+		"listed": false,
+		"look": {
+			"shape": "maul",
+			"haft": 1.15,
+			"head": 0.32
+		}
+	},
+	"unlaid_axe": {
+		"name": "The Tenth Spade",
+		"kind": "weapon",
+		"lore": "It dug nine graves, and was sharpened for something else.",
+		"effect": "Damage 185%, speed 74%, reach 2.7 m, stagger 0.70 s. Two hands.",
+		"slot": "weapon",
+		"order": 19,
+		"listed": false,
+		"look": {
+			"shape": "axe",
+			"haft": 1.1,
+			"head": 0.26,
+			"beard": 0.16
+		}
+	},
+	"reef_fang": {
+		"name": "Reef Fang",
+		"kind": "weapon",
+		"lore": "Still damp. It has been out of the water for a year.",
+		"effect": "Damage 125%, speed 122%, reach 2.3 m, stagger 0.24 s.",
+		"slot": "weapon",
+		"order": 20,
+		"listed": false,
+		"look": {
+			"shape": "sabre",
+			"blade": 0.72,
+			"width": 0.05,
+			"curve": 0.2
+		}
+	}
+}

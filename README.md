@@ -122,7 +122,8 @@ play.bat
 |---|---|---|---|
 | **WASD** move | **Shift** sprint | **Space** dodge | **F** jump |
 | **E** interact | **Tab** inventory | **M** map | **Esc** pause |
-| **LMB / RMB** light / heavy attack | **F3** debug readout | | |
+| **LMB / RMB** light / heavy attack | **T** torch | **Ctrl** guard with a shield | **Q** / **R** use / next item |
+| **F3** debug readout | | | |
 
 A packaged Windows build is **526 MB** (`DevSouls.exe` + `DevSouls.pck`). There is no public
 release yet — see [Status](#status).
