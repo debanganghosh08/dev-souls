@@ -40,7 +40,8 @@ static func _build_bark(p: Dictionary) -> StandardMaterial3D:
 	var diff: Texture2D = _tex(base + "_diff_1k.jpg")
 	if diff != null:
 		m.albedo_texture = diff
-		m.albedo_color = Color.WHITE
+		# The photoscans are sunlit orange; these trunks stand under a grey sky.
+		m.albedo_color = _tint(p.get("bark_tint", [1.0, 1.0, 1.0]))
 	var nor: Texture2D = _tex(base + "_nor_gl_1k.jpg")
 	if nor != null:
 		m.normal_enabled = true

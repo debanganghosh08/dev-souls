@@ -24,6 +24,15 @@ const MIN_SPACING := 1.6
 const INDEX_BUCKET := 32.0
 const PLACE_ATTEMPTS := 12
 const FAR := Vector3(INF, INF, INF)
+## G-TREES detail levels. Near (limbs and small sprays, ~5k triangles) ends at lod1_distance or this cap,
+## whichever is nearer; far (a pole and crossed cards) starts this fraction of the way to cull_distance, and
+## never less than FAR_MIN_BAND beyond near. Mid is the costly band in a dense wood (thousands of trees).
+const NEAR_RANGE_CAP := 40.0
+## A chunk holding more trees of one archetype than this is drawn as four quarters (see _build_chunk).
+const SPLIT_ABOVE := 36
+const FAR_RANGE_FRACTION := 0.32
+const FAR_MIN_BAND := 30.0
+const LOD_HYSTERESIS := 3.0
 
 ## Fired after a rebuild, update or settle that built or freed at least one chunk. The level re-feeds the
 ## grass its cluster points (the resident trees) from this.
@@ -107,6 +116,7 @@ var _layout: Dictionary = {}
 var _plan: Dictionary = {}
 var _chunk_plan: Dictionary = {}
 var _trees: Dictionary = {}
+static var _mesh_cache: Dictionary = {}
 # Vertex counts per archetype ({"trunk", "cards", "cards1"}), read once per mesh: surface_get_arrays copies
 # the whole surface, which is nothing per build and a hitch per freed tree.
 var _verts: Dictionary = {}
@@ -198,15 +208,7 @@ func rebuild() -> void:
 	for archetype: String in names:
 		if _trees.has(archetype):
 			continue
-		var p: Dictionary = TreeGen.params_for(archetype)
-		var mesh_seed: int = hash(archetype) ^ seed_value
-		var lod0: Dictionary = TreeGen.build(p, mesh_seed)
-		var lod1: Dictionary = TreeGen.build(TreeGen.lod_params(p, 1), mesh_seed)
-		(lod0["trunk"] as ArrayMesh).surface_set_material(0, TreeMaterials.bark_for(archetype))
-		for cards: ArrayMesh in [lod0["cards"], lod1["cards"]]:
-			if cards.get_surface_count() > 0:
-				cards.surface_set_material(0, TreeMaterials.cards_for(archetype))
-		_trees[archetype] = {"lod0": lod0, "lod1": lod1}
+		_trees[archetype] = _tree_meshes(archetype, hash(archetype) ^ seed_value)
 	_mesh_usec = Time.get_ticks_usec() - started
 	_verts.clear()
 	for archetype: String in _trees:
@@ -773,15 +775,28 @@ func _build_chunk(key: Vector2i) -> void:
 	var nodes: Array[Node] = []
 	for archetype: String in by_archetype.keys():
 		var members: Array = by_archetype[archetype]
-		var xforms: Array[Transform3D] = []
-		for i: int in members:
-			xforms.append(Transform3D(Basis.from_euler(Vector3(0.0, yaws[i], 0.0)).scaled(Vector3.ONE * scales[i]), positions[i]))
-		var lod0: Dictionary = (_trees[archetype] as Dictionary)["lod0"]
-		var lod1: Dictionary = (_trees[archetype] as Dictionary)["lod1"]
-		var tag: String = "%s_%d_%d" % [archetype, key.x, key.y]
-		_add_multimesh(nodes, "Trunk_" + tag, lod0["trunk"], xforms, 0.0, cull_distance)
-		_add_multimesh(nodes, "Cards0_" + tag, lod0["cards"], xforms, 0.0, lod1_distance)
-		_add_multimesh(nodes, "Cards1_" + tag, lod1["cards"], xforms, lod1_distance, cull_distance)
+		# G-TREES: a visibility range is measured to the node's centre, so a 40 m chunk can only promise full
+		# detail within 12 m by keeping every tree within 40 m of its centre at the near level -- 1,400 trees
+		# in the densest wood. A crowded chunk is cut into quarters instead, each switching on its own.
+		var cells: Dictionary = {0: members}
+		var near: float = minf(lod1_distance, NEAR_RANGE_CAP)
+		if members.size() > SPLIT_ABOVE:
+			cells = {}
+			near = minf(lod1_distance, NEAR_RANGE_CAP - chunk_size * 0.35)
+			var mid := Vector3.ZERO
+			for i: int in members:
+				mid += positions[i]
+			mid /= float(members.size())
+			for i: int in members:
+				var cell: int = (1 if positions[i].x > mid.x else 0) + (2 if positions[i].z > mid.z else 0)
+				if not cells.has(cell):
+					cells[cell] = []
+				(cells[cell] as Array).append(i)
+		for cell: int in cells:
+			var xforms: Array[Transform3D] = []
+			for i: int in cells[cell] as Array:
+				xforms.append(Transform3D(Basis.from_euler(Vector3(0.0, yaws[i], 0.0)).scaled(Vector3.ONE * scales[i]), positions[i]))
+			_add_levels(nodes, "%s_%d_%d_%d" % [archetype, key.x, key.y, cell], _trees[archetype], xforms, near)
 		var per: Dictionary = _stats["per_archetype"]
 		per[archetype] = int(per.get(archetype, 0)) + members.size()
 		var v: Dictionary = _verts[archetype]
@@ -881,7 +896,8 @@ func _grounded(layout: Dictionary) -> Dictionary:
 	return GroundPlacement.ground_layout(layout, origin, height_sampler, placement_filter)
 
 
-func _add_multimesh(into: Array[Node], node_name: String, mesh: ArrayMesh, xforms: Array[Transform3D], range_begin: float, range_end: float) -> void:
+func _add_multimesh(into: Array[Node], node_name: String, mesh: ArrayMesh, xforms: Array[Transform3D], range_begin: float, range_end: float,
+		shadows: GeometryInstance3D.ShadowCastingSetting = GeometryInstance3D.SHADOW_CASTING_SETTING_ON) -> void:
 	if mesh.get_surface_count() == 0 or xforms.is_empty():
 		return
 	var mm := MultiMesh.new()
@@ -893,8 +909,12 @@ func _add_multimesh(into: Array[Node], node_name: String, mesh: ArrayMesh, xform
 	var mmi := MultiMeshInstance3D.new()
 	mmi.name = node_name
 	mmi.multimesh = mm
+	mmi.cast_shadow = shadows
 	mmi.visibility_range_begin = range_begin
 	mmi.visibility_range_end = range_end
+	# Hysteresis, not a fade (fade mode stays disabled): a chunk on the line does not flicker between levels.
+	mmi.visibility_range_begin_margin = LOD_HYSTERESIS if range_begin > 0.0 else 0.0
+	mmi.visibility_range_end_margin = LOD_HYSTERESIS if range_end < cull_distance else 0.0
 	add_child(mmi)
 	into.append(mmi)
 	_stats["multimeshes"] += 1
@@ -925,6 +945,45 @@ func _ensure_pool() -> void:
 		_bodies.append(body)
 		_body_shapes.append(shape)
 		_stats["colliders"] += 1
+
+
+## One archetype's trees in one chunk (or quarter chunk): three levels of one skeleton, trunk and crown
+## switching together at `near` and at FAR_RANGE_FRACTION of the way to cull_distance. Near and mid trees
+## are drawn in full but cast the shadow of the level below: four shadow cascades of 5k-triangle trees cost
+## more than the picture they are in, and no one can tell a spray's shadow from a spray's.
+func _add_levels(nodes: Array[Node], tag: String, tree: Dictionary, xforms: Array[Transform3D], near: float) -> void:
+	var lod0: Dictionary = tree["lod0"]
+	var lod1: Dictionary = tree["lod1"]
+	var lod2: Dictionary = tree["lod2"]
+	var far: float = clampf(maxf(cull_distance * FAR_RANGE_FRACTION, near + FAR_MIN_BAND), near, cull_distance)
+	_add_multimesh(nodes, "Trunk0_" + tag, lod0["trunk"], xforms, 0.0, near, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	_add_multimesh(nodes, "Cards0_" + tag, lod0["cards"], xforms, 0.0, near, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	_add_multimesh(nodes, "TrunkShade_" + tag, lod1["trunk"], xforms, 0.0, near, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	_add_multimesh(nodes, "CardsShade_" + tag, lod1["cards"], xforms, 0.0, near, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	_add_multimesh(nodes, "Trunk1_" + tag, lod1["trunk"], xforms, near, far, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	_add_multimesh(nodes, "Cards1_" + tag, lod1["cards"], xforms, near, far, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	_add_multimesh(nodes, "TrunkShade1_" + tag, lod2["trunk"], xforms, near, far, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	_add_multimesh(nodes, "CardsShade1_" + tag, lod2["cards"], xforms, near, far, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	_add_multimesh(nodes, "Trunk2_" + tag, lod2["trunk"], xforms, far, cull_distance)
+	_add_multimesh(nodes, "Cards2_" + tag, lod2["cards"], xforms, far, cull_distance)
+
+
+## The three detail levels of one archetype's tree, built once per (archetype, params, seed) for the whole
+## run: every Forest and every TreeStand that streams in shares them, so a site's wood costs no mesh build.
+static func _tree_meshes(archetype: String, mesh_seed: int) -> Dictionary:
+	var p: Dictionary = TreeGen.params_for(archetype)
+	var key: Array = [archetype, mesh_seed, hash(p)]
+	if _mesh_cache.has(key):
+		return _mesh_cache[key]
+	var out: Dictionary = {}
+	for level: int in 3:
+		var tree: Dictionary = TreeGen.build(TreeGen.lod_params(p, level), mesh_seed)
+		(tree["trunk"] as ArrayMesh).surface_set_material(0, TreeMaterials.bark_for(archetype))
+		if (tree["cards"] as ArrayMesh).get_surface_count() > 0:
+			(tree["cards"] as ArrayMesh).surface_set_material(0, TreeMaterials.cards_for(archetype))
+		out["lod%d" % level] = tree
+	_mesh_cache[key] = out
+	return out
 
 
 static func _vertex_count(mesh: ArrayMesh) -> int:

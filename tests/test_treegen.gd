@@ -65,13 +65,16 @@ func test_every_archetype_builds_in_range() -> void:
 			assert_true(float(tree["radius"]) > float(tree["collider_radius"]), "%s: crown wider than trunk" % archetype)
 
 
-func test_card_count_matches_whorls_times_branches() -> void:
-	# One quad per branch, single winding: double-sidedness comes from the material's cull_disabled.
+func test_cards_are_whole_quads_and_more_than_one_to_a_branch() -> void:
+	# Quads of single winding: double-sidedness comes from the material's cull_disabled. A limb carries a fan of
+	# small sprays (G-TREES), where it used to be one big card.
 	for archetype: String in ["fir", "pine", "ancient"]:
 		var p: Dictionary = TreeGen.params_for(archetype)
 		var tree: Dictionary = TreeGen.build(p, 5)
-		var cards: int = int(p["whorls"]) * int(p["branches_per_whorl"])
-		assert_eq(_verts(tree["cards"]).size(), cards * 4, "%s: 4 vertices per card" % archetype)
+		var count: int = _verts(tree["cards"]).size()
+		var cards: int = floori(count / 4.0)
+		assert_eq(count % 4, 0, "%s: 4 vertices per card" % archetype)
+		assert_true(cards > int(p["whorls"]) * int(p["branches_per_whorl"]), "%s: more sprays than branches (%d)" % [archetype, cards])
 		assert_eq((_arrays(tree["cards"])[Mesh.ARRAY_INDEX] as PackedInt32Array).size(), cards * 6, "%s: 6 indices per card" % archetype)
 
 
@@ -79,7 +82,7 @@ func test_trunk_topology() -> void:
 	var p: Dictionary = TreeGen.params_for("fir")
 	var tree: Dictionary = TreeGen.build(p, 3)
 	var expected: int = (int(p["segments"]) + 1) * (int(p["rings"]) + 1) + 1
-	assert_eq(_verts(tree["trunk"]).size(), expected, "trunk is (segments+1) x (rings+1) ring vertices plus an apex")
+	assert_true(_verts(tree["trunk"]).size() >= expected, "trunk is (segments+1) x (rings+1) ring vertices plus an apex, and the wooden limbs")
 	var arrays: Array = _arrays(tree["trunk"])
 	var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
 	assert_true(is_equal_approx(uvs[0].x, 0.0) and is_equal_approx(uvs[int(p["segments"])].x, 1.0), "trunk UV u wraps exactly once around a ring")

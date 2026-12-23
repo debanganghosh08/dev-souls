@@ -1,5 +1,5 @@
 {
-	"_comment": "TreeGen archetypes. Ranges are [min,max] picked per seed. atlas_cells are PIXEL rects [x0,y0,x1,y1] measured on the 1k twig alpha masks (these atlases are photoscan UV layouts, NOT grids); stem = which rect edge the spray grows from. atlas_grid [cols,rows] is only used when atlas_cells is empty. W20: heights cut by about a third. A pine of 26 m took the forest's 1.45x scale to 37 m, a twelve-storey tree, and the owner said so after ten minutes in it.",
+	"_comment": "TreeGen archetypes. Ranges are [min,max] picked per seed. atlas_cells are PIXEL rects [x0,y0,x1,y1] measured on the 1k twig alpha masks (these atlases are photoscan UV layouts, NOT grids); stem = which rect edge the spray grows from. atlas_grid [cols,rows] is only used when atlas_cells is empty. W20: heights cut by about a third. A pine of 26 m took the forest's 1.45x scale to 37 m, a twelve-storey tree, and the owner said so after ten minutes in it. G-TREES: a tree is now a skeleton of wooden limbs carrying small spray cards; card_length is the REACH of a bough at the crown base (not one card), px_m sizes the sprays, and the new keys are documented in tree_params.gd BASE.",
 	"fir": {
 		"height": [
 			10.0,
@@ -16,20 +16,20 @@
 		"lean_deg": 3.0,
 		"bend": 0.03,
 		"gnarl": 0.0,
-		"whorls": 12,
-		"branches_per_whorl": 7,
+		"whorls": 17,
+		"branches_per_whorl": 6,
 		"crown_start": 0.16,
-		"card_length": 2.4,
-		"tip_scale": 0.3,
-		"pitch_deg": -20.0,
-		"pitch_jitter_deg": 8.0,
-		"roll_jitter_deg": 55.0,
-		"yaw_jitter_deg": 12.0,
-		"length_jitter": 0.2,
+		"card_length": 3.0,
+		"tip_scale": 0.18,
+		"pitch_deg": -16.0,
+		"pitch_jitter_deg": 7.0,
+		"roll_jitter_deg": 12.0,
+		"yaw_jitter_deg": 14.0,
+		"length_jitter": 0.22,
 		"card_tint": [
-			0.5,
-			0.58,
-			0.46
+			0.4,
+			0.52,
+			0.45
 		],
 		"bark": "bark_brown_02",
 		"bark_tile_m": 1.0,
@@ -101,14 +101,38 @@
 			},
 			{
 				"px": [
-					642,
-					458,
-					930,
-					796
+					650,
+					460,
+					980,
+					852
 				],
 				"stem": "bottom"
 			}
-		]
+		],
+		"pitch_top_deg": 32.0,
+		"crown_power": 0.9,
+		"droop": 0.22,
+		"upturn": 0.12,
+		"limb_ratio": 0.018,
+		"fork": 0.7,
+		"fork_min": 1.5,
+		"px_m": 0.0022,
+		"spray_gap": 0.31,
+		"bare_limbs": 9,
+		"bare_from": 0.05,
+		"bare_to": 0.24,
+		"bare_length": [
+			0.4,
+			1.3
+		],
+		"flare": 0.32,
+		"flare_height": 0.45,
+		"flare_lobes": 4,
+		"flare_lobe": 0.14,
+		"lod_spray_gap": 5.9,
+		"bare_inner": 0.07,
+		"hang": 0.65,
+		"lod_spray_scale": 1.85
 	},
 	"pine": {
 		"height": [
@@ -126,20 +150,20 @@
 		"lean_deg": 4.0,
 		"bend": 0.05,
 		"gnarl": 0.0,
-		"whorls": 6,
+		"whorls": 9,
 		"branches_per_whorl": 6,
-		"crown_start": 0.26,
+		"crown_start": 0.45,
 		"card_length": 3.2,
 		"tip_scale": 0.45,
-		"pitch_deg": 8.0,
+		"pitch_deg": 4.0,
 		"pitch_jitter_deg": 12.0,
-		"roll_jitter_deg": 50.0,
-		"yaw_jitter_deg": 15.0,
-		"length_jitter": 0.25,
+		"roll_jitter_deg": 20.0,
+		"yaw_jitter_deg": 22.0,
+		"length_jitter": 0.28,
 		"card_tint": [
-			0.62,
-			0.66,
-			0.5
+			0.4,
+			0.51,
+			0.42
 		],
 		"bark": "pine_bark",
 		"bark_tile_m": 1.2,
@@ -173,7 +197,59 @@
 				],
 				"stem": "left"
 			}
-		]
+		],
+		"pitch_top_deg": 42.0,
+		"crown_power": 0.6,
+		"droop": 0.1,
+		"upturn": 0.28,
+		"limb_ratio": 0.026,
+		"limb_gnarl": 0.04,
+		"fork": 0.9,
+		"fork_min": 1.2,
+		"px_m": 0.0027,
+		"spray_gap": 0.2,
+		"spray_angle_deg": 34.0,
+		"spray_roll_deg": 60.0,
+		"bare_inner": 0.3,
+		"fan_flat": 0.2,
+		"hang": 0.6,
+		"gaps": 0.12,
+		"lopsided": 0.2,
+		"bare_limbs": 9,
+		"bare_from": 0.14,
+		"bare_to": 0.46,
+		"bare_length": [
+			0.5,
+			1.8
+		],
+		"bare_pitch_deg": [
+			-15.0,
+			30.0
+		],
+		"bare_fork": 0.4,
+		"flare": 0.3,
+		"flare_height": 0.5,
+		"flare_lobes": 4,
+		"flare_lobe": 0.1,
+		"bark_tint": [
+			0.72,
+			0.74,
+			0.8
+		],
+		"lod_spray_gap": 5.4,
+		"lod_spray_scale": 1.95,
+		"atlas_cells_far": [
+			{
+				"px": [
+					40,
+					46,
+					222,
+					292
+				],
+				"stem": "bottom"
+			}
+		],
+		"lod2_alpha_gain": 0.7
 	},
 	"dead": {
 		"height": [
@@ -184,13 +260,13 @@
 			0.3,
 			0.45
 		],
-		"tip_ratio": 0.12,
+		"tip_ratio": 0.3,
 		"taper_power": 0.7,
 		"segments": 7,
 		"rings": 10,
 		"lean_deg": 8.0,
 		"bend": 0.12,
-		"gnarl": 0.18,
+		"gnarl": 0.22,
 		"whorls": 0,
 		"branches_per_whorl": 0,
 		"crown_start": 0.5,
@@ -219,7 +295,32 @@
 			1,
 			1
 		],
-		"atlas_cells": []
+		"atlas_cells": [],
+		"bare_limbs": 20,
+		"bare_from": 0.15,
+		"bare_to": 0.96,
+		"bare_length": [
+			1.2,
+			3.6
+		],
+		"bare_pitch_deg": [
+			-12.0,
+			42.0
+		],
+		"bare_fork": 0.9,
+		"limb_ratio": 0.034,
+		"limb_gnarl": 0.16,
+		"droop": 0.2,
+		"upturn": 0.3,
+		"flare": 0.4,
+		"flare_height": 0.5,
+		"flare_lobes": 3,
+		"flare_lobe": 0.2,
+		"bark_tint": [
+			0.7,
+			0.7,
+			0.74
+		]
 	},
 	"ancient": {
 		"height": [
@@ -230,27 +331,27 @@
 			1.3,
 			1.7
 		],
-		"tip_ratio": 0.25,
-		"taper_power": 0.6,
-		"segments": 10,
-		"rings": 10,
+		"tip_ratio": 0.3,
+		"taper_power": 1.1,
+		"segments": 12,
+		"rings": 12,
 		"lean_deg": 2.0,
 		"bend": 0.08,
 		"gnarl": 0.22,
 		"whorls": 7,
-		"branches_per_whorl": 10,
-		"crown_start": 0.4,
-		"card_length": 4.5,
-		"tip_scale": 0.55,
-		"pitch_deg": -12.0,
+		"branches_per_whorl": 7,
+		"crown_start": 0.3,
+		"card_length": 5.2,
+		"tip_scale": 0.35,
+		"pitch_deg": -10.0,
 		"pitch_jitter_deg": 18.0,
-		"roll_jitter_deg": 60.0,
+		"roll_jitter_deg": 20.0,
 		"yaw_jitter_deg": 18.0,
 		"length_jitter": 0.3,
 		"card_tint": [
-			0.42,
-			0.5,
-			0.4
+			0.36,
+			0.47,
+			0.41
 		],
 		"bark": "bark_brown_02",
 		"bark_tile_m": 1.5,
@@ -295,13 +396,41 @@
 			},
 			{
 				"px": [
-					642,
-					458,
-					930,
-					796
+					650,
+					460,
+					980,
+					852
 				],
 				"stem": "bottom"
 			}
-		]
+		],
+		"pitch_top_deg": 30.0,
+		"limb_ratio": 0.05,
+		"limb_gnarl": 0.18,
+		"droop": 0.34,
+		"upturn": 0.2,
+		"fork": 1.0,
+		"fork_min": 1.2,
+		"spray_gap": 0.26,
+		"gaps": 0.14,
+		"lopsided": 0.22,
+		"crown_power": 0.8,
+		"bare_limbs": 4,
+		"bare_from": 0.16,
+		"bare_to": 0.4,
+		"bare_length": [
+			0.8,
+			2.4
+		],
+		"bare_fork": 0.6,
+		"flare": 0.5,
+		"flare_height": 1.1,
+		"flare_lobes": 5,
+		"flare_lobe": 0.32,
+		"lod_spray_gap": 7.5,
+		"lod_spray_scale": 2.1,
+		"bare_inner": 0.28,
+		"px_m": 0.0028,
+		"hang": 0.7
 	}
 }

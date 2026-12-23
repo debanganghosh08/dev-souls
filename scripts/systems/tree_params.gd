@@ -12,10 +12,29 @@ const BASE: Dictionary = {
 	"whorls": 8, "branches_per_whorl": 6, "crown_start": 0.3, "card_length": 2.0, "tip_scale": 0.4,
 	"pitch_deg": -15.0, "pitch_jitter_deg": 8.0, "roll_jitter_deg": 50.0, "yaw_jitter_deg": 12.0,
 	"length_jitter": 0.2, "card_tint": [0.55, 0.6, 0.5],
-	"bark": "bark_brown_01", "bark_tile_m": 1.0, "bark_uv_around": 2,
+	"bark": "bark_brown_01", "bark_tile_m": 1.0, "bark_uv_around": 2, "bark_tint": [0.8, 0.8, 0.84],
 	"twig": "twig_fir", "twig_file": "fir_tree_01_twig", "atlas_size": [1024, 1024], "atlas_grid": [1, 1],
 	"atlas_cells": [],
 	"lod1_whorl_scale": 0.5, "lod1_branch_scale": 0.6, "lod1_card_scale": 1.35,
+	# G-TREES. Crown shape: pitch runs from pitch_deg at the crown base to pitch_top_deg at the top, limb
+	# length from card_length to card_length * tip_scale by crown_power; gaps drops limbs, lopsided skews.
+	"pitch_top_deg": 25.0, "crown_power": 1.0, "gaps": 0.08, "lopsided": 0.12,
+	# Limbs: sag (droop), tip rise (upturn), base radius = length * limb_ratio, kinks (limb_gnarl), and the
+	# chance a limb of fork_min metres or more carries two side limbs.
+	"droop": 0.18, "upturn": 0.1, "limb_ratio": 0.02, "limb_gnarl": 0.0, "fork": 0.6, "fork_min": 1.5,
+	# Sprays: px_m metres per atlas pixel (one needle size for every cell), a pair every spray_gap metres
+	# swept spray_angle_deg forward, rolled up to spray_roll_deg, none on the inner bare_inner of the limb;
+	# fan_flat 1 = a flat fir fan, 0 = tufts all round the limb (pine); hang = chance of a hanging spray.
+	"px_m": 0.002, "spray_gap": 0.26, "spray_angle_deg": 42.0, "spray_roll_deg": 30.0, "bare_inner": 0.16,
+	"fan_flat": 1.0, "hang": 0.5,
+	# Dead, bare limbs between bare_from and bare_to of the height (a dead tree is nothing else).
+	"bare_limbs": 0, "bare_from": 0.1, "bare_to": 0.3, "bare_length": [0.5, 1.4], "bare_pitch_deg": [-20.0, 25.0],
+	"bare_fork": 0.3,
+	# Root flare: extra radius at the ground, its e-folding height, and the buttress lobes on top of it.
+	"flare": 0.3, "flare_height": 0.5, "flare_lobes": 4, "flare_lobe": 0.12,
+	# Mid level: sprays this much larger and wider apart. Alpha gains thicken enlarged needles (0..1).
+	"lod_spray_scale": 1.7, "lod_spray_gap": 3.0, "lod1_alpha_gain": 0.0, "lod2_alpha_gain": 0.5,
+	"lod2_card_scale": 1.0, "lod1_shade": 1.0, "lod2_shade": 0.66, "atlas_cells_far": [],
 }
 
 ## Fallback archetypes when the JSON is unusable. Deliberately minimal: the real tuning lives in data/.
