@@ -432,11 +432,7 @@
 	],
 	"material": {
 		"grass_slope_deg": 20.0,
-		"grass_tint": [
-			0.63,
-			0.82,
-			0.47
-		],
+		"grass_tint": [0.55, 0.61, 0.5],
 		"gravel_slope_deg": 28.0,
 		"mud_blend": 1.8,
 		"mud_height": 1.6,

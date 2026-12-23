@@ -58,28 +58,25 @@ func _differences(a: Dictionary, b: Dictionary, first: Array[String]) -> int:
 	return n
 
 
-func test_the_vale_by_day_is_exactly_what_it_was() -> void:
+## The day palette itself was replaced on 24 Dec 2026 (the owner: "our graphics are too bad"), so "exactly
+## what it was" is retired. What must hold instead: a strong key over a cooler fill, and air you can see through.
+func test_the_vale_by_day_has_a_strong_key_a_cooler_fill_and_clear_air() -> void:
 	var live: SkyProfile = DayNightCycle.load_profiles(DayNightCycle.DATA_PATH)[&"vale"]
-	var before: SkyProfile = DayNightCycle.load_profiles(BEFORE)[&"vale"]
-	var hours: int = 0
-	var hour: float = DayNightCycle.SUNRISE_HOUR
-	while hour <= DayNightCycle.SUNRISE_HOUR + DayNightCycle.DAY_LENGTH_HOURS + 0.001:
-		var names: Array[String] = []
-		var n: int = _differences(live.sample(hour), before.sample(hour), names)
-		assert_eq(n, 0, "the Vale at %05.2f samples as it did before S1-N (differs in %s)" % [hour, str(names)])
-		hours += 1
-		hour += STEP
-	assert_eq(hours, 49, "every quarter hour from 06:00 to 18:00 was compared")
-	var noon: Dictionary = live.sample(12.0)
-	assert_true((noon["ambient_color"] as Color).is_equal_approx(noon["sky_horizon"]),
-			"by day the fill is still the horizon colour: no day keyframe names an ambient_color")
+	for hour: float in [9.0, 12.0, 15.0]:
+		var s: Dictionary = live.sample(hour)
+		var key: float = float(s["sun_energy"]) * _lum(s["sun_color"])
+		assert_true(key > 5.0 * _fill(s), "at %05.2f the sun is over five times the fill (%.2f against %.3f)" % [hour, key, _fill(s)])
+		assert_true((s["sun_color"] as Color).r > (s["sun_color"] as Color).b, "the sun is warm at %05.2f" % hour)
+		assert_true((s["ambient_color"] as Color).b > (s["ambient_color"] as Color).r, "the fill is cool at %05.2f" % hour)
+		assert_true(exp(-100.0 * float(s["fog_density"])) > 0.8, "four fifths of the scene survives 100 m of air at %05.2f" % hour)
 
 
 func test_the_areas_s1n_left_alone_are_untouched_round_the_clock() -> void:
 	var live: Dictionary = DayNightCycle.load_profiles(DayNightCycle.DATA_PATH)
 	var before: Dictionary = DayNightCycle.load_profiles(BEFORE)
 	assert_eq(live.size(), before.size(), "no area was added or dropped")
-	for id: StringName in [&"wood", &"barrens"]:
+	# The barrens left this list on 24 Dec 2026: its air has to stay clearer than the Vale's new air.
+	for id: StringName in [&"wood"]:
 		var differing: int = 0
 		var hour: float = 0.0
 		while hour < 24.0:
@@ -163,6 +160,7 @@ func test_the_cycle_paints_the_fill_and_the_moon_from_the_profile() -> void:
 	sky.moon_energy_scale = 1.0
 	game.advance_time(12.0)
 	var noon: Dictionary = sky.current()
-	assert_true(env.ambient_light_color.is_equal_approx(noon["sky_horizon"]), "at noon the ambient is the horizon colour, as before")
+	assert_true(env.ambient_light_color.is_equal_approx(noon["ambient_color"]), "at noon the ambient is the profile's fill colour")
+	assert_true(env.ambient_light_sky_contribution > 0.3, "and by day the sky adds its share (%.2f)" % env.ambient_light_sky_contribution)
 	assert_true(is_equal_approx(env.ambient_light_energy, float(noon["ambient_energy"])), "at noon's energy")
 	assert_true(is_equal_approx(moon.light_energy, 0.0) and not moon.visible, "and the moon is off")

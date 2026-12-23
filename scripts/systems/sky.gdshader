@@ -3,7 +3,7 @@ shader_type sky;
 // layer and a star field can sit on top of them. The uniform names are the ProceduralSkyMaterial property
 // names DayNightCycle used to write (sky_top_color, sky_horizon_color, sky_curve, ground_*, sun_angle_max in
 // DEGREES, sun_curve), so data/daynight.json keeps its meaning and the old halo tests still describe it.
-// Clouds: four octaves of value-noise FBM on a dome projection, drifting with TIME, computed in the
+// Clouds: domain-warped value-noise FBM on a dome projection, drifting with TIME, computed in the
 // half-resolution pass (a quarter of the fragments) and composited over the sky in the full pass. Thin
 // edges take cloud_color, thick cores cloud_shade, and the lights' discs bleed into thin cloud near them.
 // Stars: one hash per cell of a direction-space grid, scaled by star_alpha (already in the profile), hidden
@@ -20,6 +20,8 @@ uniform float ground_curve : hint_range(0.01, 1.0) = 0.02;
 // Halo around each sky light, in degrees like ProceduralSkyMaterial.sun_angle_max.
 uniform float sun_angle_max : hint_range(0.0, 90.0) = 10.0;
 uniform float sun_curve : hint_range(0.01, 1.0) = 0.35;
+
+uniform float sun_scatter : hint_range(0.0, 1.0) = 0.16;
 
 uniform float cloud_cover : hint_range(0.0, 1.0) = 0.55;
 uniform vec3 cloud_color : source_color = vec3(0.72, 0.74, 0.76);
@@ -43,10 +45,12 @@ uniform float star_density : hint_range(10.0, 200.0) = 60.0;
 uniform float star_cutoff : hint_range(0.9, 1.0) = 0.985;
 uniform vec3 star_color : source_color = vec3(0.55, 0.6, 0.7);
 
+// Hoskins' hash. The one it replaces multiplied by numbers with two decimals, so neighbouring cells could
+// land on the wrong side of a fract() and whole panes of sky came out a different grey, with straight edges.
 float hash21(vec2 p) {
-	p = fract(p * vec2(123.34, 456.21));
-	p += dot(p, p + 45.32);
-	return fract(p.x * p.y);
+	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.x + p3.y) * p3.z);
 }
 
 float hash31(vec3 p) {
@@ -66,16 +70,26 @@ float value_noise(vec2 p) {
 	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
 }
 
-// Four octaves, amplitudes 0.5 .. 0.0625: roughly 0.15 .. 0.8 with its mass around 0.47.
-float fbm(vec2 p) {
+// Octaves, each turned about 37 degrees from the last so no grid line survives the sum; normalised to 0..1
+// with its mass around 0.5.
+float fbm(vec2 p, int octaves) {
 	float v = 0.0;
 	float amp = 0.5;
-	for (int i = 0; i < 4; i++) {
+	float total = 0.0;
+	mat2 turn = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8));
+	for (int i = 0; i < octaves; i++) {
 		v += amp * value_noise(p);
-		p = p * 2.03 + vec2(17.1, 9.7);
+		total += amp;
+		p = turn * p * 2.03 + vec2(17.1, 9.7);
 		amp *= 0.5;
 	}
-	return v;
+	return v / total;
+}
+
+// Cloud density before the threshold: a slow field bends the detail so banks have fronts and tails.
+float cloud_field(vec2 p, int octaves) {
+	vec2 bend = vec2(fbm(p * 0.7 + vec2(3.1, 8.2), 3), fbm(p * 0.7 + vec2(11.7, 1.4), 3)) - 0.5;
+	return fbm(p * 1.6 + bend * 1.7, octaves);
 }
 
 // ProceduralSkyMaterial's disc + halo for one light: solid disc inside the light's own size, then a falloff
@@ -110,14 +124,17 @@ void sky() {
 			ALPHA = 0.0;
 		} else {
 			vec2 p = EYEDIR.xz / (EYEDIR.y + cloud_dome) * cloud_scale + cloud_wind * TIME;
-			float n = fbm(p);
-			float threshold = mix(0.78, 0.22, cloud_cover);
+			float n = cloud_field(p, 6);
+			float threshold = mix(0.72, 0.28, cloud_cover);
 			float cloud = smoothstep(threshold, threshold + cloud_softness, n);
+			// Shade by looking a little way toward the sun: thick that way means this bit is in shadow.
+			vec2 sunward = normalize(LIGHT0_DIRECTION.xz + vec2(0.0001)) * 0.16;
+			float shade = clamp(0.55 + (cloud_field(p + sunward, 3) - n) * 2.6 + cloud * 0.35, 0.0, 1.0);
 			vec3 glow = light_glow(EYEDIR, LIGHT0_ENABLED, LIGHT0_DIRECTION, LIGHT0_COLOR, LIGHT0_ENERGY)
 					+ light_glow(EYEDIR, LIGHT1_ENABLED, LIGHT1_DIRECTION, LIGHT1_COLOR, LIGHT1_ENERGY)
 					+ light_glow(EYEDIR, LIGHT2_ENABLED, LIGHT2_DIRECTION, LIGHT2_COLOR, LIGHT2_ENERGY)
 					+ light_glow(EYEDIR, LIGHT3_ENABLED, LIGHT3_DIRECTION, LIGHT3_COLOR, LIGHT3_ENERGY);
-			vec3 col = mix(cloud_color, cloud_shade, cloud) + glow * cloud_sun_glow * (1.0 - cloud);
+			vec3 col = mix(cloud_color, cloud_shade, shade) + glow * cloud_sun_glow * (1.0 - cloud);
 			COLOR = col;
 			ALPHA = cloud * smoothstep(0.0, cloud_horizon_fade, EYEDIR.y);
 		}
@@ -125,6 +142,12 @@ void sky() {
 		float v_angle = acos(clamp(EYEDIR.y, -1.0, 1.0));
 		float c = 1.0 - v_angle / (PI * 0.5);
 		vec3 sky = mix(sky_horizon_color, sky_top_color, clamp(1.0 - pow(1.0 - c, 1.0 / sky_curve), 0.0, 1.0));
+		// Light scattered forward by the haze: a wide warm bloom of sky round the sun, strongest when it is low.
+		if (LIGHT0_ENABLED) {
+			float toward = max(dot(EYEDIR, LIGHT0_DIRECTION), 0.0);
+			float low = 1.0 - smoothstep(0.0, 0.7, LIGHT0_DIRECTION.y);
+			sky += LIGHT0_COLOR * sun_scatter * min(LIGHT0_ENERGY, 6.0) * (0.10 * pow(toward, 5.0) + 0.16 * pow(toward, 40.0)) * mix(0.45, 1.0, low);
+		}
 		float halo = radians(sun_angle_max);
 		sky = light_disc(sky, EYEDIR, LIGHT0_ENABLED, LIGHT0_DIRECTION, LIGHT0_COLOR, LIGHT0_ENERGY, LIGHT0_SIZE, halo);
 		sky = light_disc(sky, EYEDIR, LIGHT1_ENABLED, LIGHT1_DIRECTION, LIGHT1_COLOR, LIGHT1_ENERGY, LIGHT1_SIZE, halo);

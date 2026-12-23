@@ -26,7 +26,7 @@ const NO_CHUNK := Vector2i(1 << 30, 1 << 30)
 @export var lod0_spacing: float = 2.0
 ## Camera distance at which LOD0, LOD1, LOD2 end; the last level runs to infinity.
 @export var lod_distances: PackedFloat32Array = PackedFloat32Array([128.0, 288.0, 576.0])
-@export var lod_fade_margin: float = 12.0
+@export var lod_fade_margin: float = 6.0
 @export var skirt_depth: float = 6.0
 ## Metres from the player within which chunks carry a ConcavePolygonShape3D. LIMITATION: anything beyond
 ## it (far creatures, thrown objects) falls through the ground until the player comes near.

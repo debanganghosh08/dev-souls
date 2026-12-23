@@ -16,9 +16,9 @@
 			"density": 3.2,
 			"max_per_cell": 977,
 			"max_slope": 32.0,
-			"blades": 3,
-			"segments": 3,
-			"blade_width": 0.04,
+			"blades": 18, "spread": 0.36,
+			"segments": 2,
+			"blade_width": 0.017,
 			"height": [
 				0.18,
 				0.42
@@ -27,14 +27,14 @@
 				0.85,
 				1.1
 			],
-			"root_color": "#27351a",
-			"tip_color": "#6f8a3c",
-			"dry_tint": "#9d9a66",
+			"root_color": "#2b3423",
+			"tip_color": "#75875b",
+			"dry_tint": "#9b997a",
 			"dry_amount": 0.2,
 			"patch_frequency": 0.05,
 			"patch_min": 0.78,
 			"hollow": 0.35,
-			"align": 0.22,
+			"align": 0.7,
 			"sink": 0.03,
 			"far_fraction": 0.65,
 			"fade": [
@@ -49,9 +49,9 @@
 			"density": 1.0,
 			"max_per_cell": 317,
 			"max_slope": 30.0,
-			"blades": 3,
-			"segments": 4,
-			"blade_width": 0.04,
+			"blades": 12, "spread": 0.3,
+			"segments": 3,
+			"blade_width": 0.018,
 			"height": [
 				0.45,
 				0.8
@@ -60,14 +60,14 @@
 				0.85,
 				1.15
 			],
-			"root_color": "#33401e",
-			"tip_color": "#8c9a46",
-			"dry_tint": "#b9ab75",
+			"root_color": "#363f2b",
+			"tip_color": "#8e9868",
+			"dry_tint": "#b4ab8a",
 			"dry_amount": 0.22,
 			"patch_frequency": 0.05,
 			"patch_min": 0.7,
 			"hollow": 0.4,
-			"align": 0.35,
+			"align": 0.7,
 			"sink": 0.04,
 			"far_fraction": 0.55,
 			"fade": [
@@ -90,7 +90,7 @@
 				0.8,
 				1.2
 			],
-			"root_color": "#3d4d26",
+			"root_color": "#414b34",
 			"colors": [
 				"#e3c54a",
 				"#ece6d2",

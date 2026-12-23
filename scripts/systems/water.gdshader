@@ -1,42 +1,63 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_always, cull_disabled, diffuse_burley, specular_schlick_ggx;
 
-// Water (W14). No texture and no normal map: the surface is two scrolling noise fields crossed against
-// each other, which is enough for a river seen from a bank and cannot ever be a missing asset (D-005).
-// Shallow water reads lighter than deep because of the depth fade, which is what makes a bank look like a
-// bank rather than a cut edge.
+// Water (W14; rewritten G-LIGHT). No texture and no normal map, so it can never be a missing asset (D-005).
+// Three layers of gradient noise with analytic slopes make the surface normal, and the small ones fade with
+// distance so far water is a calm sheet and not a crawl of white lines. What lies under the surface is read
+// from the screen, bent by the ripple and absorbed with depth, so a bank slides into the dark instead of
+// ending at an edge. A broken line of foam sits where the water is a hand deep.
 
-uniform vec3 shallow_colour : source_color = vec3(0.26, 0.42, 0.40);
-uniform vec3 deep_colour : source_color = vec3(0.05, 0.13, 0.17);
-uniform float depth_fade = 2.6;        // metres of water over which it darkens to deep_colour
-uniform float wave_scale = 0.55;       // ripples per metre
+uniform vec3 shallow_colour : source_color = vec3(0.17, 0.25, 0.23);
+uniform vec3 deep_colour : source_color = vec3(0.022, 0.048, 0.058);
+uniform float depth_fade = 2.6;        // metres of water over which the bed disappears
+uniform float wave_scale = 0.55;       // middle ripples per metre
 uniform float wave_speed = 0.22;
-uniform float wave_strength = 0.35;
-uniform float surface_roughness = 0.08;
-uniform float edge_softness = 0.6;     // metres of fade where the water meets the ground
-uniform float alpha_shallow = 0.55;
-uniform float alpha_deep = 0.95;
+uniform float wave_strength = 0.26;
+uniform float surface_roughness = 0.06;
+uniform float edge_softness = 0.35;    // metres of fade where the water meets the ground
+uniform float refraction = 0.035;
+uniform float foam_depth = 0.32;
+uniform float foam_amount : hint_range(0.0, 1.0) = 0.45;
 // The dry disc (S0-W3): no fragment is drawn within dry_radius metres (world XZ) of dry_centre. Only the
 // sea plane sets it (Water._cut_dry_disc): the plane lies under the whole Vale and showed through the
 // holes in its terrain. 0, the default every river and pool keeps, cuts nothing.
 uniform vec2 dry_centre = vec2(0.0, 0.0);
 uniform float dry_radius = 0.0;
 // Godot 4 removed the built-in DEPTH_TEXTURE: it is a uniform with a hint now.
-uniform sampler2D depth_buffer : hint_depth_texture, filter_linear_mipmap;
+uniform sampler2D depth_buffer : hint_depth_texture, filter_nearest, repeat_disable;
+uniform sampler2D screen_buffer : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 
 varying vec3 world_pos;
 
-// Cheap value noise: hash the cell corners and smooth between them.
-float hash(vec2 p) {
-	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+vec2 hash22(vec2 p) {
+	vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+	p3 += dot(p3, p3.yzx + 33.33);
+	return fract((p3.xx + p3.yz) * p3.zy) * 2.0 - 1.0;
 }
 
-float noise(vec2 p) {
+// Gradient noise with its slope: x = value, yz = d/dp (Quilez).
+vec3 gnoise(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
-	vec2 u = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
-		mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+	vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+	vec2 du = 30.0 * f * f * (f * (f - 2.0) + 1.0);
+	vec2 ga = hash22(i);
+	vec2 gb = hash22(i + vec2(1.0, 0.0));
+	vec2 gc = hash22(i + vec2(0.0, 1.0));
+	vec2 gd = hash22(i + vec2(1.0, 1.0));
+	float va = dot(ga, f);
+	float vb = dot(gb, f - vec2(1.0, 0.0));
+	float vc = dot(gc, f - vec2(0.0, 1.0));
+	float vd = dot(gd, f - vec2(1.0, 1.0));
+	float v = va + u.x * (vb - va) + u.y * (vc - va) + u.x * u.y * (va - vb - vc + vd);
+	vec2 d = ga + u.x * (gb - ga) + u.y * (gc - ga) + u.x * u.y * (ga - gb - gc + gd)
+			+ du * (u.yx * (va - vb - vc + vd) + vec2(vb, vc) - va);
+	return vec3(v, d);
+}
+
+float behind(vec2 uv, mat4 inv_projection) {
+	vec4 view = inv_projection * vec4(uv * 2.0 - 1.0, texture(depth_buffer, uv).r, 1.0);
+	return -view.z / view.w;
 }
 
 void vertex() {
@@ -47,31 +68,51 @@ void fragment() {
 	if (dry_radius > 0.0 && distance(world_pos.xz, dry_centre) < dry_radius) {
 		discard;
 	}
-	vec2 uv = world_pos.xz * wave_scale;
+	vec2 p = world_pos.xz;
 	float t = TIME * wave_speed;
-	// Two fields crossing at different rates and angles, so the pattern never visibly repeats.
-	float a = noise(uv + vec2(t, t * 0.6));
-	float b = noise(uv * 1.9 - vec2(t * 0.7, t * 1.3));
-	float ripple = (a + b) * 0.5;
+	float dist = length(VERTEX);
+	// Swell, ripple, glitter: each turned from the last so no two share an axis.
+	mat2 turn = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8));
+	vec2 q = turn * p;
+	vec3 swell = gnoise(p * wave_scale * 0.31 + vec2(t * 0.8, t * 0.5));
+	vec3 mid = gnoise(q * wave_scale * 1.4 - vec2(t * 1.1, t * 0.4));
+	vec3 fine = gnoise(p * wave_scale * 5.3 + vec2(-t * 1.9, t * 2.3));
+	float near_mid = 1.0 - smoothstep(40.0, 180.0, dist);
+	float near_fine = 1.0 - smoothstep(8.0, 45.0, dist);
+	vec2 slope = swell.yz * 0.30 + (mid.yz * turn) * 0.34 * mix(0.25, 1.0, near_mid) + fine.yz * 0.20 * near_fine;
+	slope *= wave_strength;
+	vec3 n_world = normalize(vec3(-slope.x, 1.0, -slope.y));
+	if (!FRONT_FACING) {
+		n_world = -n_world;
+	}
+	NORMAL = normalize((VIEW_MATRIX * vec4(n_world, 0.0)).xyz);
 
-	// Slope of the ripple becomes the normal, which is what catches the light.
-	float e = 0.35;
-	float nx = noise(uv + vec2(e, 0.0) + vec2(t, t * 0.6)) - noise(uv - vec2(e, 0.0) + vec2(t, t * 0.6));
-	float nz = noise(uv + vec2(0.0, e) + vec2(t, t * 0.6)) - noise(uv - vec2(0.0, e) + vec2(t, t * 0.6));
-	NORMAL = normalize(mix(NORMAL, normalize(NORMAL + vec3(nx, 0.0, nz) * wave_strength * 6.0), 0.85));
+	float surface = -VERTEX.z;
+	float under = max(0.0, behind(SCREEN_UV, INV_PROJECTION_MATRIX) - surface);
+	// Bend the view of the bed by the ripple; never sample something standing in front of the water.
+	vec2 bent = SCREEN_UV + slope * refraction * clamp(under, 0.0, 1.0) * clamp(12.0 / max(1.0, dist), 0.0, 1.0);
+	float under_bent = behind(bent, INV_PROJECTION_MATRIX) - surface;
+	if (under_bent < 0.05) {
+		bent = SCREEN_UV;
+		under_bent = under;
+	}
+	// Water depth, not the length of the slanted ray, is what sets the colour: a grazing view of a shallow
+	// ford would otherwise be black.
+	float up = clamp(dot(normalize((INV_VIEW_MATRIX * vec4(VIEW, 0.0)).xyz), vec3(0.0, 1.0, 0.0)), 0.12, 1.0);
+	float depth_m = under_bent * mix(up, 1.0, 0.25);
+	vec3 passes = exp(-depth_m / max(0.05, depth_fade) * vec3(2.6, 1.7, 1.5));
+	vec3 bed = textureLod(screen_buffer, bent, 0.0).rgb;
+	vec3 body = mix(shallow_colour, deep_colour, 1.0 - exp(-depth_m / max(0.05, depth_fade)));
 
-	// Depth is read from how far the ground behind this pixel is, which needs the depth texture. Kept
-	// deliberately simple: a linear view-space distance, clamped. Anything cleverer here risks not
-	// compiling on a driver nobody has tested, and this has to work on the owner's laptop first.
-	float raw = texture(depth_buffer, SCREEN_UV).r;
-	vec4 view = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, raw, 1.0);
-	float behind = -(view.z / view.w);
-	float under = clamp(behind + VERTEX.z, 0.0, 40.0);
+	float shore = under * up;
+	float foam_noise = gnoise(p * 2.3 + vec2(t * 0.7, -t * 0.5)).x + 0.6 * gnoise(p * 6.1 - vec2(t, t * 0.3)).x;
+	float foam = (1.0 - smoothstep(0.0, foam_depth, shore)) * smoothstep(-0.05, 0.35, foam_noise) * foam_amount
+			* (1.0 - smoothstep(60.0, 140.0, dist));
 
-	float deep = clamp(under / max(0.05, depth_fade), 0.0, 1.0);
-	ALBEDO = mix(shallow_colour, deep_colour, deep) * (0.9 + 0.2 * ripple);
-	ROUGHNESS = surface_roughness + 0.08 * ripple;
+	ALBEDO = mix(body * (1.0 - passes), vec3(0.62, 0.64, 0.62), foam);
+	EMISSION = bed * passes * (1.0 - foam);
+	ROUGHNESS = clamp(surface_roughness + 0.12 * smoothstep(20.0, 300.0, dist) + foam * 0.6, 0.02, 1.0);
 	METALLIC = 0.0;
-	SPECULAR = 0.6;
-	ALPHA = mix(alpha_shallow, alpha_deep, deep) * clamp(under / max(0.05, edge_softness), 0.0, 1.0);
+	SPECULAR = 0.5;
+	ALPHA = clamp(shore / max(0.02, edge_softness), 0.0, 1.0);
 }

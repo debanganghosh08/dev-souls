@@ -199,7 +199,7 @@ async function fetchText(url, what = "page") {
 // (license URL + copyrightNotice) is the source's own licence statement. Both must say CC0.
 async function readPolyhavenLicence(id) {
   const html = await fetchText(POLYHAVEN_PAGE + id);
-  const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  const match = html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/);
   if (!match) throw new LicenceRejected("asset page has no JSON-LD licence block");
   const graph = JSON.parse(match[1])["@graph"] || [];
   const node = graph.find((n) => typeof n["@id"] === "string" && n["@id"].endsWith("#asset"));

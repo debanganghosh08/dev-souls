@@ -45,6 +45,12 @@ const APPLY_THRESHOLD_HOURS := 0.01
 @export var haze_dim: float = 8.0
 ## Yaw of the sun's arc so noon shadows are not perfectly axis-aligned. 0 = rises on +Z, sets on -Z.
 @export var sun_yaw_deg: float = 25.0
+## By day, how much of the fill light comes from the sky itself (blue from above, haze from the side) and not
+## from the flat ambient colour. It fades out as the stars come in.
+@export_range(0.0, 1.0) var day_sky_share: float = 0.45
+## Highest the sun and moon ever climb, in degrees. The arc is tilted instead of passing overhead: a zenith sun
+## has no visible shadows and flattens every wall, and this valley is meant to sit under a low northern light.
+@export_range(10.0, 90.0) var max_elevation_deg: float = 46.0
 ## Multiplies the profile's per-hour moon_energy (data/daynight.json; 0.12 where a keyframe names none),
 ## which is itself scaled by star_alpha so a dusk moon is dimmer than a midnight one. 1.0 leaves the data
 ## alone: this is a live tuning knob for the editor, not where the moon's brightness lives.
@@ -172,20 +178,20 @@ func _apply(hours: float) -> void:
 	# Existing resources are mutated in place: new Materials/Environments at runtime would recompile shaders
 	# and drop the radiance map mid-play.
 	if _sun != null:
-		_sun.rotation_degrees = Vector3(-elevation, sun_yaw_deg, 0.0)
+		_sun.basis = arc_basis(elevation, max_elevation_deg, sun_yaw_deg)
 		_sun.light_color = _current["sun_color"]
 		_sun.light_energy = _current["sun_energy"] if sun_up else 0.0
 		_sun.visible = sun_up
 		_sun.shadow_enabled = sun_up
 	if _moon != null:
-		_moon.rotation_degrees = Vector3(-(elevation + 180.0), sun_yaw_deg, 0.0)
+		_moon.basis = arc_basis(elevation + 180.0, max_elevation_deg, sun_yaw_deg)
 		_moon.light_color = moon_color
 		_moon.light_energy = moon_light_energy(_current, moon_energy_scale) if not sun_up else 0.0
 		_moon.visible = not sun_up
 		_moon.shadow_enabled = not sun_up
 	var fog: float = maxf(0.0, float(_current["fog_density"]))
 	if _sun_disc != null:
-		_sun_disc.rotation_degrees = Vector3(-elevation, sun_yaw_deg, 0.0)
+		_sun_disc.basis = arc_basis(elevation, max_elevation_deg, sun_yaw_deg)
 		_sun_disc.light_color = _current["sun_color"]
 		_sun_disc.light_energy = float(_current["sun_disc_energy"]) / (1.0 + fog * haze_dim) if sun_up else 0.0
 		_sun_disc.visible = sun_up
@@ -209,6 +215,17 @@ func _apply(hours: float) -> void:
 		# The profile hands back sky_horizon here for every keyframe that names no ambient_color of its own.
 		_env.ambient_light_color = _current[SkyProfile.AMBIENT_COLOR]
 		_env.ambient_light_energy = _current["ambient_energy"]
+		# A night sky is black, so whatever share of the fill it held would be light taken away.
+		_env.ambient_light_sky_contribution = day_sky_share * (1.0 - clampf(float(_current["star_alpha"]), 0.0, 1.0))
+
+
+## Orientation of a light at `arc_deg` along its arc (0 rising, 90 at its highest, 180 setting). The arc is a
+## great circle leaning so its top is `top_deg` above the horizon. A DirectionalLight3D shines along -Z.
+static func arc_basis(arc_deg: float, top_deg: float, yaw_deg: float) -> Basis:
+	var a: float = deg_to_rad(arc_deg)
+	var top: float = deg_to_rad(clampf(top_deg, 1.0, 89.0))
+	var to_light := Vector3(sin(a) * cos(top), sin(a) * sin(top), cos(a)).rotated(Vector3.UP, deg_to_rad(yaw_deg))
+	return Basis.looking_at(-to_light, Vector3.UP)
 
 
 ## The moon's light energy for one profile sample, while the sun is down.

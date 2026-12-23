@@ -116,7 +116,8 @@ func _build(d: Dictionary, seed_v: int, index: int) -> void:
 	rng.seed = seed_v ^ (index + 1) * 104729
 	match kind:
 		"clump":
-			mesh = GrassMesh.clump(int(d.get("blades", 4)), int(d.get("segments", 3)), float(d.get("blade_width", 0.045)), rng)
+			mesh = GrassMesh.clump(int(d.get("blades", 4)), int(d.get("segments", 3)), float(d.get("blade_width", 0.045)), rng,
+					maxf(0.0, float(d.get("spread", 0.0))))
 			material = GrassMesh.grass_material(fade)
 		"flower":
 			mesh = GrassMesh.flower(rng)

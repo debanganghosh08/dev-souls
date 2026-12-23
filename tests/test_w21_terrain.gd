@@ -14,7 +14,8 @@ const WATER := -5.0
 const FLOATS: Array[String] = ["tile_break_metres", "macro_metres", "macro_variation", "tint_metres"]
 const COLOURS: Array[String] = ["grass_tint_dry", "grass_tint_lush"]
 ## Fetch budget for the whole shader source: 9 in planar_layer (6 broken + 3 plain), 9 triplanar rock.
-const MAX_TEXTURE_CALLS := 20
+## 20 until G-LIGHT added the far copy of each layer; a pixel reads one scale or blends two, never all of them.
+const MAX_TEXTURE_CALLS := 30
 
 
 func setup() -> void:
@@ -74,7 +75,7 @@ func test_shader_declares_and_uses_every_new_uniform() -> void:
 func test_shader_breaks_tiles_with_rotated_copies_and_keeps_the_fetch_budget() -> void:
 	var code: String = _code()
 	assert_true(code.contains("void planar_layer(sampler2D"), "planar layers go through one shared sampling function (inline single samples: caught)")
-	assert_true(code.count("planar_layer(") >= 4, "grass, mud and gravel all call planar_layer (one layer left on the bare tile: caught)")
+	assert_true(code.count("planar_layer(") >= 2 and code.count("ground_layer(") >= 4, "grass, mud and gravel all go through ground_layer, which calls planar_layer up close (one layer left on the bare tile: caught)")
 	assert_true(code.contains("cos(angle)") and code.contains("sin(angle)"), "copies are ROTATED, not only offset (offset alone keeps every stripe pointing the same way: caught)")
 	assert_true(code.contains("unrotate("), "the normal read at a rotated uv is turned back into the world frame (skip it and bumps light from the wrong side: caught)")
 	assert_false(code.contains("texture(grass_albedo, uv)"), "no ungated single tile sample of the grass remains (the old `texture(grass_albedo, uv)`: caught)")
@@ -173,7 +174,7 @@ func test_shader_keeps_slope_height_road_and_normal_strength() -> void:
 	assert_true(code.contains("road_weight(world_pos.xz) * (1.0 - w_rock)"), "the road still wears the ground and fades out on rock")
 	assert_true(code.count("* normal_strength") >= 2, "normal_strength still scales both the planar and the rock perturbation")
 	assert_true(code.contains("uniform vec4 road_segments[%d]" % TerrainMaterial.MAX_ROAD_SEGMENTS), "the road array still matches MAX_ROAD_SEGMENTS")
-	assert_true(code.contains("ROUGHNESS = clamp(rough, 0.3, 1.0)") and code.contains("SPECULAR = 0.3"), "roughness clamp and specular are as before")
+	assert_true(code.contains("ROUGHNESS = clamp(mix(rough, rough * 0.45, wet), 0.25, 1.0)") and code.contains("SPECULAR = 0.3"), "roughness is clamped, and only the wet shoreline shines")
 	var mat: ShaderMaterial = _material({})
 	assert_eq(mat.shader.resource_path, SHADER, "the material uses scripts/systems/terrain.gdshader")
 	assert_true(is_same(mat, TerrainMaterial.get_material({"tile_break_metres": 1.0}, WATER)), "the material is still cached: a second call returns the same object")

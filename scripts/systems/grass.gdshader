@@ -28,7 +28,7 @@ uniform float ripple_scale : hint_range(0.0, 1.0) = 0.09;
 uniform float fade_start = 44.0;
 uniform float fade_end = 60.0;
 // Metres a blade widens by at its tip by fade_start, ramping in from widen_start.
-uniform float far_widen : hint_range(0.0, 0.2) = 0.04;
+uniform float far_widen : hint_range(0.0, 0.2) = 0.03;
 uniform float widen_start = 12.0;
 uniform float normal_up_blend : hint_range(0.0, 1.0) = 0.8;
 // Must match GrassMesh.SHADE_MIN and SHADE_RANGE: vertex alpha decodes to shade_min + shade_range * a.
@@ -37,6 +37,7 @@ uniform float shade_range = 0.3;
 
 varying vec3 v_color;
 varying vec3 v_normal;
+varying float v_tip;
 
 void vertex() {
 	vec3 root = MODEL_MATRIX[3].xyz;
@@ -63,11 +64,14 @@ void vertex() {
 	VERTEX = v;
 	v_normal = normalize(mix(NORMAL, vec3(0.0, 1.0, 0.0), normal_up_blend));
 	float shade = shade_min + shade_range * COLOR.a;
+	v_tip = UV2.y;
 	v_color = COLOR.rgb * mix(INSTANCE_CUSTOM.rgb, vec3(1.0), UV2.y) * shade;
 }
 
 void fragment() {
 	ALBEDO = v_color;
+	// Sun behind a blade comes through it: the far side of a field against the light glows instead of going dark.
+	BACKLIGHT = v_color * vec3(0.55, 0.6, 0.3) * v_tip;
 	ROUGHNESS = 1.0;
 	METALLIC = 0.0;
 	NORMAL = normalize((VIEW_MATRIX * vec4(v_normal, 0.0)).xyz);

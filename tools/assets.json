@@ -563,6 +563,1249 @@
       ],
       "dest": "assets/textures/shared/twig_pine/",
       "note": "Alpha twig atlas only - the full scanned tree is 465/914 MB and is never fetched (D-009). Feeds the procedural tree generator (D-002)."
+    },
+    {
+      "id": "namaqualand_cliff_02",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "rocks",
+      "area": "shared",
+      "resolution": "2k",
+      "dest": "assets/models/rocks/namaqualand_cliff_02/"
+    },
+    {
+      "id": "namaqualand_cliff_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "rocks",
+      "area": "shared",
+      "resolution": "2k",
+      "dest": "assets/models/rocks/namaqualand_cliff_01/"
+    },
+    {
+      "id": "rock_face_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "rocks",
+      "area": "shared",
+      "resolution": "2k",
+      "dest": "assets/models/rocks/rock_face_01/"
+    },
+    {
+      "id": "rock_face_02",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "rocks",
+      "area": "shared",
+      "resolution": "2k",
+      "dest": "assets/models/rocks/rock_face_02/"
+    },
+    {
+      "id": "mountainside",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "rocks",
+      "area": "shared",
+      "resolution": "2k",
+      "dest": "assets/models/rocks/mountainside/"
+    },
+    {
+      "id": "coastal_cliff_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "rocks",
+      "area": "shared",
+      "resolution": "2k",
+      "dest": "assets/models/rocks/coastal_cliff_01/"
+    },
+    {
+      "id": "coast_rocks_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "rocks",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/rocks/coast_rocks_01/"
+    },
+    {
+      "id": "boulder_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "rocks",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/rocks/boulder_01/"
+    },
+    {
+      "id": "namaqualand_boulder_04",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "rocks",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/rocks/namaqualand_boulder_04/"
+    },
+    {
+      "id": "namaqualand_boulder_05",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "rocks",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/rocks/namaqualand_boulder_05/"
+    },
+    {
+      "id": "namaqualand_rocks_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "rocks",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/rocks/namaqualand_rocks_01/"
+    },
+    {
+      "id": "namaqualand_stones_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "rocks",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/rocks/namaqualand_stones_01/"
+    },
+    {
+      "id": "rock_07",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "rocks",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/rocks/rock_07/"
+    },
+    {
+      "id": "fir_sapling_medium",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "trees",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/trees/fir_sapling_medium/"
+    },
+    {
+      "id": "island_tree_02",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "trees",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/trees/island_tree_02/"
+    },
+    {
+      "id": "pine_sapling_small",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "trees",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/trees/pine_sapling_small/"
+    },
+    {
+      "id": "fir_sapling",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "trees",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/trees/fir_sapling/"
+    },
+    {
+      "id": "searsia_lucida",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "trees",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/trees/searsia_lucida/"
+    },
+    {
+      "id": "dead_quiver_trunk",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "trees",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/trees/dead_quiver_trunk/"
+    },
+    {
+      "id": "tree_stump_02",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "logs",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/logs/tree_stump_02/"
+    },
+    {
+      "id": "dry_branches_medium_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "logs",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/logs/dry_branches_medium_01/"
+    },
+    {
+      "id": "pine_roots",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "logs",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/logs/pine_roots/"
+    },
+    {
+      "id": "single_root",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "logs",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/logs/single_root/"
+    },
+    {
+      "id": "grass_medium_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/foliage/grass_medium_01/"
+    },
+    {
+      "id": "grass_medium_02",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/foliage/grass_medium_02/"
+    },
+    {
+      "id": "grass_bermuda_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/foliage/grass_bermuda_01/"
+    },
+    {
+      "id": "moss_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/foliage/moss_01/"
+    },
+    {
+      "id": "nettle_plant",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/foliage/nettle_plant/"
+    },
+    {
+      "id": "weed_plant_02",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/foliage/weed_plant_02/"
+    },
+    {
+      "id": "celandine_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/foliage/celandine_01/"
+    },
+    {
+      "id": "shrub_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/foliage/shrub_01/"
+    },
+    {
+      "id": "shrub_04",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/foliage/shrub_04/"
+    },
+    {
+      "id": "shrub_sorrel_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/foliage/shrub_sorrel_01/"
+    },
+    {
+      "id": "periwinkle_plant",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/foliage/periwinkle_plant/"
+    },
+    {
+      "id": "bark_debris_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/foliage/bark_debris_01/"
+    },
+    {
+      "id": "modular_fort_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "2k",
+      "dest": "assets/models/props/modular_fort_01/"
+    },
+    {
+      "id": "gothic_statue",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/gothic_statue/"
+    },
+    {
+      "id": "large_iron_gate",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/large_iron_gate/"
+    },
+    {
+      "id": "stone_fire_pit",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/stone_fire_pit/"
+    },
+    {
+      "id": "wooden_barrels_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/wooden_barrels_01/"
+    },
+    {
+      "id": "barrel_03",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/barrel_03/"
+    },
+    {
+      "id": "wooden_bucket_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/wooden_bucket_01/"
+    },
+    {
+      "id": "wooden_crate_02",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/wooden_crate_02/"
+    },
+    {
+      "id": "ceramic_vase_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/ceramic_vase_01/"
+    },
+    {
+      "id": "ceramic_vase_02",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/ceramic_vase_02/"
+    },
+    {
+      "id": "Lantern_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/Lantern_01/"
+    },
+    {
+      "id": "brass_candleholders",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/brass_candleholders/"
+    },
+    {
+      "id": "wooden_table_02",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/wooden_table_02/"
+    },
+    {
+      "id": "wooden_stool_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/wooden_stool_01/"
+    },
+    {
+      "id": "wooden_bookshelf_worn",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/wooden_bookshelf_worn/"
+    },
+    {
+      "id": "book_encyclopedia_set_01",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/book_encyclopedia_set_01/"
+    },
+    {
+      "id": "brass_goblets",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/brass_goblets/"
+    },
+    {
+      "id": "kite_shield",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/kite_shield/"
+    },
+    {
+      "id": "antique_estoc",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/antique_estoc/"
+    },
+    {
+      "id": "ornate_medieval_mace",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/ornate_medieval_mace/"
+    },
+    {
+      "id": "ornate_war_hammer",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/ornate_war_hammer/"
+    },
+    {
+      "id": "wooden_axe_02",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/wooden_axe_02/"
+    },
+    {
+      "id": "dutch_ship_medium",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/dutch_ship_medium/"
+    },
+    {
+      "id": "modular_wooden_pier",
+      "source": "polyhaven",
+      "type": "model",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "dest": "assets/models/props/modular_wooden_pier/"
+    },
+    {
+      "id": "medieval_wall_02",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "architecture",
+      "area": "shared",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/shared/medieval_wall_02/"
+    },
+    {
+      "id": "rabdentse_ruins_wall",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "architecture",
+      "area": "shared",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/shared/rabdentse_ruins_wall/"
+    },
+    {
+      "id": "castle_brick_07",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "architecture",
+      "area": "shared",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/shared/castle_brick_07/"
+    },
+    {
+      "id": "mossy_stone_wall",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "architecture",
+      "area": "shared",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/shared/mossy_stone_wall/"
+    },
+    {
+      "id": "old_planks_02",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "architecture",
+      "area": "shared",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/shared/old_planks_02/"
+    },
+    {
+      "id": "rusty_metal_04",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "architecture",
+      "area": "shared",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/shared/rusty_metal_04/"
+    },
+    {
+      "id": "rock_face_03",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "terrain",
+      "area": "shared",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/shared/rock_face_03/"
+    },
+    {
+      "id": "dark_rock",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "terrain",
+      "area": "shared",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/shared/dark_rock/"
+    },
+    {
+      "id": "seaside_rock",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "terrain",
+      "area": "shared",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/shared/seaside_rock/"
+    },
+    {
+      "id": "ganges_river_pebbles",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "terrain",
+      "area": "shared",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/shared/ganges_river_pebbles/"
+    },
+    {
+      "id": "snow_02",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "terrain",
+      "area": "shared",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/shared/snow_02/"
+    },
+    {
+      "id": "forrest_ground_01",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "terrain",
+      "area": "wood",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/wood/forrest_ground_01/"
+    },
+    {
+      "id": "mud_forest",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "terrain",
+      "area": "wood",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/wood/mud_forest/"
+    },
+    {
+      "id": "burned_ground_01",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "terrain",
+      "area": "vale",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/vale/burned_ground_01/"
+    },
+    {
+      "id": "withered_grass",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "terrain",
+      "area": "vale",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/vale/withered_grass/"
+    },
+    {
+      "id": "cliff_side",
+      "source": "polyhaven",
+      "type": "texture",
+      "category": "terrain",
+      "area": "barrens",
+      "resolution": "2k",
+      "maps": [
+        "diffuse",
+        "nor_gl",
+        "rough",
+        "ao",
+        "disp"
+      ],
+      "dest": "assets/textures/barrens/cliff_side/"
+    },
+    {
+      "id": "rusty_metal_04",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "architecture",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Metal"
+      ],
+      "dest": "assets/textures/shared/rusty_metal_04/"
+    },
+    {
+      "id": "grass_medium_01",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Alpha"
+      ],
+      "dest": "assets/models/foliage/grass_medium_01/textures/"
+    },
+    {
+      "id": "grass_medium_02",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Alpha"
+      ],
+      "dest": "assets/models/foliage/grass_medium_02/textures/"
+    },
+    {
+      "id": "grass_bermuda_01",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Alpha"
+      ],
+      "dest": "assets/models/foliage/grass_bermuda_01/textures/"
+    },
+    {
+      "id": "moss_01",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Alpha"
+      ],
+      "dest": "assets/models/foliage/moss_01/textures/"
+    },
+    {
+      "id": "nettle_plant",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Alpha"
+      ],
+      "dest": "assets/models/foliage/nettle_plant/textures/"
+    },
+    {
+      "id": "weed_plant_02",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Alpha"
+      ],
+      "dest": "assets/models/foliage/weed_plant_02/textures/"
+    },
+    {
+      "id": "celandine_01",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Alpha"
+      ],
+      "dest": "assets/models/foliage/celandine_01/textures/"
+    },
+    {
+      "id": "shrub_01",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Alpha"
+      ],
+      "dest": "assets/models/foliage/shrub_01/textures/"
+    },
+    {
+      "id": "shrub_04",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Alpha"
+      ],
+      "dest": "assets/models/foliage/shrub_04/textures/"
+    },
+    {
+      "id": "shrub_sorrel_01",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Alpha"
+      ],
+      "dest": "assets/models/foliage/shrub_sorrel_01/textures/"
+    },
+    {
+      "id": "fern_02",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Alpha"
+      ],
+      "dest": "assets/models/foliage/fern_02/textures/"
+    },
+    {
+      "id": "shrub_02",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Alpha"
+      ],
+      "dest": "assets/models/foliage/shrub_02/textures/"
+    },
+    {
+      "id": "shrub_03",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Alpha"
+      ],
+      "dest": "assets/models/foliage/shrub_03/textures/"
+    },
+    {
+      "id": "searsia_lucida",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "Alpha"
+      ],
+      "dest": "assets/models/trees/searsia_lucida/textures/"
+    },
+    {
+      "id": "island_tree_02",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "leaves_alpha"
+      ],
+      "dest": "assets/models/trees/island_tree_02/textures/"
+    },
+    {
+      "id": "fir_sapling_medium",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "twigs_alpha"
+      ],
+      "dest": "assets/models/trees/fir_sapling_medium/textures/"
+    },
+    {
+      "id": "fir_sapling",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "twigs_alpha"
+      ],
+      "dest": "assets/models/trees/fir_sapling/textures/"
+    },
+    {
+      "id": "pine_sapling_small",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "foliage",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "twig_alpha"
+      ],
+      "dest": "assets/models/trees/pine_sapling_small/textures/"
+    },
+    {
+      "id": "dutch_ship_medium",
+      "source": "polyhaven",
+      "type": "maps",
+      "category": "props",
+      "area": "shared",
+      "resolution": "1k",
+      "maps": [
+        "sails_alpha"
+      ],
+      "dest": "assets/models/props/dutch_ship_medium/textures/"
+    },
+    {
+      "id": "I1gTjmuK2m",
+      "name": "knight_crowned",
+      "source": "polypizza",
+      "type": "model",
+      "category": "characters",
+      "area": "shared",
+      "dest": "assets/models/characters/knight_crowned.glb"
+    },
+    {
+      "id": "5EGWBMpuXq",
+      "name": "traveller_pack",
+      "source": "polypizza",
+      "type": "model",
+      "category": "characters",
+      "area": "shared",
+      "dest": "assets/models/characters/traveller_pack.glb"
+    },
+    {
+      "id": "7pn3R6hPvE",
+      "name": "farmer",
+      "source": "polypizza",
+      "type": "model",
+      "category": "characters",
+      "area": "shared",
+      "dest": "assets/models/characters/farmer.glb"
+    },
+    {
+      "id": "kZ3DmIoGip",
+      "name": "man_tunic",
+      "source": "polypizza",
+      "type": "model",
+      "category": "characters",
+      "area": "shared",
+      "dest": "assets/models/characters/man_tunic.glb"
+    },
+    {
+      "id": "gKLBoRsyKe",
+      "name": "youth_hood",
+      "source": "polypizza",
+      "type": "model",
+      "category": "characters",
+      "area": "shared",
+      "dest": "assets/models/characters/youth_hood.glb"
+    },
+    {
+      "id": "DojKLcO34E",
+      "name": "man_barechest",
+      "source": "polypizza",
+      "type": "model",
+      "category": "characters",
+      "area": "shared",
+      "dest": "assets/models/characters/man_barechest.glb"
+    },
+    {
+      "id": "ZwF0K7WBmu",
+      "name": "woman_ranger",
+      "source": "polypizza",
+      "type": "model",
+      "category": "characters",
+      "area": "shared",
+      "dest": "assets/models/characters/woman_ranger.glb"
+    },
+    {
+      "id": "nIItLV9nxS",
+      "name": "woman_dress",
+      "source": "polypizza",
+      "type": "model",
+      "category": "characters",
+      "area": "shared",
+      "dest": "assets/models/characters/woman_dress.glb"
+    },
+    {
+      "id": "qJ2gsTUBHL",
+      "name": "woman_tunic",
+      "source": "polypizza",
+      "type": "model",
+      "category": "characters",
+      "area": "shared",
+      "dest": "assets/models/characters/woman_tunic.glb"
+    },
+    {
+      "id": "wODZYCgX5Z",
+      "name": "skeleton",
+      "source": "polypizza",
+      "type": "model",
+      "category": "enemies",
+      "area": "shared",
+      "dest": "assets/models/enemies/skeleton.glb"
+    },
+    {
+      "id": "yRYJiAJyiM",
+      "name": "spider",
+      "source": "polypizza",
+      "type": "model",
+      "category": "animals",
+      "area": "shared",
+      "dest": "assets/models/animals/spider.glb"
+    },
+    {
+      "id": "iltq5bVNaV",
+      "name": "rat",
+      "source": "polypizza",
+      "type": "model",
+      "category": "animals",
+      "area": "shared",
+      "dest": "assets/models/animals/rat.glb"
+    },
+    {
+      "id": "hNO9XvjlKa",
+      "name": "bat",
+      "source": "polypizza",
+      "type": "model",
+      "category": "animals",
+      "area": "shared",
+      "dest": "assets/models/animals/bat.glb"
+    },
+    {
+      "id": "ajOJ2NLz5m",
+      "name": "sword_long",
+      "source": "polypizza",
+      "type": "model",
+      "category": "items",
+      "area": "shared",
+      "dest": "assets/models/items/sword_long.glb"
+    },
+    {
+      "id": "o54NXjRI4V",
+      "name": "axe_small",
+      "source": "polypizza",
+      "type": "model",
+      "category": "items",
+      "area": "shared",
+      "dest": "assets/models/items/axe_small.glb"
+    },
+    {
+      "id": "uHXdfMmO8g",
+      "name": "axe_double",
+      "source": "polypizza",
+      "type": "model",
+      "category": "items",
+      "area": "shared",
+      "dest": "assets/models/items/axe_double.glb"
+    },
+    {
+      "id": "fH1zmvjPNx",
+      "name": "spear",
+      "source": "polypizza",
+      "type": "model",
+      "category": "items",
+      "area": "shared",
+      "dest": "assets/models/items/spear.glb"
+    },
+    {
+      "id": "UIXvQ73DS1",
+      "name": "hammer_boss",
+      "source": "polypizza",
+      "type": "model",
+      "category": "items",
+      "area": "shared",
+      "dest": "assets/models/items/hammer_boss.glb"
+    },
+    {
+      "id": "QnpqjLSKFU",
+      "name": "bow",
+      "source": "polypizza",
+      "type": "model",
+      "category": "items",
+      "area": "shared",
+      "dest": "assets/models/items/bow.glb"
+    },
+    {
+      "id": "Rt48KEPDGt",
+      "name": "arrow",
+      "source": "polypizza",
+      "type": "model",
+      "category": "items",
+      "area": "shared",
+      "dest": "assets/models/items/arrow.glb"
+    },
+    {
+      "id": "PnGRvO4Lwd",
+      "name": "staff",
+      "source": "polypizza",
+      "type": "model",
+      "category": "items",
+      "area": "shared",
+      "dest": "assets/models/items/staff.glb"
+    },
+    {
+      "id": "lWajrVXcnA",
+      "name": "shield_round",
+      "source": "polypizza",
+      "type": "model",
+      "category": "items",
+      "area": "shared",
+      "dest": "assets/models/items/shield_round.glb"
+    },
+    {
+      "id": "xoHSnOjsBG",
+      "name": "shield_heater",
+      "source": "polypizza",
+      "type": "model",
+      "category": "items",
+      "area": "shared",
+      "dest": "assets/models/items/shield_heater.glb"
+    },
+    {
+      "id": "CtHBJ1ufeW",
+      "name": "lantern",
+      "source": "polypizza",
+      "type": "model",
+      "category": "items",
+      "area": "shared",
+      "dest": "assets/models/items/lantern.glb"
     }
   ]
 }

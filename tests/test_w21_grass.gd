@@ -149,7 +149,8 @@ func test_fill_work_per_cell_is_no_larger_than_before_w21_d() -> void:
 	assert_true(total_cap <= FILL_CAP_BEFORE, "the vale's per-cell instance cap is no larger than before (%d <= %d): raising density or max_per_cell to get coverage is caught" % [total_cap, FILL_CAP_BEFORE])
 	assert_not_null(grass, "the base layer builds")
 	assert_eq(grass.candidates(), GRASS_POOL_BEFORE, "the base layer's candidate pool per cell is exactly what D-037 settled")
-	assert_eq(grass.vertex_count, 3 * (3 + 1) * 2, "a base clump is still 3 blades of 3 segments (a 4th blade: caught); coverage came from width, height and the shader")
+	assert_true(grass.vertex_count <= 120, "a base tuft stays under 120 vertices (%d): it is drawn tens of thousands of times" % grass.vertex_count)
+	assert_true(grass.vertex_count >= 72, "and has a dozen blades or more (%d vertices): three to a tuft was bare ground" % grass.vertex_count)
 
 
 func test_blade_palettes_sit_in_the_luminance_band_differ_by_zone_and_upload_linear() -> void:
@@ -182,9 +183,10 @@ func test_blade_palettes_sit_in_the_luminance_band_differ_by_zone_and_upload_lin
 	for pair: Array in [["meadow", "castle_hill"], ["meadow", "pond_shore"], ["castle_hill", "tall_patches"], ["meadow", "north_hilltops"], ["meadow", "castle_courtyard"]]:
 		assert_ne(by_name[pair[0]], by_name[pair[1]], "%s and %s have different tips" % pair)
 	# What is uploaded: linear, inside the band, over the real valley with the colour noise on.
-	var linear: Color = GrassZones.palette("#6f8a3c", Color.BLACK)
-	assert_eq(linear, Color.html("#6f8a3c").srgb_to_linear(), "palette() converts sRGB hex to linear")
-	assert_true(linear.g < Color.html("#6f8a3c").g * 0.6, "linear green is well under the hex's (%.3f vs %.3f)" % [linear.g, Color.html("#6f8a3c").g])
+	var tip_hex: String = str(_layer(grass_doc, "grass")["tip_color"])
+	var linear: Color = GrassZones.palette(tip_hex, Color.BLACK)
+	assert_eq(linear, Color.html(tip_hex).srgb_to_linear(), "palette() converts sRGB hex to linear")
+	assert_true(linear.g < Color.html(tip_hex).g * 0.6, "linear green is well under the hex's (%.3f vs %.3f)" % [linear.g, Color.html(tip_hex).g])
 	var hf: Heightfield = Heightfield.from_dict(Terrain.load_data(VALE))
 	var zones: GrassZones = GrassZones.load_file(ZONES, hf)
 	var lowest: float = INF
@@ -218,7 +220,7 @@ func test_blade_palettes_sit_in_the_luminance_band_differ_by_zone_and_upload_lin
 	assert_true(layer.fill(Vector2i(1, 1), 0, 20261024, cell, mmi, out, Callable(), Callable()) > 0, "the vale's base layer fills a flat cell")
 	var k: float = layer.last_tint.g / linear.g
 	assert_true(k >= GrassMesh.SHADE_MIN - 0.001 and k <= GrassMesh.SHADE_MIN + GrassMesh.SHADE_RANGE + 0.001, "the uploaded tip is the linear palette times its shade (%.3f)" % k)
-	assert_true(absf(layer.last_tint.r - linear.r * k) < 0.002 and absf(layer.last_tint.b - linear.b * k) < 0.002, "the uploaded tip keeps the palette's hue")
+	assert_true(absf(layer.last_tint.r - linear.r * k) < 0.002 and absf(layer.last_tint.b - linear.b * k) < 0.002, "the uploaded tip keeps the palette's hue (%s against %s)" % [layer.last_tint, linear * k])
 	mmi.free()
 
 

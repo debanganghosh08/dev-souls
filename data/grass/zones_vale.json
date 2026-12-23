@@ -23,8 +23,8 @@
 			"height": 1.0,
 			"tall": 0.0,
 			"flowers": 0.6,
-			"root": "#27351a",
-			"tip": "#6f8a3c"
+			"root": "#2b3423",
+			"tip": "#75875b"
 		},
 		{
 			"name": "tall_patches",
@@ -39,8 +39,8 @@
 			"density": 1.4,
 			"height": 1.15,
 			"tall": 1.0,
-			"root": "#33401e",
-			"tip": "#8c9a46"
+			"root": "#363f2b",
+			"tip": "#8e9868"
 		},
 		{
 			"name": "pond_shore",
@@ -55,8 +55,8 @@
 			"height": 1.05,
 			"tall": 0.0,
 			"flowers": 0.4,
-			"root": "#23331f",
-			"tip": "#62864a"
+			"root": "#273225",
+			"tip": "#6c835f"
 		},
 		{
 			"name": "south_meadows",
@@ -74,8 +74,8 @@
 			},
 			"density": 1.1,
 			"flowers": 1.0,
-			"root": "#26381c",
-			"tip": "#6d943e"
+			"root": "#2b3626",
+			"tip": "#779060"
 		},
 		{
 			"name": "southwest_farms",
@@ -95,8 +95,8 @@
 			"height": 1.2,
 			"tall": 1.0,
 			"flowers": 0.2,
-			"root": "#33401e",
-			"tip": "#8c9a46"
+			"root": "#363f2b",
+			"tip": "#8e9868"
 		},
 		{
 			"name": "north_hilltops",
@@ -125,8 +125,8 @@
 			"height": 0.95,
 			"tall": 0.0,
 			"flowers": 0.0,
-			"root": "#303a22",
-			"tip": "#848c52"
+			"root": "#32392a",
+			"tip": "#858a68"
 		},
 		{
 			"name": "ridge_foot",
@@ -144,8 +144,8 @@
 			"height": 0.95,
 			"tall": 0.0,
 			"flowers": 0.0,
-			"root": "#303a22",
-			"tip": "#848c52"
+			"root": "#32392a",
+			"tip": "#858a68"
 		},
 		{
 			"name": "castle_hill",
@@ -158,8 +158,8 @@
 			"height": 1.2,
 			"tall": 1.0,
 			"flowers": 0.2,
-			"root": "#35401f",
-			"tip": "#93964a"
+			"root": "#383f2b",
+			"tip": "#929469"
 		},
 		{
 			"name": "castle_courtyard",
@@ -172,8 +172,8 @@
 			"height": 0.8,
 			"tall": 0.0,
 			"flowers": 0.0,
-			"root": "#2b3320",
-			"tip": "#6c7647"
+			"root": "#2d3226",
+			"tip": "#6e7458"
 		},
 		{
 			"name": "village",
@@ -186,8 +186,8 @@
 			"height": 0.8,
 			"tall": 0.0,
 			"flowers": 0.0,
-			"root": "#2b3320",
-			"tip": "#6c7647"
+			"root": "#2d3226",
+			"tip": "#6e7458"
 		},
 		{
 			"name": "road",
@@ -198,8 +198,8 @@
 			"height": 0.6,
 			"tall": 0.0,
 			"flowers": 0.0,
-			"root": "#2b3320",
-			"tip": "#6c7647"
+			"root": "#2d3226",
+			"tip": "#6e7458"
 		}
 	]
 }

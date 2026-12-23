@@ -50,7 +50,9 @@ func test_sky_scene_is_self_contained() -> void:
 	assert_true(env.glow_enabled, "glow is enabled")
 	assert_eq(env.tonemap_mode, Environment.TONE_MAPPER_ACES, "tonemapper is ACES")
 	assert_true(env.tonemap_white > 1.0, "white point is raised above 1.0")
-	assert_eq(env.ambient_light_source, Environment.AMBIENT_SOURCE_COLOR, "ambient is driven by colour so the profile controls it")
+	assert_eq(env.ambient_light_source, Environment.AMBIENT_SOURCE_SKY, "fill light mixes the sky with the profile colour")
+	assert_true(env.ambient_light_sky_contribution < 0.7, "and the profile colour keeps a real share of it")
+	assert_false(env.sdfgi_enabled, "SDFGI stays off: it replaced the fill and painted every shadow black")
 	var sun: DirectionalLight3D = _sky.get_node_or_null(_sky.sun_path) as DirectionalLight3D
 	var moon: DirectionalLight3D = _sky.get_node_or_null(_sky.moon_path) as DirectionalLight3D
 	assert_not_null(sun, "sun_path resolves to a DirectionalLight3D")
@@ -87,6 +89,11 @@ func test_ready_sets_start_hour_and_paints() -> void:
 	assert_true(c.has("fog_density") and c.has("sun_color"), "current() holds the sampled values after ready")
 
 
+## Degrees above the horizon of the thing a directional light comes from (it shines along -Z).
+func _height(light: DirectionalLight3D) -> float:
+	return rad_to_deg(asin(clampf(light.basis.z.normalized().y, -1.0, 1.0)))
+
+
 func test_noon_and_midnight_light_states() -> void:
 	_fresh()
 	var sun: DirectionalLight3D = _sky.get_node(_sky.sun_path) as DirectionalLight3D
@@ -97,7 +104,7 @@ func test_noon_and_midnight_light_states() -> void:
 	assert_true(_sky.sun_is_up(), "sun is up at noon")
 	assert_true(sun.visible and sun.shadow_enabled, "sun is visible and casts shadows at noon")
 	assert_false(moon.visible or moon.shadow_enabled, "moon is hidden and casts nothing at noon")
-	assert_true(is_equal_approx(sun.rotation_degrees.x, -90.0), "noon sun points straight down (x=%s)" % sun.rotation_degrees.x)
+	assert_true(is_equal_approx(_height(sun), _sky.max_elevation_deg), "noon is the top of a tilted arc, not the zenith (%.1f degrees up)" % _height(sun))
 	var noon: Dictionary = _sky.current()
 	assert_true(float(noon["sun_energy"]) > 0.5, "noon sun energy is strong")
 	assert_true(is_equal_approx(sun.light_energy, noon["sun_energy"]), "sun light energy follows the profile")
@@ -120,9 +127,10 @@ func test_noon_and_midnight_light_states() -> void:
 	assert_false(_sky.sun_is_up(), "06:00 is the horizon, not yet up")
 	_game.advance_time(0.5)
 	assert_true(_sky.sun_is_up(), "06:30 the sun has risen")
-	assert_true(sun.rotation_degrees.x < 0.0 and sun.rotation_degrees.x > -90.0, "a morning sun is low on one side")
+	assert_true(_height(sun) > 0.0 and _height(sun) < 15.0, "a morning sun is low (%.1f degrees)" % _height(sun))
+	var morning: Vector3 = sun.basis.z
 	_game.advance_time(11.0)
-	assert_true(sun.rotation_degrees.x < -90.0 and sun.rotation_degrees.x > -180.0, "an evening sun is low on the other side")
+	assert_true(_height(sun) > 0.0 and _height(sun) < 45.0 and sun.basis.z.dot(morning) < 0.5, "an evening sun is low on the other side (%.1f degrees)" % _height(sun))
 	_game.advance_time(0.5)
 	assert_false(_sky.sun_is_up(), "18:00 the sun has set")
 

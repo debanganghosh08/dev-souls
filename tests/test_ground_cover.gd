@@ -153,10 +153,12 @@ func test_vale_palette_has_a_horizon_glow_at_dawn_and_dusk() -> void:
 	# the first fix did not hold is that it was the only fog when it was made. Volumetric fog was
 	# switched on afterwards (W16) and the two stack; this range now accounts for both.
 	var noon_fog: float = float(vale.sample(12.0)["fog_density"])
-	assert_true(noon_fog >= 0.002 and noon_fog <= 0.006,
+	# 24 Dec 2026: thinned a third time. With SDFGI gone the scene has shadows and depth of its own, and the
+	# fog only has to separate the hills.
+	assert_true(noon_fog >= 0.0006 and noon_fog <= 0.003,
 		"the vale stays hazy at noon without hiding it (%.4f)" % noon_fog)
 	var scene: String = FileAccess.get_file_as_string("res://scenes/environment/sky.tscn")
-	assert_true(scene.contains("volumetric_fog_density = 0.0045"),
+	assert_true(scene.contains("volumetric_fog_density = 0.0015"),
 		"and the volumetric fog over the top of it is thin too, because they add up")
 
 

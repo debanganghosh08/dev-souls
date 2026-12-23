@@ -106,7 +106,10 @@ static func _add_skirt(verts: PackedVector3Array, normals: PackedVector3Array, u
 
 
 ## One MeshInstance3D per LOD, all cut from the same grid, with visibility ranges set so Godot swaps them
-## by camera distance (level 0 from the camera, the last to infinity, `fade_margin` of self-fade between).
+## by camera distance (level 0 from the camera, the last to infinity). Each level begins `fade_margin`
+## BEFORE the finer one ends, so the two overlap and one of them is always drawn: opaque, same material, same
+## ground. FADE_SELF put a whole 64 m chunk in the alpha pass and the sky showed through the hills; a
+## range margin without a fade is hysteresis, and a chunk first seen inside it drew no level at all.
 ## Plain nodes not yet in any tree; terrain.gd parents them under the chunk root. The first level that
 ## would have no cells ends the list.
 static func build_lod_nodes(grid: PackedFloat32Array, cells: int, spacing: float, skirt_depth: float,
@@ -123,11 +126,11 @@ static func build_lod_nodes(grid: PackedFloat32Array, cells: int, spacing: float
 		var mi := MeshInstance3D.new()
 		mi.name = "LOD%d" % level
 		mi.mesh = mesh
-		mi.visibility_range_begin = 0.0 if level == 0 else lod_distances[level - 1]
+		mi.visibility_range_begin = 0.0 if level == 0 else maxf(0.0, lod_distances[level - 1] - fade_margin)
 		mi.visibility_range_end = 0.0 if level == levels - 1 else lod_distances[level]
-		mi.visibility_range_begin_margin = 0.0 if level == 0 else fade_margin
-		mi.visibility_range_end_margin = 0.0 if level == levels - 1 else fade_margin
-		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		mi.visibility_range_begin_margin = 0.0
+		mi.visibility_range_end_margin = 0.0
+		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 		out.append(mi)
 	return out
 

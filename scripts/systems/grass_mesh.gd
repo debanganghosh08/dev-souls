@@ -36,7 +36,10 @@ static var _patch_shader: Shader
 
 ## A clump of `blades` tapered strips of unit height splayed around the origin, each `segments` quads
 ## tall so the shader can bend it. Per-blade jitter in yaw, lean and shade breaks the stamp.
-static func clump(blades: int, segments: int, width: float, rng: RandomNumberGenerator) -> ArrayMesh:
+## `spread` over 0 makes a tuft instead: blades scattered over a disc of that radius, facing anywhere, of
+## uneven height. One instance then covers a patch of ground, which is how the field gets dense without the
+## CPU placing more of them.
+static func clump(blades: int, segments: int, width: float, rng: RandomNumberGenerator, spread: float = 0.0) -> ArrayMesh:
 	var n_blades: int = maxi(1, blades)
 	var n_seg: int = maxi(1, segments)
 	var verts := PackedVector3Array()
@@ -51,11 +54,21 @@ static func clump(blades: int, segments: int, width: float, rng: RandomNumberGen
 		var base: Vector3 = dir * rng.randf_range(0.0, 0.06)
 		var lean: float = rng.randf_range(LEAN_MIN, LEAN_MAX)
 		var shade: Color = shade_color(rng.randf_range(0.88, 1.12))
+		var tall: float = 1.0
+		if spread > 0.0:
+			yaw = rng.randf_range(0.0, TAU)
+			dir = Vector3(cos(yaw), 0.0, sin(yaw))
+			side = Vector3(-dir.z, 0.0, dir.x)
+			var out: float = sqrt(rng.randf()) * spread
+			var at: float = rng.randf_range(0.0, TAU)
+			base = Vector3(cos(at) * out, 0.0, sin(at) * out)
+			tall = 1.0 if b == 0 else rng.randf_range(0.45, 1.0)
+			lean *= rng.randf_range(0.7, 1.7)
 		var first: int = verts.size()
 		for s: int in n_seg + 1:
 			var t: float = float(s) / float(n_seg)
 			var half: float = width * 0.5 * lerpf(1.0, TIP_WIDTH_FRACTION, t)
-			var p: Vector3 = base + Vector3.UP * t + dir * lean * t * t
+			var p: Vector3 = base + (Vector3.UP * t + dir * lean * t * t) * tall
 			for k: int in 2:
 				verts.append(p + side * (half if k == 0 else -half))
 				normals.append(dir)

@@ -48,10 +48,22 @@ uniform float normal_strength = 0.8;
 // dry aerial grass, and in the Vale the flat ground is meant to read as living meadow between the blades,
 // so the owner's "the starting area is not the desert area" is a colour problem as much as a density one.
 uniform vec3 grass_tint : source_color = vec3(1.0);
+uniform float grass_saturation : hint_range(0.0, 1.0) = 0.5;
 // W21-E knobs. All scales are in METRES (not tiles, not uv units) so none of them can quietly be a
 // multiple of the tile: a region or a noise cell that is exactly n tiles wide lines up with the grid it
 // is meant to hide. tile_break_metres <= 0 turns the tile breaking off (one sample per map, as before).
 uniform float tile_break_metres = 9.0;  // size of one rotation region: a few tiles, never one, never thirty
+// G-LIGHT: past far_start metres every layer is read from a copy far_scale times larger, because from there a
+// 2 m tile is a honeycomb. rock_strata darkens beds of rock along tilted contour lines, and rock_relief bends
+// the rock normal with metre-sized noise so a smooth heightfield face still catches light like broken stone.
+uniform float far_start = 14.0;
+uniform float far_end = 70.0;
+uniform float far_scale = 0.17;
+uniform float edge_noise_deg = 9.0;     // how raggedly grass gives way to gravel and rock
+uniform float rock_strata : hint_range(0.0, 1.0) = 0.5;
+uniform float rock_relief : hint_range(0.0, 2.0) = 0.9;
+uniform vec3 rock_tint : source_color = vec3(0.78, 0.79, 0.82);
+uniform vec3 moss_tint : source_color = vec3(0.30, 0.36, 0.24);
 uniform float macro_metres = 61.0;      // the slow brightness mottle; a second octave sits at 0.27x
 uniform float macro_variation = 0.12;   // +- fraction of albedo the mottle may move
 uniform float tint_metres = 31.0;       // size of a dry or lush patch of grass
@@ -150,6 +162,43 @@ void planar_layer(sampler2D albedo_tex, sampler2D normal_tex, sampler2D rough_te
 	rough = mix(texture(rough_tex, uv_a).r, texture(rough_tex, uv_b).r, w);
 }
 
+// The planar layer at both scales, blended by distance. Close ground never pays for the far copy.
+void ground_layer(sampler2D albedo_tex, sampler2D normal_tex, sampler2D rough_tex, vec2 uv, float index, float far,
+		out vec3 albedo, out vec3 normal, out float rough) {
+	if (far < 0.99) {
+		planar_layer(albedo_tex, normal_tex, rough_tex, uv, index, albedo, normal, rough);
+	} else {
+		albedo = vec3(0.0);
+		normal = vec3(0.0, 0.0, 1.0);
+		rough = 1.0;
+	}
+	if (far > 0.01) {
+		vec2 uv_far = uv * far_scale + vec2(0.37, 0.71);
+		albedo = mix(albedo, texture(albedo_tex, uv_far).rgb, far);
+		normal = mix(normal, unpack(texture(normal_tex, uv_far)), far);
+		rough = mix(rough, texture(rough_tex, uv_far).r, far);
+	}
+}
+
+float vnoise3(vec3 p) {
+	// Three crossed planes instead of a true 3D lattice: continuous in the world, a third of the hashes.
+	return (vnoise(p.xy + 3.7) + vnoise(p.yz + 17.3) + vnoise(p.zx + 31.9)) / 3.0;
+}
+
+float ridged(vec2 p) {
+	float n = 1.0 - abs(vnoise(p) * 2.0 - 1.0);
+	return n * n;
+}
+
+// xy: slope of the ridged field along world x and z. z: its height, 0 in the bottom of a gully.
+vec3 gully(vec3 p, float metres) {
+	vec2 q = (p.xz + vec2(p.y, -p.y) * 0.22) / metres;
+	q += (vnoise(q * 0.6 + 9.1) - 0.5) * 1.2;
+	float e = 0.12;
+	float c = ridged(q);
+	return vec3((ridged(q + vec2(e, 0.0)) - c) / e, (ridged(q + vec2(0.0, e)) - c) / e, c) * vec3(0.35, 0.35, 1.0);
+}
+
 varying vec3 world_pos;
 varying vec3 world_normal;
 
@@ -161,6 +210,10 @@ void vertex() {
 void fragment() {
 	vec3 n_geo = normalize(world_normal);
 	float slope = degrees(acos(clamp(n_geo.y, -1.0, 1.0)));
+	float view_dist = length(VERTEX);
+	float far = smoothstep(far_start, far_end, view_dist);
+	slope += ((vnoise(world_pos.xz / 9.0 + 5.1) - 0.5) + 0.6 * (vnoise(world_pos.xz / 2.3 + 71.0) - 0.5)) * edge_noise_deg
+			* smoothstep(8.0, 18.0, slope);
 	float w_rock = smoothstep(gravel_slope_deg, rock_slope_deg, slope);
 	float w_gravel = smoothstep(grass_slope_deg, gravel_slope_deg, slope) * (1.0 - w_rock);
 	float w_mud = (1.0 - smoothstep(mud_height, mud_height + mud_blend, world_pos.y)) * (1.0 - w_rock - w_gravel);
@@ -201,20 +254,21 @@ void fragment() {
 	vec3 layer_normal;
 	float layer_rough;
 	if (w_grass > 0.001) {
-		planar_layer(grass_albedo, grass_normal, grass_rough, uv, index, layer_albedo, layer_normal, layer_rough);
-		albedo += layer_albedo * tint * w_grass;
+		ground_layer(grass_albedo, grass_normal, grass_rough, uv, index, far, layer_albedo, layer_normal, layer_rough);
+		// The photo is a dry, yellow field; pull it most of the way to grey before the tint decides its hue.
+		albedo += mix(vec3(dot(layer_albedo, vec3(0.3, 0.59, 0.11))), layer_albedo, grass_saturation) * tint * w_grass;
 		rough += layer_rough * w_grass;
 		nm_planar += layer_normal * w_grass;
 	}
 	if (w_mud > 0.001) {
-		planar_layer(mud_albedo, mud_normal, mud_rough, uv, index, layer_albedo, layer_normal, layer_rough);
+		ground_layer(mud_albedo, mud_normal, mud_rough, uv, index, far, layer_albedo, layer_normal, layer_rough);
 		albedo += layer_albedo * w_mud;
 		rough += layer_rough * w_mud;
 		nm_planar += layer_normal * w_mud;
 	}
 	float w_gravel_road = w_gravel + w_road;
 	if (w_gravel_road > 0.001) {
-		planar_layer(gravel_albedo, gravel_normal, gravel_rough, uv, index, layer_albedo, layer_normal, layer_rough);
+		ground_layer(gravel_albedo, gravel_normal, gravel_rough, uv, index, far, layer_albedo, layer_normal, layer_rough);
 		albedo += layer_albedo * w_gravel_road;
 		rough += layer_rough * w_gravel_road;
 		// As before W21-E the road's share of the gravel normal is left out: a worn track is flatter than scree.
@@ -225,22 +279,42 @@ void fragment() {
 	if (w_rock > 0.001) {
 		vec3 bw = pow(abs(n_geo), vec3(4.0));
 		bw /= (bw.x + bw.y + bw.z);
-		vec2 uv_x = world_pos.zy * uv_scale;
-		vec2 uv_y = world_pos.xz * uv_scale;
-		vec2 uv_z = world_pos.xy * uv_scale;
-		vec3 rock = texture(rock_albedo, uv_x).rgb * bw.x + texture(rock_albedo, uv_y).rgb * bw.y + texture(rock_albedo, uv_z).rgb * bw.z;
-		float rock_r = texture(rock_rough, uv_x).r * bw.x + texture(rock_rough, uv_y).r * bw.y + texture(rock_rough, uv_z).r * bw.z;
-		vec3 nx = unpack(texture(rock_normal, uv_x));
-		vec3 ny = unpack(texture(rock_normal, uv_y));
-		vec3 nz = unpack(texture(rock_normal, uv_z));
+		// Close: 2.5 m of stone per tile. Far and always underneath: the same stone 18 m wide, for big forms.
+		vec3 q = world_pos * uv_scale * 0.8;
+		vec3 qf = world_pos * uv_scale * 0.11 + 0.31;
+		vec3 rock_near = texture(rock_albedo, q.zy).rgb * bw.x + texture(rock_albedo, q.xz).rgb * bw.y + texture(rock_albedo, q.xy).rgb * bw.z;
+		vec3 rock_far = texture(rock_albedo, qf.zy).rgb * bw.x + texture(rock_albedo, qf.xz).rgb * bw.y + texture(rock_albedo, qf.xy).rgb * bw.z;
+		float far_lum = dot(rock_far, vec3(0.333));
+		vec3 rock = mix(rock_near * clamp(0.45 + far_lum * 2.2, 0.5, 1.5), rock_far, far * 0.8);
+		float rock_r = texture(rock_rough, q.zy).r * bw.x + texture(rock_rough, q.xz).r * bw.y + texture(rock_rough, q.xy).r * bw.z;
+		vec3 nx = mix(unpack(texture(rock_normal, q.zy)), vec3(0.0, 0.0, 1.0), far) + unpack(texture(rock_normal, qf.zy)) * vec3(1.4, 1.4, 0.0);
+		vec3 ny = mix(unpack(texture(rock_normal, q.xz)), vec3(0.0, 0.0, 1.0), far) + unpack(texture(rock_normal, qf.xz)) * vec3(1.4, 1.4, 0.0);
+		vec3 nz = mix(unpack(texture(rock_normal, q.xy)), vec3(0.0, 0.0, 1.0), far) + unpack(texture(rock_normal, qf.xy)) * vec3(1.4, 1.4, 0.0);
 		vec3 rock_perturb = (vec3(0.0, nx.y, nx.x) * bw.x + vec3(ny.x, 0.0, ny.y) * bw.y + vec3(nz.x, nz.y, 0.0) * bw.z) * normal_strength;
+		// Beds: contour lines tilted and bent, each a few metres thick, darker in the joints between them.
+		float bed = world_pos.y * 0.42 + world_pos.x * 0.05 + (vnoise(world_pos.xz / 23.0) - 0.5) * 5.0 + (vnoise3(world_pos / 3.1) - 0.5) * 1.6;
+		float joint = abs(fract(bed) - 0.5) * 2.0;
+		float bed_tone = hash12(vec2(floor(bed), 7.0));
+		rock *= mix(1.0, (0.72 + 0.5 * bed_tone) * mix(1.0, 0.45, smoothstep(0.80, 0.98, joint)), rock_strata);
+		// Gullies: ridged noise stretched down the slope, so faces read as weathered runs and not as dimples.
+		vec3 g0 = gully(world_pos, 13.0);
+		vec3 g1 = gully(world_pos + 40.0, 5.1);
+		vec3 relief = g0 * 1.0 + g1 * 0.55 * (1.0 - 0.6 * far);
+		rock_perturb -= vec3(relief.x, (fract(bed) - 0.5) * 0.5 * rock_strata, relief.y) * rock_relief;
+		rock *= mix(1.0, 0.55 + 0.7 * g0.z, 0.6 * rock_relief);
+		rock *= rock_tint;
+		// Moss and lichen hold on where the stone leans back.
+		float moss = smoothstep(0.62, 0.95, n_geo.y + (vnoise(world_pos.xz / 11.0) - 0.5) * 0.35 + (vnoise(world_pos.xz / 1.9) - 0.5) * 0.35);
+		rock = mix(rock, moss_tint * (0.35 + far_lum * 1.6), moss * 0.6);
 		albedo += rock * w_rock;
 		rough += rock_r * w_rock;
 		n_world = mix(n_world, n_geo + rock_perturb, w_rock);
 	}
 
-	ALBEDO = albedo * macro;
-	ROUGHNESS = clamp(rough, 0.3, 1.0);
+	// Ground a hand above the water line is wet: darker and smoother.
+	float wet = 1.0 - smoothstep(mud_height - 1.7, mud_height - 0.9, world_pos.y + (vnoise(world_pos.xz / 1.7) - 0.5) * 0.4);
+	ALBEDO = albedo * macro * mix(1.0, 0.52, wet);
+	ROUGHNESS = clamp(mix(rough, rough * 0.45, wet), 0.25, 1.0);
 	METALLIC = 0.0;
 	SPECULAR = 0.3;
 	NORMAL = normalize((VIEW_MATRIX * vec4(normalize(n_world), 0.0)).xyz);
