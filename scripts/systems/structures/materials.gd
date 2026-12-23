@@ -254,10 +254,17 @@ static func _build(kind: String) -> StandardMaterial3D:
 	# scenes/environment/sky.tscn (1.2) so the bed of a fire blooms a little at night; it gives off no real
 	# light, which is FireLight's job, so a coal bed costs nothing but its own pixels.
 	if kind == "ember":
+		# Dark crust with the heat showing through its cracks: one flat glow read as a lit plastic block.
+		m.albedo_color = Color(0.055, 0.045, 0.04)
 		m.emission_enabled = true
-		m.emission = Color(1.0, 0.42, 0.1)
-		m.emission_energy_multiplier = 2.6
-		m.roughness = 0.85
+		m.emission = Color.BLACK
+		m.emission_operator = BaseMaterial3D.EMISSION_OP_ADD
+		m.emission_texture = _coal_glow()
+		m.emission_energy_multiplier = 4.5
+		m.uv1_triplanar = true
+		m.uv1_world_triplanar = true
+		m.uv1_scale = Vector3.ONE * 1.6
+		m.roughness = 0.95
 		return m
 	if not FOLDERS.has(kind):
 		return m
@@ -281,6 +288,26 @@ static func _build(kind: String) -> StandardMaterial3D:
 		m.ao_texture = ao
 		m.ao_light_affect = float(t.get("ao_light_affect", 0.3))
 	return m
+
+
+static func _coal_glow() -> Texture2D:
+	var noise := FastNoiseLite.new()
+	noise.noise_type = FastNoiseLite.TYPE_CELLULAR
+	noise.cellular_return_type = FastNoiseLite.RETURN_DISTANCE2_SUB
+	noise.frequency = 0.035
+	noise.domain_warp_enabled = true
+	noise.domain_warp_amplitude = 18.0
+	var ramp := Gradient.new()
+	ramp.offsets = PackedFloat32Array([0.0, 0.16, 0.42, 1.0])
+	ramp.colors = PackedColorArray([Color(1.0, 0.62, 0.2), Color(0.95, 0.27, 0.05), Color(0.2, 0.025, 0.0), Color(0.02, 0.0, 0.0)])
+	var out := NoiseTexture2D.new()
+	out.width = 256
+	out.height = 256
+	out.seamless = true
+	out.generate_mipmaps = true
+	out.noise = noise
+	out.color_ramp = ramp
+	return out
 
 
 static func _tex(path: String) -> Texture2D:

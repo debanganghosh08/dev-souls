@@ -179,7 +179,16 @@ static func pyre(h: float, r: float, mat: String, sink: float, p: Dictionary, na
 	# pyre would otherwise stand on air at its low side (the rule every standing piece obeys).
 	StructureKitProps.box(b, Vector3(0.0, -sink * 0.5, 0.0), Vector3(r * 1.7, sink, r * 1.7), false)
 	var e := StructureKit.builder(EMBER, name)
-	StructureKitProps.box(e, Vector3(0.0, h * 0.35, 0.0), Vector3(r * 0.9, h * 0.6, r * 0.9), false)
+	# A heap of tumbled coals inside the well, broad at the foot, instead of one glowing block.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(p.get("seed", 1))
+	for i: int in range(16):
+		var up: float = float(i) / 16.0
+		var a: float = float(i) * 2.4
+		var d: float = r * 0.5 * (1.0 - up) * rng.randf_range(0.55, 1.0)
+		var size: float = r * rng.randf_range(0.2, 0.32)
+		e.add_box(Transform3D(Basis.from_euler(Vector3(rng.randf() * TAU, rng.randf() * TAU, rng.randf() * TAU)),
+				Vector3(cos(a) * d, h * (0.1 + 0.42 * up), sin(a) * d)), Vector3(size, size * 0.7, size * 0.85), false)
 	StructureKitProps.collide(b, Vector3(0.0, (h - sink) * 0.5, 0.0), Vector3(r * 2.0, h + sink, r * 2.0))
 	return _lit("pyre", [[b, mat], [e, EMBER]],
 			[_light(p, Vector3(0.0, h * 0.8, 0.0), 4.2, 19.0, 1.5, 170.0)])
