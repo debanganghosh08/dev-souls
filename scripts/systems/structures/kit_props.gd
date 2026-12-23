@@ -21,6 +21,7 @@ extends RefCounted
 ## it had sites on real slopes; tests/test_no_floating.gd is what measures it now. Costs nothing: every
 ## centimetre of it is under the ground line unless the ground has already fallen away.
 const SINK := 1.8
+const Dress := preload("res://scripts/systems/structures/kit_dress.gd")
 const POST := 0.12
 
 
@@ -234,7 +235,7 @@ static func finish(kind: String, parts: Array) -> Dictionary:
 	for part: Array in parts:
 		var b: StructureMeshBuilder = part[0]
 		var material: Material = StructureMaterials.get_material(str(part[1]))
-		var sub: ArrayMesh = b.commit(material)
+		var sub: ArrayMesh = b.commit(material, false)
 		if mesh == null:
 			mesh = sub
 		elif sub.get_surface_count() > 0:
@@ -242,7 +243,7 @@ static func finish(kind: String, parts: Array) -> Dictionary:
 			mesh.surface_set_material(mesh.get_surface_count() - 1, material)
 		shapes.append_array(b.shapes)
 		verts += b.vertex_count()
-	return {"kind": kind, "mesh": mesh, "shapes": shapes, "verts": verts}
+	return Dress.note({"kind": kind, "mesh": mesh, "shapes": shapes, "verts": verts}, "parts", "", kind, parts)
 
 
 static func sink_of(p: Dictionary) -> float:

@@ -14,6 +14,8 @@ extends Node3D
 @export var share_pieces: bool = false
 
 static var _shared: Dictionary = {}
+const Dress := preload("res://scripts/systems/structures/kit_dress.gd")
+const KitContext := preload("res://scripts/systems/structures/kit_context.gd")
 const KitLadder := preload("res://scripts/systems/structures/kit_ladder.gd")
 
 ## Terrain height at a world (x, z), for a piece that reaches for the ground: a bridge approach is a flight
@@ -43,9 +45,22 @@ func build() -> void:
 	_groups = {}
 	_layout = load_layout(layout_path)
 	var entries: Array = _layout.get("pieces", [])
+	# What each piece stands beside, for its looks only. Kept for a shared layout: its flights down to the ground are
+	# made anew for every placement, and must come out the same when the stream brings a site back.
+	var seen: String = "%s#beside" % layout_path
+	var beside: Array[Dictionary] = []
+	if share_pieces and _shared.has(seen):
+		beside = _shared[seen]
+	else:
+		beside = KitContext.of(entries)
+		if share_pieces:
+			_shared[seen] = beside
+	Dress.begin(share_pieces, site_transform.origin)
 	for i: int in range(entries.size()):
 		if entries[i] is Dictionary:
+			Dress.context = beside[i]
 			_spawn(entries[i], i)
+	Dress.end()
 
 
 func is_built() -> bool:

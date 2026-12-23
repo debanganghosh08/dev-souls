@@ -6,7 +6,8 @@ extends RefCounted
 ## base centre, width along X, thickness/depth along Z, height up; stairs climb toward -Z from the foot.
 ## Roofs, rubble, bells and headstones live in StructureKitParts, the opt-in plinth and string course in
 ## StructureKitTrim, to keep this file under 250 lines. Every function takes the piece entry's `name` last:
-## it only seeds the UV offset (see StructureMeshBuilder.uv_offset_for), so leaving it empty is harmless.
+## it seeds the UV offset and the skin (kit_dress.gd: the detailed mesh that is drawn over this plain massing);
+## for the massing it only seeds the UV offset (see StructureMeshBuilder.uv_offset_for), so leaving it empty is harmless.
 
 ## PlayerController.max_step_height is 0.4 m; a riser is clamped to 0.3 so the capsule still clears a tread
 ## while sliding along a wall. The greybox staircase the player provably climbs uses 0.25.
@@ -16,6 +17,7 @@ const DEFAULT_TREAD := 0.35
 const WORLD_LAYER := 1
 const ARCH_STRIPS := 10
 const BROKEN_SEGMENT := 0.8
+const Dress := preload("res://scripts/systems/structures/kit_dress.gd")
 
 
 ## plinth {h, out} and course {y, h, out} are off unless given (a plain wall stays one box, which
@@ -42,7 +44,8 @@ static func wall(w: float, h: float, t: float, mat: String, opening: Dictionary 
 		if sill > 0.01:
 			b.add_box(_at(ox, sill * 0.5, 0.0), Vector3(ow, sill, t))
 	StructureKitTrim.wall_bands(b, w, h, t, opening, plinth, course)
-	return _piece(b, mat, "wall")
+	return Dress.note(_piece(b, mat, "wall"), "wall", mat, name, [[b, mat]],
+			{"w": w, "h": h, "t": t, "opening": opening, "plinth": plinth, "course": course})
 
 
 ## Jagged top falling from full height at -X to h*keep at +X: the silhouette of a wall that lost its far end.
@@ -52,12 +55,14 @@ static func broken_wall(w: float, h: float, t: float, mat: String, seed: int, ke
 	rng.seed = seed
 	var n: int = maxi(2, roundi(w / BROKEN_SEGMENT))
 	var seg: float = w / float(n)
+	var tops := PackedFloat32Array()
 	for i: int in range(n):
 		var f: float = (float(i) + 0.5) / float(n)
 		var target: float = lerpf(h, h * keep, smoothstep(0.0, 1.0, f))
 		var hi: float = maxf(0.3, target * rng.randf_range(0.78, 1.06))
+		tops.append(hi)
 		b.add_box(_at(-w * 0.5 + seg * (float(i) + 0.5), hi * 0.5, 0.0), Vector3(seg, hi, t))
-	return _piece(b, mat, "broken_wall")
+	return Dress.note(_piece(b, mat, "broken_wall"), "broken_wall", mat, name + str(seed), [[b, mat]], {"w": w, "h": h, "t": t, "tops": tops})
 
 
 static func pillar(radius: float, h: float, mat: String, sides: int = 10, name: String = "") -> Dictionary:
@@ -72,7 +77,7 @@ static func pillar(radius: float, h: float, mat: String, sides: int = 10, name: 
 	shape.radius = flare
 	shape.height = h
 	b.add_lathe(Transform3D.IDENTITY, profile, sides, shape, Vector3(0.0, h * 0.5, 0.0))
-	return _piece(b, mat, "pillar")
+	return Dress.note(_piece(b, mat, "pillar"), "pillar", mat, name, [[b, mat]], {"radius": radius, "h": h})
 
 
 ## A wall with an arched opening: two piers and vertical strips above the arc so the opening reads curved.
@@ -89,7 +94,7 @@ static func arch(w: float, h: float, t: float, mat: String, ow: float, oh: float
 		var bottom: float = spring + sqrt(maxf(0.0, r * r - xm * xm))
 		if bottom < h - 0.01:
 			b.add_box(_at(xm, (h + bottom) * 0.5, 0.0), Vector3(strip, h - bottom, t))
-	return _piece(b, mat, "arch")
+	return Dress.note(_piece(b, mat, "arch"), "arch", mat, name, [[b, mat]], {"w": w, "h": h, "t": t, "ow": ow, "oh": oh})
 
 
 ## Solid flight climbing toward -Z. Every step is its own box so the step-up probe finds a real tread.
@@ -103,7 +108,8 @@ static func stairs(w: float, rise: float, mat: String, riser: float = DEFAULT_RI
 	for i: int in range(steps):
 		var top: float = actual * float(i + 1)
 		b.add_box(_at(0.0, (top - skirt) * 0.5, -tread * (float(i) + 0.5)), Vector3(w, top + skirt, tread))
-	var piece: Dictionary = _piece(b, mat, "stairs")
+	var piece: Dictionary = Dress.note(_piece(b, mat, "stairs"), "stairs", mat, name, [[b, mat]],
+			{"w": w, "tread": tread, "steps": steps, "rise": rise, "skirt": skirt})
 	piece["riser"] = actual
 	piece["steps"] = steps
 	piece["run"] = tread * float(steps)
@@ -120,7 +126,8 @@ static func block(size: Vector3, mat: String, kind: String = "block", plinth: Di
 	var b := builder(mat, name)
 	b.add_box(_at(0.0, size.y * 0.5, 0.0), size)
 	StructureKitTrim.block_bands(b, size, plinth, course)
-	return _piece(b, mat, kind)
+	return Dress.note(_piece(b, mat, kind), "floor_slab" if kind == "floor_slab" else "block", mat, name, [[b, mat]],
+			{"size": size, "plinth": plinth, "course": course})
 
 
 ## Four posts and four top plates; plank or plaster walls are separate pieces so each can be ruined alone.
@@ -133,7 +140,7 @@ static func timber_frame(w: float, h: float, d: float, beam: float, mat: String,
 			b.add_box(_at(sx * hx, h * 0.5, sz * hz), Vector3(beam, h, beam))
 		b.add_box(_at(0.0, h - beam * 0.5, sx * hz), Vector3(w, beam, beam))
 		b.add_box(_at(sx * hx, h - beam * 0.5, 0.0), Vector3(beam, beam, d - 2.0 * beam))
-	return _piece(b, mat, "timber_frame")
+	return Dress.note(_piece(b, mat, "timber_frame"), "timber_frame", mat, name, [[b, mat]], {"w": w, "h": h, "d": d, "beam": beam})
 
 
 ## Stands against a wall face at z=0 and leans out to +Z: a block with a sloping wedge cap.
@@ -142,7 +149,7 @@ static func buttress(w: float, h: float, depth: float, mat: String, name: String
 	var base_h: float = h * 0.55
 	b.add_box(_at(0.0, base_h * 0.5, depth * 0.5), Vector3(w, base_h, depth))
 	b.add_wedge(_at(0.0, base_h, 0.0), w, h - base_h, depth)
-	return _piece(b, mat, "buttress")
+	return Dress.note(_piece(b, mat, "buttress"), "buttress", mat, name, [[b, mat]], {"w": w, "h": h, "depth": depth})
 
 
 static func pitched_roof(w: float, d: float, rise: float, t: float, mat: String, overhang: float = 0.3, name: String = "") -> Dictionary:
@@ -177,7 +184,7 @@ static func make_node(piece: Dictionary, name: String) -> Node3D:
 	root.set_meta(&"piece_kind", str(piece["kind"]))
 	var mi := MeshInstance3D.new()
 	mi.name = "Mesh"
-	mi.mesh = piece["mesh"]
+	Dress.wear(mi, piece)
 	root.add_child(mi)
 	var shapes: Array = piece["shapes"]
 	if not shapes.is_empty():
@@ -194,10 +201,12 @@ static func make_multi(piece: Dictionary, transforms: Array[Transform3D], name: 
 	root.set_meta(&"instances", transforms.size())
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = piece["mesh"]
+	mm.use_custom_data = true
+	Dress.wear(mm, piece)
 	mm.instance_count = transforms.size()
 	for i: int in range(transforms.size()):
 		mm.set_instance_transform(i, transforms[i])
+		mm.set_instance_custom_data(i, Color(transforms[i].origin.y - transforms[0].origin.y, 0.0, 0.0, 0.0))
 	var mmi := MultiMeshInstance3D.new()
 	mmi.name = "Multi"
 	mmi.multimesh = mm
@@ -237,7 +246,7 @@ static func _body(shapes: Array, placements: Array) -> StaticBody3D:
 
 
 static func _piece(b: StructureMeshBuilder, mat: String, kind: String) -> Dictionary:
-	var mesh: ArrayMesh = b.commit(StructureMaterials.get_material(mat))
+	var mesh: ArrayMesh = b.commit(StructureMaterials.get_material(mat), false)
 	return {"kind": kind, "mesh": mesh, "shapes": b.shapes, "verts": b.vertex_count()}
 
 

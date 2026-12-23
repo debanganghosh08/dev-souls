@@ -10,6 +10,7 @@ extends RefCounted
 ## placements of one layout share meshes and still read as different rock.
 
 const SINK := 2.4
+const Dress := preload("res://scripts/systems/structures/kit_dress.gd")
 
 
 static func make(kind: String, p: Dictionary, name: String = "") -> Dictionary:
@@ -57,7 +58,7 @@ static func crag(h: float, radius: float, slabs: int, seed: int, mat: String, si
 	shape.radius = radius * 1.05
 	shape.height = h + sink
 	b.shapes.append({"shape": shape, "transform": Transform3D(Basis.IDENTITY, Vector3(0.0, (h - sink) * 0.5, 0.0))})
-	return StructureKitProps.finish("crag", [[b, mat]])
+	return Dress.note(StructureKitProps.finish("crag", [[b, mat]]), "rock", mat, name, [[b, mat]], {"seed": seed, "swell": 1.5})
 
 
 ## Rounded masses half buried in the ground, the way a field of glacial rock sits.
@@ -79,7 +80,7 @@ static func boulders(radius: float, count: int, size: float, seed: int, mat: Str
 		cs.size = Vector3(s * 1.7, s + sink, s * 1.5)
 		b.shapes.append({"shape": cs, "transform": Transform3D(Basis(Vector3.UP, 0.0),
 				at - Vector3(0.0, sink * 0.5, 0.0))})
-	return StructureKitProps.finish("boulders", [[b, mat]])
+	return Dress.note(StructureKitProps.finish("boulders", [[b, mat]]), "rock", mat, name, [[b, mat]], {"seed": seed, "swell": 1.25})
 
 
 ## Upright slabs set in a ring: somebody put these here, which is why they read as a place.
@@ -102,7 +103,7 @@ static func standing_stones(radius: float, count: int, h: float, seed: int, mat:
 		var cs := BoxShape3D.new()
 		cs.size = Vector3(tall * 0.5, tall + sink, tall * 0.5)
 		b.shapes.append({"shape": cs, "transform": Transform3D(Basis.IDENTITY, at)})
-	return StructureKitProps.finish("standing_stones", [[b, mat]])
+	return Dress.note(StructureKitProps.finish("standing_stones", [[b, mat]]), "rock", mat, name, [[b, mat]], {"seed": seed, "swell": 1.03})
 
 
 ## A wall of rock with a worked, broken face: what a road driven through a hill leaves behind on either
@@ -127,7 +128,7 @@ static func cut_face(length: float, h: float, t: float, seed: int, mat: String, 
 	var cs := BoxShape3D.new()
 	cs.size = Vector3(length, h + sink, t)
 	b.shapes.append({"shape": cs, "transform": Transform3D(Basis.IDENTITY, Vector3(0.0, (h - sink) * 0.5, 0.0))})
-	return StructureKitProps.finish("cut_face", [[b, mat]])
+	return Dress.note(StructureKitProps.finish("cut_face", [[b, mat]]), "rock", mat, name, [[b, mat]], {"seed": seed, "swell": 1.05})
 
 
 static func _f(d: Dictionary, key: String, fallback: float) -> float:

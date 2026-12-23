@@ -6,6 +6,7 @@ extends RefCounted
 const RAFTER := 0.16
 const SAG_EXTRA_RAD := 0.45
 const RUBBLE_SINK := 0.3
+const Dress := preload("res://scripts/systems/structures/kit_dress.gd")
 
 
 ## Two sloped slabs meeting on a ridge along X at y = rise; origin on the eave line's centre.
@@ -15,7 +16,8 @@ static func pitched_roof(w: float, d: float, rise: float, t: float, mat: String,
 	_slope(b, 0.0, full_w, d, rise, t, overhang, 1.0, 0.0)
 	_slope(b, 0.0, full_w, d, rise, t, overhang, -1.0, 0.0)
 	b.add_box(Transform3D(Basis.IDENTITY, Vector3(0.0, rise + t * 0.5, 0.0)), Vector3(full_w, RAFTER, RAFTER))
-	return {"kind": "pitched_roof", "mesh": b.commit(StructureMaterials.get_material(mat)), "shapes": b.shapes, "verts": b.vertex_count()}
+	return Dress.note({"kind": "pitched_roof", "mesh": b.commit(StructureMaterials.get_material(mat), false), "shapes": b.shapes, "verts": b.vertex_count()},
+			"pitched_roof", mat, name, [[b, mat]], {"w": w, "d": d, "rise": rise, "t": t, "overhang": overhang})
 
 
 ## One slope intact; the other in three bays: one sagging from the ridge, one fallen inside, one down to
@@ -41,7 +43,9 @@ static func collapsed_roof(w: float, d: float, rise: float, t: float, mat: Strin
 		var centre := Vector3(x, rise, 0.0) + Vector3(0.0, -rise, half).normalized() * (slope_len * 0.5)
 		b.add_box(Transform3D(Basis(Vector3.RIGHT, phi), centre), Vector3(RAFTER, RAFTER, slope_len))
 	b.add_box(Transform3D(Basis.IDENTITY, Vector3(0.0, rise + t * 0.5, 0.0)), Vector3(full_w, RAFTER, RAFTER))
-	return {"kind": "collapsed_roof", "mesh": b.commit(StructureMaterials.get_material(mat)), "shapes": b.shapes, "verts": b.vertex_count()}
+	return Dress.note({"kind": "collapsed_roof", "mesh": b.commit(StructureMaterials.get_material(mat), false), "shapes": b.shapes, "verts": b.vertex_count()},
+			"collapsed_roof", mat, name + str(seed), [[b, mat]], {"w": w, "d": d, "rise": rise, "t": t, "sag": SAG_EXTRA_RAD,
+			"fallen": fallen, "fallen_size": Vector3(bay * 0.9, t, slope_len * 0.85)})
 
 
 ## Fallen blocks partly sunk into the ground. Each stays under ~0.4 m proud so the player's step-up clears it.
@@ -56,7 +60,8 @@ static func rubble(radius: float, count: int, mat: String, seed: int, name: Stri
 		var basis: Basis = Basis(Vector3.UP, rng.randf() * TAU) * Basis(Vector3.RIGHT, rng.randf_range(-0.25, 0.25)) \
 			* Basis(Vector3.FORWARD, rng.randf_range(-0.25, 0.25))
 		b.add_box(Transform3D(basis, Vector3(cos(a) * r, size.y * RUBBLE_SINK, sin(a) * r)), size)
-	return {"kind": "rubble", "mesh": b.commit(StructureMaterials.get_material(mat)), "shapes": b.shapes, "verts": b.vertex_count()}
+	return Dress.note({"kind": "rubble", "mesh": b.commit(StructureMaterials.get_material(mat), false), "shapes": b.shapes, "verts": b.vertex_count()},
+			"parts", mat, name + str(seed), [[b, mat]])
 
 
 ## A closed bell profile (the mouth is capped: an open shell would be back-face culled from below).
@@ -71,7 +76,8 @@ static func bell(radius: float, h: float, mat: String, name: String = "") -> Dic
 	shape.radius = radius
 	shape.height = h
 	b.add_lathe(Transform3D.IDENTITY, profile, 16, shape, Vector3(0.0, h * 0.5, 0.0))
-	return {"kind": "bell", "mesh": b.commit(StructureMaterials.get_material(mat)), "shapes": b.shapes, "verts": b.vertex_count()}
+	return Dress.note({"kind": "bell", "mesh": b.commit(StructureMaterials.get_material(mat), false), "shapes": b.shapes, "verts": b.vertex_count()},
+			"parts", mat, name, [[b, mat]])
 
 
 static func headstone(w: float, h: float, t: float, mat: String, name: String = "") -> Dictionary:
@@ -79,7 +85,8 @@ static func headstone(w: float, h: float, t: float, mat: String, name: String = 
 	var cap: float = w * 0.45
 	b.add_box(Transform3D(Basis.IDENTITY, Vector3(0.0, (h - cap) * 0.5, 0.0)), Vector3(w, h - cap, t))
 	b.add_box(Transform3D(Basis.IDENTITY, Vector3(0.0, h - cap * 0.5, 0.0)), Vector3(w * 0.7, cap, t), false)
-	return {"kind": "headstone", "mesh": b.commit(StructureMaterials.get_material(mat)), "shapes": b.shapes, "verts": b.vertex_count()}
+	return Dress.note({"kind": "headstone", "mesh": b.commit(StructureMaterials.get_material(mat), false), "shapes": b.shapes, "verts": b.vertex_count()},
+			"parts", mat, name, [[b, mat]])
 
 
 # One roof slab from the ridge down past the eave on the `side` (+1 toward +Z) of the ridge, `width` wide

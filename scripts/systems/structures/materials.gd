@@ -54,17 +54,51 @@ const FALLBACKS: Dictionary = {
 const BASE: Dictionary = {"metres_per_tile": 1.0, "normal_scale": 0.8, "roughness": 1.0, "ao_light_affect": 0.3}
 
 ## Built-in tuning, used when the file is missing or broken. The metres_per_tile values are an estimate of
-## how much masonry each Poly Haven image depicts, not a measurement (UNVERIFIED: nobody has checked them
-## against the textures yet) -- the owner tunes the real numbers in the JSON, not here.
+## how much masonry each Poly Haven image depicts, from the courses counted in it (G-KIT): 15 rubble courses in
+## castle_wall_slates, 5 ashlar courses in medieval_blocks_03, 24 shingle rows in roof_slates_02, 7 boards in
+## old_planks_02. The owner tunes the real numbers in the JSON, not here.
 const DEFAULTS: Dictionary = {
-	"castle_wall": {"metres_per_tile": 2.0, "normal_scale": 1.0, "roughness": 1.0, "ao_light_affect": 0.3},
-	"blocks": {"metres_per_tile": 1.5, "normal_scale": 1.0, "roughness": 1.0, "ao_light_affect": 0.3},
-	"stone": {"metres_per_tile": 1.5, "normal_scale": 1.0, "roughness": 1.0, "ao_light_affect": 0.3},
-	"roof": {"metres_per_tile": 1.0, "normal_scale": 0.8, "roughness": 1.0, "ao_light_affect": 0.3},
-	"planks": {"metres_per_tile": 1.0, "normal_scale": 0.8, "roughness": 1.0, "ao_light_affect": 0.3},
+	"castle_wall": {"metres_per_tile": 3.0, "normal_scale": 1.0, "roughness": 1.0, "ao_light_affect": 0.3},
+	"blocks": {"metres_per_tile": 1.9, "normal_scale": 1.0, "roughness": 1.0, "ao_light_affect": 0.3},
+	"stone": {"metres_per_tile": 3.0, "normal_scale": 1.0, "roughness": 1.0, "ao_light_affect": 0.3},
+	"roof": {"metres_per_tile": 3.4, "normal_scale": 0.8, "roughness": 1.0, "ao_light_affect": 0.3},
+	"planks": {"metres_per_tile": 1.5, "normal_scale": 0.8, "roughness": 1.0, "ao_light_affect": 0.3},
 	"plaster": {"metres_per_tile": 2.5, "normal_scale": 0.6, "roughness": 1.0, "ao_light_affect": 0.3},
 }
 
+## What the drawn skins wear (G-KIT): one ShaderMaterial of masonry.gdshader per surface. `main` and `dressed` are
+## texture folders in order of preference, the first one that exists on disk is used, so a better image takes
+## over the day it is fetched. `dressed` is the second set in the same material: single cut stones on a rubble
+## wall, timbers on a plaster one, rafters under a roof, all without a second draw call. `boards` = [centre of
+## the first board, pitch], in texture widths, per plank folder. metres per tile come from the tuning file.
+const SHADER := "res://scripts/systems/structures/masonry.gdshader"
+const STONES: Array[String] = ["res://assets/textures/wood/mossy_rock/mossy_rock"]
+const WOODS: Array[String] = ["old_planks_02", "weathered_planks"]
+const BOARDS: Dictionary = {"weathered_planks": [0.117, 0.111, 1.9], "old_planks_02": [0.093, 0.1425, 1.5]}
+const SURFACES: Dictionary = {
+	"castle_wall": {"main": ["castle_wall_slates"], "dressed": STONES, "tint": Color(0.98, 1.0, 1.05),
+		"saturation": 0.32, "dressed_tint": Color(1.12, 1.11, 1.13), "dressed_saturation": 0.22},
+	"blocks": {"main": ["medieval_blocks_03"], "dressed": STONES, "tint": Color(1.25, 1.27, 1.33),
+		"saturation": 0.5, "dressed_tint": Color(1.24, 1.22, 1.22), "dressed_saturation": 0.2, "moss": 0.5},
+	"stone": {"main": ["medieval_wall_02", "castle_wall_slates"], "dressed": STONES, "tint": Color(1.28, 1.28, 1.32),
+		"saturation": 0.5, "dressed_tint": Color(0.92, 0.91, 0.92), "dressed_saturation": 0.22, "normal": 1.3},
+	"paving": {"main": ["stone_wall_04"], "dressed": STONES, "tint": Color(0.78, 0.78, 0.80), "saturation": 0.6,
+		"dressed_tint": Color(0.85, 0.84, 0.84), "dressed_saturation": 0.2, "moss": 0.55, "tile": 2.8},
+	"rock": {"main": ["res://assets/textures/wood/mossy_rock/mossy_rock"], "dressed": STONES,
+		"tint": Color(0.80, 0.80, 0.82), "saturation": 0.4, "dressed_tint": Color(0.8, 0.8, 0.82),
+		"dressed_saturation": 0.4, "moss": 0.6, "tile": 3.2, "normal": 1.3, "streaks": 0.3},
+	"plaster": {"main": ["rough_plaster_broken"], "dressed": WOODS, "tint": Color(0.92, 0.95, 1.02), "saturation": 0.42,
+		"dressed_tint": Color(0.62, 0.58, 0.55), "dressed_saturation": 0.6, "moss": 0.3, "macro": 0.22},
+	"roof": {"main": ["roof_slates_02"], "dressed": WOODS, "tint": Color(0.50, 0.51, 0.54), "saturation": 0.55,
+		"dressed_tint": Color(0.60, 0.56, 0.53), "dressed_saturation": 0.6, "moss": 0.62, "damp": 0.0, "macro": 0.4},
+	"planks": {"main": WOODS, "dressed": WOODS, "tint": Color(0.95, 0.93, 0.92), "saturation": 0.7,
+		"dressed_tint": Color(0.95, 0.93, 0.92), "dressed_saturation": 0.7, "moss": 0.35, "wear": 0.65},
+	"timber": {"main": WOODS, "dressed": WOODS, "tint": Color(0.62, 0.57, 0.53), "saturation": 0.6,
+		"dressed_tint": Color(0.62, 0.57, 0.53), "dressed_saturation": 0.6, "moss": 0.35, "wear": 0.65},
+}
+
+static var _surfaces: Dictionary = {}
+static var _noise: ImageTexture
 static var _cache: Dictionary = {}
 static var _tuning: Dictionary = {}
 
@@ -82,6 +116,7 @@ static func kinds() -> Array:
 ## Drops the built materials and the loaded tuning, so the next request re-reads the file.
 static func clear_cache() -> void:
 	_cache = {}
+	_surfaces = {}
 	_tuning = {}
 
 
@@ -126,6 +161,75 @@ static func load_from(path: String = PATH, report_errors: bool = true) -> Dictio
 				push_error("StructureMaterials: %s.%s in %s is not a number; keeping %s" % [kind, field, path, str(merged.get(str(field), "default"))])
 		out[kind] = merged
 	return out
+
+
+## The material a drawn skin wears. Kinds with no entry in SURFACES (iron, bone, cloth, embers), and any surface
+## whose image is not on disk, get the flat or plain material from get_material.
+static func surface_material(kind: String) -> Material:
+	if not _surfaces.has(kind):
+		_surfaces[kind] = _build_surface(kind)
+	return _surfaces[kind]
+
+
+## [centre of the first board, pitch between boards, metres per tile] of the plank image in use.
+static func boards() -> Array:
+	return BOARDS.get(_first(WOODS).get_file(), [0.117, 0.111, 1.9])
+
+
+static func surface_tile(kind: String) -> float:
+	var s: Dictionary = SURFACES.get(kind, {})
+	return float(s["tile"]) if s.has("tile") else metres_per_tile(kind)
+
+
+static func _first(folders: Array) -> String:
+	for folder: String in folders:
+		var base: String = folder if folder.begins_with("res://") else TEX_ROOT + folder + "/" + folder
+		if ResourceLoader.exists(base + "_diff" + SUFFIX):
+			return base
+	return ""
+
+
+static func _build_surface(kind: String) -> Material:
+	var s: Dictionary = SURFACES.get(kind, {})
+	var main: String = _first(s.get("main", []))
+	if main.is_empty():
+		return get_material("stone" if kind == "paving" else kind)
+	var second: String = _first(s["dressed"])
+	var m := ShaderMaterial.new()
+	m.shader = load(SHADER) as Shader
+	m.set_shader_parameter(&"albedo_tex", _tex(main + "_diff" + SUFFIX))
+	m.set_shader_parameter(&"normal_tex", _tex(main + "_nor_gl" + SUFFIX))
+	m.set_shader_parameter(&"ao_tex", _tex(main + "_ao" + SUFFIX))
+	if not second.is_empty():
+		m.set_shader_parameter(&"dressed_albedo", _tex(second + "_diff" + SUFFIX))
+		m.set_shader_parameter(&"dressed_normal", _tex(second + "_nor_gl" + SUFFIX))
+	m.set_shader_parameter(&"noise_tex", _noise_texture())
+	var t: Dictionary = tuning(kind)
+	m.set_shader_parameter(&"tile", surface_tile(kind))
+	m.set_shader_parameter(&"dressed_tile", float(boards()[2]) if s["dressed"] == WOODS else 1.7)
+	m.set_shader_parameter(&"normal_strength", float(s.get("normal", 1.0)) * float(t.get("normal_scale", 1.0)))
+	m.set_shader_parameter(&"tint", s["tint"])
+	m.set_shader_parameter(&"dressed_tint", s["dressed_tint"])
+	m.set_shader_parameter(&"rough", 0.92 * float(t.get("roughness", 1.0)))
+	for key: String in ["saturation", "dressed_saturation", "moss", "damp", "streaks", "wear", "macro"]:
+		if s.has(key):
+			m.set_shader_parameter(StringName(key), float(s[key]))
+	return m
+
+
+## One small tiling noise shared by every surface: patches, ragged damp lines, moss and streaks all read it at
+## different scales. Seeded, so the same wall is stained the same way in every run.
+static func _noise_texture() -> ImageTexture:
+	if _noise == null:
+		var n := FastNoiseLite.new()
+		n.seed = 7
+		n.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+		n.frequency = 0.035
+		n.fractal_octaves = 4
+		var image: Image = n.get_seamless_image(256, 256)
+		image.generate_mipmaps()
+		_noise = ImageTexture.create_from_image(image)
+	return _noise
 
 
 static func _build(kind: String) -> StandardMaterial3D:

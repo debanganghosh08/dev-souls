@@ -13,6 +13,7 @@ extends RefCounted
 
 ## Thickness of the little plate laid along a lean-to's high eave, so the roof reads as resting on something.
 const PLATE := 0.14
+const Dress := preload("res://scripts/systems/structures/kit_dress.gd")
 
 
 static func make(kind: String, p: Dictionary, name: String = "") -> Dictionary:
@@ -41,7 +42,7 @@ static func lean_roof(w: float, d: float, drop: float, t: float, mat: String, ov
 	var centre: Vector3 = Vector3(0.0, -drop * 0.5, 0.0) + out * (t * 0.5)
 	b.add_box(Transform3D(Basis(Vector3.RIGHT, phi), centre), Vector3(w + 2.0 * overhang, t, length))
 	b.add_box(Transform3D(Basis.IDENTITY, Vector3(0.0, -PLATE * 0.5, -d * 0.5)), Vector3(w, PLATE, PLATE), false)
-	return _piece(b, mat, "lean_roof")
+	return Dress.note(_piece(b, mat, "lean_roof"), "lean_roof", mat, name, [[b, mat]], {"w": w, "d": d, "drop": drop, "t": t, "overhang": overhang})
 
 
 ## A wall whose top climbs from h at the -X end to h + rise at the +X end: the side wall of a lean-to. The
@@ -74,7 +75,7 @@ static func lean_wall(w: float, h: float, rise: float, t: float, mat: String, op
 		# degrees about Y, local +Z becomes -X: the face stands at the high end x = +w/2 and the top descends
 		# to -w/2; local X (the wedge's width, here the wall's thickness) becomes Z.
 		b.add_wedge(Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3(w * 0.5, h, 0.0)), t, rise, w)
-	return _piece(b, mat, "lean_wall")
+	return Dress.note(_piece(b, mat, "lean_wall"), "lean_wall", mat, name, [[b, mat]], {"w": w, "h": h, "rise": rise, "t": t, "opening": opening})
 
 
 ## An isosceles triangle, base w along X at the origin and apex `rise` up, `t` thick along Z: two wedges
@@ -84,11 +85,11 @@ static func gable(w: float, rise: float, t: float, mat: String, name: String = "
 	var b := StructureKit.builder(mat, name)
 	b.add_wedge(Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3.ZERO), t, rise, w * 0.5)
 	b.add_wedge(Transform3D(Basis(Vector3.UP, -PI * 0.5), Vector3.ZERO), t, rise, w * 0.5)
-	return _piece(b, mat, "gable")
+	return Dress.note(_piece(b, mat, "gable"), "gable", mat, name, [[b, mat]], {"w": w, "rise": rise, "t": t})
 
 
 static func _piece(b: StructureMeshBuilder, mat: String, kind: String) -> Dictionary:
-	return {"kind": kind, "mesh": b.commit(StructureMaterials.get_material(mat)), "shapes": b.shapes, "verts": b.vertex_count()}
+	return {"kind": kind, "mesh": b.commit(StructureMaterials.get_material(mat), false), "shapes": b.shapes, "verts": b.vertex_count()}
 
 
 static func _at(x: float, y: float, z: float) -> Transform3D:
