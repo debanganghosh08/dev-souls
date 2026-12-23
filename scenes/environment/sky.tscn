@@ -25,7 +25,7 @@ shader_parameter/cloud_sun_glow = 0.09
 shader_parameter/star_alpha = 0.0
 shader_parameter/star_density = 60.0
 shader_parameter/star_cutoff = 0.985
-shader_parameter/star_color = Color(0.55, 0.6, 0.7, 1)
+shader_parameter/star_color = Color(0.95, 0.97, 1, 1)
 
 [sub_resource type="Sky" id="Sky"]
 sky_material = SubResource("SkyMat")
@@ -113,6 +113,7 @@ transform = Transform3D(1, 0, 0, 0, 0.5, -0.866025, 0, 0.866025, 0.5, 0, 0, 0)
 visible = false
 light_color = Color(0.62, 0.7, 0.86, 1)
 light_energy = 0.0
+light_volumetric_fog_energy = 0.2
 shadow_enabled = false
 shadow_blur = 2.0
 directional_shadow_max_distance = 80.0

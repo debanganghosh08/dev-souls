@@ -18,6 +18,7 @@ const CLOUD_COVER := &"cloud_cover"
 const CLOUD_COLOR := &"cloud_color"
 const CLOUD_SHADE := &"cloud_shade"
 const STAR_ALPHA := &"star_alpha"
+const MOON_UP := &"moon_up"
 const FALLBACK_AREA := &"vale"
 const HOURS_PER_DAY := 24.0
 const SUNRISE_HOUR := 6.0
@@ -206,6 +207,7 @@ func _apply(hours: float) -> void:
 		_sky_mat.set_shader_parameter(CLOUD_COVER, clampf(float(_current["cloud_cover"]), 0.0, 1.0))
 		_sky_mat.set_shader_parameter(CLOUD_COLOR, _current["cloud_color"])
 		_sky_mat.set_shader_parameter(CLOUD_SHADE, _current["cloud_shade"])
+		_sky_mat.set_shader_parameter(MOON_UP, 0.0 if sun_up else 1.0)
 		_sky_mat.set_shader_parameter(STAR_ALPHA, clampf(float(_current["star_alpha"]), 0.0, 1.0))
 	if _env != null:
 		_env.fog_light_color = _current["fog_color"]
