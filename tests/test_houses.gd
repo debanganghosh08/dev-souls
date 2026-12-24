@@ -6,6 +6,8 @@ extends "res://tests/test_case.gd"
 ## wherever it stands, that every prop rests on something, and that every item in the game has exactly one
 ## place it comes from. Nothing here says whether a house looks like a house: the runner has no renderer.
 
+## Furniture nobody bumps into: what lies flat, hangs overhead or leans on a wall (kit_home.gd).
+const SOFT: Array[String] = ["rug", "hung", "shelf", "tools"]
 const HOUSES_DIR := "res://data/structures/houses/"
 const HOUSES_FILE := "vale_houses.json"
 const AREA := "vale"
@@ -141,6 +143,9 @@ func test_five_archetypes_each_intact_and_ruined_build_with_collision_on_every_p
 			var has_mesh: bool = child.get_node_or_null(^"Mesh") != null or child.get_node_or_null(^"Multi") != null
 			var body: StaticBody3D = child.get_node_or_null(^"Body") as StaticBody3D
 			assert_true(has_mesh, "%s/%s draws something" % [path.get_file(), child.name])
+			if str(child.name).begins_with("home_") and body == null:
+				assert_true(SOFT.any(func(soft: String) -> bool: return str(child.name).contains(soft)), "%s/%s may be walked through" % [path.get_file(), child.name])
+				continue
 			assert_true(body != null and body.collision_layer == 1 and body.get_child_count() > 0,
 					"%s/%s collides on the world layer" % [path.get_file(), child.name])
 		print("COST layout=%s verts=%d colliders=%d instances=%d meshes=%d multimeshes=%d" % [path.get_file(),

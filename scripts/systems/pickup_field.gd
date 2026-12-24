@@ -11,7 +11,9 @@ extends Node3D
 const Models := preload("res://scripts/systems/item_models.gd")
 const CHEST := "res://scenes/props/chest.tscn"
 const PROMPT_KEY := "pickup_prompt"
-const LAID_TOOLS := ["sword", "hammer", "spear", "torch"]
+const LAID_TOOLS := ["sword", "hammer", "spear", "torch", "shepherd_crook", "rust_sickle"]
+## Story things that would fall over if they were stood up (item_models_story.gd).
+const LAID_FORMS := ["spade", "collar", "mirror", "hook", "horn", "ribbon", "token", "coil", "wheel", "tongs"]
 ## Nothing on the ground looks smaller than this, or a ring would be invisible in grass.
 const LEAST_SIZE := 0.16
 const RESCAN_SECONDS := 0.3
@@ -128,9 +130,9 @@ func _build(entry: Dictionary) -> void:
 	_standing[id] = node
 	add_child(node)
 	if node is Pickup and not node.is_spent():
-		var glint: MeshInstance3D = _glint()
-		node.add_child(glint)
-		_glints[id] = glint
+		var spark: MeshInstance3D = glint()
+		node.add_child(spark)
+		_glints[id] = spark
 		node.interacted.connect(func(_who: Node) -> void: _glints.erase(id))
 
 
@@ -217,19 +219,19 @@ static func make(entry: Dictionary, inventory: Node) -> Interactable:
 	collider.shape = shape
 	collider.position.y = 0.3
 	pickup.add_child(collider)
-	pickup.add_child(_lying(item, definition, str(entry.get("pose", ""))))
+	pickup.add_child(lying(item, definition, str(entry.get("pose", ""))))
 	return pickup
 
 
 ## The model as it lies: its lowest point on the ground, whatever way up it is.
-static func _lying(item: StringName, definition: Dictionary, pose: String) -> Node3D:
+static func lying(item: StringName, definition: Dictionary, pose: String) -> Node3D:
 	var root := Node3D.new()
 	root.name = "Model"
 	var model: Node3D = Models.build(item, definition)
 	root.add_child(model)
 	var kind: String = str(definition.get("kind", ""))
 	if pose == "":
-		pose = "lay" if kind == "weapon" or String(item) in LAID_TOOLS else "stand"
+		pose = "lay" if kind == "weapon" or String(item) in LAID_TOOLS or str(Models.look_of(item, definition).get("form", "")) in LAID_FORMS else "stand"
 	match pose:
 		"lay":
 			model.rotation = Vector3(PI * 0.5, 0.0, 0.0)
@@ -247,7 +249,7 @@ static func _lying(item: StringName, definition: Dictionary, pose: String) -> No
 	return root
 
 
-static func _glint() -> MeshInstance3D:
+static func glint() -> MeshInstance3D:
 	if _glint_material == null:
 		var gradient := Gradient.new()
 		gradient.offsets = PackedFloat32Array([0.0, 0.1, 0.35, 1.0])

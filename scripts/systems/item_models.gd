@@ -8,12 +8,13 @@ extends RefCounted
 ## blade running down -Y, its width across X.
 
 const Arms := preload("res://scripts/systems/arms_look.gd")
+const Story := preload("res://scripts/systems/item_models_story.gd")
 const PROPS := "res://assets/models/props/"
 const TEXTURES := "res://assets/textures/shared/"
 ## Kinds of story item (items.json has no `look`) and the shape that stands for them.
 const KIND_LOOKS := {
 	"kindling": {"shape": "sticks"}, "fragment": {"shape": "shard"}, "key": {"shape": "key"}, "lore": {"shape": "paper"},
-	"keepsake": {"shape": "pouch", "colour": "#4b4034"}, "garment": {"shape": "bundle", "colour": "#4a4336"},
+	"keepsake": {"shape": "pouch", "colour": "#4b4034"}, "garment": {"shape": "story", "form": "folded", "colour": "#4a4336"},
 	"tool": {"shape": "bundle", "colour": "#3d3a35"},
 }
 const ID_LOOKS := {
@@ -23,6 +24,15 @@ const ID_LOOKS := {
 	"bell_ringers_hymnal": {"shape": "book"}, "toll_ledger": {"shape": "book"}, "rust_sickle": {"shape": "sabre", "blade": 0.42, "width": 0.03, "curve": 0.22},
 	"candle_stub": {"shape": "relic", "form": "candle"}, "orchard_apple": {"shape": "relic", "form": "apple"},
 	"siege_tally": {"shape": "sticks"}, "pell_fish": {"shape": "eel"}, "shepherd_crook": {"shape": "club", "haft": 1.3},
+	"maren_spade": {"shape": "story", "form": "spade"}, "dog_collar": {"shape": "story", "form": "collar"},
+	"cracked_mirror": {"shape": "story", "form": "mirror"}, "pruning_hook": {"shape": "story", "form": "hook"},
+	"watchmans_horn": {"shape": "story", "form": "horn", "colour": "#4a3a26"}, "oath_ribbon": {"shape": "story", "form": "ribbon", "colour": "#5e2320"},
+	"woodcutter_wedge": {"shape": "story", "form": "wedge"}, "pilgrim_token": {"shape": "story", "form": "token", "colour": "#4b3f2e"},
+	"bell_rope": {"shape": "story", "form": "coil", "colour": "#6f5d42"}, "sluice_wheel": {"shape": "story", "form": "wheel"},
+	"smith_tongs": {"shape": "story", "form": "tongs"}, "millers_measure": {"shape": "story", "form": "measure"},
+	"lamplighters_wick": {"shape": "story", "form": "wick", "colour": "#8a7d63"}, "oxbow_yoke": {"shape": "story", "form": "yoke"},
+	"travellers_cloak": {"shape": "story", "form": "folded", "colour": "#3b3f38"}, "leather_coat": {"shape": "story", "form": "folded", "colour": "#4a3222"},
+	"hunters_mantle": {"shape": "story", "form": "folded", "colour": "#3c4230"}, "ashen_shroud": {"shape": "story", "form": "folded", "colour": "#6a6862"},
 }
 
 static var _materials: Dictionary = {}
@@ -203,6 +213,9 @@ static func _shape(root: Node3D, look: Dictionary, definition: Dictionary) -> vo
 			_part(root, prism(PackedVector2Array([Vector2(-0.09, -0.06), Vector2(-0.05, 0.075), Vector2(0.04, 0.09), Vector2(0.09, 0.01), Vector2(0.03, -0.08)]), 0.03, 0.006), stone(), Vector3.ZERO)
 		"relic":
 			_relic(root, str(look.get("form", "nail")))
+		"story":
+			Story.build(root, str(look.get("form", "folded")), colour, {"wood": wood(), "iron": dark_iron(), "brass": brass(),
+					"horn": _tinted(Color(0.33, 0.25, 0.16), 0.38), "cloth": cloth, "leather": leather})
 		_:
 			_box(root, Vector3(0.24, 0.09, 0.17), Vector3.ZERO, cloth(colour))
 			_box(root, Vector3(0.25, 0.012, 0.03), Vector3(0.0, 0.04, 0.0), leather(Color(0.2, 0.14, 0.09)))

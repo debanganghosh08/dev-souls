@@ -318,24 +318,342 @@
 			}
 		},
 		{
-			"name": "hearth_fire",
-			"kind": "brazier",
-			"at": [
-				0,
-				0.14,
-				0.4
+			"name": "home_fireplace",
+			"kind": "fireplace",
+			"repeat": [
+				[
+					2.6,
+					0.12,
+					-0.9,
+					-90
+				]
 			],
-			"yaw": 0,
 			"params": {
-				"h": 0.85,
-				"radius": 0.38,
-				"seed": 7713,
-				"sink": 0,
-				"energy": 2.2,
-				"range": 7.5,
-				"flame": 0.45,
-				"day": 0.95,
-				"cull": 48.0
+				"w": 1.3,
+				"h": 2.66,
+				"mat": "stone",
+				"energy": 2.8,
+				"range": 9.0
+			}
+		},
+		{
+			"name": "home_log_pile",
+			"kind": "block",
+			"repeat": [
+				[
+					2.3,
+					0.12,
+					0.55,
+					90
+				]
+			],
+			"params": {
+				"w": 0.8,
+				"h": 0.32,
+				"d": 0.45,
+				"mat": "timber"
+			}
+		},
+		{
+			"name": "home_table",
+			"kind": "laid_table",
+			"repeat": [
+				[
+					-0.55,
+					0.12,
+					-1.0,
+					90
+				]
+			],
+			"params": {
+				"w": 2.0,
+				"d": 0.85,
+				"seed": 25
+			}
+		},
+		{
+			"name": "home_benches",
+			"kind": "block",
+			"repeat": [
+				[
+					-1.3,
+					0.12,
+					-1.0,
+					90
+				],
+				[
+					0.2,
+					0.12,
+					-1.0,
+					90
+				]
+			],
+			"params": {
+				"w": 1.7,
+				"h": 0.45,
+				"d": 0.3,
+				"mat": "planks"
+			}
+		},
+		{
+			"name": "home_dresser",
+			"kind": "dresser",
+			"repeat": [
+				[
+					-2.6,
+					0.12,
+					-1.0,
+					90
+				]
+			],
+			"params": {
+				"w": 1.5,
+				"h": 1.95,
+				"seed": 27
+			}
+		},
+		{
+			"name": "home_barrels",
+			"kind": "barrel",
+			"repeat": [
+				[
+					2.2,
+					0.12,
+					-3.2,
+					0
+				],
+				[
+					1.55,
+					0.12,
+					-3.25,
+					0
+				]
+			],
+			"params": {
+				"seed": 28
+			}
+		},
+		{
+			"name": "home_crates",
+			"kind": "block",
+			"repeat": [
+				[
+					-2.2,
+					0.12,
+					-3.2,
+					5
+				]
+			],
+			"params": {
+				"w": 0.65,
+				"h": 0.6,
+				"d": 0.65,
+				"mat": "timber"
+			}
+		},
+		{
+			"name": "home_sacks",
+			"kind": "sacks",
+			"repeat": [
+				[
+					-1.25,
+					0.12,
+					-3.25,
+					0
+				]
+			],
+			"params": {
+				"count": 2,
+				"seed": 30
+			}
+		},
+		{
+			"name": "home_hung",
+			"kind": "hung",
+			"repeat": [
+				[
+					1.5,
+					2.62,
+					-2.9,
+					0
+				],
+				[
+					2.0,
+					2.62,
+					1.9,
+					90
+				]
+			],
+			"params": {
+				"w": 1.4,
+				"seed": 31
+			}
+		},
+		{
+			"name": "home_rug",
+			"kind": "rug",
+			"repeat": [
+				[
+					1.3,
+					0.12,
+					-0.9,
+					0
+				]
+			],
+			"params": {
+				"w": 1.3,
+				"d": 1.7,
+				"seed": 32
+			}
+		},
+		{
+			"name": "home_chest",
+			"kind": "chest",
+			"repeat": [
+				[
+					-2.3,
+					0.12,
+					1.6,
+					90
+				]
+			],
+			"params": {
+				"seed": 33
+			}
+		},
+		{
+			"name": "home_shelf",
+			"kind": "wall_shelf",
+			"repeat": [
+				[
+					-2.6,
+					1.55,
+					1.6,
+					90
+				]
+			],
+			"params": {
+				"w": 1.1,
+				"seed": 34
+			}
+		},
+		{
+			"name": "home_tools",
+			"kind": "tools",
+			"repeat": [
+				[
+					0.45,
+					0.12,
+					3.59,
+					180
+				]
+			],
+			"params": {
+				"seed": 35
+			}
+		},
+		{
+			"name": "home_bed",
+			"kind": "block",
+			"repeat": [
+				[
+					1.6,
+					2.92,
+					3.0,
+					0
+				],
+				[
+					1.6,
+					2.92,
+					1.7,
+					0
+				]
+			],
+			"params": {
+				"w": 1.9,
+				"h": 0.42,
+				"d": 0.88,
+				"mat": "planks"
+			}
+		},
+		{
+			"name": "home_up_chest",
+			"kind": "chest",
+			"repeat": [
+				[
+					-2.3,
+					2.92,
+					-1.6,
+					90
+				]
+			],
+			"params": {
+				"seed": 37
+			}
+		},
+		{
+			"name": "home_up_rug",
+			"kind": "rug",
+			"repeat": [
+				[
+					0.1,
+					2.92,
+					0.4,
+					90
+				]
+			],
+			"params": {
+				"w": 2.0,
+				"d": 1.3,
+				"seed": 38
+			}
+		},
+		{
+			"name": "home_up_table",
+			"kind": "laid_table",
+			"repeat": [
+				[
+					-2.15,
+					2.92,
+					0.8,
+					90
+				]
+			],
+			"params": {
+				"w": 1.0,
+				"d": 0.65,
+				"seed": 39
+			}
+		},
+		{
+			"name": "home_up_stool",
+			"kind": "stool",
+			"repeat": [
+				[
+					-1.5,
+					2.92,
+					0.8,
+					0
+				]
+			],
+			"params": {
+				"seed": 40
+			}
+		},
+		{
+			"name": "home_up_shelf",
+			"kind": "wall_shelf",
+			"repeat": [
+				[
+					2.6,
+					4.5,
+					0.0,
+					-90
+				]
+			],
+			"params": {
+				"w": 1.2,
+				"seed": 41
 			}
 		}
 	]

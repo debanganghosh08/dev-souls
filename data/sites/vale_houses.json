@@ -24,11 +24,7 @@
 					"yaw": 30.0
 				},
 				{
-					"at": [
-						-1.2,
-						0.3,
-						-2.3
-					],
+					"at": [-0.35, 0.12, -1.85],
 					"scene": "res://scenes/props/pickup.tscn",
 					"set": {
 						"id": "maren_hearth_ash",
@@ -38,11 +34,7 @@
 					"yaw": 0.0
 				},
 				{
-					"at": [
-						1.0,
-						0.12,
-						-2.2
-					],
+					"at": [1.6, 0.0, 3.7],
 					"scene": "res://scenes/props/lore_stone.tscn",
 					"set": {
 						"id": "maren_tally_stone",
@@ -51,11 +43,7 @@
 					"yaw": 0.0
 				},
 				{
-					"at": [
-						1.1,
-						0.14,
-						-1.9
-					],
+					"at": [1.1, 0.56, -1.95],
 					"scene": "res://scenes/props/pickup.tscn",
 					"set": {
 						"id": "maren_coat",
@@ -76,11 +64,7 @@
 			"layout": "res://data/structures/houses/shack_intact.json",
 			"props": [
 				{
-					"at": [
-						0.9,
-						0.12,
-						-1.2
-					],
+					"at": [0.85, 0.56, -1.2],
 					"scene": "res://scenes/props/pickup.tscn",
 					"set": {
 						"id": "fisher_fish",
@@ -283,11 +267,7 @@
 					"yaw": 0.0
 				},
 				{
-					"at": [
-						-2.4,
-						0.14,
-						-3.6
-					],
+					"at": [-0.3, 0.14, -4.2],
 					"scene": "res://scenes/props/pickup.tscn",
 					"set": {
 						"id": "barn_cloak",
@@ -447,11 +427,7 @@
 			"layout": "res://data/structures/houses/shack_intact_plaster.json",
 			"props": [
 				{
-					"at": [
-						0.9,
-						0.12,
-						-1.2
-					],
+					"at": [0.85, 0.56, -1.2],
 					"scene": "res://scenes/props/pickup.tscn",
 					"set": {
 						"id": "shepherd_crook",
@@ -580,11 +556,7 @@
 			"layout": "res://data/structures/houses/shack_intact.json",
 			"props": [
 				{
-					"at": [
-						0.9,
-						0.12,
-						-1.2
-					],
+					"at": [0.85, 0.56, -1.2],
 					"scene": "res://scenes/props/pickup.tscn",
 					"set": {
 						"id": "woodcutter_wedge",
@@ -594,11 +566,7 @@
 					"yaw": 0.0
 				},
 				{
-					"at": [
-						0.8,
-						0.14,
-						-1.1
-					],
+					"at": [0.85, 0.56, -0.6],
 					"scene": "res://scenes/props/pickup.tscn",
 					"set": {
 						"id": "woodcutter_mantle",
@@ -644,11 +612,7 @@
 			"layout": "res://data/structures/houses/shack_intact_plaster.json",
 			"props": [
 				{
-					"at": [
-						0.9,
-						0.12,
-						-1.2
-					],
+					"at": [0.85, 0.56, -1.2],
 					"scene": "res://scenes/props/pickup.tscn",
 					"set": {
 						"id": "hermit_token",

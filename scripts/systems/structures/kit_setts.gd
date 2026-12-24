@@ -1,17 +1,18 @@
 extends RefCounted
 ## A round court of setts, for a village fire: rings of small stones on a bed of trodden earth, worn hollow
 ## where people walk and giving out raggedly at the rim, where the grass takes over. Same contract as
-## kit_burial.gd, whose chain ends here.
+## kit_burial.gd; the chain goes on to kit_home.gd and ends there.
 
 const KitSkin := preload("res://scripts/systems/structures/kit_skin.gd")
 const Forms := preload("res://scripts/systems/structures/kit_forms.gd")
+const Home := preload("res://scripts/systems/structures/kit_home.gd")
 const PITCH := 0.33
 const DEEP := 0.16
 
 
 static func make(kind: String, p: Dictionary, name: String = "") -> Dictionary:
 	if kind != "setts":
-		return {}
+		return Home.make(kind, p, name)
 	return setts(Forms.f(p, "radius", 4.0), Forms.f(p, "foot", 2.0), int(p.get("seed", 1)), name)
 
 

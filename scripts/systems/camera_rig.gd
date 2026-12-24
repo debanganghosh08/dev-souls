@@ -26,6 +26,7 @@ var pitch_ceiling_deg: float = INF
 
 ## Half the width kept free round the point the arm hangs from.
 const SIDE_ROOM := 0.22
+const Fade := preload("res://scripts/systems/camera_fade.gd")
 
 @onready var _arm: SpringArm3D = %SpringArm
 @onready var _camera: Camera3D = %Camera
@@ -38,6 +39,9 @@ var _held_height: float = 1.1
 var _hold: float = 0.0
 var _side: float = 1.0
 var _probe := SphereShape3D.new()
+var _fade := Fade.new()
+## Whose view the body thins out for: this rig's camera, unless a picture is being taken by another.
+var eye: Camera3D
 var _shake_strength: float = 0.0
 var _shake_duration: float = 0.0
 var _shake_time_left: float = 0.0
@@ -79,6 +83,8 @@ func _process(delta: float) -> void:
 		global_position = global_position.lerp(_target.global_position, minf(follow_lag * delta, 1.0))
 	_follow_held(delta)
 	_update_shake(delta)
+	if _target != null:
+		_fade.update(_target, (eye if is_instance_valid(eye) else _camera).global_position, delta, self)
 
 
 ## The arm hangs beside the player's head, so with a wall at that shoulder it would hang inside the wall and look
