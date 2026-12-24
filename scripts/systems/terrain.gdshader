@@ -317,6 +317,49 @@ vec3 rock_face(vec2 uv, vec2 uv_big, float share, float far, inout vec3 near_sum
 
 varying vec3 world_pos;
 varying vec3 world_normal;
+// x: how far down in a joint between blocks, y: the lean of the plain slope under the blocks
+varying vec2 crag;
+
+// Which bed of rock a point lies in: tilted, bent, each a few metres thick. The cliffs step in and out along the same
+// beds that the stone is shaded by.
+float bed_at(vec3 w) {
+	return w.y * 0.42 + w.x * 0.05 + (vnoise(w.xz / 23.0) - 0.5) * 5.0 + (vnoise3(w / 3.1) - 0.5) * 1.6;
+}
+
+vec3 hash33(vec3 q) {
+	q = fract(q * vec3(0.1031, 0.1030, 0.0973));
+	q += dot(q, q.yxz + 33.33);
+	return fract((q.xxy + q.yxx) * q.zyx);
+}
+
+// How far a cliff stands out here, in metres, and how deep in a joint. Blocks as the rock splits: wider than tall,
+// each set a little forward or back of its neighbours, on beds that do the same.
+vec2 cliff_out(vec3 w) {
+	float bed = bed_at(w);
+	float step_in = fract(bed);
+	float ledge = mix(hash12(vec2(floor(bed), 3.0)), hash12(vec2(floor(bed) + 1.0, 3.0)), smoothstep(0.8, 1.0, step_in));
+	vec3 q = vec3(w.x, w.y * 1.35, w.z) / 3.3 + (vnoise3(w / 2.7) - 0.5) * 0.5;
+	vec3 i = floor(q);
+	vec3 f = q - i;
+	float d1 = 9.0;
+	float d2 = 9.0;
+	float own = 0.0;
+	for (int n = 0; n < 27; n++) {
+		vec3 g = vec3(float(n % 3), float((n / 3) % 3), float(n / 9)) - 1.0;
+		vec3 h = hash33(i + g + 57.0);
+		vec3 r = g + h - f;
+		float d = dot(r, r);
+		if (d < d1) {
+			d2 = d1;
+			d1 = d;
+			own = h.y;
+		} else {
+			d2 = min(d2, d);
+		}
+	}
+	float seam = 1.0 - smoothstep(0.0, 0.24, sqrt(d2) - sqrt(d1));
+	return vec2((ledge - 0.5) * 1.1 + (own - 0.5) * 1.0 - seam * 0.4 + (vnoise3(w / 0.9) - 0.5) * 0.25, seam);
+}
 
 // The far ground (Terrain._build_far) is one coarse mesh of the whole world under the same material: it drops out
 // of sight inside this circle (x, z, radius), where the streamed chunks stand. Radius 0 is an ordinary chunk.
@@ -328,11 +371,34 @@ void vertex() {
 	}
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	crag = vec2(0.0, world_normal.y);
+	if (UV2.x > 0.0) { // terrain_cliff.gd's fine cells
+		vec3 n = world_normal;
+		vec2 here = cliff_out(world_pos);
+		if (!IN_SHADOW_PASS) {
+			vec3 t = normalize(cross(vec3(0.0, 1.0, 0.0), n) + vec3(0.0001));
+			vec3 b = cross(n, t);
+			float dt = (cliff_out(world_pos + t * 0.4).x - here.x) / 0.4;
+			float db = (cliff_out(world_pos + b * 0.4).x - here.x) / 0.4;
+			world_normal = normalize(n - (t * dt + b * db) * UV2.x);
+			crag.x = here.y * UV2.x;
+		}
+		// chunks are neither turned nor scaled
+		VERTEX += n * here.x * UV2.x;
+		world_pos += n * here.x * UV2.x;
+	}
 }
 
 void fragment() {
 	vec3 n_geo = normalize(world_normal);
-	float slope = degrees(acos(clamp(n_geo.y, -1.0, 1.0)));
+	// a ledge on a cliff is still cliff: its lean counts for less than that of the slope it is on
+	float slope = degrees(acos(clamp(mix(crag.y, n_geo.y, 0.18), -1.0, 1.0)));
+	// What the triangle itself does: normals are smoothed over metres, and at a brow they call a wall half flat. Grass and
+	// snow, laid on from above, would run down it in streaks.
+	vec3 n_face = normalize(cross(dFdx(world_pos), dFdy(world_pos)));
+	n_face *= sign(n_face.y + 0.00001);
+	float sheer = n_face.y;
+	slope = max(slope, degrees(acos(clamp(sheer, 0.0, 1.0))) - 9.0);
 	float view_dist = length(VERTEX);
 	float far = smoothstep(far_start, far_end, view_dist);
 	if (slope > 8.0) {
@@ -404,7 +470,7 @@ void fragment() {
 
 	if (w_rock > 0.001) {
 		// Triplanar, and a face that turns away is not read at all: most stone needs one or two of the three.
-		vec3 bw = max(pow(abs(n_geo), vec3(5.0)) - 0.02, vec3(0.0));
+		vec3 bw = max(pow(abs(normalize(mix(n_geo, n_face, 0.6))), vec3(5.0)) - 0.02, vec3(0.0));
 		bw /= max(0.0001, bw.x + bw.y + bw.z);
 		// Close: 2.5 m of stone per tile. Far and always underneath: the same stone 18 m wide, for big forms.
 		vec3 q = world_pos * uv_scale * 0.8;
@@ -429,7 +495,7 @@ void fragment() {
 		float far_lum = dot(rock_far, vec3(0.333));
 		vec3 rock = mix(rock_near * clamp(0.45 + far_lum * 2.2, 0.5, 1.5), rock_far, far * 0.8);
 		// Beds: contour lines tilted and bent, each a few metres thick, darker in the joints between them.
-		float bed = world_pos.y * 0.42 + world_pos.x * 0.05 + (vnoise(world_pos.xz / 23.0) - 0.5) * 5.0 + (vnoise3(world_pos / 3.1) - 0.5) * 1.6;
+		float bed = bed_at(world_pos);
 		float joint = abs(fract(bed) - 0.5) * 2.0;
 		float bed_tone = hash12(vec2(floor(bed), 7.0));
 		rock *= mix(1.0, (0.72 + 0.5 * bed_tone) * mix(1.0, 0.45, smoothstep(0.80, 0.98, joint)), rock_strata);
@@ -443,7 +509,7 @@ void fragment() {
 		rock_perturb -= vec3(relief.x, (fract(bed) - 0.5) * 0.5 * rock_strata, relief.y) * rock_relief;
 		rock *= mix(1.0, 0.55 + 0.7 * g0.z, 0.6 * rock_relief);
 		rock = mix(rock, vec3(1.0, 0.985, 0.95) * dot(rock, vec3(0.3, 0.59, 0.11)) * 1.25, rock_grey) * rock_lift;
-		rock *= rock_tint;
+		rock *= rock_tint * (1.0 - 0.55 * crag.x);
 		// Moss and lichen hold on where the stone leans back.
 		float moss = smoothstep(0.62, 0.95, n_geo.y + (vnoise(world_pos.xz / 11.0) - 0.5) * 0.35 + (vnoise(world_pos.xz / 1.9) - 0.5) * 0.35);
 		rock = mix(rock, moss_tint * (0.35 + far_lum * 1.6), moss * 0.6);
@@ -466,11 +532,12 @@ void fragment() {
 		vec3 fx = biome_fx[i].xyz * bio;
 		if (fx.y > 0.0) {
 			// Snow lies where the ground leans back, drifts by a slow noise, and never on a wall.
-			// The lean is read half from the rock's own relief, and broken by flecks that follow the face (x + z
-			// against height), or the snow line would be the edges of the terrain's triangles.
+			// The lean is read half from the rock's own relief, and broken by flecks, or the snow line
+			// would be the edges of the terrain's triangles.
 			float lean = mix(n_geo.y, normalize(n_world).y, 0.5);
-			float fleck = vnoise(vec2(p.x + p.y, world_pos.y * 1.8) / 0.9) * 0.6 + vnoise(vec2(p.x - p.y, world_pos.y * 1.8) / 0.35) * 0.4;
-			float lie = smoothstep(0.6, 0.8, lean + (vnoise(p / 6.3 + 3.3) - 0.5) * 0.25 + (fleck - 0.5) * 0.45 * (1.0 - smoothstep(0.85, 0.97, n_geo.y)));
+			float fleck = vnoise3(world_pos * vec3(1.0, 1.6, 1.0) / 0.9) * 0.6 + vnoise3(world_pos * vec3(1.0, 1.6, 1.0) / 0.35) * 0.4;
+			float lie = smoothstep(0.6, 0.8, lean + (vnoise(p / 6.3 + 3.3) - 0.5) * 0.25 + (fleck - 0.5) * 0.45 * (1.0 - smoothstep(0.85, 0.97, n_geo.y)))
+					* smoothstep(0.42, 0.74, min(n_geo.y, mix(sheer, n_geo.y, 0.4) + 0.04) + (fleck - 0.5) * 0.55 * (1.0 - smoothstep(0.85, 0.97, sheer)));
 			float drift = smoothstep(0.30, 0.48, vnoise(p / 17.0 + 21.0) * 0.55 + vnoise(p / 3.7 + 5.0) * 0.45 + w_rock * 0.25);
 			float snow = fx.y * lie * mix(drift, 1.0, w_rock);
 			// Blown snow: long swells and the wind's ripples across them, lit as shapes, blue where they are hollow.
@@ -502,7 +569,8 @@ void fragment() {
 	// Ground a hand above the water line is wet: darker and smoother.
 	float wet = 1.0 - smoothstep(mud_height - 1.7, mud_height - 0.9, world_pos.y + (vnoise(world_pos.xz / 1.7) - 0.5) * 0.4);
 	// A wet biome (the marsh) shines the same way wherever it is not rock.
-	wet = max(wet, bio_wet * (1.0 - w_rock));
+	// ...but a hill standing out of it has drained.
+	wet = max(wet, bio_wet * (1.0 - w_rock) * (1.0 - smoothstep(mud_height + 0.5, mud_height + 2.6, world_pos.y)));
 	// Rain (W-WEATHER) wets everything, rock too, in patches that soak first. Dry costs one comparison.
 	if (wetness > 0.0) {
 		wet = max(wet, wetness * (0.5 + 0.3 * vnoise(world_pos.xz / 2.3)));

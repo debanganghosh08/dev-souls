@@ -40,6 +40,21 @@ static func grid_normal(grid: PackedFloat32Array, cells: int, i: int, j: int, sp
 static func build_lod(grid: PackedFloat32Array, cells: int, step: int, spacing: float, skirt_depth: float,
 		uv_origin: Vector2, uv_scale: float, origin: Vector2 = Vector2.ZERO,
 		holes: Array[Rect2] = [] as Array[Rect2]) -> ArrayMesh:
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, lod_arrays(grid, cells, step, spacing, skirt_depth, uv_origin, uv_scale, origin, holes))
+	return mesh
+
+
+## Whether a cell is better cut from a to d than from b to c: along the flatter diagonal, and of two alike along the
+## higher, which is a ridge. One fixed diagonal sawed every ridge that ran the other way into teeth. The mesh and the
+## collision ask the same question.
+static func falls_along(a: float, b: float, c: float, d: float) -> bool:
+	return absf(a - d) - absf(b - c) < (a + d - b - c) * 0.5
+
+
+## The surface arrays of build_lod. Cells marked in `skip` (stride 1 only) are left out: terrain_cliff.gd fills them.
+static func lod_arrays(grid: PackedFloat32Array, cells: int, step: int, spacing: float, skirt_depth: float,
+		uv_origin: Vector2, uv_scale: float, origin: Vector2, holes: Array[Rect2], skip := PackedByteArray()) -> Array:
 	var stride: int = maxi(1, step)
 	var side: int = maxi(1, cells / stride)
 	var verts := PackedVector3Array()
@@ -55,6 +70,8 @@ static func build_lod(grid: PackedFloat32Array, cells: int, step: int, spacing: 
 			uvs.append((uv_origin + Vector2(float(gi), float(gj)) * spacing) * uv_scale)
 	for j: int in side:
 		for i: int in side:
+			if not skip.is_empty() and skip[j * side + i] == 1:
+				continue
 			# Quads whose centre falls in a hole are simply not emitted; their vertices stay in the array so
 			# the index arithmetic below is unaffected. Unreferenced vertices cost nothing visible.
 			if not holes.is_empty():
@@ -68,7 +85,10 @@ static func build_lod(grid: PackedFloat32Array, cells: int, step: int, spacing: 
 			var d: int = c + 1
 			# Godot's front face winds CLOCKWISE seen from the front (+Y here): a-b-c and b-d-c. The other
 			# way round the player fell straight through the ConcavePolygonShape3D (front-face collision only).
-			indices.append_array(PackedInt32Array([a, b, c, b, d, c]))
+			if falls_along(verts[a].y, verts[b].y, verts[c].y, verts[d].y):
+				indices.append_array(PackedInt32Array([a, b, d, a, d, c]))
+			else:
+				indices.append_array(PackedInt32Array([a, b, c, b, d, c]))
 	if skirt_depth > 0.0:
 		_add_skirt(verts, normals, uvs, indices, side, skirt_depth)
 	var arrays: Array = []
@@ -77,9 +97,7 @@ static func build_lod(grid: PackedFloat32Array, cells: int, step: int, spacing: 
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_TEX_UV] = uvs
 	arrays[Mesh.ARRAY_INDEX] = indices
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	return mesh
+	return arrays
 
 
 # Duplicates each edge vertex `depth` lower and stitches a quad strip facing outward.
@@ -169,10 +187,11 @@ static func collision_faces(grid: PackedFloat32Array, cells: int, spacing: float
 			var b := Vector3(float(i + 1) * spacing, grid_height(grid, cells, i + 1, j), float(j) * spacing)
 			var c := Vector3(float(i) * spacing, grid_height(grid, cells, i, j + 1), float(j + 1) * spacing)
 			var d := Vector3(float(i + 1) * spacing, grid_height(grid, cells, i + 1, j + 1), float(j + 1) * spacing)
+			var flat: bool = falls_along(a.y, b.y, c.y, d.y)
 			faces[k] = a
 			faces[k + 1] = b
-			faces[k + 2] = c
-			faces[k + 3] = b
+			faces[k + 2] = d if flat else c
+			faces[k + 3] = a if flat else b
 			faces[k + 4] = d
 			faces[k + 5] = c
 			k += 6

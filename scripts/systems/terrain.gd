@@ -20,6 +20,10 @@ signal build_finished()
 const WORLD_LAYER := 1
 ## Metres between the points of the ground beyond the chunks: the coarsest chunk level has the same.
 const FAR_SPACING := 16.0
+const Cliff := preload("res://scripts/systems/terrain_cliff.gd")
+## Chunk-centre distance within which steep ground is cut finer, and beyond which it is let go again.
+const CLIFF_NEAR := 175.0
+const CLIFF_FAR := 260.0
 const NO_CHUNK := Vector2i(1 << 30, 1 << 30)
 
 @export_file("*.json") var data_path: String = "res://data/areas/vale.json"
@@ -81,6 +85,8 @@ var _rebuilt_total: int = 0  # builds of a key that had been resident before
 var _primed_total: int = 0  # synchronous near-field builds after begin_build: each one is a hitch
 var _refreshes: int = 0  # streaming passes, one per chunk the player crossed into
 var _ever_built: Dictionary = {}
+# The one chunk whose cliffs a worker thread is cutting: {key, root, task, out}
+var _cutting: Dictionary = {}
 
 
 func _ready() -> void:
@@ -138,6 +144,67 @@ func _process(delta: float) -> void:
 	if _player != null:
 		update_streaming(_player.global_position)
 	step_build()
+	step_cliffs()
+
+
+func _exit_tree() -> void:
+	if not _cutting.is_empty():
+		WorkerThreadPool.wait_for_task_completion(_cutting["task"])
+		_cutting = {}
+
+
+## Hands the nearest steep chunk to a worker thread, or hangs up what the worker has finished: one chunk at a time, so
+## no more than one core is ever busy with it. Returns false when there is nothing left to do.
+func step_cliffs() -> bool:
+	if not _cutting.is_empty():
+		if not WorkerThreadPool.is_task_completed(_cutting["task"]):
+			return true
+		WorkerThreadPool.wait_for_task_completion(_cutting["task"])
+		var made: Array = _cutting["out"]
+		var chunk: Dictionary = _chunks.get(_cutting["key"], {})
+		if not chunk.is_empty() and chunk["root"] == _cutting["root"]:
+			chunk["cliff"] = not made.is_empty()
+			if not made.is_empty():
+				var near: MeshInstance3D = (chunk["root"] as Node).get_child(0) as MeshInstance3D
+				var mesh := ArrayMesh.new()
+				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, made)
+				mesh.surface_set_material(0, _material)
+				chunk["plain"] = near.mesh
+				near.mesh = mesh
+		_cutting = {}
+		return true
+	var best := NO_CHUNK
+	var nearest: float = CLIFF_NEAR
+	for key: Vector2i in _chunks:
+		var far: float = _chunk_centre(key).distance_to(_stream_centre)
+		var chunk: Dictionary = _chunks[key]
+		if far < nearest and not chunk.has("cliff"):
+			nearest = far
+			best = key
+		elif far > CLIFF_FAR and chunk.has("plain"):
+			((chunk["root"] as Node).get_child(0) as MeshInstance3D).mesh = chunk["plain"]
+			chunk.erase("plain")
+			chunk.erase("cliff")
+	if best == NO_CHUNK or _material == null:
+		return false
+	var out: Array = []
+	var task: int = WorkerThreadPool.add_task(_cut_cliff.bind(_chunks[best]["grid"], _chunk_origin(best), out), false, "cliffs")
+	_cutting = {"key": best, "root": _chunks[best]["root"], "task": task, "out": out}
+	return true
+
+
+# On a worker thread: reads nothing that the main thread writes.
+func _cut_cliff(grid: PackedFloat32Array, origin: Vector2, out: Array) -> void:
+	var steep: PackedFloat32Array = Cliff.steepness(grid, _cells, lod0_spacing)
+	if Cliff.has_cliff(steep):
+		out.append_array(Cliff.arrays(grid, _cells, lod0_spacing, skirt_depth, origin + Vector2.ONE * heightfield.size() * 0.5,
+				1.0 / maxf(1.0, heightfield.size()), origin, _holes, steep))
+
+
+## Everything near is cut before this returns: for a loading screen or a picture.
+func settle_cliffs() -> void:
+	while step_cliffs():
+		OS.delay_msec(1)
 
 
 ## Streams toward `centre` (the player). Cheap unless `centre` has crossed into another chunk; then it

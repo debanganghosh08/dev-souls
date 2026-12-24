@@ -1,9 +1,9 @@
 {
 	"_comment": "The way into the crater (W-GATES): two burnt pylons and a fallen third where the crater ring is breached. No ground piece (placed by its origin): the pylons carry their own feet 2 m into the ash.", "name": "cinder_pylons",
 	"pieces": [
-		{"name": "pylons", "group": "mouth", "kind": "block", "params": {"w": 1.6, "h": 8.5, "d": 1.6, "mat": "char"}, "repeat": [[-5.0, -2.0, 0.0, 8.0], [5.0, -2.0, 0.6, -6.0]]},
+		{"name": "pylons", "group": "mouth", "kind": "block", "params": {"w": 1.6, "h": 8.5, "d": 1.6, "mat": "burnt_rock"}, "repeat": [[-5.0, -2.0, 0.0, 8.0], [5.0, -2.0, 0.6, -6.0]]},
 		{"name": "caps", "group": "mouth", "kind": "block", "params": {"w": 2.1, "h": 0.5, "d": 2.1, "mat": "castle_wall"}, "repeat": [[-5.0, 6.5, 0.0, 8.0], [5.0, 6.5, 0.6, -6.0]]},
-		{"name": "fallen", "group": "mouth", "kind": "block", "at": [1.5, -0.4, 4.2], "yaw": 62.0, "tilt": 8.0, "params": {"w": 1.5, "h": 1.4, "d": 6.5, "mat": "char"}},
+		{"name": "fallen", "group": "mouth", "kind": "block", "at": [1.5, -0.4, 4.2], "yaw": 62.0, "tilt": 8.0, "params": {"w": 1.5, "h": 1.4, "d": 6.5, "mat": "burnt_rock"}},
 		{"name": "coals", "group": "mouth", "kind": "coals", "at": [-2.5, 0.0, -2.0], "yaw": 0.0, "params": {"radius": 1.4, "count": 84, "mat": "ember", "seed": 71}},
 		{"name": "lamp", "group": "mouth", "kind": "brazier", "at": [5.0, 0.0, 3.0], "yaw": 0.0, "params": {}}
 	]
