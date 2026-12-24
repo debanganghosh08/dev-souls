@@ -176,6 +176,25 @@
 				"tread": 0.35,
 				"mat": "stone"
 			}
+		},
+		{
+			"name": "leaf_0",
+			"kind": "door",
+			"at": [
+				0.0,
+				0.14,
+				1.5
+			],
+			"yaw": 0,
+			"params": {
+				"w": 1.1,
+				"h": 2.06,
+				"t": 0.4,
+				"side": 1,
+				"swing": 152,
+				"seed": 1,
+				"broken": true
+			}
 		}
 	]
 }

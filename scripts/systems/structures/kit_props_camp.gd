@@ -4,6 +4,8 @@ extends RefCounted
 ## grave mound, trough. StructureKitProps forwards here and holds the conventions (origin at the base
 ## centre, `sink` below ground, one surface per material); nothing dispatches to this file directly.
 
+const Camp := preload("res://scripts/systems/structures/kit_camp.gd")
+
 
 static func make(kind: String, p: Dictionary, name: String = "") -> Dictionary:
 	var mat: String = str(p.get("mat", ""))
@@ -15,12 +17,14 @@ static func make(kind: String, p: Dictionary, name: String = "") -> Dictionary:
 			return campfire(_f(p, "radius", 0.8), int(p.get("stones", 8)), int(p.get("seed", 1)), _or(mat, "stone"),
 					str(p.get("wood", "timber")), sink, name)
 		"tent_frame":
-			return tent_frame(_f(p, "w", 2.4), _f(p, "d", 2.2), _f(p, "h", 1.7), bool(p.get("covered", false)),
-					_or(mat, "planks"), sink, name)
+			var size := {"w": _f(p, "w", 2.4), "d": _f(p, "d", 2.2), "h": _f(p, "h", 1.7), "covered": bool(p.get("covered", false)), "sink": sink}
+			return Camp.draw(tent_frame(size["w"], size["d"], size["h"], size["covered"], _or(mat, "planks"), sink, name), kind, size)
 		"weapon_rack":
-			return weapon_rack(_f(p, "w", 1.6), _f(p, "h", 1.5), int(p.get("spears", 4)), _or(mat, "planks"), sink, name)
+			var rack := {"w": _f(p, "w", 1.6), "h": _f(p, "h", 1.5), "spears": int(p.get("spears", 4)), "sink": sink}
+			return Camp.draw(weapon_rack(rack["w"], rack["h"], rack["spears"], _or(mat, "planks"), sink, name), kind, rack)
 		"grave_mound":
-			return grave_mound(_f(p, "w", 0.9), _f(p, "d", 2.0), _or(mat, "stone"), str(p.get("wood", "planks")), sink, name)
+			var bed := {"w": _f(p, "w", 0.9), "d": _f(p, "d", 2.0), "sink": sink}
+			return Camp.draw(grave_mound(bed["w"], bed["d"], _or(mat, "stone"), str(p.get("wood", "planks")), sink, name), kind, bed)
 		"trough":
 			return trough(_f(p, "w", 1.8), _f(p, "d", 0.6), _f(p, "h", 0.5), _or(mat, "planks"), sink, name)
 	return {}

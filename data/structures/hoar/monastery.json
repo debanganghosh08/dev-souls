@@ -49,6 +49,23 @@
 		{"name": "home_log_pile", "kind": "block", "repeat": [[-8.35, 0.2, -11.4, 90]], "params": {"w": 1.2, "h": 0.45, "d": 0.6, "mat": "timber"}},
 		{"name": "home_shelves", "kind": "bookcase", "repeat": [[8.7, 0.2, -13.0, -90], [8.7, 0.2, -21.3, -90]], "params": {"w": 2.0, "h": 2.4, "seed": 109}},
 		{"name": "home_table", "kind": "laid_table", "repeat": [[-6.2, 0.2, -21.6, 0]], "params": {"w": 2.6, "d": 0.9, "seed": 110}},
-		{"name": "home_chest", "kind": "chest", "repeat": [[6.6, 0.2, -24.6, 0]], "params": {"seed": 111}}
+		{"name": "home_chest", "kind": "chest", "repeat": [[6.6, 0.2, -24.6, 0]], "params": {"seed": 111}},
+		{"name": "home_way_gate", "kind": "floor_slab", "repeat": [[11.2, -0.08, 0, 0]], "params": {"w": 16.6, "d": 2.6, "t": 0.2, "mat": "stone", "seed": 112}},
+		{"name": "home_way_hall", "kind": "floor_slab", "repeat": [[0, -0.08, -5.6, 0]], "params": {"w": 2.6, "d": 6.2, "t": 0.2, "mat": "stone", "seed": 113}},
+		{"name": "home_way_hub", "kind": "setts", "repeat": [[0, 0.09, 0, 0]], "params": {"radius": 3.0, "foot": 1.6, "mat": "stone", "seed": 114}},
+		{"name": "home_way_cells", "kind": "floor_slab", "repeat": [[10.4, -0.08, 17.4, 0]], "params": {"w": 17.4, "d": 2.4, "t": 0.2, "mat": "stone", "seed": 115}},
+		{"name": "home_graves", "kind": "grave_mound", "repeat": [[-10.6, 0, 3.0, 89.8], [-6.6, 0, 3.0, 90.80000000000001], [-10.6, 0, 5.6, 93.8], [-6.6, 0, 5.6, 94.80000000000001], [-10.6, 0, 8.2, 88.8], [-6.6, 0, 8.2, 89.80000000000001], [-10.6, 0, 10.8, 92.8], [-6.6, 0, 10.8, 93.80000000000001]], "params": {"w": 0.9, "d": 2.0, "mat": "stone", "wood": "planks", "seed": 116}},
+		{"name": "home_grave_stones", "kind": "headstone", "repeat": [[-12.0, -0.05, 3.0, 89.0], [-8.0, -0.05, 3.0, 87.0], [-12.0, -0.05, 5.6, 85.8], [-8.0, -0.05, 5.6, 94.8], [-12.0, -0.05, 8.2, 93.6], [-8.0, -0.05, 8.2, 91.6], [-12.0, -0.05, 10.8, 90.4], [-8.0, -0.05, 10.8, 88.4]], "params": {"w": 0.6, "h": 1.1, "t": 0.16, "mat": "stone", "seed": 117}},
+		{"name": "home_abbots", "kind": "tomb", "repeat": [[-3.4, -0.05, 6.0, 4], [-3.4, -0.05, 9.4, -3]], "params": {"w": 1.0, "d": 2.2, "h": 0.8, "lid": 1, "mat": "stone", "seed": 118}},
+		{"name": "home_trees", "kind": "dead_tree", "repeat": [[-9.4, 0, -2.6, 40], [16.6, 0, 6.2, 200]], "params": {"h": 6.8, "seed": 119}},
+		{"name": "home_lights", "kind": "torch_post", "repeat": [[3.6, 0, -2.0, 0], [14.6, 0, 2.0, 0], [-2.1, 0, -7.6, 0], [2.1, 0, -7.6, 0]], "params": {"h": 2.0, "sink": 1.0, "seed": 120}},
+		{"name": "home_props_hall", "kind": "buttress", "repeat": [[9.3, 0, -12.0, 90], [9.3, 0, -22.5, 90], [-9.3, 0, -12.0, -90], [-9.3, 0, -22.5, -90], [-6.4, 0, -8.7, 0], [6.4, 0, -8.7, 0]], "params": {"w": 1.1, "h": 4.6, "depth": 1.3, "mat": "castle_wall", "seed": 121}},
+		{"name": "home_water", "kind": "barrel", "repeat": [[7.8, 0, 18.3, 0], [13.6, 0, 18.35, 40]], "params": {"radius": 0.34, "h": 0.95, "seed": 122}},
+		{"name": "leaf_0", "kind": "door", "at": [0.0, 0.23, -9.0], "yaw": 0, "params": {"w": 2.2, "h": 3.17, "t": 0.6, "side": 1, "swing": 152, "seed": 1}},
+		{"name": "leaf_1", "kind": "door", "at": [-9.0, 0.23, -17.0], "yaw": 270.0, "params": {"w": 1.1, "h": 2.37, "t": 0.6, "side": 1, "swing": 152, "seed": 2}},
+		{"name": "leaf_2", "kind": "door", "at": [9.0, 0.23, -17.0], "yaw": 90.0, "params": {"w": 1.1, "h": 2.37, "t": 0.6, "side": 1, "swing": 152, "seed": 3}},
+		{"name": "leaf_3", "kind": "door", "at": [5.0, 0.14, 19.0], "yaw": 180, "params": {"w": 1.2, "h": 2.16, "t": 0.5, "side": 1, "swing": 152, "seed": 4}},
+		{"name": "leaf_4", "kind": "door", "at": [11.0, 0.14, 19.0], "yaw": 180, "params": {"w": 1.2, "h": 2.16, "t": 0.5, "side": 1, "swing": 152, "seed": 5}},
+		{"name": "leaf_5", "kind": "door", "at": [16.8, 0.14, 19.0], "yaw": 180, "params": {"w": 1.2, "h": 2.16, "t": 0.5, "side": 1, "swing": 152, "seed": 6}}
 	]
 }

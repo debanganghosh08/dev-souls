@@ -200,8 +200,8 @@
 					"scene": "res://scenes/props/lore_stone.tscn",
 					"at": [
 						0.0,
-						0.14,
-						3.4
+						0.2,
+						2.3
 					],
 					"yaw": 180,
 					"set": {

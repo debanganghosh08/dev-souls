@@ -6,6 +6,8 @@ const Forms := preload("res://scripts/systems/structures/kit_forms.gd")
 const Tube := preload("res://scripts/systems/structures/kit_form_tube.gd")
 const Furniture := preload("res://scripts/systems/structures/kit_furniture.gd")
 const Casement := preload("res://scripts/systems/structures/kit_window.gd")
+const Hoop := preload("res://scripts/systems/structures/kit_hoop.gd")
+const Door := preload("res://scripts/systems/structures/kit_door.gd")
 const POLE := Color(0.15, 0.095, 0.05)
 const STEEL := Color(0.075, 0.07, 0.068)
 const TWINE := Color(0.16, 0.12, 0.07)
@@ -26,6 +28,10 @@ static func make(kind: String, p: Dictionary, name: String = "") -> Dictionary:
 			return altar_cloth(Forms.f(p, "w", 1.2), Forms.f(p, "d", 0.9), Forms.f(p, "drop", 0.55), name)
 		"casement":
 			return Casement.casement(Forms.f(p, "w", 1.0), Forms.f(p, "h", 1.1), Forms.f(p, "t", 0.4), p, name)
+		"door":
+			return Door.door(p, name)
+		"hoop":
+			return Hoop.hoop(p, str(p.get("mat", "stone")), name)
 	return {}
 
 

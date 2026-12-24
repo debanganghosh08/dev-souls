@@ -16,6 +16,7 @@ extends RefCounted
 
 const EMBER := "ember"
 const CHAR := "char"
+const Camp := preload("res://scripts/systems/structures/kit_camp.gd")
 
 
 static func make(kind: String, p: Dictionary, name: String = "") -> Dictionary:
@@ -25,12 +26,12 @@ static func make(kind: String, p: Dictionary, name: String = "") -> Dictionary:
 		"brazier":
 			return brazier(_f(p, "h", 1.05), _f(p, "radius", 0.42), _or(mat, "iron"), sink, p, name)
 		"torch_post":
-			return torch_post(_f(p, "h", 2.1), _or(mat, "timber"), sink, p, name)
+			return Camp.draw(torch_post(_f(p, "h", 2.1), _or(mat, "timber"), sink, p, name), kind, {"h": _f(p, "h", 2.1), "sink": sink})
 		"wall_torch":
-			return wall_torch(_f(p, "out", 0.42), _or(mat, "iron"), p, name)
+			return Camp.draw(wall_torch(_f(p, "out", 0.42), _or(mat, "iron"), p, name), kind, {"out": _f(p, "out", 0.42)})
 		"hearth_remains":
-			return hearth_remains(_f(p, "radius", 0.95), int(p.get("seed", 1)), _or(mat, "stone"),
-					str(p.get("wood", CHAR)), sink, p, name)
+			return Camp.draw(hearth_remains(_f(p, "radius", 0.95), int(p.get("seed", 1)), _or(mat, "stone"),
+					str(p.get("wood", CHAR)), sink, p, name), kind, {"radius": _f(p, "radius", 0.95), "sink": sink, "seed": int(p.get("seed", 1))})
 		"lamp_stone":
 			return lamp_stone(_f(p, "radius", 0.55), _or(mat, "stone"), sink, p, name)
 		"pyre":

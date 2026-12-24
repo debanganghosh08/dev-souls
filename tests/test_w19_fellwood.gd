@@ -11,6 +11,7 @@ extends "res://tests/test_case.gd"
 ## The fourth is the one that would have shipped broken: colliders went to the trees nearest the origin,
 ## and this wood is 305 m from the origin.
 
+const HomeSmall := preload("res://scripts/systems/structures/kit_home_small.gd")
 const MIX := {"fir": 3.0, "pine": 2.0, "dead": 5.0}
 const CENTRE := Vector2(-208.0, -202.0)
 
@@ -172,12 +173,18 @@ func test_the_two_set_pieces_are_where_they_were_put() -> void:
 	assert_true(kinds.has("hearth_remains") or kinds.has("brazier"), "with a fire at the fence")
 	var ring: Dictionary = JSON.parse_string(
 			FileAccess.get_file_as_string("res://data/structures/rocks/fallen_ring.json"))
-	var high: int = 0
+	var top: float = 0.0
+	var bottom: float = 0.0
 	for piece: Variant in ring["pieces"]:
 		var p: Dictionary = piece
-		if p.has("at") and float((p["at"] as Array)[1]) > 2.0:
-			high += 1
-	assert_true(high >= 4, "the hoop stands up out of the ground rather than lying flat (%d pieces high)" % high)
+		if str(p["name"]) != "hoop":
+			continue
+		var solid: AABB = (HomeSmall.make("hoop", p["params"], "hoop")["mesh"] as Mesh).get_aabb()
+		var y: float = float((p["at"] as Array)[1])
+		top = y + solid.end.y
+		bottom = y + solid.position.y
+	assert_true(top >= 6.0, "the hoop stands up out of the ground rather than lying flat (%.1f m)" % top)
+	assert_true(bottom < -1.0, "and is sunk in it, not resting on it (%.1f m)" % bottom)
 
 
 # The collider pool (W19). 11,600 trees and a few hundred bodies: what matters is not how many are solid but

@@ -330,6 +330,8 @@ func _tree_allowed(x: float, z: float) -> bool:
 		return false
 	if from_heart > RIM_WOODS_END:
 		return false
+	if _paths != null and _paths.at(x, z) > 0.35:
+		return false
 	if _keep_out != null and _keep_out.blocks_near(x, z, TREE_SITE_CLEARANCE):
 		return false
 	if _in_clearing(hf, Vector2(x, z)):

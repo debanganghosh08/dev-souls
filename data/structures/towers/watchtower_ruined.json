@@ -695,6 +695,25 @@
 				"mat": "castle_wall",
 				"seed": 9
 			}
+		},
+		{
+			"name": "leaf_0",
+			"kind": "door",
+			"at": [
+				0.0,
+				0.14,
+				3.2
+			],
+			"yaw": 0,
+			"params": {
+				"w": 1.4,
+				"h": 2.26,
+				"t": 0.6,
+				"side": 1,
+				"swing": 152,
+				"seed": 1,
+				"broken": true
+			}
 		}
 	]
 }

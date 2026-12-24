@@ -27,6 +27,7 @@
 		{"name": "home_barrels", "kind": "barrel", "repeat": [[2.45, 0.12, 2.4, 0], [1.8, 0.12, 2.45, 40]], "params": {"seed": 82}},
 		{"name": "home_crates", "kind": "block", "repeat": [[2.3, 0.12, -2.3, 7]], "params": {"w": 0.7, "h": 0.65, "d": 0.7, "mat": "timber"}},
 		{"name": "home_sacks", "kind": "sacks", "repeat": [[1.2, 0.12, -2.5, 0]], "params": {"count": 2, "seed": 84}},
-		{"name": "home_torch", "kind": "wall_torch", "repeat": [[2.86, 1.95, -0.6, -90]], "params": {"out": 0.34, "flame": 0.3, "energy": 1.9, "range": 8.0, "day": 0.9, "seed": 85}}
+		{"name": "home_torch", "kind": "wall_torch", "repeat": [[2.86, 1.95, -0.6, -90]], "params": {"out": 0.34, "flame": 0.3, "energy": 1.9, "range": 8.0, "day": 0.9, "seed": 85}},
+		{"name": "leaf_0", "kind": "door", "at": [0.0, 0.14, 3.2], "yaw": 0, "params": {"w": 1.4, "h": 2.26, "t": 0.6, "side": 1, "swing": 152, "seed": 1}}
 	]
 }
