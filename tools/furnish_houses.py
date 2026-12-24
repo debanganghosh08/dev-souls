@@ -6,6 +6,7 @@ except the pieces a house says it gives up (`drop`) or has moved (`move`). Place
 A wall piece looks along +Z at yaw 0, +X at 90, -Z at 180, -X at -90. tests/test_homes.gd walks through them all.
 """
 import json
+import math
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "data/structures"
@@ -180,17 +181,43 @@ HOUSES = {
 }
 
 
+# Houses whose window holes get a casement; a ruin's stay holes.
+GLAZED = ["houses/cottage_intact", "houses/cottage_intact_blocks", "houses/shack_intact", "houses/shack_intact_plaster",
+          "village/townhouse", "village/mill", "village/chapel", "village/smithy"]
+
+
+def casements(pieces):
+    """One casement for every hole above knee height in a straight wall, facing out of the house."""
+    sizes = {}
+    for p in pieces:
+        hole = p.get("params", {}).get("opening")
+        if p["kind"] != "wall" or not hole or hole.get("sill", 0) < 0.5 or "at" not in p:
+            continue
+        yaw = p.get("yaw", 0) or 0
+        a = math.radians(yaw)
+        off = hole.get("offset", 0)
+        x, y, z = p["at"][0] + off * math.cos(a), p["at"][1] + hole["sill"], p["at"][2] - off * math.sin(a)
+        if x * math.sin(a) + z * math.cos(a) < 0:
+            yaw += 180
+        key = (hole["width"], hole["height"], p["params"]["t"])
+        sizes.setdefault(key, []).append([round(x, 3), round(y, 3), round(z, 3), yaw % 360])
+    return [{"name": "pane_%d" % k, "kind": "casement", "repeat": at, "params": {"w": w, "h": h, "t": t}}
+            for k, ((w, h, t), at) in enumerate(sizes.items())]
+
+
 def main():
+    for house in GLAZED:
+        HOUSES.setdefault(house, dict(pieces=[]))
     for house, plan in HOUSES.items():
         path = ROOT / (house + ".json")
         raw = path.read_text(encoding="utf-8")
         data = json.loads(raw)
         drop = set(plan.get("drop", []))
-        kept = [p for p in data["pieces"] if p["name"] not in drop and not p["name"].startswith("home_")]
+        kept = [p for p in data["pieces"] if p["name"] not in drop and not p["name"].startswith(("home_", "pane_"))]
         for p in kept:
             if p["name"] in plan.get("move", {}):
                 p["at"] = plan["move"][p["name"]]
-        data["pieces"] = kept + plan["pieces"]
+        data["pieces"] = kept + plan["pieces"] + (casements(kept) if house in GLAZED else [])
         if '\n\t\t{"name"' in raw:  # laid out by hand, a piece to a line: only the home_ lines are ours
             lines = [l for l in raw.split("\n") if not l.startswith('\t\t{"name": "home_')]
             end = max(i for i, l in enumerate(lines) if l == "\t]")

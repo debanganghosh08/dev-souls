@@ -39,6 +39,7 @@ const RIM_WOODS_END := 578.0
 ## Pines hold on to a hillside no field tree would: only the faces the shader paints as bare cliff stay empty.
 const RIM_MAX_SLOPE := 50.0
 const ForestFar := preload("res://scripts/systems/forest_far.gd")
+const Footpaths := preload("res://scripts/systems/footpaths.gd")
 const WATER_COLOUR := Color(0.33, 0.37, 0.39, 0.62)
 ## Fitting the Sluice Wheel in the castle sets this; the pond then empties and the basin can be walked into,
 ## which is the only way down to the Hearth (docs/GAME_DESIGN.md). The wheel itself is found in the Barrens,
@@ -86,6 +87,7 @@ const READOUT := "pos  (%.1f, %.1f, %.1f)\nterrain h  %.2f   slope  %.1f deg   %
 var _game: Node
 var _flags: Node
 var _keep_out: KeepOutMask
+var _paths: Footpaths
 # Squares of the map that a river reaches into, built once from the heightfield. See WET_CELL.
 var _wet: Dictionary = {}
 var _water_material: StandardMaterial3D
@@ -130,6 +132,8 @@ func _ready() -> void:
 	t = _lap("pond", t)
 	# Before anything scatters: every placement filter below asks this mask what is built where.
 	_keep_out = SiteRegistry.keep_out("vale", SITE_KEEP_OUT_MARGIN)
+	_paths = Footpaths.of("vale")
+	TerrainMaterial.set_paths(TerrainMaterial.get_material({}, hf.water_level()), _paths)
 	t = _lap("keepout", t)
 	_build_wet_mask(hf)
 	t = _lap("wet", t)
@@ -381,6 +385,8 @@ func _prop_allowed(x: float, z: float) -> bool:
 		return false
 	if hf.in_river(x, z, TREE_SHORE_CLEARANCE * 0.5):
 		return false
+	if _paths != null and _paths.at(x, z) > 0.25:
+		return false
 	return hf.height_at(x, z) >= hf.water_level() + TREE_SHORE_CLEARANCE * 0.5 and hf.slope_at(x, z) <= PROP_MAX_SLOPE
 
 
@@ -400,6 +406,9 @@ func _grass_density(x: float, z: float) -> float:
 	# Grass stops at the waterline, and the rivers carry their own waterline (W20).
 	if _is_wet(x, z):
 		return 0.0
+	# Where people walk nothing stands; tufts hold on along the edge.
+	if _paths != null:
+		share *= 1.0 - minf(1.0, _paths.at(x, z) * 1.35)
 	return share
 
 

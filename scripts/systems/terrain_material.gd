@@ -71,6 +71,14 @@ static func get_material(settings: Dictionary, water_level: float) -> ShaderMate
 	return material
 
 
+## Paths worn by feet, from footpaths.gd; without any the shader leaves the ground as it is.
+static func set_paths(material: ShaderMaterial, paths: RefCounted) -> void:
+	if material == null or paths == null:
+		return
+	material.set_shader_parameter("trod_map", paths.call(&"texture"))
+	material.set_shader_parameter("trod_size", float(paths.get("size")))
+
+
 ## The white noise the shader's vnoise() reads: NOISE_SIZE texels a side, one a lattice point, wrapping. Half
 ## floats, because eight bits show as terraces once a slope is taken of them (gully()).
 static func noise_texture() -> ImageTexture:

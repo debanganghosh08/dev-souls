@@ -235,6 +235,21 @@ void ground_layer(sampler2D albedo_tex, sampler2D normal_tex, sampler2D rough_te
 	}
 }
 
+// Footpaths (footpaths.gd): how bare feet have worn the ground, one texel per half metre of the whole area. trod_size 0
+// is an area nobody has walked.
+uniform sampler2D trod_map : filter_linear, repeat_disable;
+uniform float trod_size = 0.0;
+
+float trodden(vec2 p) {
+	if (trod_size <= 0.0) {
+		return 0.0;
+	}
+	// The edge wanders: grass holds on in tufts, and the earth breaks out past the line in others.
+	vec2 stray = vec2(vnoise(p / 1.3 + 3.7), vnoise(p / 1.3 + 47.1)) - 0.5;
+	float w = texture(trod_map, (p + stray * 0.7) / trod_size + 0.5).r;
+	return smoothstep(0.12, 0.72, w + (vnoise(p / 0.45 + 11.0) - 0.5) * 0.5 * step(0.01, w));
+}
+
 float vnoise3(vec3 p) {
 	// Three crossed planes instead of a true 3D lattice: continuous in the world, a third of the hashes.
 	return (vnoise(p.xy + 3.7) + vnoise(p.yz + 17.3) + vnoise(p.zx + 31.9)) / 3.0;
@@ -420,6 +435,12 @@ void fragment() {
 	float w_road = road_weight(world_pos.xz) * (1.0 - w_rock);
 	w_grass = max(0.0, w_grass - w_road);
 	w_mud = max(0.0, w_mud - w_road * 0.5);
+	// A footpath is beaten earth with a little grit in it, not gravel.
+	float w_trod = trodden(world_pos.xz) * (1.0 - w_rock) * (1.0 - w_road);
+	w_grass *= 1.0 - w_trod;
+	w_gravel *= 1.0 - w_trod * 0.6;
+	w_mud += w_trod * 0.8;
+	w_gravel += w_trod * 0.2;
 	w_sum = max(0.0001, w_rock + w_gravel + w_mud + w_grass + w_road);
 	w_rock /= w_sum;
 	w_gravel /= w_sum;
@@ -454,7 +475,7 @@ void fragment() {
 	}
 	if (w_mud > 0.001) {
 		ground_layer(mud_albedo, mud_normal, mud_rough, uv, index, far, layer_albedo, layer_normal, layer_rough);
-		albedo += layer_albedo * mix(vec3(1.0), bare_far, far) * w_mud;
+		albedo += layer_albedo * mix(vec3(1.0), bare_far, far) * mix(vec3(1.0), vec3(0.80, 0.76, 0.66), w_trod) * w_mud;
 		rough += layer_rough * w_mud;
 		nm_planar += layer_normal * w_mud;
 	}
@@ -539,7 +560,7 @@ void fragment() {
 			float lie = smoothstep(0.6, 0.8, lean + (vnoise(p / 6.3 + 3.3) - 0.5) * 0.25 + (fleck - 0.5) * 0.45 * (1.0 - smoothstep(0.85, 0.97, n_geo.y)))
 					* smoothstep(0.42, 0.74, min(n_geo.y, mix(sheer, n_geo.y, 0.4) + 0.04) + (fleck - 0.5) * 0.55 * (1.0 - smoothstep(0.85, 0.97, sheer)));
 			float drift = smoothstep(0.30, 0.48, vnoise(p / 17.0 + 21.0) * 0.55 + vnoise(p / 3.7 + 5.0) * 0.45 + w_rock * 0.25);
-			float snow = fx.y * lie * mix(drift, 1.0, w_rock);
+			float snow = fx.y * lie * mix(drift, 1.0, w_rock) * (1.0 - 0.7 * w_trod);
 			// Blown snow: long swells and the wind's ripples across them, lit as shapes, blue where they are hollow.
 			vec3 blown = snow_field(p, far);
 			albedo = mix(albedo, snow_colour * mix(vec3(0.62, 0.72, 0.90), vec3(1.04), blown.z), snow);
