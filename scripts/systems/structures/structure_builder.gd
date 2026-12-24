@@ -188,6 +188,18 @@ static func make_piece(kind: String, p: Dictionary, name: String = "") -> Dictio
 	return {}
 
 
+## `"settle": true` on a piece reads its y as the height over the ground under it, not over the site's floor: for
+## things that lie about on a slope (bones, a ring of stones), where one level floor would leave half of them hanging.
+func settled(placements: Array[Transform3D]) -> Array[Transform3D]:
+	if not ground_at.is_valid():
+		return placements
+	var out: Array[Transform3D] = []
+	for t: Transform3D in placements:
+		var w: Vector3 = site_transform * t.origin
+		out.append(t.translated(Vector3(0.0, float(ground_at.call(w.x, w.z)) - site_transform.origin.y, 0.0)))
+	return out
+
+
 func _spawn(entry: Dictionary, index: int) -> void:
 	var kind: String = str(entry.get("kind", ""))
 	var name: String = str(entry.get("name", "%s_%d" % [kind, index]))
@@ -199,6 +211,8 @@ func _spawn(entry: Dictionary, index: int) -> void:
 	if piece.is_empty():
 		return
 	var transforms: Array[Transform3D] = placements_of(entry)
+	if bool(entry.get("settle", false)):
+		transforms = settled(transforms)
 	var node: Node3D
 	if transforms.size() == 1:
 		node = StructureKit.make_node(piece, name)

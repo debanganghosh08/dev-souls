@@ -248,3 +248,16 @@ func _probe_line(text: String, prefix: String) -> Dictionary:
 				out[kv[0]] = kv[1]
 		return out
 	return out
+
+
+func test_a_settled_piece_rests_on_the_slope_and_another_stays_on_the_floor() -> void:
+	var b := StructureBuilder.new()
+	b.site_transform = Transform3D(Basis.IDENTITY, Vector3(100.0, 5.0, 0.0))
+	b.ground_at = func(x: float, _z: float) -> float: return 5.0 - (x - 100.0) * 0.1
+	var at: Array[Transform3D] = [Transform3D(Basis.IDENTITY, Vector3(0.0, 0.2, 0.0)), Transform3D(Basis.IDENTITY, Vector3(10.0, 0.2, 0.0))]
+	var down: Array[Transform3D] = b.settled(at)
+	assert_true(absf(down[0].origin.y - 0.2) < 0.001, "at the top of the slope nothing moves")
+	assert_true(absf(down[1].origin.y + 0.8) < 0.001, "ten metres down it has come down the metre the ground has (%.2f)" % down[1].origin.y)
+	b.ground_at = Callable()
+	assert_eq(b.settled(at), at, "with no ground to ask, the floor it is")
+	b.free()

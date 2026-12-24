@@ -1,13 +1,15 @@
 extends RefCounted
 ## What a burial hall is furnished with (E-CASTLE): pointed ribs and heavy arches, chest tombs, coffins, skulls,
 ## candles, chains with fire bowls, heaved paving, wall niches and cobwebs. Same contract as kit_gothic.gd; the
-## chain of kits ends here, so an unknown kind returns {}.
+## chain of kits goes on to kit_setts.gd and ends there.
 ##
 ## Indoors everything is seen from a few metres, so these are drawn in bevelled stones kept in the far list too.
 ## Only what a body can walk into collides: ribs, chains, webs, candles and the cracked flags do not.
 
 const KitSkin := preload("res://scripts/systems/structures/kit_skin.gd")
 const Forms := preload("res://scripts/systems/structures/kit_forms.gd")
+const Remains := preload("res://scripts/systems/structures/kit_remains.gd")
+const Setts := preload("res://scripts/systems/structures/kit_setts.gd")
 const DRESSED := KitSkin.DRESSED
 const I := Transform3D.IDENTITY
 
@@ -46,7 +48,7 @@ static func make(kind: String, p: Dictionary, name: String = "") -> Dictionary:
 			Forms.Round.lathe(s, I, PackedVector2Array([Vector2(r, -0.5), Vector2(r + 0.1, -0.42), Vector2(r + 0.1, -0.3), Vector2(r + 0.04, -0.24),
 					Vector2(r + 0.34, 0.1), Vector2(r + 0.42, 0.14), Vector2(r + 0.42, 0.34), Vector2(r, 0.34)]), 14, KitSkin.DRESSED_UV, 1.0)
 			return Forms.piece("capital", b, [[s, mat]])
-	return {}
+	return Setts.make(kind, p, name)
 
 
 ## A pointed rib across X between two springers at y = 0, `rise` high at its point, `w` across and `d` deep.
@@ -132,23 +134,11 @@ static func coffin(w: float, d: float, seed: int, name: String) -> Dictionary:
 	return Forms.piece("coffin", b, [[s, "timber"]])
 
 
-## Skulls and long bones heaped within `radius`.
+## Skulls and long bones heaped within `radius` (kit_remains.gd).
 static func skulls(count: int, radius: float, seed: int, name: String) -> Dictionary:
-	var b := StructureKit.builder("bone", name)
-	var s: KitSkin = Forms.skin("skulls%s%d" % [name, seed])
-	s.units_far = true
-	var rng: RandomNumberGenerator = s.rng
-	for i: int in count:
-		var a: float = rng.randf() * TAU
-		var at: Vector3 = Vector3(cos(a), 0.0, sin(a)) * radius * sqrt(rng.randf())
-		var r: float = rng.randf_range(0.085, 0.105)
-		Forms.Round.lathe(s, Transform3D(Basis.from_euler(Vector3(rng.randf_range(-0.5, 0.5), rng.randf() * TAU, rng.randf_range(-0.5, 0.5))), at + Vector3(0.0, r * 0.15, 0.0)),
-				PackedVector2Array([Vector2(r * 0.55, 0.0), Vector2(r, r * 0.6), Vector2(r * 0.95, r * 1.1), Vector2(r * 0.6, r * 1.55), Vector2(0.012, r * 1.75)]),
-				7, KitSkin.DRESSED_UV, 1.7)
-		var q: float = rng.randf() * TAU
-		s.stone(Basis.from_euler(Vector3(0.0, q, rng.randf_range(-0.2, 0.2))), Vector3(cos(q), 0.0, sin(q)) * radius * rng.randf() + Vector3(0.0, 0.03, 0.0),
-				Vector3(rng.randf_range(0.24, 0.42), 0.045, 0.05), 0.6)
-	return Forms.piece("skulls", b, [[s, "bone"]])
+	var out: Dictionary = Forms.piece("skulls", StructureKit.builder("bone", name), [])
+	out["drawn"] = Remains.heap_mesh(count, radius, "%s%d" % [name, seed])
+	return out
 
 
 ## A cluster of candles burnt to different heights in their own spilt wax, with one small light between them.
@@ -218,13 +208,16 @@ static func flags(w: float, d: float, count: int, seed: int, name: String) -> Di
 		if i % 2 == 0:
 			var heading: float = rng.randf() * TAU
 			var from: Vector3 = Vector3(at.x, 0.006, at.z)
+			var wide: float = rng.randf_range(0.007, 0.012)
 			for _k: int in 5:
 				heading += rng.randf_range(-0.7, 0.7)
 				var to: Vector3 = from + Vector3(cos(heading), 0.0, sin(heading)) * rng.randf_range(0.4, 0.9)
 				if absf(to.x) > w * 0.5 or absf(to.z) > d * 0.5:
 					break
-				var side: Vector3 = Vector3(-sin(heading), 0.0, cos(heading)) * rng.randf_range(0.012, 0.03)
-				crack.quad(from - side, from + side, to + side, to - side)
+				var side: Vector3 = Vector3(-sin(heading), 0.0, cos(heading))
+				var next: float = wide * rng.randf_range(0.5, 0.95)
+				crack.quad(from - side * wide, from + side * wide, to + side * next, to - side * next)
+				wide = next
 				from = to
 	return Forms.piece("flags", b, [[s, "blocks"], [crack, "void"]])
 

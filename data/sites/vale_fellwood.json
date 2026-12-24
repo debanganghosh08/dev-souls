@@ -176,7 +176,7 @@
 					"scene": "res://scenes/props/lore_stone.tscn",
 					"at": [
 						-9.0,
-						0.14,
+						-0.38,
 						7.4
 					],
 					"yaw": 12,

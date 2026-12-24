@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://vale0w2030lvl"]
+[gd_scene load_steps=18 format=3 uid="uid://vale0w2030lvl"]
 
 [ext_resource type="Script" path="res://scenes/levels/vale.gd" id="1_level"]
 [ext_resource type="Script" path="res://scripts/systems/grass.gd" id="7_grass"]
@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://scripts/systems/enemies/cast_director.gd" id="30_cast"]
 [ext_resource type="Script" path="res://scripts/systems/weather.gd" id="40_weather"]
 [ext_resource type="Script" path="res://scripts/systems/enemies/fog_walls.gd" id="41_fogwalls"]
+[ext_resource type="Script" path="res://scripts/systems/eye_adapt.gd" id="42_eyes"]
 
 [node name="Vale" type="Node3D"]
 script = ExtResource("1_level")
@@ -122,6 +123,9 @@ area = "vale"
 unique_name_in_owner = true
 script = ExtResource("41_fogwalls")
 area = "vale"
+
+[node name="Eyes" type="Node" parent="."]
+script = ExtResource("42_eyes")
 
 [node name="Weather" type="Node3D" parent="."]
 unique_name_in_owner = true

@@ -11,32 +11,17 @@
 	],
 	"pieces": [
 		{
-			"name": "foundation",
-			"kind": "block",
-			"at": [
-				0.0,
-				-4.5,
-				0.0
-			],
-			"params": {
-				"w": 8.4,
-				"h": 4.5,
-				"d": 8.4,
-				"mat": "stone"
-			}
-		},
-		{
 			"name": "paving",
-			"kind": "floor_slab",
+			"kind": "setts",
 			"at": [
 				0.0,
 				0.0,
 				0.0
 			],
 			"params": {
-				"w": 8.0,
-				"d": 8.0,
-				"t": 0.12,
+				"radius": 4.2,
+				"foot": 4.5,
+				"seed": 7,
 				"mat": "stone"
 			}
 		},

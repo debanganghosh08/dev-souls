@@ -165,6 +165,11 @@
 			0.51,
 			0.42
 		],
+		"bark_tint": [
+			0.84,
+			0.95,
+			1.0
+		],
 		"bark": "pine_bark",
 		"bark_tile_m": 1.2,
 		"bark_uv_around": 2,

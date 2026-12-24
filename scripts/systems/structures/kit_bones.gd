@@ -5,6 +5,7 @@ extends RefCounted
 ## Preloaded, not a class_name: a new global class is unknown to a --script run until an editor has scanned.
 
 const Tube := preload("res://scripts/systems/structures/kit_form_tube.gd")
+const Remains := preload("res://scripts/systems/structures/kit_remains.gd")
 const PALE := Color(0.68, 0.70, 0.72)
 const OLD := Color(0.40, 0.39, 0.37)
 const DARK := Color(0.035, 0.03, 0.028)
@@ -34,6 +35,14 @@ static func mesh_of(d: Dictionary) -> ArrayMesh:
 	var a: Dictionary = d["args"]
 	var t := Tube.new()
 	var kind: String = d["kind"]
+	var parts: Array = d.get("parts", []) # the simple pieces have let go of theirs
+	var boxes: Array = [] if parts.is_empty() else (parts[0][0] as StructureMeshBuilder).boxes
+	if kind == "parts" and boxes.size() >= 4: # rubble of bone, and not the wyrm's: what the catacomb's shelves are full of
+		var reach: float = 0.2
+		for box: Array in boxes:
+			var o: Vector3 = (box[0] as Transform3D).origin
+			reach = maxf(reach, Vector2(o.x, o.z).length())
+		return Remains.heap_mesh(roundi(float(boxes.size()) * 1.2), reach, name)
 	if kind == "pillar":
 		_rib(t, a["h"], a["radius"], -1.0 if name.contains("north") else 1.0)
 	elif kind == "block":
@@ -48,7 +57,7 @@ static func mesh_of(d: Dictionary) -> ArrayMesh:
 			_long_bone(t, Vector3(-size.x * 0.5, size.y * 0.5, 0.0), Vector3(size.x * 0.5, size.y * 0.5, 0.0), size.y * 0.42)
 	else:
 		# Slabs stood on end: a horn or a finger of the wing, tall as the slab was.
-		var slab: Vector3 = ((d["parts"][0][0] as StructureMeshBuilder).boxes[0] as Array)[1]
+		var slab: Vector3 = (boxes[0] as Array)[1]
 		var tall: float = slab.y + slab.x * 0.45
 		_curve(t, Vector3.ZERO, tall, slab.x * (0.62 if name.contains("horn") else 0.42), 0.34 if name.contains("horn") else 0.12)
 	var mesh := ArrayMesh.new()
