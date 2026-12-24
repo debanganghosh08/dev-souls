@@ -19,6 +19,7 @@ const LET_GO := 1.25
 const INSIDE := 1.0
 const LEAN := 0.2
 const TALL := 9.0
+const REACH := 4.0
 
 class Closure:
 	extends RefCounted
@@ -97,9 +98,12 @@ static func ring_points(centre: Vector3, radius: float, sides: int) -> PackedVec
 
 
 ## How far inside the fog `at` stands, in metres: the least distance to any stretch, negative outside. A
-## ring is asked as its polygon; an open wall as the side of it the boss's post is on.
+## ring is asked as its polygon; an open wall as the side of it the boss's post is on, and since that side
+## goes on for ever, nowhere further from the post than where the boss lets go (and a little) is inside.
 static func depth_inside(closure: Closure, at: Vector3) -> float:
 	var depth: float = INF
+	if closure.arena > 0.0:
+		depth = closure.arena * LET_GO + REACH - Vector2(at.x - closure.centre.x, at.z - closure.centre.z).length()
 	for run: PackedVector3Array in closure.runs:
 		var closed: bool = run.size() > 2
 		for i: int in (run.size() if closed else run.size() - 1):

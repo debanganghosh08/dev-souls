@@ -26,14 +26,14 @@ gate, load, 2000 random events). Full suite (`tools/look/suite.ps1`, 97 files): 
 **Found by looking, fixed.** The Keel's post has no `y`, so "same level" was measured from 0 with the player 43 m
 up: its fog would never have shut (now levelled from the terrain; a test holds it on the real heightfield). The
 fog's sin() hash broke into blocks on this GPU; a ring had a seam; fog outshone night and hall (`gain`, `light`).
-**GPU.** Same lake view, clear/storm alternated 4 times after warm-up, about 1920x1050, 8-frame means of the
-viewport's GPU time: clear 24.43 ms, storm 24.53 ms: +0.1 ms, inside the +-0.4 ms noise (15 fps cap inflates the
-absolutes). That timer may not count the particle simulation or the height-field pass, and snow (3600) and ash
-(1500) were not measured: "under 0.8 ms" is likely, not proven. The Hoar and the Cinder always pay for flakes.
+**GPU.** Lake view, clear/storm alternated 4 times, about 1920x1050, 8-frame means of the viewport's GPU time:
+clear 24.43 ms, storm 24.53 ms: +0.1 ms, inside +-0.4 ms noise (15 fps cap inflates absolutes). The timer may miss
+particle simulation and the height-field pass; snow (3600) and ash (1500), always on on their islands, unmeasured.
 **Seen in pictures** (day and night): overcast, rain and storm grey the lake without crushing it; thin faint
 streaks; splashes on the ground, none indoors; wet mud and stone darker and glossier; a flash lifting sky and
 land; morning and Sallow mist; soft lit snow on the Hoar; dark ash on the Cinder; fog at the Keel, reef and door.
 **Unverified / open.** Drift over real minutes ran only in the model. The Keel ring cuts through the lamp tower,
 chapel and hold (any radius its arena allows does). Wetness is global, so a roofed floor also darkens. Splashes
-and fog were judged from stills; no fight was fought through fog, but the real chain ran in the level (boss
-from Cast wakes, fog shuts, player 60 m out opens it). I ran `git status` once by mistake (read-only).
+and fog were judged from stills; no fight was fought through fog, but the real chain ran in the level for all
+three (boss from Cast wakes, fog shuts), which found that a door wall's "inside" had no far edge (now bounded,
+tested; not re-run on GPU). I ran `git status` once by mistake (read-only).

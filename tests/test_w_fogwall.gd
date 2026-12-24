@@ -139,6 +139,9 @@ func test_inside_is_measured_from_the_fog() -> void:
 		var beyond: Vector3 = mid + normal * 2.0
 		assert_true(FogWalls.depth_inside(closure, beyond) < -1.0, "%s: two metres past the fog is outside (%.2f)" % [closure.id, FogWalls.depth_inside(closure, beyond)])
 		assert_true(FogWalls.depth_inside(closure, closure.centre + Vector3(closure.arena, 0.0, 0.0) * 0.5) > FogWalls.INSIDE, "%s: half way to the ring is inside" % closure.id)
+		# A wall with ends has an inside that goes on for ever along it: far from the post is still not the fight.
+		for way: Vector3 in [Vector3.RIGHT, Vector3.LEFT, Vector3.FORWARD, Vector3.BACK]:
+			assert_true(FogWalls.depth_inside(closure, closure.centre + way * 60.0) < 0.0, "%s: sixty metres from the post is outside" % closure.id)
 
 
 # --- the walls, through the real signals

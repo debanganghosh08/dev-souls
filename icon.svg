@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+<radialGradient id="g" cx="50%" cy="58%" r="62%"><stop offset="0" stop-color="#3a2417"/><stop offset=".55" stop-color="#17120f"/><stop offset="1" stop-color="#08080a"/></radialGradient>
+<linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0"/><stop offset=".5" stop-color="#f08a2c"/><stop offset="1" stop-color="#8a2c10"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f1efe8"/><stop offset=".5" stop-color="#a9adb3"/><stop offset=".51" stop-color="#6d7278"/><stop offset="1" stop-color="#3f4449"/></linearGradient>
+</defs>
+<rect width="256" height="256" rx="36" fill="url(#g)"/>
+<path d="M128 40a84 84 0 1 0 .1 0zm0 12a72 72 0 1 1-.1 0z" fill="url(#r)" fill-rule="evenodd" opacity=".95"/>
+<path d="M60 84c10-20 26-32 44-38-10 12-12 20-10 30-12-2-24 0-34 8zM196 172c-8 18-22 30-40 37 9-12 11-20 9-30 12 2 22 0 31-7z" fill="#ffb347" opacity=".75"/>
+<path d="M128 18l9 16v122h-18V34z" fill="url(#b)"/>
+<path d="M94 154h68l6 7-6 7H94l-6-7z" fill="#8c6a35"/>
+<path d="M94 154h68l3 3.500H91z" fill="#d8b36a"/>
+<rect x="122" y="168" width="12" height="42" fill="#3a2317"/>
+<path d="M122 176l12 5v5l-12-5zm0 12l12 5v5l-12-5z" fill="#6b4428"/>
+<circle cx="128" cy="217" r="9" fill="#b98d47"/>
+</svg>

@@ -401,7 +401,11 @@ void fragment() {
 		vec3 fx = biome_fx[i].xyz * bio;
 		if (fx.y > 0.0) {
 			// Snow lies where the ground leans back, drifts by a slow noise, and never on a wall.
-			float lie = smoothstep(0.55, 0.82, n_geo.y + (vnoise(p / 6.3 + 3.3) - 0.5) * 0.3 + (vnoise(p / 1.3 + 9.0) - 0.5) * 0.12);
+			// The lean is read half from the rock's own relief, and broken by flecks that follow the face (x + z
+			// against height), or the snow line would be the edges of the terrain's triangles.
+			float lean = mix(n_geo.y, normalize(n_world).y, 0.5);
+			float fleck = vnoise(vec2(p.x + p.y, world_pos.y * 1.8) / 0.9) * 0.6 + vnoise(vec2(p.x - p.y, world_pos.y * 1.8) / 0.35) * 0.4;
+			float lie = smoothstep(0.6, 0.8, lean + (vnoise(p / 6.3 + 3.3) - 0.5) * 0.25 + (fleck - 0.5) * 0.45 * (1.0 - smoothstep(0.85, 0.97, n_geo.y)));
 			float drift = smoothstep(0.25, 0.6, vnoise(p / 17.0 + 21.0) * 0.6 + vnoise(p / 3.7 + 5.0) * 0.4 + w_rock * 0.25);
 			float snow = fx.y * lie * mix(drift, 1.0, w_rock);
 			albedo = mix(albedo, snow_colour * (0.9 + 0.2 * vnoise(p / 0.7)), snow);
