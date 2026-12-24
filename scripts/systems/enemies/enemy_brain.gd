@@ -22,6 +22,8 @@ const EV_EVADE := 256
 
 ## The blow is aimed until this long before it lands; from then on it goes where it was aimed.
 const LOCK_BEFORE := 0.14
+## How fast it loses heart while it still has a track to follow.
+const TRACKING := 0.3
 const NOTICE_SEC := 0.55
 const EVADE_SEC := 0.42
 const EVADE_SAFE := 0.24
@@ -46,6 +48,8 @@ var phase: int = 1
 var distance: float = INF
 var from_home: float = 0.0
 var sees: bool = false
+## Out of sight but on its track: it gives up later.
+var tracks: bool = false
 var target_up: bool = false
 ## Another attacker already has the turn when false.
 var may_attack: bool = true
@@ -172,7 +176,7 @@ func step(delta: float) -> int:
 	_poise_rest = maxf(_poise_rest - delta, 0.0)
 	if _poise_rest <= 0.0 and state != State.STAGGER:
 		poise = minf(poise + _poise_max * 0.5 * delta, _poise_max)
-	_unseen = 0.0 if sees and target_up else _unseen + delta
+	_unseen = 0.0 if sees and target_up else _unseen + delta * (TRACKING if tracks else 1.0)
 	match state:
 		State.IDLE, State.PATROL:
 			return _at_ease()

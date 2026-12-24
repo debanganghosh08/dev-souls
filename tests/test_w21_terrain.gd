@@ -166,6 +166,11 @@ func test_the_vale_file_needs_no_new_key_and_keeps_its_old_ones() -> void:
 	assert_eq(_float(mat, "road_half"), maxf(0.0, float(road.get("half_width", 2.5))), "road half width unchanged")
 
 
+func test_the_ground_is_drawn_after_what_stands_on_it() -> void:
+	var mat: ShaderMaterial = _material({})
+	assert_true(mat.render_priority > 0, "the ground is drawn last of the solid things (delete the render_priority line: a quarter of the frame is lost)")
+
+
 func test_shader_keeps_slope_height_road_and_normal_strength() -> void:
 	var code: String = _code()
 	assert_true(code.contains("smoothstep(gravel_slope_deg, rock_slope_deg, slope)"), "rock still blends in by slope (drop the band: caught)")

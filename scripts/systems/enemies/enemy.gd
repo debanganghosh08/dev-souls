@@ -28,6 +28,9 @@ const CALL_RANGE := 9.0
 const FEELERS: Array[float] = [0.0, 35.0, 70.0, 110.0, -35.0, -70.0, -110.0]
 const HIT_HEIGHT := 2.0
 const STUCK_SEC := 6.0
+const Trail := preload("res://scripts/systems/enemies/enemy_trail.gd")
+## How long it keeps to the track after a wall has turned it.
+const DETOUR_SEC := 2.5
 const PHASE_HEAT := 0.55
 
 @export var kind_id: String = "ruined_soldier"
@@ -73,6 +76,8 @@ var _recoil: float = 0.0
 var _seen: bool = false
 var _stuck: float = 0.0
 var _blocked: bool = false
+var _detour: float = 0.0
+var _path: Trail = Trail.new()
 var _was: EnemyBrain.State = EnemyBrain.State.IDLE
 var _dead_for: float = 0.0
 var _engaged: bool = false
@@ -254,6 +259,11 @@ func _sense(away: float, dt: float) -> void:
 	_think = THINK_SEC
 	_seen = _look(to, away)
 	brain.sees = _seen
+	if not _player is CharacterBody3D or (_player as CharacterBody3D).is_on_floor():
+		Trail.of_prey().mark(_player.global_position)
+	if brain.is_fighting() and _fly <= 0.0:
+		_path.mark(global_position)
+	_detour = DETOUR_SEC if _blocked or not _seen else _detour - THINK_SEC
 	if brain.state == EnemyBrain.State.CHASE and _blocked:
 		_stuck += THINK_SEC
 		if _stuck > STUCK_SEC:
@@ -356,14 +366,23 @@ func _wish_direction() -> Vector3:
 	to = to.normalized()
 	match brain.go:
 		EnemyBrain.Go.TO_TARGET:
-			return to
+			brain.tracks = false
+			if _detour <= 0.0 or _fly > 0.0 or arena > 0.0:
+				return to
+			var crumb: Vector3 = Trail.of_prey().freshest(_clear_to, here)
+			brain.tracks = crumb != here
+			var on := Vector3(crumb.x - here.x, 0.0, crumb.z - here.z)
+			return on.normalized() if on.length() > 0.3 else to
 		EnemyBrain.Go.BACK:
 			return -to
 		EnemyBrain.Go.STRAFE:
 			return Vector3(to.z, 0.0, -to.x) * brain.side
 		EnemyBrain.Go.TO_POINT:
 			if brain.state == EnemyBrain.State.RETURN:
-				_goal = _home
+				_goal = _path.oldest(_clear_to, _home)
+				if not _path.points.is_empty() and here.distance_squared_to(_path.points[0]) < 1.4:
+					_path.clear()
+					_goal = _home
 			elif here.distance_squared_to(_goal) < 1.2 or _blocked:
 				var a: float = randf() * TAU
 				_goal = _home + Vector3(cos(a), 0.0, sin(a)) * randf_range(0.3, 1.0) * patrol
@@ -391,6 +410,15 @@ func _steering(wish: Vector3) -> Vector3:
 			return way
 	_blocked = true
 	return Vector3.ZERO
+
+
+## Nothing solid between its knees and that spot, and the spot is not up a cliff.
+func _clear_to(spot: Vector3) -> bool:
+	if absf(spot.y - global_position.y) > 3.5:
+		return false
+	_ray.from = global_position + Vector3.UP * 0.75
+	_ray.to = spot + Vector3.UP * 0.75
+	return get_world_3d().direct_space_state.intersect_ray(_ray).is_empty()
 
 
 func _open(way: Vector3, reach: float) -> bool:
