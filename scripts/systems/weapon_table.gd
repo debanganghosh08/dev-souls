@@ -6,7 +6,7 @@ class_name WeaponTable
 const PATH := "res://data/weapons.json"
 const UNARMED := &"unarmed"
 const DEFAULTS := {
-	&"unarmed": {"name": "Bare hands", "damage_multiplier": 0.3, "stamina_multiplier": 0.8, "reach_bonus": -0.7},
+	&"unarmed": {"name": "Bare hands", "damage_multiplier": 0.5, "stamina_multiplier": 0.8, "reach_bonus": -0.45},
 	&"torch": {"name": "Torch", "damage_multiplier": 0.55, "stamina_multiplier": 0.9, "reach_bonus": -0.2},
 	&"sword": {"name": "Sword", "damage_multiplier": 1.0, "stamina_multiplier": 1.0, "reach_bonus": 0.0},
 	&"hammer": {"name": "Hammer", "damage_multiplier": 1.6, "stamina_multiplier": 1.5, "reach_bonus": 0.2},

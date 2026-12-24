@@ -17,6 +17,7 @@ const MAX_TARGETS := 16
 const HIT_HEIGHT := 0.9
 const MIN_REACH := 0.5
 const HEAVY_STAGGER := 1.8
+const LEVEL := 1.2
 # float32 Vector3 maths vs 64-bit GDScript floats: a target placed exactly at the reach or arc boundary
 # lands a hair outside without this slack, so boundaries are inclusive within EPSILON.
 const EPSILON := 0.0001
@@ -39,6 +40,8 @@ const EPSILON := 0.0001
 
 ## PlayerGear, when the player has one: rings and resin change a blow (I-ITEMS). Null changes nothing.
 var gear: Node = null
+## Which way the blow under way is meant (PlayerController): the body is still turning when it falls. Zero reads the body.
+var aim: Vector3 = Vector3.ZERO
 var _state: State = State.IDLE
 var _heavy: bool = false
 var _time_left: float = 0.0
@@ -126,6 +129,7 @@ func step(delta: float) -> void:
 			_enter(State.RECOVERY)
 		State.RECOVERY:
 			_state = State.IDLE
+			aim = Vector3.ZERO
 			swing_finished.emit()
 
 
@@ -217,7 +221,11 @@ func apply_hits(candidates: Array, attacker_pos: Vector3, facing_dir: Vector3) -
 		var target: Damageable = candidate as Damageable
 		if target == null or target.is_dead() or _hit_this_swing.has(target):
 			continue
-		if not in_arc(attacker_pos, facing_dir, _position_of(target), swing_reach + target.girth, arc_degrees):
+		var spot: Vector3 = _position_of(target)
+		# uphill or down a step is no farther away: an arm reaches from the shoulder, not from the feet
+		if absf(spot.y - attacker_pos.y) < LEVEL:
+			spot.y = attacker_pos.y
+		if not in_arc(attacker_pos, facing_dir, spot, swing_reach + target.girth, arc_degrees):
 			continue
 		_hit_this_swing.append(target)
 		var amount: float = target.take_damage(current_damage(), _body)
@@ -270,7 +278,7 @@ func _enter(state: State) -> void:
 func _sweep() -> void:
 	if _body == null or not is_inside_tree() or not _is_playing():
 		return
-	apply_hits(bodies_within(effective_reach()), _body.global_position, facing())
+	apply_hits(bodies_within(effective_reach()), _body.global_position, aim if aim.length_squared() > EPSILON else facing())
 
 
 ## Everything alive or solid that a blow could meet within `radius` metres of the body.

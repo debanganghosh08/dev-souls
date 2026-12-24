@@ -9,6 +9,7 @@ signal finished()
 
 const Models := preload("res://scripts/systems/item_models.gd")
 const Field := preload("res://scripts/systems/pickup_field.gd")
+const HitFeel := preload("res://scripts/systems/hit_feel.gd")
 const FarWoods := preload("res://scripts/systems/forest_far.gd")
 ## Frame time spent on models and far trees while the screen is covered, and the longest the cover may stay.
 const WORK_MS := 30.0
@@ -79,6 +80,7 @@ func begin(level: Node) -> void:
 	for path: String in sites.prop_scenes() if sites != null else PackedStringArray():
 		_want(path)
 	_todo.append(_show_boat)
+	_todo.append(_show_sparks)
 	for shot: String in [EnemyProjectile.ARROW_MODEL, ""]:
 		_todo.append(_show_shot.bind(shot))
 
@@ -130,6 +132,13 @@ func _show_boat() -> void:
 	boat.apply(Boat.load_tuning())
 	_put(BoatHull.build(boat.hull, boat.draft))
 	boat.free()
+
+
+func _show_sparks() -> void:
+	var sparks: GPUParticles3D = HitFeel.sparks()
+	sparks.process_mode = Node.PROCESS_MODE_ALWAYS
+	sparks.emitting = true
+	_put(sparks)
 
 
 func _show_shot(model: String) -> void:

@@ -7,6 +7,19 @@ class_name PlayerLoadout
 ## hand the player the quickest thing that hits hard, and the spear is a choice, not a default.
 const PRIORITY: Array[StringName] = [&"sword", &"spear", &"hammer", &"torch"]
 const TORCH := &"torch"
+## What a traveller has at their side from the first step.
+const FIRST := &"levy_shortsword"
+
+
+## Nobody walks the Vale with empty hands: whoever holds no weapon is given the plain sword. True when it was.
+static func arm(inventory: Node) -> bool:
+	if inventory == null or not best_weapon(inventory) in [WeaponTable.UNARMED, TORCH]:
+		return false
+	# put in the bag, not found on the road: nothing to announce
+	var held: Dictionary = inventory.to_dict()
+	held[String(FIRST)] = 1
+	inventory.restore(held)
+	return true
 
 
 static func best_weapon(inventory: Node) -> StringName:

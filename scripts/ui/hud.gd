@@ -7,6 +7,7 @@ class_name Hud
 
 const PLAYER_GROUP := &"player"
 const HudQuick := preload("res://scripts/ui/hud_quick.gd")
+const FoeBars := preload("res://scripts/ui/foe_bars.gd")
 const VIGNETTE_PARAM := HudGauges.VIGNETTE_PARAM
 
 ## Whoever comes into the world later finds the HUD by this: searching the whole tree for it took 60 ms a villager.
@@ -22,6 +23,7 @@ var _inventory: Node
 var _player: Node
 var _detector: InteractionDetector
 var _quick: HudQuick
+var _foes: FoeBars
 var _gear: Node
 
 
@@ -31,6 +33,9 @@ func _ready() -> void:
 	_inventory = get_node_or_null(^"/root/Inventory")
 	_quick = HudQuick.new()
 	_overlay.add_child(_quick)
+	_foes = FoeBars.new()
+	_overlay.add_child(_foes)
+	_overlay.move_child(_foes, 0)
 	if _game != null:
 		_game.state_changed.connect(_on_state_changed)
 		_game.respawned.connect(_sync_from_player)
@@ -105,6 +110,7 @@ func _player_hooks() -> Array[Array]:
 func _bind_gauges() -> void:
 	var melee: Melee = _player.get_melee() if _player != null and _player.has_method(&"get_melee") else null
 	_gauges.bind(_player, melee)
+	_foes.bind(melee)
 	_gear = _player.get_gear() if _player != null and _player.has_method(&"get_gear") else null
 	_quick.bind(_gear)
 	if _gear != null and not _gear.is_connected(&"notice", _on_interaction_refused):

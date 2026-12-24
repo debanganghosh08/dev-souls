@@ -9,6 +9,7 @@ extends Node
 ## screen and HUD never touch the mouse or the state; Main owns the MENU <-> PLAYING transitions.
 
 const WarmUp := preload("res://scripts/systems/warm_up.gd")
+const HitFeel := preload("res://scripts/systems/hit_feel.gd")
 const LEVEL_PATH := "res://scenes/levels/vale.tscn"
 const FIRST_FRAMES := 20
 const PROBE_SLOT := "user://probe_ui_slot.json"
@@ -165,6 +166,14 @@ func _enter_level(scene: PackedScene) -> void:
 			player.get_camera_rig().snap_to_target()
 	elif player is Node3D:
 		WaygateTravel.make_ready(player as Node3D, (player as Node3D).global_position)
+	PlayerLoadout.arm(get_node_or_null(^"/root/Inventory"))
+	if player != null:
+		if player.has_method(&"take_up_arms"):
+			# after PlayerGear has read back what was in the hand, which waits for the end of the frame too
+			player.call_deferred(&"take_up_arms")
+		var feel: HitFeel = HitFeel.new()
+		_level.add_child(feel)
+		feel.bind(player)
 	_push_settings_to_player()
 	if _probe != null or DisplayServer.get_name() == "headless":
 		_open_level(player)

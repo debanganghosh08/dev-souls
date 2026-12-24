@@ -117,6 +117,7 @@ var _state_playing: int = -1
 var _sprinting: bool = false
 var _wish_dir: Vector3 = Vector3.ZERO
 var _swing_yaw: float = 0.0
+var _meant: Node3D = null
 var _lunge: Vector3 = Vector3.ZERO
 var _lunge_left: float = 0.0
 var _reported_band: int = PlayerSwim.Band.WALK
@@ -485,12 +486,15 @@ func _keep_apart() -> void:
 
 # A swing has been let go: the body turns to whoever it is meant for, or where the player is pushing.
 func _on_swing_started(heavy: bool) -> void:
-	var way: Vector3 = _wish_dir if PlayerMotion.has_input(_wish_dir) else -global_basis.z
-	var foe: Node3D = PlayerAim.pick(global_position, way, _melee.effective_reach(), _melee.bodies_within(_melee.effective_reach() + PlayerAim.SPARE + 1.0))
+	var look: Vector3 = Vector3.FORWARD.rotated(Vector3.UP, _rig.get_yaw()) if _rig != null else -global_basis.z
+	var way: Vector3 = _wish_dir if PlayerMotion.has_input(_wish_dir) else look
+	var foe: Node3D = PlayerAim.meant(global_position, _wish_dir, look, _melee.effective_reach(), _melee.bodies_within(_melee.effective_reach() + PlayerAim.SPARE + 1.0))
 	if is_locked():
 		foe = _lock.target
 	if foe != null:
 		way = foe.global_position - global_position
+	_meant = foe
+	_melee.aim = Vector3(way.x, 0.0, way.z)
 	_swing_yaw = PlayerMotion.facing_yaw(way)
 	_lunge_left = _melee.windup_time(heavy) + _melee.active_time
 	var stand_off: float = LUNGE_STOP + ((foe as Damageable).girth if foe != null else 0.0)
@@ -500,13 +504,25 @@ func _on_swing_started(heavy: bool) -> void:
 
 func _face_velocity(delta: float) -> void:
 	if not _swing_idle():
+		_follow_meant()
 		rotation.y = lerp_angle(rotation.y, _swing_yaw, minf(swing_turn * delta, 1.0))
 		return
 	if is_facing_foe():
 		var to: Vector3 = _lock.target.global_position - global_position
 		rotation.y = PlayerMotion.turn_toward(rotation.y, Vector3(to.x, 0.0, to.z), rotation_speed, delta)
 		return
-	rotation.y = PlayerMotion.turn_toward(rotation.y, Vector3(velocity.x, 0.0, velocity.z), rotation_speed, delta)
+	# only a body that is going somewhere turns: one shoved back by an enemy keeps its eyes on them
+	if PlayerMotion.has_input(_wish_dir):
+		rotation.y = PlayerMotion.turn_toward(rotation.y, Vector3(velocity.x, 0.0, velocity.z), rotation_speed, delta)
+
+
+# Until the blow falls it follows whoever it is for: they are on the move too.
+func _follow_meant() -> void:
+	if _melee.state_name() != "WINDUP" or _meant == null or not is_instance_valid(_meant) or not _meant.is_inside_tree():
+		return
+	var way: Vector3 = _meant.global_position - global_position
+	_melee.aim = Vector3(way.x, 0.0, way.z)
+	_swing_yaw = PlayerMotion.facing_yaw(way)
 
 
 # The tracker measures from the arc's highest point, so a jump on the flat lands as a drop of its own apex
@@ -658,6 +674,12 @@ func warp(to: Vector3, yaw: float) -> void:
 
 func _on_item_added(id: StringName, _amount: int) -> void:
 	if _melee == null or _inventory == null 			or PlayerLoadout.should_reequip(id, _melee.equipped(), _inventory.has(_melee.equipped())):
+		_auto_equip()
+
+
+## Empty hands take up the best weapon there is in the bag; hands that hold something keep it.
+func take_up_arms() -> void:
+	if _melee != null and _melee.equipped() == WeaponTable.UNARMED:
 		_auto_equip()
 
 
