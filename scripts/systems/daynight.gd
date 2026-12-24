@@ -195,6 +195,7 @@ func _apply(hours: float) -> void:
 func _paint(hours: float, now: Dictionary) -> void:
 	var elevation: float = _sun_elevation_deg(hours)
 	var sun_up: bool = _is_above_horizon(elevation)
+	RenderingServer.global_shader_parameter_set(&"daylight", daylight_at(elevation))
 	# Existing resources are mutated in place: new Materials/Environments at runtime would recompile shaders
 	# and drop the radiance map mid-play.
 	if _sun != null:
@@ -257,6 +258,13 @@ static func moon_light_energy(sample: Dictionary, scale: float = 1.0) -> float:
 ## 0 at sunrise (06:00), 90 overhead at noon, 180 at sunset (18:00), on round to 360 through the night.
 func _sun_elevation_deg(hours: float) -> float:
 	return fposmod(hours - SUNRISE_HOUR, HOURS_PER_DAY) / DAY_LENGTH_HOURS * 180.0
+
+
+## 0 with the sun a little under the horizon, 1 once it stands 25 degrees up: what a lit window has to compete with.
+static func daylight_at(elevation_deg: float) -> float:
+	var arc: float = fposmod(elevation_deg, 360.0)
+	var up: float = sin(deg_to_rad(arc))
+	return smoothstep(-0.08, 0.42, up)
 
 
 static func _is_above_horizon(elevation_deg: float) -> bool:

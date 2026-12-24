@@ -58,6 +58,11 @@ weather_wind={
 "type": "float",
 "value": 1.0
 }
+; 0 by night to 1 at noon, written by scripts/systems/daynight.gd, read by window glass.
+daylight={
+"type": "float",
+"value": 0.0
+}
 
 [layer_names]
 

@@ -41,19 +41,21 @@ static func piece(kind: String, b: StructureMeshBuilder, skins: Array, lights: A
 
 ## The kit's own surfaces plus the few flat ones only these pieces need.
 static func material(name: String) -> Material:
-	if not ["glow", "void", "banner", "trim", "wax", "deadwood"].has(name):
+	if not ["glow", "pane", "void", "banner", "trim", "wax", "deadwood"].has(name):
 		return StructureMaterials.surface_material(name)
+	if name == "glow" or name == "pane":
+		if not _mats.has(name):
+			var glass := ShaderMaterial.new()
+			glass.shader = preload("res://scripts/systems/structures/window_glass.gdshader")
+			if name == "pane": # nobody home
+				glass.set_shader_parameter(&"strength", 0.0)
+			_mats[name] = glass
+		return _mats[name]
 	if not _mats.has(name):
 		var m := StandardMaterial3D.new()
 		m.roughness = 1.0
 		m.metallic_specular = 0.1
 		match name:
-			"glow":
-				# A window with a fire behind it: over the glow threshold, so it blooms a little at night.
-				m.albedo_color = Color(0.20, 0.11, 0.04)
-				m.emission_enabled = true
-				m.emission = Color(1.0, 0.44, 0.12)
-				m.emission_energy_multiplier = 2.2
 			"void":
 				m.albedo_color = Color(0.012, 0.012, 0.014)
 			"banner":

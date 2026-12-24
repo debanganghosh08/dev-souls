@@ -200,7 +200,7 @@ static func lancet(w: float, h: float, lit: bool, mat: String, name: String) -> 
 	var pane: KitSkin = Forms.skin("lancetp")
 	Forms.window(s, pane, Transform3D.IDENTITY, w, h)
 	b.add_box(Forms.at(0.0, -0.07, 0.07), Vector3(w + 0.34, 0.14, 0.2))
-	return Forms.piece("lancet", b, [[s, mat], [pane, "glow" if lit else "void"]])
+	return Forms.piece("lancet", b, [[s, mat], [pane, "glow" if lit else "pane"]])
 
 
 ## A counterweight engine that threw its last stone long ago: two trestles on sills, the axle between them, the

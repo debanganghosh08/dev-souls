@@ -122,7 +122,7 @@ static func keep(w: float, h: float, burst: float, lit: float, seed: int, mat: S
 			var y: float = rng.randf_range(3.2, y2 - 1.0)
 			s.stone(turn.basis, turn * Vector3(x, y, half + (0.5 if y < y1 else 0.2) - 0.06 + rng.randf_range(0.008, 0.03)),
 					Vector3(rng.randf_range(0.4, 0.8), rng.randf_range(0.16, 0.26), 0.16), rng.randf_range(0.12, 0.42))
-	return Forms.piece("keep", b, [[s, mat], [roof, "roof"], [dark, "void"], [glow, "glow"], [iron, "iron"]])
+	return Forms.piece("keep", b, [[s, mat], [roof, "roof"], [dark, "pane"], [glow, "glow"], [iron, "iron"]])
 
 
 ## One face of the hollow crown: a wall with two tall empty windows, torn down toward `fallen`, a corbel table and
@@ -236,7 +236,7 @@ static func drum(r: float, h: float, top: String, roof_h: float, burst: float, l
 		var a: float = rng.randf() * TAU if top != "burst" else burst + PI + rng.randf_range(-1.0, 1.0)
 		var y: float = h * rng.randf_range(0.42, 0.7) if top != "burst" else low * rng.randf_range(0.5, 0.8)
 		Forms.window(s, glow if k < lit else dark, Forms.at(cos(a) * r, y, sin(a) * r, -a + PI * 0.5), 0.5, 1.5)
-	return Forms.piece("drum", b, [[s, mat], [roof, "roof"], [dark, "void"], [glow, "glow"], [wood, "char"]])
+	return Forms.piece("drum", b, [[s, mat], [roof, "roof"], [dark, "pane"], [glow, "glow"], [wood, "char"]])
 
 
 ## The parapet of a curtain wall `t` thick, standing on its outer (+Z) edge: a low wall, merlons every 1.9 m with a
