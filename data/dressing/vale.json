@@ -15,7 +15,7 @@
 	"keep_clear": [
 		{"name": "every boat berth", "file": "res://data/boat.json", "radius": 20.0}, {"name": "vale gate", "at": [65.9, 106.6], "radius": 7.0},
 		{"name": "spawn", "at": [48.9, 75.6], "radius": 10.0},
-		{"name": "the gate on the Spine: no crag towers over the stack it stands on", "at": [845.0, 38.0], "radius": 5.0}
+		{"name": "the gate on the Spine: no crag towers over the stack it stands on", "at": [845.0, 38.0], "radius": 13.0}
 	],
 	"keep_out": [
 		{"name": "mirror pond and its shore", "min": [-80, -80], "max": [80, 80]},

@@ -17,6 +17,7 @@ static var _shared: Dictionary = {}
 const Dress := preload("res://scripts/systems/structures/kit_dress.gd")
 const KitContext := preload("res://scripts/systems/structures/kit_context.gd")
 const KitLadder := preload("res://scripts/systems/structures/kit_ladder.gd")
+const KitGothic := preload("res://scripts/systems/structures/kit_gothic.gd")
 
 ## Terrain height at a world (x, z), for a piece that reaches for the ground: a bridge approach is a flight
 ## of stairs whose length nobody can write into a layout, because the bank stands at a different height at
@@ -179,6 +180,8 @@ static func make_piece(kind: String, p: Dictionary, name: String = "") -> Dictio
 		extra = KitLadder.make(kind, p, name)
 	if extra.is_empty():
 		extra = StructureKitProps.make(kind, p, name)
+	if extra.is_empty():
+		extra = KitGothic.make(kind, p, name)
 	if not extra.is_empty():
 		return extra
 	push_warning("StructureBuilder: unknown piece kind '%s'" % kind)
@@ -246,6 +249,12 @@ func _ground_under(local: Vector3) -> float:
 func _attach(node: Node3D, entry: Dictionary, piece: Dictionary, instances: int) -> void:
 	var group: String = str(entry.get("group", ""))
 	node.set_meta(&"group", group)
+	# `far`: metres beyond which a small piece (a grave, a banner) stops drawing. Its collision stays.
+	var seen: GeometryInstance3D = node.get_child(0) as GeometryInstance3D
+	if entry.has("far") and seen != null:
+		seen.visibility_range_end = _f(entry, "far", 0.0)
+		seen.visibility_range_end_margin = seen.visibility_range_end * 0.12
+		seen.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	_groups[group] = _groups.get(group, 0) + 1
 	add_child(node)
 	var shapes: Array = piece["shapes"]

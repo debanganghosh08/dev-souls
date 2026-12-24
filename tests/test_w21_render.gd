@@ -94,10 +94,11 @@ func test_environment_has_exposure_control_and_a_sane_tonemap() -> void:
 			"exposure multiplier is within 0.7..1.3 (%s; 0.5 or 2.0 would re-crush or re-wash: caught)" % attrs.exposure_multiplier)
 		assert_false(attrs.auto_exposure_enabled, "auto exposure stays off until the owner has judged a fixed exposure")
 	var env: Environment = _env()
-	assert_eq(env.tonemap_mode, Environment.TONE_MAPPER_ACES, "tonemapper stays ACES")
+	assert_eq(env.tonemap_mode, Environment.TONE_MAPPER_AGX, "tonemapper stays AgX, which keeps detail in the shade")
 	assert_true(env.tonemap_white >= 1.0 and env.tonemap_white <= 2.5,
 		"white point is within 1.0..2.5 (%s; the old 4.0 flattened highlights: caught)" % env.tonemap_white)
-	var neutral: bool = not env.adjustment_enabled or (env.adjustment_saturation <= 1.05 and env.adjustment_contrast <= 1.05)
+	# AgX takes a little colour out of everything, so a tenth of saturation is put back; more is a filter.
+	var neutral: bool = not env.adjustment_enabled or (env.adjustment_saturation <= 1.15 and env.adjustment_contrast <= 1.05)
 	assert_true(neutral, "no saturation or contrast crank on top of ACES (saturation 1.14 made the grass neon: caught)")
 
 

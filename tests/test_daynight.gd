@@ -48,7 +48,7 @@ func test_sky_scene_is_self_contained() -> void:
 	assert_true(env.sky.sky_material is ShaderMaterial, "the sky uses the custom sky ShaderMaterial (W21)")
 	assert_true(env.fog_enabled, "fog is enabled")
 	assert_true(env.glow_enabled, "glow is enabled")
-	assert_eq(env.tonemap_mode, Environment.TONE_MAPPER_ACES, "tonemapper is ACES")
+	assert_eq(env.tonemap_mode, Environment.TONE_MAPPER_AGX, "tonemapper is AgX: ACES crushed shade to black")
 	assert_true(env.tonemap_white > 1.0, "white point is raised above 1.0")
 	assert_eq(env.ambient_light_source, Environment.AMBIENT_SOURCE_SKY, "fill light mixes the sky with the profile colour")
 	assert_true(env.ambient_light_sky_contribution < 0.7, "and the profile colour keeps a real share of it")

@@ -68,6 +68,7 @@ uniform float edge_noise_deg = 9.0;     // how raggedly grass gives way to grave
 uniform float rock_strata : hint_range(0.0, 1.0) = 0.5;
 uniform float rock_relief : hint_range(0.0, 2.0) = 0.9;
 uniform vec3 rock_tint : source_color = vec3(0.78, 0.79, 0.82);
+uniform float rock_lift = 1.5;           // and its brightness: dry stone gives back a quarter of the light, wet earth a tenth
 uniform float rock_grey = 0.62;         // how far cliff stone is taken from the scan's brown to the grey of the scanned rocks beside it
 uniform vec3 moss_tint : source_color = vec3(0.30, 0.36, 0.24);
 uniform float macro_metres = 61.0;      // the slow brightness mottle; a second octave sits at 0.27x
@@ -416,7 +417,7 @@ void fragment() {
 		vec3 relief = g0 * 1.0 + g1 * 0.55 * (1.0 - 0.6 * far) * calm;
 		rock_perturb -= vec3(relief.x, (fract(bed) - 0.5) * 0.5 * rock_strata, relief.y) * rock_relief;
 		rock *= mix(1.0, 0.55 + 0.7 * g0.z, 0.6 * rock_relief);
-		rock = mix(rock, vec3(1.0, 0.985, 0.95) * dot(rock, vec3(0.3, 0.59, 0.11)) * 1.25, rock_grey);
+		rock = mix(rock, vec3(1.0, 0.985, 0.95) * dot(rock, vec3(0.3, 0.59, 0.11)) * 1.25, rock_grey) * rock_lift;
 		rock *= rock_tint;
 		// Moss and lichen hold on where the stone leans back.
 		float moss = smoothstep(0.62, 0.95, n_geo.y + (vnoise(world_pos.xz / 11.0) - 0.5) * 0.35 + (vnoise(world_pos.xz / 1.9) - 0.5) * 0.35);
