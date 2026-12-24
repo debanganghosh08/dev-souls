@@ -269,6 +269,17 @@
 		"Eyes": {
 			"albedo": "res://assets/models/characters/wanderer_Eyes_albedo.jpg",
 			"kind": "eyes"
+		},
+		"Bone": {
+			"albedo": "res://assets/textures/people/Bone_albedo.jpg",
+			"normal": "res://assets/textures/people/Bone_normal.png",
+			"orm": "res://assets/textures/people/Bone_orm.jpg",
+			"kind": "cloth",
+			"mean": [
+				0.2056,
+				0.1492,
+				0.0788
+			]
 		}
 	}
 }

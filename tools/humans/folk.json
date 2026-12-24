@@ -15,7 +15,15 @@
 			"detail": {"nose/nose-point-down": 0.6, "nose/nose-hump-incr": 0.6, "chin/chin-prominent-incr": 0.6, "cheek/l-cheek-inner-decr": 0.5, "cheek/r-cheek-inner-decr": 0.5, "mouth/mouth-angles-down": 0.6}}},
 		"folk_youth": {"stature": 1.74, "face": "youth", "brows": "eyebrow010", "shape": {"gender": 1.0, "age": 0.27, "muscle": 0.5, "weight": 0.42, "height": 0.5, "proportions": 0.5}},
 		"folk_dead": {"stature": 1.84, "face": "corpse", "brows": "eyebrow010", "wrist": 0.27, "shape": {"gender": 1.0, "age": 0.78, "muscle": 0.12, "weight": 0.03, "height": 0.6, "proportions": 0.45,
-			"detail": {"head/head-fat-decr": 0.8, "cheek/l-cheek-inner-decr": 1.0, "cheek/r-cheek-inner-decr": 1.0, "cheek/l-cheek-volume-decr": 0.8, "cheek/r-cheek-volume-decr": 0.8, "cheek/l-cheek-bones-incr": 0.6, "cheek/r-cheek-bones-incr": 0.6, "chin/chin-jaw-drop-incr": 0.6}}}
+			"detail": {"head/head-fat-decr": 0.8, "cheek/l-cheek-inner-decr": 1.0, "cheek/r-cheek-inner-decr": 1.0, "cheek/l-cheek-volume-decr": 0.8, "cheek/r-cheek-volume-decr": 0.8, "cheek/l-cheek-bones-incr": 0.6, "cheek/r-cheek-bones-incr": 0.6, "chin/chin-jaw-drop-incr": 0.6}}},
+		"folk_bones": {"stature": 1.82, "face": "corpse", "brows": "eyebrow010", "wrist": 0.27, "shape": {"gender": 1.0, "age": 0.78, "muscle": 0.12, "weight": 0.03, "height": 0.6, "proportions": 0.45},
+			"bones": {"low": true, "broken": [[5, -1, 0.55], [9, 1, 0.3]], "linen": [["fore", "L"], ["knee", "R"], ["elbow", "R"], ["shin", "L"]], "patches": [[4, 1, 0.3, 0.7], [7, -1, 0.4, 0.9], [8, -1, 0.35, 0.8]]},
+			"chest": ["Loin", "Belt", "Mail", "Rags", "Cape", "Scarf", "Kettle", "Bracers", "Boots"],
+			"few": {"Mail": 1300, "Rags": 1300, "Cape": 700, "Loin": 700, "Belt": 300, "Scarf": 700, "Kettle": 500, "Bracers": 300, "Boots": 800}},
+		"folk_unlaid": {"stature": 1.90, "face": "corpse", "brows": "eyebrow010", "wrist": 0.27, "shape": {"gender": 1.0, "age": 0.78, "muscle": 0.12, "weight": 0.03, "height": 0.8, "proportions": 0.35},
+			"bones": {"low": false, "gape": 0.2, "broken": [[4, 1, 0.6], [8, -1, 0.4], [10, 1, 0.25]], "linen": [["fore", "L"], ["elbow", "L"], ["fore", "R"], ["upper", "R"], ["shin", "R"], ["ankle", "L"]], "patches": [[3, -1, 0.3, 0.8], [5, 1, 0.35, 0.9], [6, 1, 0.4, 0.85], [7, -1, 0.45, 0.95]]},
+			"chest": ["Gown", "Habit", "Rags", "Loin", "Belt", "Cloak", "Mantle", "Cape", "Hood", "Scarf", "Crown"],
+			"few": {"Loin": 1100, "Belt": 300, "Rags": 1600, "Gown": 1600, "Cloak": 1200}}
 	},
 	"skins": {
 		"man_worn": {"on": "folk_man", "from": "skins/middleage_caucasian_male/middleage_lightskinned_male_diffuse.png", "old": ["skins/old_caucasian_male/old_lightskinned_male_diffuse.png", 0.4],
@@ -44,6 +52,7 @@
 		"Brows": {"kind": "hair", "of": "Brows", "size": 256, "albedo": "eyebrow009.png", "border": 4, "thick": 0.7, "gain": 1.6},
 		"Brows_thin": {"kind": "hair", "of": "Brows", "body": "folk_woman", "size": 256, "albedo": "eyebrow012.png", "border": 4, "thick": 0.7, "gain": 1.6},
 		"Brows_old": {"kind": "hair", "of": "Brows", "body": "folk_crone", "size": 256, "albedo": "eyebrow010.png", "border": 4, "thick": 0.75, "gain": 1.6},
+		"Bone": {"kind": "bone", "size": 1024},
 		"Beard": {"kind": "beards", "tint": [1.0, 1.0, 1.0]},
 		"Eyes_brown": {"kind": "eyes", "texture": "eyes/materials/brown_eye.png", "gain": 0.5},
 		"Eyes_dead": {"kind": "eyes", "texture": "eyes/materials/ice_eye.png", "gain": 0.75}

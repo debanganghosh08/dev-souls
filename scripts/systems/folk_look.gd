@@ -7,19 +7,26 @@ extends RefCounted
 ##   parts         {"Tunic": "#5a5040", "Hood": {"tint": "#444036", "fray": 0.1}, "Apron": {"sheet": "Hide", ...}}
 ##   grime damp mud_line rust     for the whole figure; ghost: the cold breath of the Bell-Ringer
 ##   right left                   gear, as CastLook.hold gives it
+##   less                         what the dress hides anyway: ["Face"] behind a closed helm, a skeleton's ["Hidebits"]
+##   bone sinew                   a skeleton's two colours
+##   ways                         [{...}, ...]: every new figure takes the next one's keys over these
 ## A colour is the average the finished cloth has, whatever sheet it is woven of. What is not worn is freed.
 
 const SHEETS := "res://data/people_sheets.json"
 const PREFIX := "folk_"
 const ALWAYS: Array[String] = ["Skin", "Face"]
+## What a skeleton is made of, and which colour of the look each has.
+const BONES := {"Skull": "bone", "Spine": "bone", "Cage": "bone", "Limbs": "bone", "Sinew": "sinew", "Hidebits": "sinew", "Grip": "sinew"}
+const BONE_COLOURS := {"bone": "#76684f", "sinew": "#35231a"}
 ## Pieces nobody can make out further off than this, in metres.
 const FACE_FAR := 32.0
 const SMALL_FAR := 70.0
-const SMALL: Array[String] = ["Belt", "Bracers", "Stubble", "Blindfold"]
+const SMALL: Array[String] = ["Belt", "Bracers", "Stubble", "Blindfold", "Hidebits", "Grip"]
 const HAIR_SHEETS: Array[String] = ["Brows", "Brows_thin", "Brows_old", "Lashes", "Beard"]
 const WAYS := {
 	"cloth": {"grime": 0.5, "fuzz": 0.35, "fray": 0.03},
 	"Hide": {"fuzz": 0.0, "fray": 0.0, "bump": 1.0}, "Straps": {"fuzz": 0.0, "fray": 0.0}, "Boots": {"fuzz": 0.0, "fray": 0.0},
+	"Bone": {"fuzz": 0.0, "fray": 0.0, "hollow": 1.0, "bump": 1.0},
 	"Plate": {"fuzz": 0.0, "fray": 0.0, "grime": 0.35, "mud_line": 0.3, "bump": 0.45}, "Mail": {"fuzz": 0.0, "fray": 0.02},
 }
 ## Under what each piece is hidden, and where: half a width from the middle, from this height up to that one, in metres
@@ -32,6 +39,7 @@ const TUCKED := {
 
 static var _sheets: Dictionary = {}
 static var _made: Dictionary = {}
+static var _turn: Dictionary = {}
 
 
 static func is_folk(path: String) -> bool:
@@ -45,7 +53,8 @@ static func sheets() -> Dictionary:
 
 
 ## `model` is a fresh instance of a folk glb.
-static func dress(model: Node3D, look: Dictionary, key: String, gear: Dictionary = {}) -> void:
+static func dress(model: Node3D, said: Dictionary, key: String, gear: Dictionary = {}) -> void:
+	var look: Dictionary = next_way(said, key)
 	var worn: Dictionary = look.get("parts", {})
 	var hood: float = 1.0 if worn.has("Hood") or worn.has("Helm") else (0.55 if worn.has("Scarf") or worn.has("Wide") or worn.has("Straw") else 0.0)
 	var ghost: ShaderMaterial = CastLook.material_for(look, key) if bool(look.get("ghost", false)) else null
@@ -53,7 +62,8 @@ static func dress(model: Node3D, look: Dictionary, key: String, gear: Dictionary
 		var part: MeshInstance3D = node as MeshInstance3D
 		if part.name == &"Sword":
 			_learn_grip(model, part)
-		if not worn.has(String(part.name)) and not ALWAYS.has(String(part.name)):
+		var bone: String = str(BONES.get(String(part.name), ""))
+		if not worn.has(String(part.name)) and not ALWAYS.has(String(part.name)) and bone == "":
 			part.get_parent().remove_child(part)
 			part.free()
 			continue
@@ -76,6 +86,10 @@ static func dress(model: Node3D, look: Dictionary, key: String, gear: Dictionary
 					sheet = "Eyes" if str(look.get("eyes", "")) == "" else "Eyes_" + str(look["eyes"])
 				_:
 					sheet = str(own.get("sheet", sheet))
+					if bone != "":
+						own = {"tint": str(look.get(bone, BONE_COLOURS[bone]))}
+						if part.name == &"Hidebits":
+							own["fray"] = 0.09
 			if part.name == &"Scarf" and not own.has("fray"):
 				own["fray"] = 0.004 # hemmed: its face is cut out by the same distance
 			if own.get("tint", "") == "" and (HAIR_SHEETS.has(sheet) or sheet.begins_with("Hair")):
@@ -88,6 +102,23 @@ static func dress(model: Node3D, look: Dictionary, key: String, gear: Dictionary
 		if id != "" and gear.has(id):
 			CastLook.hold(model, slot, id, gear[id], null, look, key)
 	_close_fists(model, look)
+	for name: String in look.get("less", []): # only now: a face is one of the marks of a human hand
+		var hidden: Node = model.find_child(name, true, false)
+		if hidden != null:
+			hidden.get_parent().remove_child(hidden)
+			hidden.free()
+
+
+## The look with one of its `ways` laid over it; they are taken in turn, so a group is never all alike.
+static func next_way(look: Dictionary, key: String) -> Dictionary:
+	var ways: Array = look.get("ways", [])
+	if ways.is_empty():
+		return look
+	var turn: int = int(_turn.get(key, 0))
+	_turn[key] = turn + 1
+	var out: Dictionary = look.duplicate()
+	out.merge(ways[turn % ways.size()], true)
+	return out
 
 
 static func _own(said: Variant) -> Dictionary:

@@ -1,5 +1,6 @@
 """Textures, materials and baked shade for tools/build_humans.py."""
 import beard
+import bones
 import gear
 import mh
 import numpy as np
@@ -258,6 +259,13 @@ class Painter:
         orm = np.stack([np.clip(0.75 + 0.3 * h, 0.4, 1), rough, metal], -1)
         return t.material(name, t.image(img(a), name + "_albedo", 92), t.image(img(bumps(h, 1.1)), name + "_normal"),
                           t.image(img(orm).resize((512, 512), Image.LANCZOS), name + "_orm", 92), double=True)
+
+    def _bone(self, name, spec, k):
+        size, t = spec.get("size", 1024), self.w
+        a, h, rough = bones.sheet(size)
+        orm = np.stack([np.clip(1 + h * 0.7, 0.45, 1), rough, np.zeros_like(rough)], -1)
+        return t.material(name, t.image(img(a), name + "_albedo", 93), t.image(img(bumps(h, 2.0)), name + "_normal"),
+                          t.image(img(orm).resize((size // 2, size // 2), Image.LANCZOS), name + "_orm", 92))
 
     def _beards(self, name, spec, k):
         t, a = self.w, beard.strands()

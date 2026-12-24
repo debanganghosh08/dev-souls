@@ -34,8 +34,6 @@
 		"Punch_Left": {"hold": 0.22, "hit": 0.55},
 		"Kick_Right": {"hold": 0.18, "hit": 0.5},
 		"Idle_Gun_Pointing": {"hold": 0.1, "hit": 0.4},
-		"Skeleton_Attack": {"hold": 0.44, "hit": 0.63},
-		"Skeleton_Running": {"mps": 1.7},
 		"Spider_Attack": {"hold": 0.42, "hit": 0.55},
 		"Spider_Jump": {"hold": 0.34, "hit": 0.8},
 		"Spider_Walk": {"mps": 1.5},
@@ -132,16 +130,22 @@
 		"skeleton": {
 			"name": "Unquiet Bones",
 			"look": {
-				"model": "enemies/skeleton.glb", "scale": 0.4, "shrink": {"Head": 0.62}, "paint": {"Skeleton": "#6a614e bone"}, "grime": 0.85, "grime_colour": "#2c261d", "damp": 0.1, "rim": 0.45,
-				"right": "axe", "right_bone": "L.DownLeg.001", "right_scale": 2.4
+				"model": "characters/folk_bones.glb", "scale": 1.0, "bone": "#74664c", "sinew": "#35231a", "grime": 0.75, "grime_colour": "#2c261d", "damp": 0.1, "right": "axe", "rust": 0.8,
+				"parts": {"Loin": {"tint": "#574b39", "holes": 0.85, "holes_top": 1.02, "fray": 0.16}, "Belt": "#2a1d14", "Linen": {"tint": "#5a503d", "fray": 0.02}},
+				"ways": [
+					{},
+					{"bone": "#6c6250", "less": ["Hidebits"], "parts": {"Mail": {"tint": "#46413a", "holes": 0.8, "holes_top": 1.62, "fray": 0.12}, "Kettle": {"tint": "#3d342b", "grime": 0.9, "matt": 0.75}}},
+					{"bone": "#7a6a4c", "sinew": "#2e1f18", "less": ["Hidebits"], "parts": {"Rags": {"tint": "#4a4030", "holes": 0.95, "holes_top": 1.6, "fray": 0.16}, "Belt": "#2a1d14"}},
+					{"bone": "#6a5d47", "parts": {"Loin": {"tint": "#4b4639", "holes": 0.95, "holes_top": 1.02, "fray": 0.18}, "Belt": "#2a1d14", "Kettle": {"tint": "#403024", "grime": 0.9, "matt": 0.8}}}
+				]
 			},
 			"radius": 0.34, "height": 1.8, "hp": 48, "poise": 10, "walk": 0.9, "chase": 2.7, "strafe": 0.8, "turn": 5.0,
 			"sight": 11, "hear": 5, "leash": 24, "prefer": 2.2, "aggression": 0.75,
 			"block": 0.0, "block_cut": 0.0, "dodge": 0.0,
-			"clips": {"idle": "Skeleton_Idle", "walk": "Skeleton_Running", "run": "Skeleton_Running", "hit": "", "stagger": "", "death": "Skeleton_Death"},
+			"clips": {"idle": "Zombie_Idle", "walk": "Zombie_Walk", "run": "Jog", "hit": "Hit_Chest", "stagger": "Knockback", "death": "Fall_Dead"},
 			"moves": [
-				{"id": "hew", "clip": "Skeleton_Attack", "windup": 0.72, "active": 0.16, "recovery": 0.95, "damage": 16, "reach": 2.0, "arc": 95, "max": 2.1, "weight": 5, "lunge": 1.6},
-				{"id": "rush", "clip": "Skeleton_Attack", "windup": 1.0, "active": 0.18, "recovery": 1.2, "damage": 21, "reach": 2.0, "arc": 70, "min": 2.0, "max": 4.0, "weight": 2, "lunge": 7.0, "cooldown": 6}
+				{"id": "hew", "clip": "Sword_Over", "windup": 0.72, "active": 0.16, "recovery": 0.95, "damage": 16, "reach": 2.0, "arc": 95, "max": 2.1, "weight": 5, "lunge": 1.6},
+				{"id": "rush", "clip": "Sword_C", "windup": 1.0, "active": 0.18, "recovery": 1.2, "damage": 21, "reach": 2.0, "arc": 70, "min": 2.0, "max": 4.0, "weight": 2, "lunge": 7.0, "cooldown": 6}
 			],
 			"loot": {"candle_stub": 0.08}
 		},
@@ -172,7 +176,7 @@
 		},
 		"bat": {
 			"name": "Belfry Bat",
-			"look": {"model": "animals/bat.glb", "smooth": true, "scale": 0.24, "paint": {"Main": "#2f2a27 cloth", "Belly": "#4a3d33 cloth", "Black": "#1d1a18 leather", "Nose": "#3a2a26 skin"}, "grime": 0.35, "rim": 0.6},
+			"look": {"model": "animals/bat.glb", "smooth": true, "scale": 0.24, "paint": {"Main": "#2f2a27 cloth", "Belly": "#3d342b cloth", "Black": "#1d1a18 leather", "Nose": "#3a2a26 skin"}, "grime": 0.35, "rim": 0.6},
 			"radius": 0.4, "height": 0.8, "hp": 20, "poise": 1, "walk": 2.2, "chase": 4.8, "strafe": 3.0, "turn": 7.0, "fly": 1.35,
 			"sight": 13, "hear": 8, "leash": 30, "prefer": 3.6, "aggression": 0.7,
 			"block": 0.0, "block_cut": 0.0, "dodge": 0.35,
@@ -197,7 +201,7 @@
 		},
 		"boss_keel": {
 			"name": "Hadrec, Who Held the Keel",
-			"look": {"model": "characters/folk_broad.glb", "scale": 1.52, "skin": "corpse", "eyes": "dead", "dirty_skin": 0.8, "hair": "#3a362e", "parts": {"Mail": "#3f3e3a", "Tunic": {"tint": "#2f3a3d", "fray": 0.14}, "Harness": "#4f5254", "Helm": "#4b4d4f", "Mantle": {"tint": "#2c3335", "hem": 0.42, "fray": 0.14}, "Trousers": "#2d2c29", "Boots": "#26221d"}, "grime": 0.55, "damp": 0.35, "right": "hammer", "right_scale": 0.92, "rust": 0.75},
+			"look": {"model": "characters/folk_broad.glb", "scale": 1.52, "less": ["Face"], "skin": "corpse", "eyes": "dead", "dirty_skin": 0.8, "hair": "#3a362e", "parts": {"Mail": "#3f3e3a", "Tunic": {"tint": "#2f3a3d", "fray": 0.14}, "Harness": "#4f5254", "Helm": "#4b4d4f", "Mantle": {"tint": "#2c3335", "hem": 0.42, "fray": 0.14}, "Trousers": "#2d2c29", "Boots": "#26221d"}, "grime": 0.55, "damp": 0.35, "right": "hammer", "right_scale": 0.92, "rust": 0.75},
 			"radius": 0.62, "height": 2.8, "hp": 760, "poise": 150, "walk": 1.3, "chase": 3.5, "strafe": 1.0, "turn": 3.8,
 			"sight": 40, "hear": 30, "leash": 60, "prefer": 3.6, "aggression": 0.8,
 			"block": 0.0, "block_cut": 0.0, "dodge": 0.0,
@@ -218,20 +222,20 @@
 		"boss_unlaid": {
 			"name": "The Unlaid",
 			"look": {
-				"model": "enemies/skeleton.glb", "scale": 0.72, "shrink": {"Head": 0.6}, "paint": {"Skeleton": "#5f5747 bone"}, "grime": 0.95, "grime_colour": "#241f18", "rim": 0.55, "damp": 0.2,
-				"right": "great_axe", "right_bone": "L.DownLeg.001", "right_scale": 1.6
+				"model": "characters/folk_unlaid.glb", "scale": 1.62, "bone": "#6f624b", "sinew": "#2f2019", "grime": 0.6, "grime_colour": "#2c261d", "damp": 0.2, "right": "great_axe", "right_scale": 0.74, "rust": 0.7,
+				"parts": {"Gown": {"tint": "#80755d", "holes": 0.9, "holes_top": 1.62, "fray": 0.2}, "Cloak": {"tint": "#5a5140", "fray": 0.2, "hem": 0.3}, "Crown": {"tint": "#6b5836", "grime": 0.7, "matt": 0.45}, "Linen": {"tint": "#6a604c", "fray": 0.02}, "Belt": "#2a1d14"}
 			},
 			"radius": 0.6, "height": 3.1, "hp": 620, "poise": 110, "walk": 1.2, "chase": 3.3, "strafe": 1.1, "turn": 4.2,
 			"sight": 40, "hear": 30, "leash": 50, "prefer": 3.4, "aggression": 0.85,
 			"block": 0.0, "block_cut": 0.0, "dodge": 0.0,
-			"clips": {"idle": "Skeleton_Idle", "walk": "Skeleton_Running", "run": "Skeleton_Running", "hit": "", "stagger": "", "death": "Skeleton_Death", "roar": "Skeleton_Spawn"},
+			"clips": {"idle": "Sword_Idle", "walk": "Walk_Slow", "run": "Jog", "hit": "", "stagger": "Knockback", "death": "Fall_Dead"},
 			"boss": {"id": "unlaid", "phase_at": 0.5, "roar": 1.8, "speed_up": 1.22, "line": "Nine were laid down in order. Nobody dug for the tenth.", "summon": {"kind": "skeleton", "count": 2}},
 			"moves": [
-				{"id": "hew", "clip": "Skeleton_Attack", "windup": 0.9, "active": 0.18, "recovery": 1.0, "damage": 24, "reach": 3.5, "arc": 100, "max": 3.5, "weight": 5, "lunge": 2.2, "heavy": true},
-				{"id": "hew_twice", "clip": "Skeleton_Attack", "windup": 0.8, "active": 0.17, "recovery": 0.4, "damage": 20, "reach": 3.5, "arc": 100, "max": 3.4, "weight": 4, "lunge": 2.4, "heavy": true, "next": "hew_late", "cooldown": 5},
-				{"id": "hew_late", "clip": "Skeleton_Attack", "windup": 1.15, "active": 0.18, "recovery": 1.3, "damage": 28, "reach": 3.6, "arc": 90, "max": 0, "weight": 0, "lunge": 3.2, "heavy": true},
-				{"id": "rush", "clip": "Skeleton_Attack", "windup": 1.0, "active": 0.22, "recovery": 1.4, "damage": 26, "reach": 3.3, "arc": 80, "min": 3.6, "max": 8.0, "weight": 5, "lunge": 12.0, "heavy": true, "cooldown": 6},
-				{"id": "grave_slam", "clip": "Skeleton_Attack", "windup": 1.5, "active": 0.2, "recovery": 1.7, "damage": 32, "reach": 5.0, "arc": 360, "max": 4.6, "weight": 5, "lunge": 0.0, "heavy": true, "phase": 2, "cooldown": 8, "slam": true}
+				{"id": "hew", "clip": "Sword_A", "windup": 0.9, "active": 0.18, "recovery": 1.0, "damage": 24, "reach": 3.5, "arc": 100, "max": 3.5, "weight": 5, "lunge": 2.2, "heavy": true},
+				{"id": "hew_twice", "clip": "Sword_B", "windup": 0.8, "active": 0.17, "recovery": 0.4, "damage": 20, "reach": 3.5, "arc": 100, "max": 3.4, "weight": 4, "lunge": 2.4, "heavy": true, "next": "hew_late", "cooldown": 5},
+				{"id": "hew_late", "clip": "Sword_Over", "windup": 1.15, "active": 0.18, "recovery": 1.3, "damage": 28, "reach": 3.6, "arc": 90, "max": 0, "weight": 0, "lunge": 3.2, "heavy": true},
+				{"id": "rush", "clip": "Sword_C", "windup": 1.0, "active": 0.22, "recovery": 1.4, "damage": 26, "reach": 3.3, "arc": 80, "min": 3.6, "max": 8.0, "weight": 5, "lunge": 12.0, "heavy": true, "cooldown": 6},
+				{"id": "grave_slam", "clip": "Chop", "windup": 1.5, "active": 0.2, "recovery": 1.7, "damage": 32, "reach": 5.0, "arc": 360, "max": 4.6, "weight": 5, "lunge": 0.0, "heavy": true, "phase": 2, "cooldown": 8, "slam": true}
 			],
 			"loot": {"unlaid_axe": 1.0}
 		},

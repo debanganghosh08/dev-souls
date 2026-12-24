@@ -45,6 +45,18 @@
       "source_url": "https://opengameart.org/content/universal-animation-library and https://opengameart.org/content/universal-animation-library-2",
       "licence": "CC0 1.0",
       "file_url": "built by tools/retarget_ual.py and tools/build_anim.gd",
+      "bytes": 882063,
+      "sha256": "41255a89044dfbe40569764a1f71dc5280888443ca735c5734a9a28460eab9c6",
+      "dest": "assets/anim/ual_folk_bones.res"
+    },
+    {
+      "id": "universal-animation-library-1-2",
+      "source": "opengameart",
+      "name": "Universal Animation Library 1 and 2 (43 clips, retargeted)",
+      "author": "Quaternius",
+      "source_url": "https://opengameart.org/content/universal-animation-library and https://opengameart.org/content/universal-animation-library-2",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/retarget_ual.py and tools/build_anim.gd",
       "bytes": 882736,
       "sha256": "ae3a217570bc3017cfcdc80eefb93da0c63fdb408d66d6097fabe68d7f2d1e49",
       "dest": "assets/anim/ual_folk_broad.res"
@@ -108,6 +120,18 @@
       "bytes": 882622,
       "sha256": "c6abe3396b402e0549a3bbbf4f63f9e32459b9baa99e827adecd05260026d4fc",
       "dest": "assets/anim/ual_folk_man.res"
+    },
+    {
+      "id": "universal-animation-library-1-2",
+      "source": "opengameart",
+      "name": "Universal Animation Library 1 and 2 (43 clips, retargeted)",
+      "author": "Quaternius",
+      "source_url": "https://opengameart.org/content/universal-animation-library and https://opengameart.org/content/universal-animation-library-2",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/retarget_ual.py and tools/build_anim.gd",
+      "bytes": 884479,
+      "sha256": "e24621aade758705ccd4289832cedd30460f737a7bf35f492ee8f656eaabb750",
+      "dest": "assets/anim/ual_folk_unlaid.res"
     },
     {
       "id": "universal-animation-library-1-2",
@@ -590,6 +614,18 @@
       "dest": "assets/models/characters/farmer.glb"
     },
     {
+      "id": "makehuman-folk_bones",
+      "source": "makehuman",
+      "name": "folk_bones (skeleton made in code, rags built from MakeHuman data)",
+      "author": "skeleton and bone sheet made in code for this game (tools/humans/bones.py); rags: MakeHuman team (bodies, shapes, skins, hair, brows, eyes); Donitz (cape, coat, gown, habit, hood, rags, tunic); MRT (jersey, shirt, skirt, smock, trousers); Rehman Polanski (boots, mail); skeleton and clips Quaternius",
+      "source_url": "https://files.makehumancommunity.org/asset_packs/ and https://github.com/makehumancommunity/mpfb2",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/build_folk.py",
+      "bytes": 2200324,
+      "sha256": "76e9489c0314c059f276ff413237228f2cee02498e5df5fdde202e6e4dd17352",
+      "dest": "assets/models/characters/folk_bones.glb"
+    },
+    {
       "id": "makehuman-folk_broad",
       "source": "makehuman",
       "name": "folk_broad (figure built from MakeHuman data)",
@@ -660,6 +696,18 @@
       "bytes": 4857064,
       "sha256": "2c9fe64a1d1456f110ea041889da708d1115ad4871f80351b1aa7df83308366f",
       "dest": "assets/models/characters/folk_man.glb"
+    },
+    {
+      "id": "makehuman-folk_unlaid",
+      "source": "makehuman",
+      "name": "folk_unlaid (skeleton made in code, rags built from MakeHuman data)",
+      "author": "skeleton and bone sheet made in code for this game (tools/humans/bones.py); rags: MakeHuman team (bodies, shapes, skins, hair, brows, eyes); Donitz (cape, coat, gown, habit, hood, rags, tunic); MRT (jersey, shirt, skirt, smock, trousers); Rehman Polanski (boots, mail); skeleton and clips Quaternius",
+      "source_url": "https://files.makehumancommunity.org/asset_packs/ and https://github.com/makehumancommunity/mpfb2",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/build_folk.py",
+      "bytes": 3001252,
+      "sha256": "497eaeeaee9732d7ef25e3af8d11f4682ad41eb9151ca9bb42d2c548a3147e24",
+      "dest": "assets/models/characters/folk_unlaid.glb"
     },
     {
       "id": "makehuman-folk_woman",
@@ -6696,6 +6744,42 @@
       "bytes": 461040,
       "sha256": "acf1e8008b641022dbdc22761439620b5479b726c620e700bdb9c1d23815cf4b",
       "dest": "assets/textures/people/Beard_albedo.png"
+    },
+    {
+      "id": "makehuman-bone_albedo",
+      "source": "makehuman",
+      "name": "Bone_albedo.jpg (drawn in code)",
+      "author": "skeleton and bone sheet made in code for this game (tools/humans/bones.py)",
+      "source_url": "https://files.makehumancommunity.org/asset_packs/ and https://github.com/makehumancommunity/mpfb2",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/build_folk.py",
+      "bytes": 377467,
+      "sha256": "7a62454c478fb20f9b7086f2d518556b0ada56a7ef0bd516acb63fba96dcf3c8",
+      "dest": "assets/textures/people/Bone_albedo.jpg"
+    },
+    {
+      "id": "makehuman-bone_normal",
+      "source": "makehuman",
+      "name": "Bone_normal.png (drawn in code)",
+      "author": "skeleton and bone sheet made in code for this game (tools/humans/bones.py)",
+      "source_url": "https://files.makehumancommunity.org/asset_packs/ and https://github.com/makehumancommunity/mpfb2",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/build_folk.py",
+      "bytes": 1541974,
+      "sha256": "3a6e8fe6050a346b0b719415dfef20a224231b3b14097feab6d076e067cca68c",
+      "dest": "assets/textures/people/Bone_normal.png"
+    },
+    {
+      "id": "makehuman-bone_orm",
+      "source": "makehuman",
+      "name": "Bone_orm.jpg (drawn in code)",
+      "author": "skeleton and bone sheet made in code for this game (tools/humans/bones.py)",
+      "source_url": "https://files.makehumancommunity.org/asset_packs/ and https://github.com/makehumancommunity/mpfb2",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/build_folk.py",
+      "bytes": 89109,
+      "sha256": "158e513fec8b7f9a8b58965c71e55f1d0828c8dd17fcee3cf8d2eb1c3df92867",
+      "dest": "assets/textures/people/Bone_orm.jpg"
     },
     {
       "id": "makehuman-brows_albedo",

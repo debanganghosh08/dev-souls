@@ -133,3 +133,80 @@ func test_the_human_kinds_know_their_moves() -> void:
 		assert_not_null(anim, "%s moves" % kind)
 		for move: EnemyMove in EnemyTable.moves(kind):
 			assert_true(anim.has_clip(move.clip), "%s knows %s" % [kind, move.clip])
+
+
+## Part 3: the bare bones. One figure of each dress is built, so nothing named in the data may be missing.
+const BONE_KINDS := {"skeleton": 12000, "boss_unlaid": 20000}
+const RIGID: Array[String] = ["Skull", "Cage", "Limbs"]
+
+
+func _dressed(kind: String) -> Array[Node3D]:
+	var look: Dictionary = EnemyTable.kind(kind)["look"]
+	var out: Array[Node3D] = []
+	if not ResourceLoader.exists(MODELS + str(look["model"])):
+		return out
+	for way: int in maxi((look.get("ways", []) as Array).size(), 1):
+		out.append(CastLook.build(look, "bones_" + kind, EnemyTable.gear()))
+		_nodes.append(out[-1])
+	return out
+
+
+func test_the_bones_are_dressed_in_turn_and_within_their_budget() -> void:
+	for kind: String in BONE_KINDS:
+		var look: Dictionary = EnemyTable.kind(kind)["look"]
+		assert_true(FolkLook.is_folk(str(look["model"])), "%s is one of the built people" % kind)
+		var made: Array[Node3D] = _dressed(kind)
+		if made.is_empty():
+			continue
+		var raw: Node = (load(MODELS + str(look["model"])) as PackedScene).instantiate()
+		_nodes.append(raw)
+		var seen: Dictionary = {}
+		for k: int in made.size():
+			var way: Dictionary = look.duplicate()
+			way.merge((look.get("ways", [{}]) as Array)[k], true)
+			for piece: String in way["parts"]:
+				assert_not_null(raw.find_child(piece, true, false), "%s's %s is in the chest" % [kind, piece])
+				assert_not_null(made[k].find_child(piece, true, false), "%s %d wears its %s" % [kind, k, piece])
+			for piece: String in ["Skull", "Spine", "Limbs", "Sinew"]:
+				assert_not_null(made[k].find_child(piece, true, false), "%s %d has its %s" % [kind, k, piece])
+			var triangles: int = 0
+			for node: Node in made[k].find_children("*", "MeshInstance3D", true, false):
+				if raw.find_child(node.name, true, false) != null:
+					var mesh: ArrayMesh = (node as MeshInstance3D).mesh as ArrayMesh
+					for s: int in mesh.get_surface_count():
+						triangles += mesh.surface_get_array_index_len(s) / 3
+			assert_true(triangles > 6000 and triangles <= BONE_KINDS[kind], "%s %d is at most %d triangles (%d)" % [kind, k, BONE_KINDS[kind], triangles])
+			seen[JSON.stringify(way["parts"])] = true
+		assert_eq(seen.size(), made.size(), "%s: every way is a different dress" % kind)
+
+
+func test_every_bone_is_stiff_and_hangs_on_one_joint() -> void:
+	for kind: String in BONE_KINDS:
+		for figure: Node3D in _dressed(kind).slice(0, 1):
+			for piece: String in RIGID:
+				var mesh: ArrayMesh = (figure.find_child(piece, true, false) as MeshInstance3D).mesh as ArrayMesh
+				var weights: PackedFloat32Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_WEIGHTS]
+				var per: int = weights.size() / (mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+				var bent: int = 0
+				for v: int in weights.size() / per:
+					var most: float = 0.0
+					for k: int in per:
+						most = maxf(most, weights[v * per + k])
+					bent += 1 if most < 0.99 else 0
+				assert_eq(bent, 0, "%s: nothing of the %s bends" % [kind, piece])
+
+
+func test_the_bones_know_their_moves_and_close_their_fist() -> void:
+	for kind: String in BONE_KINDS:
+		var path: String = str(EnemyTable.kind(kind)["look"]["model"])
+		for figure: Node3D in _dressed(kind).slice(0, 1):
+			var anim: CastAnim = CastAnim.of(figure, path)
+			assert_not_null(anim, "%s moves" % kind)
+			for move: EnemyMove in EnemyTable.moves(kind):
+				assert_true(anim.has_clip(move.clip), "%s knows %s" % [kind, move.clip])
+			for role: String in EnemyTable.kind(kind)["clips"]:
+				var clip: String = str(EnemyTable.kind(kind)["clips"][role])
+				assert_true(clip == "" or anim.has_clip(clip), "%s knows %s" % [kind, clip])
+			var fists: Array[Node] = figure.find_children("*", "HandHold", true, false)
+			assert_eq(fists.size(), 1, "%s has a hand to close" % kind)
+			assert_true(fists.size() == 1 and (fists[0] as HandHold).holding, "%s holds what it swings" % kind)

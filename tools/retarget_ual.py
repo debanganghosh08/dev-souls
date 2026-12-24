@@ -18,7 +18,7 @@ CHARS = os.path.join(ROOT, "assets", "models", "characters")
 # one library per bind group (docs/reports/G-ASSETS-CHARS.md)
 GROUPS = {"a": "wick.glb", "b": "man_tunic.glb", "c": "traveller_pack.glb"}
 # the textured people (tools/build_folk.py) have a library each; `--only a,folk_man` retargets just those
-FOLK = ("man", "lad", "broad", "elder", "woman", "crone", "youth", "dead")
+FOLK = ("man", "lad", "broad", "elder", "woman", "crone", "youth", "dead", "bones", "unlaid")
 GROUPS |= {f"folk_{n}": f"folk_{n}.glb" for n in FOLK if os.path.exists(os.path.join(CHARS, f"folk_{n}.glb"))}
 if "--only" in sys.argv:
     GROUPS = {g: f for g, f in GROUPS.items() if g in sys.argv[sys.argv.index("--only") + 1].split(",")}

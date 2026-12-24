@@ -1,7 +1,7 @@
 """Builds the crowd (C-BODY part 2): villagers, the nameless and the hollow, out of the same MakeHuman data and with the
 same tailoring as the player (tools/build_humans.py, whose header says what is read and why that is allowed).
 
-    python -I tools/build_folk.py [--only folk_man,...] [--no-sheets] [--no-credit]   then Godot with --import, then
+    python -I tools/build_folk.py [--only folk_man,...] [--sheets Bone,...] [--no-sheets] [--no-credit]   then Godot with --import, then
     python -I tools/build_folk.py --pack                                         and Godot once more with --import
 
 One glb a body, assets/models/characters/folk_<name>.glb: wick's skeleton and clips, and a chest of clothes that fit
@@ -9,6 +9,9 @@ that body, every piece a node of its own and none of them painted. The pictures 
 assets/textures/people/<sheet>_{albedo,normal,orm}; some are the player's. data/people_sheets.json (written here) tells
 scripts/systems/human_look.gd where each sheet is and how bright it is, so that data can name a colour and get it.
 Bodies, skins and sheets: tools/humans/folk.json. Cuts: tools/humans/folk.py.
+
+A body with "bones" is a skeleton (tools/humans/bones.py): the flesh is only what its rags are cut on, and stays out
+of the file; "chest" says which rags go in, "few" how many triangles they may have.
 """
 import glob
 import hashlib
@@ -24,6 +27,7 @@ import build_humans as bh  # noqa: E402
 import numpy as np  # noqa: E402
 
 import beard  # noqa: E402
+import bones as dry  # noqa: E402
 import folk  # noqa: E402
 import gear  # noqa: E402
 import geom  # noqa: E402
@@ -79,23 +83,43 @@ def tailored(base, rig, spec, model, quick=False):
     got["Skin"] = bh.Chunk(body.verts, tris, base.uvs, tuv, weights, geom.smooth_normals(body.verts, mh.fan(base.body)[0])).thin_out(None if quick else 2500, face)
     body.clothes, body.weights = worn, weights
     for n, c in cloth.items():
-        few = folk.CUTS[n][2] if n in folk.CUTS else None
+        few = spec.get("few", {}).get(n, folk.CUTS[n][2]) if n in folk.CUTS else None
         got[n] = bh.Chunk(c.verts, c.tris, c.uvs * folk.TILES.get(n, 1.0), c.tri_uvs, c.weights, edge=c.edge).thin_out(None if quick else few)
         sheet[n] = folk.CUTS[n][3] if n in folk.CUTS else BROWS[spec["brows"]] if n == "Brows" else n
     if not quick:
-        made(base, body, rig, cloth, got, sheet)
+        made(base, body, rig, cloth, got, sheet, spec.get("few", {}))
         for n in ("Cap", "Wide", "Scarf"):
             got[n].uvs = got[n].uvs * folk.TILES[n]
+        if "bones" in spec:
+            unfleshed(body, rig, cloth, got, sheet, spec)
     return body, own, frame, got, sheet
 
 
-def made(base, body, rig, cloth, got, sheet):
+def unfleshed(body, rig, cloth, got, sheet, spec):
+    """The skeleton, what holds it together, and a rag about its hips."""
+    solids, soft = dry.make(body, rig.bones, cloth["Eyes"].verts[cloth["Eyes"].verts[:, 0] > 0].mean(0), spec["bones"])
+    for n, (v, t, u, tu, w, nor, free) in solids.items():
+        got[n], sheet[n] = bh.Chunk(v, t, u, tu, w, nor), "Bone"
+        got[n].open = free[got[n].place]
+    for n, m in soft.items():
+        if m:
+            got[n], sheet[n] = bh.Chunk(m[0], m[1], m[2], m[1], m[3], edge=m[4]), {"Linen": "Weave"}.get(n, "Hide")
+    c = cloth["Rags"]
+    low = (c.verts[c.tris][..., 1] < 1.125).all(1) & (np.abs(c.verts[c.tris][..., 0]) < 0.30).all(1)
+    got["Loin"] = bh.Chunk(c.verts, c.tris[low], c.uvs, c.tri_uvs[low], c.weights, edge=c.edge).thin_out(spec["few"].get("Loin", 800))
+    sheet["Loin"] = "Robe"
+    top = np.concatenate([got["Skull"].verts[got["Skull"].verts[:, 1] > body.joints["Head"][1] + 0.04]])
+    v, t, u, w = dry.crown(top, body.joints["Head"][1] + 0.108, rig.bones)
+    got["Crown"], sheet["Crown"] = bh.Chunk(v, t, u, t, w), "Plate"
+
+
+def made(base, body, rig, cloth, got, sheet, thin):
     """What no garment file holds: straps, hats, plate, a cloak, beards."""
     bones, robe = rig.bones, folk.sewn(cloth["Tunic"], cloth["Shirt"])
 
     def put(name, kind, mesh, few=None):
         v, t, u, w, *edge = mesh
-        got[name] = bh.Chunk(v, t, u, t, w, edge=edge[0] if edge else None).thin_out(few)
+        got[name] = bh.Chunk(v, t, u, t, w, edge=edge[0] if edge else None).thin_out(thin.get(name, few))
         sheet[name] = kind
 
     strap = lambda *keys: gear.make(body, robe, (), {"bones": bones, "count": 40, **{k: folk.STRAPS[k] for k in keys}})
@@ -156,15 +180,18 @@ def lit(got, ragged):
     """The baked light of every piece, worn as it is likeliest worn. `ragged`: with bare forearms, so no shirt's cuffs."""
     base = [got[n] for n in ("Trousers", "Boots", "Skin", "Rags" if ragged else "Shirt")]
     out = {}
+    bare = [got[n] for n in dry.SOLID if n in got]
     for n, c in got.items():
-        if n in TOPS:
+        if n in dry.SOLID or n in dry.SOFT:
+            sheds = bare
+        elif n in TOPS:
             sheds = [c, got["Skin"], got["Boots"], got["Shirt"]] + ([] if n in LONG else [got["Trousers"]])
         elif n == "Trousers":
             sheds = base + [got["Tunic"]]
         else:
             sheds = base + [got["Tunic"]] + ([c] if n not in ("Skin", "Boots", "Shirt") + tuple(folk.FACE) and not sparse(n) else [])
         key = "Hair" if sparse(n) else n
-        out[n] = paint.shade({key: c}, sheds)[key]
+        out[n] = paint.shade({key: c}, sheds)[key] * getattr(c, "open", 1.0)
     # what a hood takes from the face travels in the skin's spare uv; the shader asks for it by name
     skin = got["Skin"]
     skin.edge = paint.shade({"Skin": skin}, base + [got["Tunic"], got["Hood"]])["Skin"]
@@ -175,9 +202,11 @@ def sparse(n):
     return n in ("Brows", "Lashes", "Eyes", "Stubble", "Beard", "Greatbeard") or n.split("_")[0] in ("Crop", "Swept", "Short", "Bob", "Long", "Braid")
 
 
-def write(name, body, own, frame, rig, got, sheet):
+def write(name, body, own, frame, rig, got, sheet, chest=None):
     w = glb.Writer()
     light = lit(got, body.recipe["keep"]["wrist"] > 0.1)
+    if chest is not None:
+        got = {n: c for n, c in got.items() if n in dry.SOLID + dry.SOFT + tuple(chest)}
     to_mesh = np.linalg.inv(rig.arm)
     turn = to_mesh[:3, :3] / np.linalg.norm(to_mesh[:3, :3], axis=0)
     mats = {}
@@ -191,7 +220,8 @@ def write(name, body, own, frame, rig, got, sheet):
         j, x = paint.four(k.weights)
         return ((to_mesh[:3, :3] @ v.T).T + to_mesh[:3, 3], (turn @ nor.T).T, np.stack([k.uvs[:, 0], 1 - k.uvs[:, 1]], 1), j, x, k.tris, mats[kind], k.verts, light[n], k.edge)
 
-    w.mesh("Face", [surface(n) for n in folk.FACE])
+    if chest is None:
+        w.mesh("Face", [surface(n) for n in folk.FACE])
     for n in got:
         if n not in folk.FACE:
             w.mesh(n, [surface(n)])
@@ -233,20 +263,24 @@ def mean(path, clear=False):
     return [round(float(x), 4) for x in linear(a[..., :3])[k].mean(0)]
 
 
-def draw(store, base, dressed):
+def draw(store, base, dressed, only=None):
     os.makedirs(PEOPLE, exist_ok=True)
-    out = {}
+    out = json.load(open(SHEETS, encoding="utf8"))["sheets"] if only else {}
     disk = lambda res: os.path.join(bh.ROOT, res[6:])
     for n, spec in BOOK["sheets"].items():
+        if only and n not in only:
+            continue
         body, got, rig = dressed(spec.get("body", "folk_man"))
         files = Files(n)
         p = paint.Painter(store, base, body, rig, {"parts": {}, "skin": {}}, got, files)
         s = {k: v for k, v in spec.items() if k not in ("of", "body", "kind")}
         name = spec.get("of", n)
         getattr(p, "_" + spec["kind"])(name, s, got.get(name))
-        out[n] = {**files.made, "kind": {"beards": "hair"}.get(spec["kind"], spec["kind"])}
+        out[n] = {**files.made, "kind": {"beards": "hair", "bone": "cloth"}.get(spec["kind"], spec["kind"])}
         out[n]["mean"] = mean(disk(files.made["albedo"]), spec["kind"] in ("hair", "beards"))
     for n, spec in BOOK["skins"].items():
+        if only and "Skin_" + n not in only:
+            continue
         body, got, rig = dressed(spec["on"])
         files = Files("Skin_" + n)
         p = paint.Painter(store, base, body, rig, {"parts": {}, "skin": spec}, got, files)
@@ -273,7 +307,9 @@ def credit(store, base):
     book = json.load(open(path, encoding="utf8"))
     who = "MakeHuman team (bodies, shapes, skins, hair, brows, eyes); " + "; ".join(sorted(f"{a} ({', '.join(sorted(p))})" for a, p in authors.items() if not a.startswith("MakeHuman")))
     rows = [(f"assets/models/characters/{n}.glb", f"{n} (figure built from MakeHuman data)", who + "; skeleton and clips Quaternius") for n in BOOK["bodies"]]
-    rows += [("assets/textures/people/" + os.path.basename(p), os.path.basename(p) + " (sheet made from MakeHuman data)", who) for p in sorted(glob.glob(os.path.join(PEOPLE, "*.*g")))]
+    dead = "skeleton and bone sheet made in code for this game (tools/humans/bones.py)"
+    rows = [(d, n.replace("figure built", "skeleton made in code, rags built") if "bones" in BOOK["bodies"][n.split()[0]] else n, dead + "; rags: " + a if "bones" in BOOK["bodies"][n.split()[0]] else a) for d, n, a in rows]
+    rows += [("assets/textures/people/" + os.path.basename(p), os.path.basename(p) + (" (drawn in code)" if os.path.basename(p).startswith("Bone_") else " (sheet made from MakeHuman data)"), dead if os.path.basename(p).startswith("Bone_") else who) for p in sorted(glob.glob(os.path.join(PEOPLE, "*.*g")))]
     fresh = []
     for dest, name, author in rows:
         if not os.path.exists(os.path.join(bh.ROOT, dest)):
@@ -331,10 +367,10 @@ def main():
         rig = rigs.Rig(bh.ru, os.path.join(bh.CHARS, "wick.glb"))
         body, own, frame, got, sheet = tailored(base, rig, BOOK["bodies"][name], model)
         rig.wear(own)
-        write(name, body, own, frame, rig, got, sheet)
+        write(name, body, own, frame, rig, got, sheet, BOOK["bodies"][name].get("chest"))
         print(f"{name}: {({n: len(c.tris) for n, c in got.items()})}; {os.path.getsize(os.path.join(bh.CHARS, name + '.glb')) / 1e6:.1f} MB; {time.time() - t0:.0f} s", flush=True)
     if "--no-sheets" not in sys.argv:
-        draw(store, base, dressed)
+        draw(store, base, dressed, sys.argv[sys.argv.index("--sheets") + 1].split(",") if "--sheets" in sys.argv else None)
     if "--no-credit" not in sys.argv:
         credit(store, base)
 

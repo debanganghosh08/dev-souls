@@ -44,7 +44,7 @@ against the light, the clean young face and a red, scaly patch at the neck (a uv
 of about 45 pieces cut to fit it; a `look` names the pieces worn and a colour, which is the average the cloth then has.
 All 28 people of `data/npcs.json`, 15 villagers (`data/villagers.json`, by the line they speak) and six kinds
 (castle_guard, ruined_soldier, hunter, archer, drowned, boss_keel) wear them. Ids, scales, stats, reach and timings are
-untouched. No human figure uses an old flat model any more; animals, `skeleton` and `boss_unlaid` do.
+untouched. No human figure uses an old flat model any more; only animals do (the skeletons: part 3).
 - Light: a little sun comes back off the ground into a figure's shadow side, in the shaders only.
 - What a garment covers is not drawn (`tucked`), so shirts and boots do not come through. Dirt on plate is matt.
 - The two old people sat on air: the stool's path in `npcs.json` was wrong. Lanterns are in the raised hand and hang
@@ -62,7 +62,7 @@ Edited: `villager.tscn`, `cast_look.gd`, `cast_anim.gd`, `cast_npc.gd`, `enemy.g
 
 **Numbers.** Most have 10,700 to 14,000 triangles, with what they hold, and 7 to 12 draws. **Over the 14k limit: castle_guard 19,600,
 boss_keel 19,500, aldous 17,700, pilgrim 16,100, archer 15,500, hunter 15,200, bram 15,100, ruined_soldier 14,500**; about 7k of the guard is
-sword and shield. LODs measured on one body: half, quarter, eighth; hair falls in fewer steps. New sheets: 28 MB compressed.
+sword and shield. Without what they hold: guard 12,700, archer and hunter 13,300, soldier 11,100. LODs measured on one body: half, quarter, eighth; hair falls in fewer steps. New sheets: 28 MB compressed.
 Village square, 15 people within 40 m: 15 ms GPU by day, 17 ms at dusk, the whole scene; no before to compare.
 
 **Pictures** in `.cache/look/shots/`: `c_folk_*.jpg`.
@@ -70,5 +70,34 @@ Village square, 15 people within 40 m: 15 ms GPU by day, 17 ms at dusk, the whol
 **Weak points.** Skirts and tunics are skinned: in a long stride the front of a gown shows through the back as a dark patch,
 and seated the lap bunches stiffly. `Stand` has the legs too wide. Eight faces for 49 figures, so some repeat. Plate is
 still mottled close up. The hollow have sound boots and hands, little decay. Triangles, see above.
-**Not done:** `skeleton.glb` (24 of them and The Unlaid): 17 loose pieces, each stiff on one bone, so it parts whatever the
-clip; it needs a new model. **Unverified:** live play, and the burn-away at death on the new figures by eye.
+**Unverified:** live play, and the burn-away at death on the new figures by eye.
+
+# Part 3: the skeletons and The Unlaid
+
+**What.** `skeleton.glb` (24 enemies) and The Unlaid are replaced by one human skeleton made in code on the folk rig:
+`folk_bones.glb` and `folk_unlaid.glb`. Skull, jaw and teeth, vertebrae, ribs to a breastbone, pelvis, shoulder blades,
+long bones with knuckled ends, hands and feet. Each bone is stiff on one joint (vertebrae may share two); dried sinew,
+linen and leather run over the joints. Right hand closes on the grip. The bone sheet is drawn in code.
+- The common one has four dresses, taken in turn: rag kilt; torn mail and kettle hat; torn rags; kilt and kettle hat.
+- The Unlaid: torn shroud, cloak, linen, crown, great axe. Ids, stats, reach and timings are untouched.
+- Clips now come from the folk set, fitted to the same windows; how long a state lasts is set by the data, not the clip. Both
+  now reel when staggered (no clip before). The Unlaid's `roar` clip is gone: it plays the stagger, as the Keel does.
+- `boss_keel` drops the face its helm hides. The guard was left: its excess is sword and shield.
+
+**Files.** New: `tools/humans/bones.py`. Edited: `build_folk.py` (`--sheets`), `humans/{folk.json,paint.py}`,
+`retarget_ual.py`, `build_anim.gd`, `folk_look.gd`, `human_look.gd`, `human_cloth.gdshader`, `data/enemies.json`,
+`tests/test_c_folk.gd`, README, manifest, credits. No data uses `skeleton.glb` now; the file and its row remain.
+
+**Numbers.** Common 11,600 to 11,900 triangles, about 13,600 with the axe; The Unlaid 19,300, 22,400 with its axe; Keel
+about 16,300, 18,800 with its hammer. 9 to 13 draws. New files 6.4 MB, one new 1024 sheet. Widest gap between
+neighbouring bones over the clips used: limbs 1.1 cm, shoulder 1.6, small of the back 2.8 (start of the knockback; cords cross it).
+LODs: half, a quarter, then less. Sound at 20 m; at 38 m ribs and shins thin to a haze (`c_bones_far.jpg`).
+
+**Tests.** `test_c_folk.gd` 9 pass (3 new). Full suite: 840 passed, 0 failed, 0 script errors. No existing test changed, no pin moved.
+**Pictures** in `.cache/look/shots/`: `c_bones_stage.jpg`, `c_bones_close.jpg`, `c_bones_level.jpg`, `c_bones_unlaid.jpg`.
+
+**Weak points.** The kilt is a stiff bell round a thin spine. Ribs show facets within a metre, cords look like flat straps,
+the skull is long in profile, and there are small gaps between finger bones and haft. The idle stoops and hides the face.
+The overhead blow takes the haft close by, or through, the skull. The kettle hat is a little pink; the mail's white crest
+shows. The Unlaid is dark in the crypt. Dresses go by order of appearance, so one that streams back in may have changed.
+**Unverified:** live play, the burn-away at death by eye, and that a rebuild gives the same bytes.

@@ -123,6 +123,11 @@ python -I tools/fetch_arms.py && python -I tools/build_arms.py
 godot --headless --import
 python -I tools/build_humans.py --pack && python -I tools/build_folk.py --pack && python -I tools/build_arms.py --pack
 godot --headless --import
+
+#    the people's walks, chores and sword strokes: UAL1.glb and UAL2.glb of Quaternius' two CC0 Universal Animation
+#    Libraries go into .cache/ual (links in CREDITS.md). Without this step they play the few clips of their own models.
+python -I tools/retarget_ual.py .cache/ual/UAL1.glb .cache/ual/UAL2.glb
+godot --headless --path . --script tools/build_anim.gd
 play.bat
 ```
 
