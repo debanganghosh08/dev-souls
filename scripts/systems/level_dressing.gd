@@ -568,7 +568,13 @@ func _rule_transforms(set: Dictionary, aabb: AABB) -> Array[Transform3D]:
 	else:
 		found = _rules.candidates(set, radius, own)
 	for c: Array in found:
-		out.append(Rules.transform_for(set, c, aabb.size.z, own))
+		var t: Transform3D = Rules.transform_for(set, c, aabb.size.z, own)
+		if str(set.get("face", "")) == "slope":
+			var down: float = _rules.hollow_back(t, aabb)
+			if is_inf(down):
+				continue
+			t.origin.y -= down
+		out.append(t)
 	for placed: Variant in set.get("place", []):
 		if placed is Dictionary:
 			var at: Array = placed.get("at", [0, 0])

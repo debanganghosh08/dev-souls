@@ -43,6 +43,8 @@ void fragment() {
 	float up = normalize(world_normal).y * (FRONT_FACING ? 1.0 : -1.0);
 	// The scan's own light and dark break the moss line up, so it is never a clean contour.
 	float cover = smoothstep(moss_from, moss_from + 0.3, up + (grey - 0.3) * 0.6) * max(moss, max(ash * 0.8, snow));
+	// The hollow side is earth the hill has grown over, not the scan mirrored in the dark.
+	cover = FRONT_FACING ? cover : max(cover, 0.85);
 	base *= 1.0 - 0.65 * ash;
 	vec3 lies = mix(moss_color * (0.55 + grey * 1.2), vec3(0.05, 0.047, 0.05), ash);
 	lies = mix(lies, vec3(0.62, 0.65, 0.70), snow);
@@ -50,7 +52,7 @@ void fragment() {
 	float rained = wetness * smoothstep(-0.25, 0.45, up);
 	ALBEDO = mix(base, lies, cover) * (1.0 - 0.36 * rained);
 	NORMAL_MAP = texture(normal_tex, UV).rgb;
-	AO = mix(1.0, orm.r, ao_amount) * (FRONT_FACING ? 1.0 : 0.6);
+	AO = mix(1.0, orm.r, ao_amount) * (FRONT_FACING ? 1.0 : 0.85);
 	ROUGHNESS = mix(orm.g, 1.0, cover) * (1.0 - 0.45 * rained);
 	METALLIC = 0.0;
 	SPECULAR = 0.35;

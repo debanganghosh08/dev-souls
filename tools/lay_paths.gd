@@ -239,6 +239,13 @@ func _write(area: String, size: float, wanted: Array[Dictionary]) -> void:
 			numbers.append("%.1f,%.1f" % [last.x, last.y])
 		var uses: float = float(path["uses"])
 		rows.append('\t\t{"half": %.2f, "wear": %.2f, "points": [%s]}' % [minf(0.42 + 0.17 * sqrt(uses), 1.3), minf(0.74 + 0.05 * uses, 1.0), ",".join(numbers)])
+	for way: Dictionary in _hf.graded().ways(): # a ledge cut into a wall is a path by itself
+		var ledge: PackedVector3Array = way["line"]
+		if ledge.size() > 2:
+			var trod := PackedStringArray()
+			for q: Vector3 in ledge:
+				trod.append("%.1f,%.1f" % [q.x, q.z])
+			rows.append('\t\t{"half": 0.75, "wear": 0.95, "points": [%s]}' % ",".join(trod))
 	var yards := PackedStringArray()
 	for place: Dictionary in wanted:
 		var radius: float = 1.9

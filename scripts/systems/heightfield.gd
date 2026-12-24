@@ -22,6 +22,7 @@ extends RefCounted
 ## given for any point nearer the origin than `coast_from - |ridge wobble|` -- one squared-distance
 ## comparison -- so the Vale inside its ridge is byte-identical to the world without a sea.
 
+const GradedPath := preload("res://scripts/systems/graded_path.gd")
 const NORMAL_EPS := 0.5
 const DEFAULT_SIZE := 1024.0
 ## An island reaches the seabed this many shores past its waterline: the submerged skirt. The descent to
@@ -64,6 +65,8 @@ var _plateaus: Array[Dictionary] = []
 ## ring walls in a valley; a gap left in the ring is the only way into it. Applied BEFORE plateaus, so the
 ## village and castle sites still flatten whatever a crest did underneath them.
 var _crests: Array[Dictionary] = []
+## Ledges and levelled floors (graded_path.gd): applied after the crests they are cut into.
+var _graded := GradedPath.new()
 ## River beds (W20). A crest with a negative height digs a fixed depth below WHATEVER THE GROUND DOES, and
 ## that is not what a river is: the owner filmed one that was dry for 22 of its 31 steps, because the land
 ## along it rises to +11 m and the channel rose with it while the water stayed at -2.3. A cut is absolute
@@ -208,6 +211,7 @@ static func from_dict(data: Dictionary) -> Heightfield:
 				"box": box.grow(reach + 1.0), "segment_boxes": segment_boxes})
 			var added: Rect2 = hf._cuts[hf._cuts.size() - 1]["box"]
 			hf._cuts_box = added if hf._cuts.size() == 1 else hf._cuts_box.merge(added)
+	hf._graded.read(data.get("graded", []))
 	for p: Variant in data.get("plateaus", []):
 		if p is Dictionary:
 			hf._plateaus.append({"centre": _vec2(p.get("centre", [0, 0])), "radius": maxf(0.0, float(p.get("radius", 0.0))),
@@ -360,6 +364,8 @@ func height_at(x: float, z: float) -> float:
 		h = _sea(px, pz, h, n)
 	if not _crests.is_empty():
 		h = _crest(_crests, Vector2(px, pz), h)
+	if not _graded.is_empty() and _graded.box.has_point(Vector2(px, pz)):
+		h = _graded.apply(px, pz, h)
 	h = _plateau(px, pz, h)
 	# Last, and only ever downwards: a river is the lowest thing in the landscape it runs through, and
 	# anything that could raise ground back over the water has already had its say by now.
@@ -508,6 +514,10 @@ func crests() -> Array[Dictionary]:
 	all.append_array(_crests)
 	all.append_array(_sea_crests)
 	return all
+
+
+func graded() -> GradedPath:
+	return _graded
 
 
 func cuts() -> Array[Dictionary]:

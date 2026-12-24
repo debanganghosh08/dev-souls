@@ -54,6 +54,16 @@
 			"id": "wyrdhollow_g00",
 			"layout": "res://data/structures/village/townhouse.json",
 			"yaw": 65.2
+		},
+		{
+			"_comment": "What the pit is for: stones set up on its floor, with a fire that shows from the rim.",
+			"at": [
+				220.0,
+				170.0
+			],
+			"id": "wyrdhollow_stones",
+			"layout": "res://data/structures/rocks/wyrd_stones.json",
+			"yaw": 24.0
 		}
 	]
 }

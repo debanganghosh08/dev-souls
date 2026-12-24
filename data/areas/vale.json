@@ -437,9 +437,15 @@
 		{"name": "sallow_pool_5", "height": -1.0, "half_width": 5.0, "blend": 6.0, "points": [[402.0, 816.0], [408.0, 822.0]]},
 		{"name": "hoar_crown", "height": 28.0, "half_width": 24.0, "blend": 12.0, "ragged": 13.0, "smooth": [[-846.0, 230.0, -770.0, 230.0, 7.0]], "points": [[-846.0, 214.0], [-846.0, 246.0]]}
 	],
+	"graded": [
+		{"_comment": "The way down into the pit at Wyrdhollow. The ring closed all round and its inner face is steeper than anyone can walk, so whoever slid in could not get out: a ledge winds down the wall from between the first two houses to the floor.", "name": "wyrd_ledge", "half_width": 2.4, "bank": 4.0, "points": [[244.4, 189.1, 14.55], [239.0, 187.7, 14.3], [233.5, 186.1, 13.2], [228.2, 184.9, 11.5], [222.7, 185.2, 9.3], [217.4, 184.8, 7.3], [212.5, 183.0, 5.4], [209.3, 179.0, 3.7], [208.3, 174.3, 2.2], [209.5, 170.0, 1.0], [212.7, 166.6, 0.1]]},
+		{"_comment": "The floor of the pit, levelled for the stones that stand on it.", "name": "wyrd_floor", "half_width": 7.0, "bank": 6.0, "points": [[219.0, 170.0, 0.0], [221.0, 170.0, 0.0]]}
+	],
 	"clearings": [
 		{"_comment": "No tree grows here (Vale._tree_allowed): the first waygate stands in the open, and a ride runs to it from where the player wakes.", "name": "vale_gate", "radius": 11.0, "points": [[65.9, 106.6]]},
-		{"name": "gate_ride", "radius": 6.5, "points": [[52.0, 80.0], [65.9, 106.6]]}
+		{"name": "gate_ride", "radius": 6.5, "points": [[52.0, 80.0], [65.9, 106.6]]},
+		{"_comment": "The ledge down into the pit and the floor of it: nothing with a trunk.", "name": "wyrd_ledge", "radius": 4.0, "points": [[244.4, 189.1], [239.0, 187.7], [233.5, 186.1], [228.2, 184.9], [222.7, 185.2], [217.4, 184.8], [212.5, 183.0], [209.3, 179.0], [208.3, 174.3], [209.5, 170.0], [212.7, 166.6]]},
+		{"name": "wyrd_floor", "radius": 9.0, "points": [[219.0, 170.0], [221.0, 170.0]]}
 	],
 	"holes": [
 		[

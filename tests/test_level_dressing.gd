@@ -256,3 +256,16 @@ func _probe_line(text: String, prefix: String) -> Dictionary:
 				out[kv[0]] = kv[1]
 		return out
 	return out
+
+
+func test_a_cliff_scan_never_shows_its_hollow_back() -> void:
+	var rules: RefCounted = (load("res://scripts/systems/dressing_rules.gd") as GDScript).new()
+	var box := AABB(Vector3(-4, 0, -2), Vector3(8, 6, 4))
+	# +Z looks down the slope, so the hill is on the -Z side.
+	var face := Transform3D(Basis.IDENTITY, Vector3.ZERO)
+	rules.set("height_sampler", func(_x: float, z: float) -> float: return 12.0 if z < -0.5 else 0.0)
+	assert_eq(rules.call("hollow_back", face, box), 0.0, "a wall behind it that is higher covers it")
+	rules.set("height_sampler", func(_x: float, z: float) -> float: return 4.0 if z < -0.5 else 0.0)
+	assert_true(is_equal_approx(rules.call("hollow_back", face, box), 1.7), "a lower one lets it stand only as high as itself")
+	rules.set("height_sampler", func(_x: float, _z: float) -> float: return 0.0)
+	assert_true(is_inf(rules.call("hollow_back", face, box)), "on flat ground there is no place for it")

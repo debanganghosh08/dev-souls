@@ -25,6 +25,8 @@ extends RefCounted
 const SITE_COARSE := 16.0
 const SITE_REACH := 14.0
 const DEFAULT_DRY := 0.2
+## Metres of rock that may stand above the ground behind it.
+const PROUD := 0.3
 
 var hf: Heightfield = null
 var height_sampler: Callable = Callable()
@@ -381,3 +383,24 @@ static func transform_for(set: Dictionary, c: Array, depth: float, rng: RandomNu
 		at.z -= out.y * back
 	var basis: Basis = GroundPlacement.aligned_basis(up, yaw, float(set.get("align", 0.0)), 1.0)
 	return Transform3D(basis * Basis.from_scale(Vector3(s, s * tall, s)), at)
+
+
+## How far (metres) a slope-facing scan has to go down so that the hill behind it covers its open back: these scans
+## are shells, and one that stands higher than the ground behind it shows its hollow, unlit inside to whoever is
+## uphill. 0 when the hill already covers it, INF when it would vanish: then the piece does not belong there.
+func hollow_back(t: Transform3D, box: AABB) -> float:
+	var back: float = box.position.z
+	var crown: float = (t * Vector3(box.get_center().x, box.end.y, back + box.size.z * 0.4)).y
+	var uphill: Vector3 = -t.basis.z
+	uphill = Vector3(uphill.x, 0.0, uphill.z).normalized()
+	var cover: float = INF
+	for side: float in [-0.45, 0.0, 0.45]:
+		var foot: Vector3 = t * Vector3(box.get_center().x + box.size.x * side, box.position.y, back + box.size.z * 0.25)
+		var best: float = -INF
+		for step: float in [0.0, 1.5]:
+			best = maxf(best, ground(foot.x + uphill.x * step, foot.z + uphill.z * step))
+		cover = minf(cover, best)
+	var proud: float = crown - cover - PROUD
+	if proud <= 0.0:
+		return 0.0
+	return proud if proud < box.size.y * t.basis.get_scale().y * 0.55 else INF

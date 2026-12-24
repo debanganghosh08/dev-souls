@@ -1,0 +1,65 @@
+{
+	"_comment": "The stones on the floor of the pit at Wyrdhollow: a ring round a fire somebody still feeds, big enough to be seen from the rim at night.",
+	"name": "wyrd_stones",
+	"keep_out": [
+		[
+			-5.5,
+			-5.5,
+			11.0,
+			11.0
+		]
+	],
+	"pieces": [
+		{
+			"name": "ring",
+			"kind": "standing_stones",
+			"at": [
+				0,
+				0,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"radius": 5.4,
+				"count": 9,
+				"h": 3.9,
+				"seed": 4311,
+				"mat": "rock"
+			}
+		},
+		{
+			"name": "altar",
+			"kind": "block",
+			"at": [
+				0,
+				0,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"w": 1.6,
+				"h": 0.5,
+				"d": 1.1,
+				"mat": "stone"
+			}
+		},
+		{
+			"name": "fire",
+			"kind": "beacon",
+			"at": [
+				0,
+				0.5,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"h": 1.1,
+				"radius": 0.5,
+				"sink": 0.2,
+				"energy": 5.0,
+				"range": 26.0,
+				"flame": 1.1
+			}
+		}
+	]
+}
