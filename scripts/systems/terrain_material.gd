@@ -14,6 +14,8 @@ const LAYERS := {
 }
 const MAPS := {"albedo": "diff", "normal": "nor_gl", "rough": "rough"}
 const FALLBACK := {"albedo": Color(0.45, 0.45, 0.43), "normal": Color(0.5, 0.5, 1.0), "rough": Color(0.9, 0.9, 0.9)}
+## Texels a side of the noise the shader samples; terrain.gdshader divides by the same number.
+const NOISE_SIZE := 256
 ## Matches the array in terrain.gdshader.
 const MAX_ROAD_SEGMENTS := 8
 ## Matches the biome arrays in terrain.gdshader (W-GATES).
@@ -48,6 +50,7 @@ static func get_material(settings: Dictionary, water_level: float) -> ShaderMate
 	for layer: String in LAYERS:
 		for map: String in MAPS:
 			material.set_shader_parameter("%s_%s" % [layer, map], _texture(LAYERS[layer], MAPS[map], map))
+	material.set_shader_parameter("noise_tex", noise_texture())
 	var tile: float = maxf(0.01, float(settings.get("uv_metres_per_tile", 2.0)))
 	material.set_shader_parameter("uv_scale", 1.0 / tile)
 	material.set_shader_parameter("grass_slope_deg", float(settings.get("grass_slope_deg", 20.0)))
@@ -62,6 +65,20 @@ static func get_material(settings: Dictionary, water_level: float) -> ShaderMate
 	_set_biomes(material, settings)
 	_cached = material
 	return material
+
+
+## The white noise the shader's vnoise() reads: NOISE_SIZE texels a side, one a lattice point, wrapping. Half
+## floats, because eight bits show as terraces once a slope is taken of them (gully()).
+static func noise_texture() -> ImageTexture:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7717
+	var values := PackedFloat32Array()
+	values.resize(NOISE_SIZE * NOISE_SIZE)
+	for i: int in values.size():
+		values[i] = rng.randf()
+	var image: Image = Image.create_from_data(NOISE_SIZE, NOISE_SIZE, false, Image.FORMAT_RF, values.to_byte_array())
+	image.convert(Image.FORMAT_RH)
+	return ImageTexture.create_from_image(image)
 
 
 ## W21-E anti-tiling and colour variation. Every value has a baked default (the constants above), so the

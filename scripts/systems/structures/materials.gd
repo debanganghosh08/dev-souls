@@ -45,8 +45,8 @@ const FALLBACKS: Dictionary = {
 	# Living rock (W12): greyer and colder than the cut stone of a wall.
 	"rock": Color(0.35, 0.34, 0.33),
 	# The kitchen gardens (W9-G): turned earth and what is coming up in it.
-	"soil": Color(0.23, 0.18, 0.13),
-	"sprout": Color(0.30, 0.42, 0.18),
+	"soil": Color(0.19, 0.145, 0.105),
+	"sprout": Color(0.22, 0.31, 0.14),
 }
 
 ## What a kind gets when neither DEFAULTS nor the file names it: the pre-W6-02 behaviour (one tile per
@@ -277,6 +277,17 @@ static func _build(kind: String) -> StandardMaterial3D:
 		m.uv1_triplanar = true
 		m.uv1_scale = Vector3.ONE * 1.3
 		m.roughness = 0.82
+		return m
+	if kind == "soil":
+		# Dug ground: the vale's own mud, darker.
+		var mud: String = "res://assets/textures/vale/brown_mud_03/brown_mud_03"
+		m.albedo_texture = _tex(mud + "_diff" + SUFFIX)
+		m.albedo_color = Color(0.55, 0.50, 0.46) if m.albedo_texture != null else m.albedo_color
+		m.normal_texture = _tex(mud + "_nor_gl" + SUFFIX)
+		m.normal_enabled = m.normal_texture != null
+		m.uv1_triplanar = true
+		m.uv1_world_triplanar = true
+		m.uv1_scale = Vector3.ONE * 0.8
 		return m
 	if not FOLDERS.has(kind):
 		return m

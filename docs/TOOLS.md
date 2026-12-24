@@ -14,7 +14,7 @@ It is NOT on PATH for non-interactive shells, so always use the full path. Use t
 anything headless (the plain `.exe` writes nothing to stdout).
 
 ```
-GODOT_DIR = C:/Users/primu/AppData/Local/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe
+GODOT_DIR = %LOCALAPPDATA%/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe
 GODOT     = $GODOT_DIR/Godot_v4.7.2-stable_win64.exe              # editor / playing the game
 GODOTC    = $GODOT_DIR/Godot_v4.7.2-stable_win64_console.exe      # headless, prints to stdout
 ```

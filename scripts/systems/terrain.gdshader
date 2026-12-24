@@ -37,6 +37,10 @@ uniform sampler2D rock_albedo : source_color, filter_linear_mipmap_anisotropic, 
 uniform sampler2D rock_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D rock_rough : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
 
+// 256 x 256 white noise, one texel a lattice point (TerrainMaterial.noise_texture). The ground reads a dozen or
+// more octaves of noise a pixel and hashing the four corners of each was a large part of its cost.
+uniform sampler2D noise_tex : filter_linear, repeat_enable, hint_default_black;
+
 uniform float uv_scale = 0.5;          // tiles per metre: 0.5 -> one tile every 2 m
 uniform float grass_slope_deg = 20.0;  // below this: pure grass (or mud when low)
 uniform float gravel_slope_deg = 28.0; // grass -> gravel band
@@ -57,7 +61,7 @@ uniform float tile_break_metres = 9.0;  // size of one rotation region: a few ti
 // 2 m tile is a honeycomb. rock_strata darkens beds of rock along tilted contour lines, and rock_relief bends
 // the rock normal with metre-sized noise so a smooth heightfield face still catches light like broken stone.
 uniform float far_start = 14.0;
-uniform float far_end = 70.0;
+uniform float far_end = 46.0;
 uniform float far_scale = 0.17;
 uniform float edge_noise_deg = 9.0;     // how raggedly grass gives way to gravel and rock
 uniform float rock_strata : hint_range(0.0, 1.0) = 0.5;
@@ -121,20 +125,17 @@ float vnoise(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	float a = hash12(i);
-	float b = hash12(i + vec2(1.0, 0.0));
-	float c = hash12(i + vec2(0.0, 1.0));
-	float d = hash12(i + vec2(1.0, 1.0));
-	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+	// The filter does the four corners and both mixes in one read.
+	return textureLod(noise_tex, (i + f + 0.5) / 256.0, 0.0).r;
 }
 
 // Copy number `k` of the planar UV: rotated by k golden angles (eight copies before the cycle repeats,
 // none of them axis-aligned), rescaled by up to +-10 %, and offset. `cs` returns (cos, sin) so the
 // normal sampled at the rotated UV can be turned back into the world frame.
-vec2 variant_uv(vec2 uv, float k, out vec2 cs) {
+vec2 variant_uv(vec2 uv, float k, out vec2 cs, out float scale) {
 	float angle = k * 2.399963;
 	cs = vec2(cos(angle), sin(angle));
-	float scale = 1.0 + 0.1 * sin(k * 1.7);
+	scale = 1.0 + 0.1 * sin(k * 1.7);
 	vec2 offset = sin(vec2(3.0, 7.0) * k);
 	return vec2(cs.x * uv.x - cs.y * uv.y, cs.y * uv.x + cs.x * uv.y) * scale + offset;
 }
@@ -147,6 +148,19 @@ vec3 unpack(vec4 n) {
 // xy back along world X and Z, which is what the planar tangent frame below expects.
 vec3 unrotate(vec3 n, vec2 cs) {
 	return vec3(cs.x * n.x + cs.y * n.y, -cs.y * n.x + cs.x * n.y, n.z);
+}
+
+// Copy k of a planar layer, all three maps.
+void read_copy(sampler2D albedo_tex, sampler2D normal_tex, sampler2D rough_tex, vec2 uv, vec2 dx, vec2 dy, float k,
+		out vec3 albedo, out vec3 normal, out float rough) {
+	vec2 cs;
+	float scale;
+	vec2 at = variant_uv(uv, k, cs, scale);
+	vec2 gx = vec2(cs.x * dx.x - cs.y * dx.y, cs.y * dx.x + cs.x * dx.y) * scale;
+	vec2 gy = vec2(cs.x * dy.x - cs.y * dy.y, cs.y * dy.x + cs.x * dy.y) * scale;
+	albedo = textureGrad(albedo_tex, at, gx, gy).rgb;
+	normal = unrotate(unpack(textureGrad(normal_tex, at, gx, gy)), cs);
+	rough = textureGrad(rough_tex, at, gx, gy).r;
 }
 
 // One planar layer: albedo, tangent normal and roughness at `uv`. With tile breaking on, two rotated
@@ -164,16 +178,32 @@ void planar_layer(sampler2D albedo_tex, sampler2D normal_tex, sampler2D rough_te
 	}
 	float k = floor(index);
 	float f = fract(index);
-	vec2 cs_a;
-	vec2 cs_b;
-	vec2 uv_a = variant_uv(uv, k, cs_a);
-	vec2 uv_b = variant_uv(uv, k + 1.0, cs_b);
-	vec3 albedo_a = texture(albedo_tex, uv_a).rgb;
-	vec3 albedo_b = texture(albedo_tex, uv_b).rgb;
-	float w = smoothstep(0.2, 0.8, f - 0.1 * (albedo_a.r + albedo_a.g + albedo_a.b - albedo_b.r - albedo_b.g - albedo_b.b));
+	// Gradients of the unbroken uv, turned with each copy: the copies jump where `index` crosses a whole number,
+	// and a gradient taken across the jump reads the smallest mip and draws the seam it is meant to hide.
+	vec2 dx = dFdx(uv);
+	vec2 dy = dFdy(uv);
+	// Most of a region is one copy and nothing else; only the band between two reads both.
+	bool use_a = f < 0.78;
+	bool use_b = f > 0.22;
+	vec3 albedo_a = vec3(0.0);
+	vec3 albedo_b = vec3(0.0);
+	vec3 normal_a = vec3(0.0, 0.0, 1.0);
+	vec3 normal_b = vec3(0.0, 0.0, 1.0);
+	float rough_a = 1.0;
+	float rough_b = 1.0;
+	if (use_a) {
+		read_copy(albedo_tex, normal_tex, rough_tex, uv, dx, dy, k, albedo_a, normal_a, rough_a);
+	}
+	if (use_b) {
+		read_copy(albedo_tex, normal_tex, rough_tex, uv, dx, dy, k + 1.0, albedo_b, normal_b, rough_b);
+	}
+	float w = use_b ? 1.0 : 0.0;
+	if (use_a && use_b) {
+		w = smoothstep(0.32, 0.68, f - 0.1 * (albedo_a.r + albedo_a.g + albedo_a.b - albedo_b.r - albedo_b.g - albedo_b.b));
+	}
 	albedo = mix(albedo_a, albedo_b, w);
-	normal = mix(unrotate(unpack(texture(normal_tex, uv_a)), cs_a), unrotate(unpack(texture(normal_tex, uv_b)), cs_b), w);
-	rough = mix(texture(rough_tex, uv_a).r, texture(rough_tex, uv_b).r, w);
+	normal = mix(normal_a, normal_b, w);
+	rough = mix(rough_a, rough_b, w);
 }
 
 // The planar layer at both scales, blended by distance. Close ground never pays for the far copy.
@@ -213,6 +243,14 @@ vec3 gully(vec3 p, float metres) {
 	return vec3((ridged(q + vec2(e, 0.0)) - c) / e, (ridged(q + vec2(0.0, e)) - c) / e, c) * vec3(0.35, 0.35, 1.0);
 }
 
+// One face of the triplanar stone: adds its share of both albedos and the roughness, returns the normal.
+vec3 rock_face(vec2 uv, vec2 uv_big, float share, float far, inout vec3 near_sum, inout vec3 far_sum, inout float rough_sum) {
+	near_sum += texture(rock_albedo, uv).rgb * share;
+	far_sum += texture(rock_albedo, uv_big).rgb * share;
+	rough_sum += texture(rock_rough, uv).r * share;
+	return mix(unpack(texture(rock_normal, uv)), vec3(0.0, 0.0, 1.0), far) + unpack(texture(rock_normal, uv_big)) * vec3(1.4, 1.4, 0.0);
+}
+
 varying vec3 world_pos;
 varying vec3 world_normal;
 
@@ -233,8 +271,10 @@ void fragment() {
 	float slope = degrees(acos(clamp(n_geo.y, -1.0, 1.0)));
 	float view_dist = length(VERTEX);
 	float far = smoothstep(far_start, far_end, view_dist);
-	slope += ((vnoise(world_pos.xz / 9.0 + 5.1) - 0.5) + 0.6 * (vnoise(world_pos.xz / 2.3 + 71.0) - 0.5)) * edge_noise_deg
-			* smoothstep(8.0, 18.0, slope);
+	if (slope > 8.0) {
+		slope += ((vnoise(world_pos.xz / 9.0 + 5.1) - 0.5) + 0.6 * (vnoise(world_pos.xz / 2.3 + 71.0) - 0.5)) * edge_noise_deg
+				* smoothstep(8.0, 18.0, slope);
+	}
 	float w_rock = smoothstep(gravel_slope_deg, rock_slope_deg, slope);
 	float w_gravel = smoothstep(grass_slope_deg, gravel_slope_deg, slope) * (1.0 - w_rock);
 	float w_mud = (1.0 - smoothstep(mud_height, mud_height + mud_blend, world_pos.y)) * (1.0 - w_rock - w_gravel);
@@ -298,20 +338,31 @@ void fragment() {
 	vec3 n_world = n_geo + (vec3(1.0, 0.0, 0.0) * nm_planar.x + vec3(0.0, 0.0, 1.0) * nm_planar.y) * normal_strength;
 
 	if (w_rock > 0.001) {
-		vec3 bw = pow(abs(n_geo), vec3(4.0));
-		bw /= (bw.x + bw.y + bw.z);
+		// Triplanar, and a face that turns away is not read at all: most stone needs one or two of the three.
+		vec3 bw = max(pow(abs(n_geo), vec3(5.0)) - 0.02, vec3(0.0));
+		bw /= max(0.0001, bw.x + bw.y + bw.z);
 		// Close: 2.5 m of stone per tile. Far and always underneath: the same stone 18 m wide, for big forms.
 		vec3 q = world_pos * uv_scale * 0.8;
 		vec3 qf = world_pos * uv_scale * 0.11 + 0.31;
-		vec3 rock_near = texture(rock_albedo, q.zy).rgb * bw.x + texture(rock_albedo, q.xz).rgb * bw.y + texture(rock_albedo, q.xy).rgb * bw.z;
-		vec3 rock_far = texture(rock_albedo, qf.zy).rgb * bw.x + texture(rock_albedo, qf.xz).rgb * bw.y + texture(rock_albedo, qf.xy).rgb * bw.z;
+		vec3 rock_near = vec3(0.0);
+		vec3 rock_far = vec3(0.0);
+		float rock_r = 0.0;
+		vec3 rock_perturb = vec3(0.0);
+		if (bw.x > 0.0) {
+			vec3 nx = rock_face(q.zy, qf.zy, bw.x, far, rock_near, rock_far, rock_r);
+			rock_perturb += vec3(0.0, nx.y, nx.x) * bw.x;
+		}
+		if (bw.y > 0.0) {
+			vec3 ny = rock_face(q.xz, qf.xz, bw.y, far, rock_near, rock_far, rock_r);
+			rock_perturb += vec3(ny.x, 0.0, ny.y) * bw.y;
+		}
+		if (bw.z > 0.0) {
+			vec3 nz = rock_face(q.xy, qf.xy, bw.z, far, rock_near, rock_far, rock_r);
+			rock_perturb += vec3(nz.x, nz.y, 0.0) * bw.z;
+		}
+		rock_perturb = rock_perturb * normal_strength;
 		float far_lum = dot(rock_far, vec3(0.333));
 		vec3 rock = mix(rock_near * clamp(0.45 + far_lum * 2.2, 0.5, 1.5), rock_far, far * 0.8);
-		float rock_r = texture(rock_rough, q.zy).r * bw.x + texture(rock_rough, q.xz).r * bw.y + texture(rock_rough, q.xy).r * bw.z;
-		vec3 nx = mix(unpack(texture(rock_normal, q.zy)), vec3(0.0, 0.0, 1.0), far) + unpack(texture(rock_normal, qf.zy)) * vec3(1.4, 1.4, 0.0);
-		vec3 ny = mix(unpack(texture(rock_normal, q.xz)), vec3(0.0, 0.0, 1.0), far) + unpack(texture(rock_normal, qf.xz)) * vec3(1.4, 1.4, 0.0);
-		vec3 nz = mix(unpack(texture(rock_normal, q.xy)), vec3(0.0, 0.0, 1.0), far) + unpack(texture(rock_normal, qf.xy)) * vec3(1.4, 1.4, 0.0);
-		vec3 rock_perturb = (vec3(0.0, nx.y, nx.x) * bw.x + vec3(ny.x, 0.0, ny.y) * bw.y + vec3(nz.x, nz.y, 0.0) * bw.z) * normal_strength;
 		// Beds: contour lines tilted and bent, each a few metres thick, darker in the joints between them.
 		float bed = world_pos.y * 0.42 + world_pos.x * 0.05 + (vnoise(world_pos.xz / 23.0) - 0.5) * 5.0 + (vnoise3(world_pos / 3.1) - 0.5) * 1.6;
 		float joint = abs(fract(bed) - 0.5) * 2.0;
@@ -320,7 +371,10 @@ void fragment() {
 		// Gullies: ridged noise stretched down the slope, so faces read as weathered runs and not as dimples.
 		vec3 g0 = gully(world_pos, 13.0);
 		vec3 g1 = gully(world_pos + 40.0, 5.1);
-		vec3 relief = g0 * 1.0 + g1 * 0.55 * (1.0 - 0.6 * far);
+		// From across the valley the gully crests are thin bright worms on the hills: let them sink away with distance.
+		float calm = 1.0 - 0.8 * smoothstep(45.0, 220.0, view_dist);
+		g0 = vec3(g0.xy * calm, mix(0.42, g0.z, calm));
+		vec3 relief = g0 * 1.0 + g1 * 0.55 * (1.0 - 0.6 * far) * calm;
 		rock_perturb -= vec3(relief.x, (fract(bed) - 0.5) * 0.5 * rock_strata, relief.y) * rock_relief;
 		rock *= mix(1.0, 0.55 + 0.7 * g0.z, 0.6 * rock_relief);
 		rock *= rock_tint;

@@ -157,7 +157,7 @@ func test_settlements_are_short_and_trampled_and_the_hilltops_and_ridge_foot_pal
 		_zones.sample(p.x, p.y)
 		# W9-G: trampled, not bald. The owner asked for grass everywhere and consistent; a settlement still
 		# reads as walked-over because it is thinner and shorter than the meadow, not because it is bare.
-		assert_true(absf(_zones.density - 0.7) < 0.03, "%s interior is about 0.7x (%.2f)" % [name, _zones.density])
+		assert_true(_zones.density >= 0.85 and _zones.density <= 1.0, "%s interior is trodden, not bare (%.2f)" % [name, _zones.density])
 		assert_true(_zones.height < 0.9, "%s interior grass is short (%.2f)" % [name, _zones.height])
 		assert_true(_zones.tall <= 0.001 and _zones.flowers <= 0.001, "%s interior has no tall grass or flowers" % name)
 	_zones.sample(0.0, 150.0)

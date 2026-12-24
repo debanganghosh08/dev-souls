@@ -48,7 +48,9 @@ void vertex() {
 	float phase = dot(root.xz, wind_dir) * ripple_scale + INSTANCE_CUSTOM.a * 6.2831853;
 	float t = TIME * wind_speed;
 	float gust = 0.6 + 0.4 * (0.7 * sin(t - phase) + 0.3 * sin(2.17 * t - 1.9 * phase + 1.3));
-	float bend = wind_strength * gust * mask;
+	// The lean is a share of the blade's own height: the same wind in metres would lay short grass flat.
+	float stands = clamp(VERTEX.y - root.y, 0.0, 1.0);
+	float bend = wind_strength * gust * mask * min(1.0, stands * 1.5);
 	float dist = distance(root, CAMERA_POSITION_WORLD);
 	float fade = 1.0 - smoothstep(fade_start, fade_end, dist);
 	vec3 v = VERTEX;

@@ -16,9 +16,9 @@
 			"density": 3.2,
 			"max_per_cell": 977,
 			"max_slope": 32.0,
-			"blades": 18, "spread": 0.36,
+			"blades": 34, "spread": 0.5,
 			"segments": 2,
-			"blade_width": 0.017,
+			"blade_width": 0.013,
 			"height": [
 				0.18,
 				0.42
@@ -49,9 +49,9 @@
 			"density": 1.0,
 			"max_per_cell": 317,
 			"max_slope": 30.0,
-			"blades": 12, "spread": 0.3,
+			"blades": 16, "spread": 0.3,
 			"segments": 3,
-			"blade_width": 0.018,
+			"blade_width": 0.014,
 			"height": [
 				0.45,
 				0.8

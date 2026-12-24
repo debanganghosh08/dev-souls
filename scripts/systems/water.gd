@@ -38,7 +38,7 @@ const BURIED := 1.5
 const SAME_POINT := 1.0
 ## Side of the plane the sea is drawn with. It follows the player, so it only has to reach the horizon.
 ## The far ground (Terrain) shows the other islands from any shore, so the sea has to lie under them too.
-const SEA_PLANE_SIZE := 4000.0
+const SEA_PLANE_SIZE := 7600.0
 ## Frames between looks for a player to follow when none is known yet.
 const TRACK_RETRY_FRAMES := 30
 

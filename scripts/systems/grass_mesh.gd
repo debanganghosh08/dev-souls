@@ -17,6 +17,9 @@ const PATCH_SHADER := "res://scripts/systems/ground_patch.gdshader"
 const TIP_WIDTH_FRACTION := 0.25
 const LEAN_MIN := 0.18
 const LEAN_MAX := 0.42
+## A tuft is stretched to its height along Y alone, so its lean is metres on the ground whatever its height.
+## At the clump's own lean a 0.3 m blade reached half a metre sideways and the field lay down like cut straw.
+const TUFT_LEAN := 0.36
 ## Per-blade brightness jitter, encoded in vertex alpha as (shade - SHADE_MIN) / SHADE_RANGE; the shader
 ## decodes it with the same two numbers.
 const SHADE_MIN := 0.85
@@ -66,7 +69,7 @@ static func clump(blades: int, segments: int, width: float, rng: RandomNumberGen
 			var at: float = rng.randf_range(0.0, TAU)
 			base = Vector3(cos(at) * out, 0.0, sin(at) * out)
 			tall = 1.0 if b == 0 else rng.randf_range(0.45, 1.0)
-			lean *= rng.randf_range(0.7, 1.7)
+			lean *= rng.randf_range(0.4, 1.7) * tall * TUFT_LEAN
 		var first: int = verts.size()
 		for s: int in n_seg + 1:
 			var t: float = float(s) / float(n_seg)

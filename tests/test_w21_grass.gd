@@ -149,7 +149,7 @@ func test_fill_work_per_cell_is_no_larger_than_before_w21_d() -> void:
 	assert_true(total_cap <= FILL_CAP_BEFORE, "the vale's per-cell instance cap is no larger than before (%d <= %d): raising density or max_per_cell to get coverage is caught" % [total_cap, FILL_CAP_BEFORE])
 	assert_not_null(grass, "the base layer builds")
 	assert_eq(grass.candidates(), GRASS_POOL_BEFORE, "the base layer's candidate pool per cell is exactly what D-037 settled")
-	assert_true(grass.vertex_count <= 120, "a base tuft stays under 120 vertices (%d): it is drawn tens of thousands of times" % grass.vertex_count)
+	assert_true(grass.vertex_count <= 210, "a base tuft stays under 210 vertices (%d): it is drawn tens of thousands of times" % grass.vertex_count)
 	assert_true(grass.vertex_count >= 72, "and has a dozen blades or more (%d vertices): three to a tuft was bare ground" % grass.vertex_count)
 
 

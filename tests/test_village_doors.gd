@@ -25,3 +25,15 @@ func test_a_person_can_walk_in_at_every_village_door() -> void:
 				inside += 1
 		assert_true(inside >= 12, "%s can be walked into (%d spots on its floor)" % [site["id"], inside])
 	assert_true(seen >= 8, "the villages have houses (%d)" % seen)
+
+
+## A bed of nothing but soil is what a skin made of it: skins redraw boxes only.
+func test_garden_beds_have_plants_in_them() -> void:
+	var bed: Dictionary = StructureKitProps.make("garden_bed", {"w": 1.4, "d": 2.6, "rows": 3, "seed": 5}, "bed")
+	var mesh: ArrayMesh = (load("res://scripts/systems/structures/kit_dress.gd") as GDScript).call("mesh_of", bed)
+	if not ResourceLoader.exists("res://assets/models/lod/celandine_01/celandine_01.gltf"):
+		assert_eq(mesh.get_surface_count(), 1, "without the scans a bed is soil")
+		return
+	assert_true(mesh.get_surface_count() >= 2, "soil and leaves are both drawn")
+	assert_true(mesh.get_aabb().end.y > 0.32, "the leaves stand over the soil (%.2f)" % mesh.get_aabb().end.y)
+	assert_true(mesh.get_aabb().size.x < 2.2, "and stay in their bed (%.2f)" % mesh.get_aabb().size.x)

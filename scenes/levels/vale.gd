@@ -360,7 +360,7 @@ func _prop_allowed(x: float, z: float) -> bool:
 # (zero within 118 m of the castle, 81 m of the village) is gone: that was the owner's complaint (W8-G).
 func _grass_density(x: float, z: float) -> float:
 	var hf: Heightfield = _terrain.heightfield
-	# W-GATES: past the ridge nothing grows except where a biome says it does (the marsh island's reeds).
+	# Past the ridge the biomes have a say (W-GATES): reeds on the marsh, nothing on ash or snow.
 	var outside: bool = Vector2(x, z).length() > hf.ridge_inner_radius() - GRASS_RIDGE_MARGIN
 	var share: float = _biome_grass(x, z) if outside else 1.0
 	if share <= 0.0:
@@ -373,24 +373,25 @@ func _grass_density(x: float, z: float) -> float:
 	return share
 
 
-## How much grass a biome circle of the area's material block lets grow at (x, z): its `grass` value inside
-## the circle, fading to nothing across its feather, 0 outside them all. Only asked beyond the ridge.
+## How much grass grows at (x, z) beyond the ridge: as much as anywhere on open ground (the outer shores, the
+## Farrow, the Keel), and inside a biome circle of the area's material block what its `grass` says, fading
+## across its feather. Slope and waterline are asked elsewhere, so cliffs and sea stay bare by themselves.
 func _biome_grass(x: float, z: float) -> float:
 	if not _biomes_read:
 		_biomes_read = true
 		var material: Variant = _terrain.heightfield.config().get("material", {})
 		for row: Dictionary in TerrainMaterial.biomes(material if material is Dictionary else {}):
 			var centre: Variant = row.get("centre", null)
-			if float(row.get("grass", 0.0)) > 0.0 and centre is Array and (centre as Array).size() >= 2:
-				_grass_biomes.append(Plane(float(centre[0]), float(centre[1]), float(row.get("radius", 0.0)), float(row["grass"])))
+			if centre is Array and (centre as Array).size() >= 2:
+				_grass_biomes.append(Plane(float(centre[0]), float(centre[1]), float(row.get("radius", 0.0)), clampf(float(row.get("grass", 0.0)), 0.0, 1.0)))
 				_grass_feathers.append(maxf(0.01, float(row.get("feather", 20.0))))
-	var best: float = 0.0
+	var share: float = 1.0
 	for i: int in _grass_biomes.size():
 		var b: Plane = _grass_biomes[i]
 		var d: float = Vector2(x - b.x, z - b.y).length()
 		if d < b.z:
-			best = maxf(best, b.d * clampf((b.z - d) / _grass_feathers[i], 0.0, 1.0))
-	return best
+			share = lerpf(share, b.d, clampf((b.z - d) / _grass_feathers[i], 0.0, 1.0))
+	return share
 
 
 # --- headless probe --------------------------------------------------------------------------------------
