@@ -166,11 +166,11 @@ func _enter_level(scene: PackedScene) -> void:
 			player.get_camera_rig().snap_to_target()
 	elif player is Node3D:
 		WaygateTravel.make_ready(player as Node3D, (player as Node3D).global_position)
-	PlayerLoadout.arm(get_node_or_null(^"/root/Inventory"))
+	var armed: bool = PlayerLoadout.arm(get_node_or_null(^"/root/Inventory"))
 	if player != null:
 		if player.has_method(&"take_up_arms"):
 			# after PlayerGear has read back what was in the hand, which waits for the end of the frame too
-			player.call_deferred(&"take_up_arms")
+			player.call_deferred(&"take_up_arms", armed)
 		var feel: HitFeel = HitFeel.new()
 		_level.add_child(feel)
 		feel.bind(player)

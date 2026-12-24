@@ -677,9 +677,10 @@ func _on_item_added(id: StringName, _amount: int) -> void:
 		_auto_equip()
 
 
-## Empty hands take up the best weapon there is in the bag; hands that hold something keep it.
-func take_up_arms() -> void:
-	if _melee != null and _melee.equipped() == WeaponTable.UNARMED:
+## Empty hands take up the best weapon there is in the bag; hands that hold something keep it, unless `anew`: a first
+## sword was just put in the bag of someone who had been getting by with a torch.
+func take_up_arms(anew: bool = false) -> void:
+	if _melee != null and (anew or _melee.equipped() == WeaponTable.UNARMED):
 		_auto_equip()
 
 

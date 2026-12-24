@@ -19,6 +19,11 @@ var _next: int = 0
 var _until: int = 0
 
 
+# A pause that falls into the held breath must not keep it.
+func _init() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
 func bind(player: Node) -> void:
 	_player = player as Node3D
 	_melee = player.call(&"get_melee") as Melee if player != null and player.has_method(&"get_melee") else null
@@ -82,7 +87,7 @@ func _hold(seconds: float) -> void:
 
 
 func _process(_delta: float) -> void:
-	if _until > 0 and Time.get_ticks_msec() >= _until:
+	if _until > 0 and (Time.get_ticks_msec() >= _until or get_tree().paused):
 		_release()
 
 
