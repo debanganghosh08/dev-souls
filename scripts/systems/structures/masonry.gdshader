@@ -44,6 +44,8 @@ uniform vec3 soil = vec3(0.070, 0.055, 0.040);
 // Share of the sun a face in shade still gets back from the lit ground and walls around it. Without it shaded
 // stone sat at a fifth of the brightness of sunlit stone; it follows the sun, so nights stay dark.
 uniform float bounce = 0.13;
+// 0..1 rain on the stone (W-WEATHER, project.godot [shader_globals]). Dry leaves every pixel as it was.
+global uniform float wetness;
 
 varying vec3 v_world;
 varying vec3 v_normal;
@@ -151,10 +153,15 @@ void fragment() {
 	float edge = smoothstep(5.0, 22.0, turn) * near * wear * (0.35 + 0.65 * fine) * (1.0 - mossy) * (1.0 - 0.7 * wet);
 	col = mix(col, col * 1.3 + 0.006, edge);
 
+	// Rain: whatever looks at the sky is soaked, an upright wall less and in patches, a ceiling and a buried
+	// room not at all.
+	float rained = wetness * (1.0 - v_deep) * mix(0.4, 1.0, smoothstep(0.0, 0.6, gn.y)) * (1.0 - smoothstep(0.3, 0.8, -gn.y)) * (0.65 + 0.7 * broad);
+	col *= 1.0 - 0.36 * rained;
+
 	ALBEDO = col;
 	NORMAL_MAP = nm;
 	NORMAL_MAP_DEPTH = (dressed ? dressed_normal_strength : normal_strength) * (1.0 - 0.45 * mossy);
-	ROUGHNESS = clamp(rough + 0.12 * (fine - 0.5) - 0.32 * wet * (1.0 - mossy) - 0.12 * streak + 0.1 * mossy, 0.3, 1.0);
+	ROUGHNESS = clamp(rough + 0.12 * (fine - 0.5) - 0.32 * wet * (1.0 - mossy) - 0.42 * rained * (1.0 - 0.6 * mossy) - 0.12 * streak + 0.1 * mossy, 0.3, 1.0);
 	SPECULAR = 0.32;
 	// Mild on the ambient, plain on the sun: a wall in shade has to stay readable.
 	AO = mix(1.0, cavity, 0.4);

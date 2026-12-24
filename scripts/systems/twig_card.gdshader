@@ -41,6 +41,9 @@ uniform vec3 transmission_tint : source_color = vec3(0.62, 0.78, 0.36);
 uniform float shadow_floor : hint_range(0.0, 0.6) = 0.16;
 uniform float wind_strength : hint_range(0.0, 3.0) = 1.0;
 uniform float wind_speed : hint_range(0.0, 4.0) = 1.0;
+// The weather's wind (W-WEATHER, project.godot [shader_globals]): 1 is the calm these trees were tuned in.
+// It scales the sway only; the speed is a phase, and easing a phase makes every tree jump.
+global uniform float weather_wind;
 
 varying vec4 v_shade;
 varying float v_tree;
@@ -55,7 +58,7 @@ void vertex() {
 	v_shade = COLOR;
 	float phase = v_tree * 6.2831853 + origin.x * 0.05 + origin.z * 0.037;
 	float t = TIME * wind_speed;
-	float w = COLOR.b;
+	float w = COLOR.b * sqrt(0.6 + 0.4 * weather_wind);
 	float bob = sin(t * 0.9 + phase + VERTEX.y * 0.35) * 0.7 + sin(t * 2.3 + phase * 1.7 + VERTEX.x * 0.8) * 0.3;
 	float flutter = sin(t * 5.1 + COLOR.g * 40.0 + phase);
 	VERTEX.y += wind_strength * w * w * (0.045 * bob + 0.012 * flutter);

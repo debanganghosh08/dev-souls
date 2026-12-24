@@ -24,6 +24,15 @@ static func make(skeleton: Skeleton3D, piece: String, definition: Dictionary, ma
 	var key: String = piece
 	if piece == "head" and str(definition.get("cloth", "")) == "iron":
 		key = "head_iron"
+	var ready: MeshInstance3D = _fitted(skeleton, piece, key)
+	if ready != null:
+		var own := ready.duplicate() as MeshInstance3D
+		own.name = "Armour_" + piece
+		own.visible = true
+		var painted: Material = HumanLook.armour(skeleton, definition)
+		own.material_override = painted if painted != null else material
+		out.append(own)
+		return out
 	var cut: Dictionary = CUTS.get(key, {})
 	for name: String in cut.get("from", []):
 		var source: MeshInstance3D = skeleton.get_node_or_null(NodePath(name)) as MeshInstance3D
@@ -41,6 +50,15 @@ static func make(skeleton: Skeleton3D, piece: String, definition: Dictionary, ma
 		worn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		out.append(worn)
 	return out
+
+
+## The textured people carry armour made for them (C-BODY, tools/humans/plate.py); then nothing has to be cut.
+static func _fitted(skeleton: Skeleton3D, piece: String, key: String) -> MeshInstance3D:
+	for name: String in [HumanLook.FIT + key, HumanLook.FIT + piece]:
+		var found: MeshInstance3D = skeleton.get_node_or_null(NodePath(name)) as MeshInstance3D
+		if found != null and found.mesh != null:
+			return found
+	return null
 
 
 ## Every triangle of `mesh` whose centre lies in the box, moved out by `grow` metres. Null when none does.

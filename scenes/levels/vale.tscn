@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://vale0w2030lvl"]
+[gd_scene load_steps=17 format=3 uid="uid://vale0w2030lvl"]
 
 [ext_resource type="Script" path="res://scenes/levels/vale.gd" id="1_level"]
 [ext_resource type="Script" path="res://scripts/systems/grass.gd" id="7_grass"]
@@ -15,6 +15,8 @@
 [ext_resource type="Script" path="res://scripts/systems/moorings.gd" id="21_moorings"]
 [ext_resource type="Script" path="res://scripts/systems/pickup_field.gd" id="22_pickups"]
 [ext_resource type="Script" path="res://scripts/systems/enemies/cast_director.gd" id="30_cast"]
+[ext_resource type="Script" path="res://scripts/systems/weather.gd" id="40_weather"]
+[ext_resource type="Script" path="res://scripts/systems/enemies/fog_walls.gd" id="41_fogwalls"]
 
 [node name="Vale" type="Node3D"]
 script = ExtResource("1_level")
@@ -114,6 +116,16 @@ script = ExtResource("22_pickups")
 [node name="Cast" type="Node3D" parent="."]
 unique_name_in_owner = true
 script = ExtResource("30_cast")
+area = "vale"
+
+[node name="FogWalls" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("41_fogwalls")
+area = "vale"
+
+[node name="Weather" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("40_weather")
 area = "vale"
 
 [node name="Player" parent="." instance=ExtResource("6_player")]

@@ -56,6 +56,9 @@ uniform vec3 moon_face : source_color = vec3(0.93, 0.92, 0.86);
 uniform float moon_bright : hint_range(0.0, 4.0) = 1.25;
 // Angle of the sunlight on it, in degrees: 0 full, 90 half, 180 new.
 uniform float moon_phase_deg : hint_range(0.0, 180.0) = 48.0;
+// Lightning (W-WEATHER): written by Weather alone, 0 but for the half second of a flash. It lights the cloud
+// from inside, unevenly, and lifts the open sky a little.
+uniform float flash : hint_range(0.0, 2.0) = 0.0;
 
 // Integer hashes. Hashes built on fract() of floats came out different for the same lattice corner when the
 // compiler folded the +1 of a neighbouring cell another way, and a straight edge ran across the clouds.
@@ -202,6 +205,9 @@ void sky() {
 					+ light_glow(EYEDIR, LIGHT2_ENABLED, LIGHT2_DIRECTION, LIGHT2_COLOR, LIGHT2_ENERGY)
 					+ light_glow(EYEDIR, LIGHT3_ENABLED, LIGHT3_DIRECTION, LIGHT3_COLOR, LIGHT3_ENERGY);
 			vec3 col = mix(cloud_color, cloud_shade, shade) + glow * cloud_sun_glow * (1.0 - cloud);
+			if (flash > 0.0) {
+				col += flash * vec3(0.72, 0.78, 1.0) * (0.25 + 0.75 * smoothstep(0.35, 0.75, cloud_field(p * 0.37 + 3.1, 3)));
+			}
 			COLOR = col;
 			ALPHA = cloud * smoothstep(0.0, cloud_horizon_fade, EYEDIR.y);
 		}
@@ -231,6 +237,7 @@ void sky() {
 		sky = light_disc(sky, EYEDIR, LIGHT3_ENABLED, LIGHT3_DIRECTION, LIGHT3_COLOR, LIGHT3_ENERGY, LIGHT3_SIZE, halo);
 		c = (v_angle - PI * 0.5) / (PI * 0.5);
 		vec3 ground = mix(ground_horizon_color, ground_bottom_color, clamp(1.0 - pow(1.0 - c, 1.0 / ground_curve), 0.0, 1.0));
+		sky += flash * vec3(0.10, 0.11, 0.15);
 		vec3 col = mix(ground, sky, step(0.0, EYEDIR.y));
 		COLOR = mix(col, HALF_RES_COLOR.rgb, HALF_RES_COLOR.a);
 	}

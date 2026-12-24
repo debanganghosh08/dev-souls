@@ -1,10 +1,10 @@
-[gd_scene load_steps=23 format=3 uid="uid://player0w1030"]
+[gd_scene load_steps=19 format=3 uid="uid://player0w1030"]
 
 [ext_resource type="Script" uid="uid://nk1m6f1hqajs" path="res://scripts/systems/player_controller.gd" id="1_controller"]
 [ext_resource type="Script" uid="uid://cee5fmslkt2jn" path="res://scripts/systems/camera_rig.gd" id="2_rig"]
 [ext_resource type="Script" uid="uid://jewgwjqb2ivf" path="res://scripts/systems/interaction_detector.gd" id="3_detector"]
 [ext_resource type="Script" path="res://scripts/systems/melee.gd" id="4_melee"]
-[ext_resource type="PackedScene" path="res://assets/models/characters/wick.glb" id="5_model"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/wanderer.glb" id="5_model"]
 [ext_resource type="Script" path="res://scripts/systems/player_animator.gd" id="6_animator"]
 [ext_resource type="Script" path="res://scripts/systems/player_weapons.gd" id="7_weapons"]
 [ext_resource type="Script" path="res://scripts/systems/wardrobe.gd" id="8_wardrobe"]
@@ -20,26 +20,9 @@ height = 1.75
 albedo_color = Color(0.11, 0.105, 0.1, 1)
 roughness = 1.0
 
-[sub_resource type="StandardMaterial3D" id="Mat_Leather"]
-albedo_color = Color(0.21, 0.165, 0.125, 1)
-roughness = 0.9
-
 [sub_resource type="StandardMaterial3D" id="Mat_LeatherDark"]
 albedo_color = Color(0.13, 0.1, 0.08, 1)
 roughness = 0.9
-
-[sub_resource type="StandardMaterial3D" id="Mat_Wax"]
-albedo_color = Color(0.8, 0.76, 0.68, 1)
-roughness = 0.55
-
-[sub_resource type="StandardMaterial3D" id="Mat_Bone"]
-albedo_color = Color(0.78, 0.76, 0.7, 1)
-roughness = 0.7
-
-[sub_resource type="StandardMaterial3D" id="Mat_Brass"]
-albedo_color = Color(0.33, 0.28, 0.18, 1)
-metallic = 0.35
-roughness = 0.75
 
 [sub_resource type="StandardMaterial3D" id="Mat_Iron"]
 albedo_color = Color(0.33, 0.33, 0.35, 1)
@@ -77,28 +60,6 @@ shape = SubResource("CapsuleShape3D_body")
 transform = Transform3D(-0.932, 0, 0, 0, 0.932, 0, 0, 0, -0.932, 0, 0, 0)
 
 [node name="Model" parent="Body" instance=ExtResource("5_model")]
-
-[node name="Medieval_Body" parent="Body/Model/RootNode/CharacterArmature/Skeleton3D"]
-surface_material_override/0 = SubResource("Mat_Ash")
-surface_material_override/1 = SubResource("Mat_Leather")
-surface_material_override/2 = SubResource("Mat_LeatherDark")
-surface_material_override/3 = SubResource("Mat_Wax")
-surface_material_override/4 = SubResource("Mat_Brass")
-surface_material_override/5 = SubResource("Mat_Iron")
-
-[node name="Medieval_Feet" parent="Body/Model/RootNode/CharacterArmature/Skeleton3D"]
-surface_material_override/0 = SubResource("Mat_Leather")
-surface_material_override/1 = SubResource("Mat_LeatherDark")
-
-[node name="Medieval_Head" parent="Body/Model/RootNode/CharacterArmature/Skeleton3D"]
-surface_material_override/0 = SubResource("Mat_Ash")
-surface_material_override/1 = SubResource("Mat_LeatherDark")
-surface_material_override/2 = SubResource("Mat_Wax")
-surface_material_override/3 = SubResource("Mat_Bone")
-surface_material_override/4 = SubResource("Mat_LeatherDark")
-
-[node name="Medieval_Legs" parent="Body/Model/RootNode/CharacterArmature/Skeleton3D"]
-surface_material_override/0 = SubResource("Mat_Ash")
 
 [node name="Sword" parent="Body/Model/RootNode/CharacterArmature/Skeleton3D/Middle1_R"]
 visible = false

@@ -1,0 +1,53 @@
+// What the textured people of tools/build_humans.py wear (C-BODY): photographed cloth, leather and skin from the
+// glb, with the valley's dirt drawn over it. CUSTOM0.xyz is the resting place of the vertex in metres, so dirt and
+// wear never swim over a moving limb; CUSTOM0.w is the light baked for the dressed figure (folds, hood, armpits).
+// Instance uniforms are the ones cast.gdshader has, so whatever fades or burns a figure works on these too.
+uniform sampler2D albedo_map : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D normal_map : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D orm_map : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec3 tint : source_color = vec3(1.0);
+uniform float lift : hint_range(0.2, 3.0) = 1.0;
+uniform float bump : hint_range(0.0, 3.0) = 1.0;
+uniform vec3 grime_colour : source_color = vec3(0.21, 0.175, 0.135);
+uniform float grime : hint_range(0.0, 1.0) = 0.45;
+// height in metres below which the road has got into the cloth
+uniform float mud_line : hint_range(0.0, 2.0) = 0.62;
+uniform float damp : hint_range(0.0, 1.0) = 0.0;
+uniform float shade : hint_range(0.0, 1.0) = 0.85;
+uniform float rim : hint_range(0.0, 1.0) = 0.0;
+instance uniform float fade : hint_range(0.0, 1.0) = 0.0;
+instance uniform float hurt : hint_range(0.0, 1.0) = 0.0;
+instance uniform float heat : hint_range(0.0, 1.0) = 0.0;
+
+varying vec4 rest;
+
+float hash13(vec3 p) {
+	p = fract(p * 0.1031);
+	p += dot(p, p.zyx + 31.32);
+	return fract((p.x + p.y) * p.z);
+}
+
+float noise3(vec3 p) {
+	vec3 i = floor(p);
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(mix(hash13(i), hash13(i + vec3(1, 0, 0)), f.x), mix(hash13(i + vec3(0, 1, 0)), hash13(i + vec3(1, 1, 0)), f.x), f.y),
+			mix(mix(hash13(i + vec3(0, 0, 1)), hash13(i + vec3(1, 0, 1)), f.x), mix(hash13(i + vec3(0, 1, 1)), hash13(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+
+// x broad blotches, y fine grain
+vec2 dirt_noise(vec3 p) {
+	return vec2(noise3(p * 5.1) * 0.6 + noise3(p * 13.0) * 0.4, noise3(p * 55.0) * 0.6 + noise3(p * 140.0) * 0.4);
+}
+
+float gone(vec2 n) {
+	return n.x * 0.75 + n.y * 0.25;
+}
+
+vec3 burning(vec2 n) {
+	vec3 glow = vec3(1.0, 0.30, 0.07) * smoothstep(0.055, 0.0, abs(noise3(rest.xyz * 9.0) - 0.5)) * heat * 2.6;
+	if (fade > 0.001) {
+		glow += vec3(1.0, 0.62, 0.25) * smoothstep(0.09, 0.0, gone(n) - fade * 1.05) * 1.4;
+	}
+	return glow;
+}

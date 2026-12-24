@@ -1,0 +1,23 @@
+{
+	"_comment": "W-WEATHER: what the sky does between the hours, read by scripts/systems/weather_model.gd. Every number of a state is what the weather SAYS of the hour's own palette in data/daynight.json, never a colour of its own: cloud = how far the cover is pushed to a closed sky (0..1), cloud_dim/dim = multipliers on the cloud and on the sky+fog colours, grey = how far those are washed toward their own grey, sun/moon/ambient/fog = multipliers on the light energies and the fog density, wind = multiplier on the grass and tree sway, rain = 0..1 fall, storm = 1 where lightning may strike. seconds = how long a state holds [least, most]; next = weighted choice of what follows; hours = the only hours [from, to] a state may begin and hold in. ease_sec = how long one state takes to become the next. wet: seconds of full rain to soak the ground, seconds to dry. lightning: seconds between flashes (never under 8, whatever is written), rise/fall of one flash, the light's energy at its peak. islands: keyed by biome name in data/areas/<area>.json (material.biomes); fog/cloud/dim/grey lean the sky there, wet 0 keeps the ground dry, snow/ash = standing fall (0..1), rain_as = what rain turns into there (snow, none).",
+	"start": "clear",
+	"ease_sec": 55.0,
+	"wet": {"soak_sec": 45.0, "dry_sec": 280.0},
+	"lightning": {"min_gap": 11.0, "max_gap": 36.0, "rise": 0.07, "fall": 0.6, "energy": 1.9, "sky": 0.55},
+	"states": {
+		"clear": {"seconds": [260, 560], "next": {"overcast": 5, "mist": 4}},
+		"overcast": {"cloud": 0.85, "cloud_dim": 0.82, "sun": 0.4, "moon": 0.5, "ambient": 1.2, "fog": 1.5, "grey": 0.6, "dim": 0.9, "wind": 1.35,
+			"seconds": [180, 380], "next": {"clear": 4, "rain": 5, "mist": 1}},
+		"mist": {"cloud": 0.35, "cloud_dim": 1.0, "sun": 0.62, "moon": 0.7, "ambient": 1.0, "fog": 4.6, "grey": 0.45, "dim": 1.0, "wind": 0.45,
+			"hours": [4.5, 9.5], "seconds": [160, 320], "next": {"clear": 5, "overcast": 2}},
+		"rain": {"cloud": 1.0, "cloud_dim": 0.68, "sun": 0.2, "moon": 0.3, "ambient": 1.15, "fog": 2.0, "grey": 0.8, "dim": 0.78, "wind": 1.9, "rain": 0.55,
+			"seconds": [150, 320], "next": {"overcast": 5, "storm": 2, "clear": 1}},
+		"storm": {"cloud": 1.0, "cloud_dim": 0.48, "sun": 0.09, "moon": 0.2, "ambient": 1.0, "fog": 2.5, "grey": 0.9, "dim": 0.6, "wind": 3.2, "rain": 1.0, "storm": 1.0,
+			"seconds": [120, 240], "next": {"rain": 6, "overcast": 1}}
+	},
+	"islands": {
+		"cinder": {"ash": 0.8, "rain_as": "none", "wet": 0.0, "fog": 1.5, "cloud": 0.55, "grey": 0.5, "dim": 0.8},
+		"hoar": {"snow": 0.4, "rain_as": "snow", "wet": 0.0, "fog": 1.35, "cloud": 0.6, "grey": 0.4, "dim": 1.0},
+		"sallow": {"fog": 2.4, "grey": 0.3, "dim": 0.95}
+	}
+}

@@ -15,6 +15,7 @@
 		"defence": 3
 	},
 	"leather_coat": {
+		"cloth": "leather",
 		"colour": "#3b2a1d",
 		"trim": "#241910",
 		"spread_deg": 196.0,

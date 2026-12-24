@@ -1,0 +1,8 @@
+{
+	"_comment": "W-WEATHER: the fog that shuts a boss's arena while it is awake, read by scripts/systems/enemies/fog_walls.gd. One row per boss; `boss` is the id of its row in data/spawns/vale.json (this file sits beside it so tools/place_cast.gd, which rewrites that one, cannot lose these). Under the open sky there is no door to shut, so the arena is ringed: ring = {radius in metres round the boss's post, height, sides}. In a built room each way in is a wall: walls = [{x, z in world metres, y of the floor, yaw in degrees (0: the wall runs along X), width, height, light (optional: the share of the hour's light that reaches it, under 1 for a hall below ground)}]. Every wall must stand further from the post than the boss's `arena` plus a body's width (it wakes only inside the arena, so the fog never rises on top of the player) and no further than 1.25 arenas (where it lets go): tests/test_w_fogwall.gd holds every row to that, and to there being no waygate or spawn inside.",
+	"closures": [
+		{"boss": "boss_keel", "ring": {"radius": 22.0, "height": 6.5, "sides": 28}},
+		{"boss": "boss_unlaid", "walls": [{"x": 513.5, "y": -9.55, "z": 828.5, "yaw": 0.0, "width": 3.0, "height": 3.0, "light": 0.15}]},
+		{"boss": "boss_weaver", "ring": {"radius": 27.5, "height": 6.5, "sides": 32}}
+	]
+}

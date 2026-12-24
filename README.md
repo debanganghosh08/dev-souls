@@ -111,7 +111,13 @@ winget install GodotEngine.GodotEngine
 # 2. Restore the CC0 art from the tracked manifest (~267 MB, licence-checked as it downloads)
 node tools/fetch-assets.mjs
 
-# 3. Import once, then play
+# 3. Build the player's figure from MakeHuman's CC0 data (~500 MB download; needs Python with numpy and Pillow)
+python -I tools/fetch_humans.py
+python -I tools/build_humans.py
+
+# 4. Import, compress the figure's textures, import again, then play
+godot --headless --import
+python -I tools/build_humans.py --pack
 godot --headless --import
 play.bat
 ```

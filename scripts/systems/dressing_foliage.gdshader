@@ -15,6 +15,8 @@ uniform float backlight = 0.3;
 uniform float vary = 0.16;
 uniform float saturation = 0.72;
 instance uniform vec3 tint : source_color = vec3(1.0);
+// 0..1 rain (W-WEATHER, project.godot [shader_globals]).
+global uniform float wetness;
 
 varying float shade;
 
@@ -27,14 +29,14 @@ void fragment() {
 	vec3 raw = texture(albedo_tex, UV).rgb;
 	vec3 base = mix(vec3(dot(raw, vec3(0.299, 0.587, 0.114))), raw, saturation) * tint * shade;
 	vec3 arm = texture(arm_tex, UV).rgb;
-	ALBEDO = base;
+	ALBEDO = base * (1.0 - 0.18 * wetness);
 	ALPHA = texture(alpha_tex, UV).r;
 	ALPHA_SCISSOR_THRESHOLD = scissor;
 	ALPHA_ANTIALIASING_EDGE = 0.35;
 	ALPHA_TEXTURE_COORDINATE = UV * vec2(textureSize(alpha_tex, 0));
 	NORMAL_MAP = texture(normal_tex, UV).rgb;
 	AO = arm.r;
-	ROUGHNESS = arm.g;
+	ROUGHNESS = arm.g * (1.0 - 0.4 * wetness);
 	METALLIC = 0.0;
 	SPECULAR = 0.25;
 	BACKLIGHT = base * backlight;

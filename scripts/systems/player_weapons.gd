@@ -43,6 +43,8 @@ var light_factor: float = 1.0
 ## Catalogue weapons (data/items_gear.json) built the first time they are held: id -> prop.
 var _catalogue: Dictionary = {}
 var _burning: bool = false
+## Closes the hand round what it holds; null on a rig without fingers to close (C-BODY).
+var _fists: HandHold = null
 var _melee: Node
 var _inventory: Node
 var _hand: Node3D
@@ -68,6 +70,7 @@ func _ready() -> void:
 		if sword == null:
 			push_warning("PlayerWeapons: sword node %s not found; the sword will not show" % sword_path)
 		_inject(get_node_or_null(melee_path), get_node_or_null(^"/root/Inventory"), hand, sword)
+		_fists = HandHold.on(hand)
 	refresh()
 
 
@@ -137,6 +140,8 @@ func show_weapon(id: StringName) -> void:
 		candidate.visible = candidate == prop
 	_shown = id if prop != null else UNARMED
 	_coat(prop)
+	if _fists != null:
+		_fists.holding = prop != null
 	set_process(_shown == TORCH)
 	_paint_light(0.0)
 

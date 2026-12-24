@@ -45,7 +45,7 @@ var _inventory: Node = null
 func _ready() -> void:
 	_definitions = load_from()
 	_attach = _find_attachment()
-	_lift_clothes()
+	_dress()
 	if _inventory == null and is_inside_tree():
 		_inventory = get_node_or_null(^"/root/Inventory")
 	if _inventory != null:
@@ -58,31 +58,20 @@ func _ready() -> void:
 					wear(StringName(str(id)))
 
 
-## The wick's own clothes are so dark that the figure read as a black cut-out (C-CAST): paler cloth and a
-## soft edge of light. The scene's materials stay as authored; skin, wax and embers are left alone.
-const CLOTH_LIFT := 1.7
-const CLOTH_RIM := 0.4
+## The traveller's own clothes (C-BODY): road-worn wool with the mud of the valley to the shin. Shaders and what
+## their numbers mean are in human.gdshaderinc.
+const OWN_LOOK := {
+	"grime": 0.5, "mud_line": 0.62, "bump": 0.75, "shade": 0.72,
+	"Skin": {"grime": 0.3, "bump": 0.8, "lift": 1.12},
+	"Boots": {"grime": 0.6, "mud_line": 0.3, "fuzz": 0.0, "bump": 1.0},
+	"Straps": {"grime": 0.3, "mud_line": 0.1, "fuzz": 0.0, "bump": 1.0},
+}
 
 
-func _lift_clothes() -> void:
+func _dress() -> void:
 	var skeleton: Node = get_node_or_null(skeleton_path)
-	if skeleton == null:
-		return
-	var lifted: Dictionary = {}
-	for node: Node in skeleton.find_children("*", "MeshInstance3D", false, false):
-		var part: MeshInstance3D = node as MeshInstance3D
-		for i: int in part.get_surface_override_material_count():
-			var was: StandardMaterial3D = part.get_surface_override_material(i) as StandardMaterial3D
-			if was == null or was.emission_enabled or was.albedo_color.get_luminance() > 0.5:
-				continue
-			if not lifted.has(was):
-				var now: StandardMaterial3D = was.duplicate() as StandardMaterial3D
-				now.albedo_color = Color(was.albedo_color.r * CLOTH_LIFT, was.albedo_color.g * CLOTH_LIFT, was.albedo_color.b * CLOTH_LIFT)
-				now.rim_enabled = true
-				now.rim = CLOTH_RIM
-				now.rim_tint = 0.5
-				lifted[was] = now
-			part.set_surface_override_material(i, lifted[was])
+	if skeleton != null and HumanLook.is_human(skeleton):
+		HumanLook.dress(skeleton, OWN_LOOK, "player")
 
 
 ## Tests hand in a fake inventory the same way the melee and weapon tests do.
@@ -116,6 +105,14 @@ func wear(id: StringName) -> bool:
 	if not is_garment(id):
 		return false
 	var entry: Dictionary = _definitions[String(id)]
+	var figure: Node = get_node_or_null(skeleton_path)
+	if figure != null and HumanLook.is_human(figure):
+		_node = HumanLook.cloak(figure, entry)
+	if _node != null:
+		_node.name = "Worn_" + String(id)
+		figure.add_child(_node)
+		_worn = id
+		return true
 	_node = GarmentKit.make(entry, "Worn_" + String(id))
 	var host: Node3D = _attach if _attach != null else self
 	if _attach == null:

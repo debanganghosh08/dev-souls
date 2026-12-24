@@ -72,6 +72,10 @@ var _moon: DirectionalLight3D
 var _sun_disc: DirectionalLight3D
 var _current: Dictionary = {}
 var _last_hour: float = -1000.0
+## What the weather says of the sky (W-WEATHER), or null: then every write below is the profile's own. The
+## Weather node owns the object and eases its numbers; this node stays the only writer of the lights, the
+## sky material and the Environment, and folds them in as it writes. current() is never touched by it.
+var _weather: WeatherMods
 
 
 func _ready() -> void:
@@ -171,54 +175,69 @@ func _on_time_changed(hours: float) -> void:
 	_apply(hours)
 
 
+func set_weather(mods: WeatherMods) -> void:
+	_weather = mods
+	repaint()
+
+
+## Paints the hour already sampled again, for a change that is not the clock's (the weather's).
+func repaint() -> void:
+	if not _current.is_empty():
+		_paint(_last_hour, _weather.over(_current) if _weather != null else _current)
+
+
 func _apply(hours: float) -> void:
 	_last_hour = hours
 	_current = _profile.sample(hours)
+	_paint(hours, _weather.over(_current) if _weather != null else _current)
+
+
+func _paint(hours: float, now: Dictionary) -> void:
 	var elevation: float = _sun_elevation_deg(hours)
 	var sun_up: bool = _is_above_horizon(elevation)
 	# Existing resources are mutated in place: new Materials/Environments at runtime would recompile shaders
 	# and drop the radiance map mid-play.
 	if _sun != null:
 		_sun.basis = arc_basis(elevation, max_elevation_deg, sun_yaw_deg)
-		_sun.light_color = _current["sun_color"]
-		_sun.light_energy = _current["sun_energy"] if sun_up else 0.0
+		_sun.light_color = now["sun_color"]
+		_sun.light_energy = now["sun_energy"] if sun_up else 0.0
 		_sun.visible = sun_up
 		_sun.shadow_enabled = sun_up
 	if _moon != null:
 		_moon.basis = arc_basis(elevation + 180.0, max_elevation_deg, sun_yaw_deg)
 		_moon.light_color = moon_color
-		_moon.light_energy = moon_light_energy(_current, moon_energy_scale) if not sun_up else 0.0
+		_moon.light_energy = moon_light_energy(now, moon_energy_scale) if not sun_up else 0.0
 		_moon.visible = not sun_up
 		_moon.shadow_enabled = not sun_up
-	var fog: float = maxf(0.0, float(_current["fog_density"]))
+	var fog: float = maxf(0.0, float(now["fog_density"]))
 	if _sun_disc != null:
 		_sun_disc.basis = arc_basis(elevation, max_elevation_deg, sun_yaw_deg)
-		_sun_disc.light_color = _current["sun_color"]
-		_sun_disc.light_energy = float(_current["sun_disc_energy"]) / (1.0 + fog * haze_dim) if sun_up else 0.0
+		_sun_disc.light_color = now["sun_color"]
+		_sun_disc.light_energy = float(now["sun_disc_energy"]) / (1.0 + fog * haze_dim) if sun_up else 0.0
 		_sun_disc.visible = sun_up
 	if _sky_mat != null:
-		_sky_mat.set_shader_parameter(SKY_TOP, _current["sky_top"])
-		_sky_mat.set_shader_parameter(SKY_HORIZON, _current["sky_horizon"])
-		_sky_mat.set_shader_parameter(GROUND_HORIZON, _current["fog_color"])
-		_sky_mat.set_shader_parameter(GROUND_BOTTOM, _current["ground_color"])
-		_sky_mat.set_shader_parameter(SKY_CURVE, maxf(0.01, float(_current["sky_curve"])))
-		_sky_mat.set_shader_parameter(SUN_ANGLE_MAX, clampf(float(_current["sun_glow_deg"]) * (1.0 + fog * haze_widen), 1.0, 90.0))
-		_sky_mat.set_shader_parameter(SUN_CURVE, maxf(0.01, float(_current["sun_glow_curve"])))
-		_sky_mat.set_shader_parameter(CLOUD_COVER, clampf(float(_current["cloud_cover"]), 0.0, 1.0))
-		_sky_mat.set_shader_parameter(CLOUD_COLOR, _current["cloud_color"])
-		_sky_mat.set_shader_parameter(CLOUD_SHADE, _current["cloud_shade"])
+		_sky_mat.set_shader_parameter(SKY_TOP, now["sky_top"])
+		_sky_mat.set_shader_parameter(SKY_HORIZON, now["sky_horizon"])
+		_sky_mat.set_shader_parameter(GROUND_HORIZON, now["fog_color"])
+		_sky_mat.set_shader_parameter(GROUND_BOTTOM, now["ground_color"])
+		_sky_mat.set_shader_parameter(SKY_CURVE, maxf(0.01, float(now["sky_curve"])))
+		_sky_mat.set_shader_parameter(SUN_ANGLE_MAX, clampf(float(now["sun_glow_deg"]) * (1.0 + fog * haze_widen), 1.0, 90.0))
+		_sky_mat.set_shader_parameter(SUN_CURVE, maxf(0.01, float(now["sun_glow_curve"])))
+		_sky_mat.set_shader_parameter(CLOUD_COVER, clampf(float(now["cloud_cover"]), 0.0, 1.0))
+		_sky_mat.set_shader_parameter(CLOUD_COLOR, now["cloud_color"])
+		_sky_mat.set_shader_parameter(CLOUD_SHADE, now["cloud_shade"])
 		_sky_mat.set_shader_parameter(MOON_UP, 0.0 if sun_up else 1.0)
-		_sky_mat.set_shader_parameter(STAR_ALPHA, clampf(float(_current["star_alpha"]), 0.0, 1.0))
+		_sky_mat.set_shader_parameter(STAR_ALPHA, clampf(float(now["star_alpha"]), 0.0, 1.0))
 	if _env != null:
-		_env.fog_light_color = _current["fog_color"]
+		_env.fog_light_color = now["fog_color"]
 		_env.fog_density = fog
 		# Same curve, fixed ratio: there is one haze knob per hour, not two that can drift apart.
 		_env.volumetric_fog_density = fog * maxf(0.0, volumetric_fog_ratio)
 		# The profile hands back sky_horizon here for every keyframe that names no ambient_color of its own.
-		_env.ambient_light_color = _current[SkyProfile.AMBIENT_COLOR]
-		_env.ambient_light_energy = _current["ambient_energy"]
+		_env.ambient_light_color = now[SkyProfile.AMBIENT_COLOR]
+		_env.ambient_light_energy = now["ambient_energy"]
 		# A night sky is black, so whatever share of the fill it held would be light taken away.
-		_env.ambient_light_sky_contribution = day_sky_share * (1.0 - clampf(float(_current["star_alpha"]), 0.0, 1.0))
+		_env.ambient_light_sky_contribution = day_sky_share * (1.0 - clampf(float(now["star_alpha"]), 0.0, 1.0))
 
 
 ## Orientation of a light at `arc_deg` along its arc (0 rising, 90 at its highest, 180 setting). The arc is a

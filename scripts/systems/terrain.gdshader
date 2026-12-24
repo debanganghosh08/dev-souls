@@ -47,6 +47,7 @@ uniform float gravel_slope_deg = 28.0; // grass -> gravel band
 uniform float rock_slope_deg = 36.0;   // gravel -> rock band
 uniform float mud_height = -3.4;       // world y under which the wet mud ring begins
 uniform float mud_blend = 1.8;
+global uniform float wetness;         // 0..1 rain on the ground (W-WEATHER, project.godot [shader_globals])
 uniform float normal_strength = 0.8;
 // Multiplied into the grass layer's albedo only (not mud, gravel or rock). The shared ground texture is a
 // dry aerial grass, and in the Vale the flat ground is meant to read as living meadow between the blades,
@@ -423,6 +424,10 @@ void fragment() {
 	float wet = 1.0 - smoothstep(mud_height - 1.7, mud_height - 0.9, world_pos.y + (vnoise(world_pos.xz / 1.7) - 0.5) * 0.4);
 	// A wet biome (the marsh) shines the same way wherever it is not rock.
 	wet = max(wet, bio_wet * (1.0 - w_rock));
+	// Rain (W-WEATHER) wets everything, rock too, in patches that soak first. Dry costs one comparison.
+	if (wetness > 0.0) {
+		wet = max(wet, wetness * (0.5 + 0.3 * vnoise(world_pos.xz / 2.3)));
+	}
 	ALBEDO = albedo * macro * mix(1.0, 0.52, wet);
 	ROUGHNESS = clamp(mix(rough, rough * 0.45, wet), 0.25, 1.0);
 	EMISSION = emission;

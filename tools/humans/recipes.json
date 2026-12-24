@@ -1,0 +1,31 @@
+{
+	"_comment": "People built by tools/build_humans.py from MakeHuman's CC0 data. See that file and humans/*.py for the fields.",
+	"people": {
+		"wanderer": {
+			"shape": {"gender": 1.0, "age": 0.70, "muscle": 0.52, "weight": 0.32, "height": 0.5, "proportions": 0.55},
+			"stature": 1.86,
+			"keep": {"neck": 0.05, "wrist": 0.08, "tris": 6500},
+			"skin": {"from": "skins/middleage_caucasian_male/middleage_lightskinned_male_diffuse.png", "colour": 0.78, "gain": 0.86, "tint": [1.0, 0.95, 0.9], "stubble": 0.5, "bump": 2.2},
+			"armour": {"low": 1.14, "top": 1.505},
+			"parts": {
+				"Robe": {"from": "clothes/donitz_monk_robe", "kind": "cloth", "tris": 11000, "size": 2048, "albedo": "robe_brown__diffuse.png",
+					"normal": "robe__normal_gl.png", "empty": "black", "share": "robe", "gain": 1.85, "colour": 0.36, "tint": [0.99, 0.965, 0.89],
+					"drop": [[[-0.2, 0.96, -0.12], [0.2, 1.15, 0.2]]], "sleeve": {"share": 0.38},
+					"skirt": {"top": 0.98, "front": 0.80, "back": 0.70, "hem": 0.47}},
+				"Hood": {"from": "clothes/donitz_monk_robe_hood", "kind": "cloth", "tris": 4500, "size": 2048, "albedo": "robe_brown__diffuse.png",
+					"normal": "robe__normal_gl.png", "empty": "black", "share": "robe", "droop": {"near": 0.03, "share": 0.35}},
+				"Trousers": {"from": "clothes/toigo_wool_pants", "kind": "cloth", "tris": 2000, "size": 1024, "albedo": "Pants_wool.png", "bump": 4.0, "hug": [0.3, 0.2], "follow": ["Robe", 0.66], "below": 0.93, "light": 0.42, "above": 0.29,
+					"colour": 0.6, "tint": [1.02, 0.96, 0.86]},
+				"Boots": {"from": "clothes/rehmanpolanski_viking_boots", "kind": "cloth", "tris": 3600, "size": 1024, "albedo": "BootsViking.png",
+					"empty": "white", "gain": 0.62, "colour": 0.75, "rough": 0.72, "bump": 4.0},
+				"Straps": {"kind": "straps", "over": ["Robe", "Hood"], "belt": 1.105, "bracer": [0.40, 0.90],
+					"strap": [[-0.115, 1.56, 0.0], [0.04, 1.33, 0.17], [0.13, 1.04, -0.14]],
+					"bag": {"y": 0.99, "out": [0.42, 0, -0.91], "size": [0.25, 0.20, 0.085]}},
+				"Hair": {"from": "hair/short04", "kind": "hair", "size": 1024, "albedo": "short04_diffuse.png", "bald": {"behind": 0.03}, "tint": [1.1, 0.85, 0.65], "gain": 1.6},
+				"Brows": {"from": "eyebrows/eyebrow001", "kind": "hair", "size": 256, "albedo": "eyebrow001.png", "gain": 0.7, "tint": [1.0, 0.8, 0.65]},
+				"Lashes": {"from": "eyelashes/eyelashes01", "kind": "hair", "size": 256, "albedo": "eyelashes01.png", "gain": 0.5},
+				"Eyes": {"from": "eyes/low-poly", "kind": "eyes", "texture": "eyes/materials/grey_eye.png", "gain": 0.6}
+			}
+		}
+	}
+}

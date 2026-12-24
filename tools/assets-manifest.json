@@ -194,6 +194,18 @@
       "dest": "assets/models/characters/traveller_pack.glb"
     },
     {
+      "id": "makehuman-wanderer",
+      "source": "makehuman",
+      "name": "Wanderer (figure built from MakeHuman data)",
+      "author": "MakeHuman team (body, shapes, skin); Donitz (robe, hood); MRT (trousers); MakeHuman team (hair, brows, lashes, eyes); Rehman Polanski (boots); skeleton and clips Quaternius",
+      "source_url": "https://files.makehumancommunity.org/asset_packs/ and https://github.com/makehumancommunity/mpfb2",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/build_humans.py",
+      "bytes": 24435132,
+      "sha256": "3e5eee1c21ab1eb749fcc84935dd07869c9c63766e6ec3bbcf2667e7395582e6",
+      "dest": "assets/models/characters/wanderer.glb"
+    },
+    {
       "id": "y9KWOVG21R",
       "source": "polypizza",
       "name": "Hooded Adventurer",

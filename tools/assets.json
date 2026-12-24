@@ -4,7 +4,8 @@
   "optional_policy": "Assets marked optional are resolved and licence-checked on every run but only fetched with --include-optional: fir_tree_01 and pine_tree_01 are ~0.5 GB and ~1 GB at 1k (scanned whole trees) and D-002 makes trees procedural, so they are hero-tree fallbacks only.",
   "excluded": [
     "Poly Pizza goat: T-006 found no CC0 goat (only CC-BY 3.0), so it is not listed.",
-    "Freesound audio: downloads require a Freesound API key / OAuth2 token; see docs/reports/W3-01.md. Not listed."
+    "Freesound audio: downloads require a Freesound API key / OAuth2 token; see docs/reports/W3-01.md. Not listed.",
+    "MakeHuman data (base mesh, shape targets, weights, clothes packs): CC0 1.0, read by tools/build_humans.py from .cache/dl/mh-*; it builds figures, so nothing is copied as it is. Rows in assets-manifest.json. Items whose own .mhclo header says AGPL3 are refused by the tool, whatever pack they are in."
   ],
   "assets": [
     {

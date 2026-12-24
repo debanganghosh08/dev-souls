@@ -14,6 +14,8 @@ uniform vec3 moss_color : source_color = vec3(0.33, 0.35, 0.17);
 uniform float moss = 0.0;
 uniform float moss_from = 0.5;
 uniform float ao_amount = 1.0;
+// 0..1 rain (W-WEATHER, project.godot [shader_globals]).
+global uniform float wetness;
 
 varying vec3 world_normal;
 
@@ -28,10 +30,12 @@ void fragment() {
 	vec3 orm = texture(orm_tex, UV).rgb;
 	// The scan's own light and dark break the moss line up, so it is never a clean contour.
 	float cover = smoothstep(moss_from, moss_from + 0.3, normalize(world_normal).y + (grey - 0.3) * 0.6) * moss;
-	ALBEDO = mix(base, moss_color * (0.55 + grey * 1.2), cover);
+	// Rain darkens and polishes what looks up; the underside of an overhang stays dry.
+	float rained = wetness * smoothstep(-0.25, 0.45, normalize(world_normal).y);
+	ALBEDO = mix(base, moss_color * (0.55 + grey * 1.2), cover) * (1.0 - 0.36 * rained);
 	NORMAL_MAP = texture(normal_tex, UV).rgb;
 	AO = mix(1.0, orm.r, ao_amount);
-	ROUGHNESS = mix(orm.g, 1.0, cover);
+	ROUGHNESS = mix(orm.g, 1.0, cover) * (1.0 - 0.45 * rained);
 	METALLIC = 0.0;
 	SPECULAR = 0.35;
 }

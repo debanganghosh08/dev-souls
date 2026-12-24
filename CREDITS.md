@@ -165,3 +165,9 @@ Generated from `tools/assets-manifest.json` by `node tools/fetch-assets.mjs --cr
 | Asset | Author | Source | Licence | Files |
 |---|---|---|---|---|
 | Universal Animation Library 1 and 2 (43 clips, retargeted) (`universal-animation-library-1-2`) | Quaternius | https://opengameart.org/content/universal-animation-library and https://opengameart.org/content/universal-animation-library-2 | CC0 1.0 | 3 (2.5 MB) |
+
+## MakeHuman (https://www.makehumancommunity.org)
+
+| Asset | Author | Source | Licence | Files |
+|---|---|---|---|---|
+| Wanderer (figure built from MakeHuman data) (`makehuman-wanderer`) | MakeHuman team (body, shapes, skin); Donitz (robe, hood); MRT (trousers); MakeHuman team (hair, brows, lashes, eyes); Rehman Polanski (boots); skeleton and clips Quaternius | https://files.makehumancommunity.org/asset_packs/ and https://github.com/makehumancommunity/mpfb2 | CC0 1.0 | 1 (23.3 MB) |

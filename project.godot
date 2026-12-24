@@ -43,6 +43,19 @@ textures/default_filters/anisotropic_filtering_level=4
 lights_and_shadows/directional_shadow/size=8192
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
 
+[shader_globals]
+
+; W-WEATHER: written by scripts/systems/weather.gd, read by the ground, masonry, rock and tree shaders.
+; Dry and calm until a Weather node says otherwise.
+wetness={
+"type": "float",
+"value": 0.0
+}
+weather_wind={
+"type": "float",
+"value": 1.0
+}
+
 [layer_names]
 
 3d_physics/layer_1="world"
