@@ -34,8 +34,8 @@ const TREE_MAX_SLOPE := 38.0
 const TREE_SHORE_CLEARANCE := 0.8
 const PROP_MAX_SLOPE := 34.0
 const RIDGE_MARGIN := 15.0
-## The Rim Woods (data/forest/vale_groves.json, `rings`) climb the inside of the ridge this far and no farther.
-const RIM_WOODS_END := 515.0
+## The Rim Woods (data/forest/vale_groves.json, `rings`) climb the inside of the ridge and cover its flat top, to the cliff edge.
+const RIM_WOODS_END := 578.0
 ## Pines hold on to a hillside no field tree would: only the faces the shader paints as bare cliff stay empty.
 const RIM_MAX_SLOPE := 50.0
 const ForestFar := preload("res://scripts/systems/forest_far.gd")

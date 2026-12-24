@@ -42,7 +42,7 @@ func test_the_rim_woods_are_planned_the_same_every_time_and_inside_their_ring() 
 	assert_true(at.size() > 1500 and at.size() < 6000, "a hillside of trees, not a hedge and not a wall (%d)" % at.size())
 	for p: Vector3 in at:
 		var d: float = Vector2(p.x, p.z).length()
-		if d < 398.0 or d > 512.0:
+		if d < 398.0 or d > 574.0:
 			assert_true(false, "a tree %.0f m out is off its ring" % d)
 			break
 	for key: String in ["archetypes", "yaws", "scales"]:

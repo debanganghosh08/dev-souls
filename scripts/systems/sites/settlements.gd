@@ -34,6 +34,8 @@ signal residency_changed()
 ## Metres beyond which a site's meshes stop drawing. A house is a few metres across; at 300 m it is pixels.
 @export var draw_distance: float = 320.0
 @export var draw_fade: float = 30.0
+const SIGHT_LEAST := 70.0
+const SIGHT_PER_METRE := 60.0
 @export var area: String = "vale"
 ## Ground sampling step under a footprint, in metres.
 @export var sample_step: float = 1.0
@@ -417,8 +419,27 @@ func _limit_draw(node: Node) -> void:
 		return
 	if node is GeometryInstance3D:
 		var g: GeometryInstance3D = node
-		g.visibility_range_end = draw_distance
-		g.visibility_range_end_margin = draw_fade
+		var sight: float = sight_of(g, draw_distance)
+		g.visibility_range_end = sight
+		g.visibility_range_end_margin = draw_fade * sight / draw_distance
 		g.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	for child: Node in node.get_children():
 		_limit_draw(child)
+
+
+## How far off a piece is still drawn. A stool is a pixel at 150 m but costs a draw in every shadow cascade; a wall is
+## seen from the whole `limit`. A layout's own `far` stands. For a row of one piece the row's half length is added.
+static func sight_of(g: GeometryInstance3D, limit: float) -> float:
+	var most: float = minf(limit, g.visibility_range_end) if g.visibility_range_end > 0.0 else limit
+	var mesh: Mesh = null
+	var half_row: float = 0.0
+	if g is MeshInstance3D:
+		mesh = (g as MeshInstance3D).mesh
+	elif g is MultiMeshInstance3D and (g as MultiMeshInstance3D).multimesh != null:
+		var many: MultiMesh = (g as MultiMeshInstance3D).multimesh
+		mesh = many.mesh
+		for i: int in many.instance_count:
+			half_row = maxf(half_row, many.get_instance_transform(i).origin.distance_to(many.get_instance_transform(0).origin))
+	if mesh == null:
+		return most
+	return minf(most, SIGHT_LEAST + SIGHT_PER_METRE * mesh.get_aabb().size.length() + half_row)

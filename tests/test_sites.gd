@@ -231,3 +231,17 @@ func _any_has(obbs: Array[Dictionary], x: float, z: float) -> bool:
 		if Footprint.has_point(obb, x, z):
 			return true
 	return false
+
+
+func test_a_stool_is_let_go_long_before_a_wall() -> void:
+	var g := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	g.mesh = box
+	box.size = Vector3(0.5, 0.5, 0.5)
+	var stool: float = Settlements.sight_of(g, 320.0)
+	box.size = Vector3(6.0, 3.0, 0.5)
+	assert_eq(Settlements.sight_of(g, 320.0), 320.0, "a wall is seen as far as anything")
+	assert_true(stool > 100.0 and stool < 180.0, "a stool goes while it is a few pixels tall (%.0f m)" % stool)
+	g.visibility_range_end = 60.0
+	assert_eq(Settlements.sight_of(g, 320.0), 60.0, "what a layout asks for stands")
+	g.free()

@@ -36,5 +36,5 @@
 		}
 	],
   "_rings": "Woods on the inside of the hills that close the valley (forest_ring.gd): patches of pine in a ring. Slope, clearings and water are refused by the level, so the steep faces stay stone.",
-  "rings": [{"name": "The Rim Woods", "centre": [0.0, 0.0], "inner": 398.0, "outer": 512.0, "spacing": 7.0, "patch": 95.0, "cover": 0.58, "scale": [0.8, 1.35]}]
+  "rings": [{"name": "The Rim Woods", "centre": [0.0, 0.0], "inner": 398.0, "outer": 574.0, "spacing": 7.0, "patch": 95.0, "cover": 0.58, "scale": [0.8, 1.35]}]
 }
