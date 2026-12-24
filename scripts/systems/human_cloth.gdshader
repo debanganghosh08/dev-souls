@@ -64,7 +64,7 @@ void fragment() {
 	float inside = FRONT_FACING ? 1.0 : 0.62;
 	NORMAL_MAP = texture(normal_map, UV).rgb;
 	NORMAL_MAP_DEPTH = bump;
-	ALBEDO = mix(col, vec3(0.55, 0.42, 0.34), hurt * 0.55) * mix(1.0, light, 0.45) * inside;
+	ALBEDO = (col * (1.0 + hurt * 0.4) + vec3(0.085, 0.02, 0.012) * hurt) * mix(1.0, light, 0.45) * inside;
 	AO = light * orm.r * inside;
 	AO_LIGHT_AFFECT = 0.35;
 	ROUGHNESS = mix(mix(orm.g, 0.97, max(dirt * 0.7, matt)), 0.3, wet * 0.8);

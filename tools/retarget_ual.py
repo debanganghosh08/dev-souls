@@ -20,6 +20,8 @@ GROUPS = {"a": "wick.glb", "b": "man_tunic.glb", "c": "traveller_pack.glb"}
 # the textured people (tools/build_folk.py) have a library each; `--only a,folk_man` retargets just those
 FOLK = ("man", "lad", "broad", "elder", "woman", "crone", "youth", "dead", "bones", "unlaid")
 GROUPS |= {f"folk_{n}": f"folk_{n}.glb" for n in FOLK if os.path.exists(os.path.join(CHARS, f"folk_{n}.glb"))}
+# the player's own body; it alone also gets the clips of PLAYER
+GROUPS["wanderer"] = "wanderer.glb"
 if "--only" in sys.argv:
     GROUPS = {g: f for g, f in GROUPS.items() if g in sys.argv[sys.argv.index("--only") + 1].split(",")}
 FPS = 30
@@ -39,6 +41,10 @@ CLIPS = {
     "Jog": (1, ["Jog_Fwd_Loop"], 1), "Sprint": (1, ["Sprint_Loop"], 1), "Swim": (1, ["Swim_Fwd_Loop"], 1), "Swim_Idle": (1, ["Swim_Idle_Loop"], 1),
     "Fall_Dead": (1, ["Death01"], 0), "Crouch": (1, ["Crouch_Idle_Loop"], 1), "Kneel_Work": (1, ["Fixing_Kneeling"], 1),
     "Push": (1, ["Push_Loop"], 1), "Hit_Chest": (1, ["Hit_Chest"], 0), "Hit_Head": (1, ["Hit_Head"], 0),
+}
+PLAYER = {
+    "Roll": (1, ["Roll"], 0), "Jump_Start": (1, ["Jump_Start"], 0), "Jump_Air": (1, ["Jump_Loop"], 1), "Jump_Land": (1, ["Jump_Land"], 0),
+    "Jab": (1, ["Punch_Jab"], 0), "Cross": (1, ["Punch_Cross"], 0), "Take": (1, ["PickUp_Table"], 0), "Use": (1, ["Interact"], 0),
 }
 FINGERS = {"Index": "index", "Middle": "middle", "Ring": "ring", "Pinky": "pinky"}
 
@@ -172,7 +178,7 @@ def retarget(group, lib_id, lib, tgt, bind, joints):
     ratio = leg(bind, tgt.names["UpperLeg.L"], tgt.names["Foot.L"]) / leg(src, lib.names[m["UpperLeg.L"]], lib.names[m["Foot.L"]])
     root_s = lib.j["scenes"][0]["nodes"][0]
     out = {}
-    for name, (which, parts, loop) in CLIPS.items():
+    for name, (which, parts, loop) in (CLIPS | (PLAYER if group == "wanderer" else {})).items():
         if which != lib_id:
             continue
         frames = []

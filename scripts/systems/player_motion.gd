@@ -41,3 +41,17 @@ static func turn_toward(current_yaw: float, horizontal: Vector3, rotation_speed:
 	if horizontal.length_squared() < 0.01:
 		return current_yaw
 	return lerp_angle(current_yaw, facing_yaw(horizontal), minf(rotation_speed * delta, 1.0))
+
+
+## `velocity` with whatever would carry the body further into another one taken out. `off` points from the other body
+## to this one; the deeper the two are in each other, the harder this one is eased out, never faster than 3 m/s.
+static func apart(velocity: Vector3, off: Vector3, room: float) -> Vector3:
+	if absf(off.y) > 1.8:
+		return velocity
+	var away: float = Vector2(off.x, off.z).length()
+	if away >= room or away < 0.001:
+		return velocity
+	var out: Vector3 = Vector3(off.x, 0.0, off.z) / away
+	var push: float = minf((room - away) * 9.0, 3.0)
+	var along: float = velocity.dot(out)
+	return velocity + out * maxf(push - along, 0.0)

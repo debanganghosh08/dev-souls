@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://player0w1030"]
+[gd_scene load_steps=20 format=3 uid="uid://player0w1030"]
 
 [ext_resource type="Script" uid="uid://nk1m6f1hqajs" path="res://scripts/systems/player_controller.gd" id="1_controller"]
 [ext_resource type="Script" uid="uid://cee5fmslkt2jn" path="res://scripts/systems/camera_rig.gd" id="2_rig"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://scripts/systems/offhand_torch.gd" id="9_offhand"]
 [ext_resource type="Script" path="res://scripts/systems/player_gear.gd" id="10_gear"]
 [ext_resource type="Script" path="res://scripts/systems/offhand_shield.gd" id="11_shield"]
+[ext_resource type="Script" path="res://scripts/systems/player_lock.gd" id="12_lock"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
@@ -122,6 +123,10 @@ script = ExtResource("9_offhand")
 [node name="OffhandShield" type="Node3D" parent="."]
 unique_name_in_owner = true
 script = ExtResource("11_shield")
+
+[node name="Lock" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("12_lock")
 
 [node name="Gear" type="Node" parent="."]
 unique_name_in_owner = true

@@ -92,7 +92,6 @@ func _process_modification_with_delta(delta: float) -> void:
 	if skeleton == null or weight <= 0.001 or not is_bound() or not body.is_inside_tree():
 		return
 	var to_body: Transform3D = body.global_transform.affine_inverse() * skeleton.global_transform
-	var from_body: Transform3D = to_body.affine_inverse()
 	var spec: Dictionary = _ease_pose(POSES.get(pose_name, POSES[TORCH]), delta)
 	var shoulder: Vector3 = _at(skeleton, to_body, _upper)
 	elbow = _at(skeleton, to_body, _lower)
@@ -100,10 +99,10 @@ func _process_modification_with_delta(delta: float) -> void:
 	var target: Vector3 = shoulder + (spec["hand"] as Vector3)
 	target = wrist.lerp(target, smoothstep(0.0, 1.0, weight))
 	var bend: Vector3 = solve_elbow(shoulder, target, shoulder.distance_to(elbow), elbow.distance_to(wrist), spec["elbow"])
-	_swing(skeleton, to_body, from_body, _upper, _lower, bend)
-	_swing(skeleton, to_body, from_body, _lower, _wrist, target)
+	_swing(skeleton, to_body, _upper, _lower, bend)
+	_swing(skeleton, to_body, _lower, _wrist, target)
 	elbow = _at(skeleton, to_body, _lower)
-	_turn_fist(skeleton, to_body, from_body, spec)
+	_turn_fist(skeleton, to_body, spec)
 
 
 ## Where the elbow goes for a hand at `hand`: the two-bone triangle, bent toward `pole`. Pure.
@@ -118,16 +117,16 @@ static func solve_elbow(shoulder: Vector3, hand: Vector3, upper: float, lower: f
 
 
 # Turns `bone` by the least rotation that brings its child joint onto the line through `to`.
-func _swing(skeleton: Skeleton3D, to_body: Transform3D, from_body: Transform3D, bone: int, child: int, to: Vector3) -> void:
+func _swing(skeleton: Skeleton3D, to_body: Transform3D, bone: int, child: int, to: Vector3) -> void:
 	var origin: Vector3 = _at(skeleton, to_body, bone)
 	var now: Vector3 = (_at(skeleton, to_body, child) - origin).normalized()
 	var want: Vector3 = (to - origin).normalized()
 	if now.length_squared() < 0.5 or want.length_squared() < 0.5 or now.dot(want) < -0.9999:
 		return
-	_rotate(skeleton, to_body, from_body, bone, Basis(Quaternion(now, want)))
+	_rotate(skeleton, to_body, bone, Basis(Quaternion(now, want)))
 
 
-func _turn_fist(skeleton: Skeleton3D, to_body: Transform3D, from_body: Transform3D, spec: Dictionary) -> void:
+func _turn_fist(skeleton: Skeleton3D, to_body: Transform3D, spec: Dictionary) -> void:
 	var up: Vector3 = (spec["up"] as Vector3).normalized()
 	var fingers: Vector3 = spec["fingers"]
 	fingers = (fingers - up * fingers.dot(up)).normalized()
@@ -140,21 +139,21 @@ func _turn_fist(skeleton: Skeleton3D, to_body: Transform3D, from_body: Transform
 	var now := Basis(knuckles, ahead, knuckles.cross(ahead))
 	var want := Basis(up, fingers, up.cross(fingers))
 	var full := Quaternion((want * now.inverse()).orthonormalized())
-	_rotate(skeleton, to_body, from_body, _wrist, Basis(Quaternion.IDENTITY.slerp(full, weight)))
+	_rotate(skeleton, to_body, _wrist, Basis(Quaternion.IDENTITY.slerp(full, weight)))
 	# For a left hand with the thumb up and the fingers ahead the palm faces right: up x fingers is left.
 	var palm: Vector3 = -up.cross(fingers)
 	var axis: Vector3 = fingers.cross(palm).normalized()
 	for chain: PackedInt32Array in _curl:
 		for joint: int in chain.size():
 			if chain[joint] >= 0:
-				_rotate(skeleton, to_body, from_body, chain[joint], Basis(axis, deg_to_rad(CURL_DEG[joint]) * weight))
+				_rotate(skeleton, to_body, chain[joint], Basis(axis, deg_to_rad(CURL_DEG[joint]) * weight))
 	var fist: Vector3 = _at(skeleton, to_body, _middle) + palm * 0.028 - fingers * 0.004
 	var x: Vector3 = up.cross(-fingers).normalized()
 	grip = Transform3D(Basis(x, up, x.cross(up)), fist)
 
 
 # Rotation `turn` is about the bone's own joint and is given in the body's frame.
-func _rotate(skeleton: Skeleton3D, to_body: Transform3D, from_body: Transform3D, bone: int, turn: Basis) -> void:
+static func _rotate(skeleton: Skeleton3D, to_body: Transform3D, bone: int, turn: Basis) -> void:
 	var frame: Basis = to_body.basis.orthonormalized()
 	var local_turn: Basis = frame.inverse() * turn * frame
 	var global: Transform3D = skeleton.get_bone_global_pose(bone)

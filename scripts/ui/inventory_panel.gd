@@ -48,6 +48,7 @@ func _ready() -> void:
 	], UiText.text("controls_hint") % [
 		UiUtil.action_key_label(&"torch", "T"), UiUtil.action_key_label(&"use_quick", "Q"),
 		UiUtil.action_key_label(&"next_quick", "R"), UiUtil.action_key_label(&"guard", "Ctrl"),
+		UiUtil.action_key_label(&"lock_on", "X"),
 	]]
 	_equip.pressed.connect(_on_equip_pressed)
 	_root.visible = false

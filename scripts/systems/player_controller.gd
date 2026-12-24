@@ -33,6 +33,14 @@ const PlayerGear := preload("res://scripts/systems/player_gear.gd")
 @export var acceleration: float = 12.0
 @export var friction: float = 16.0
 @export var rotation_speed: float = 10.0
+## A swing is a commitment: the share of the walking pace left while one is under way, and how fast the body
+## turns to face whoever it is meant for.
+@export var swing_pace: float = 0.35
+@export var swing_turn: float = 22.0
+## The step into a blow: as far as it takes to reach the target, never faster than this, or this far with nobody there.
+@export var lunge_speed_max: float = 5.0
+@export var lunge_free: float = 0.35
+@export var lunge_most: float = 1.8
 @export_group("Gravity")
 @export var gravity: float = 22.0
 @export var terminal_velocity: float = 55.0
@@ -75,6 +83,11 @@ const PlayerGear := preload("res://scripts/systems/player_gear.gd")
 @export_group("Water")
 @export_file("*.json") var swim_tuning_path: String = PlayerSwim.PATH
 
+## Metres between the two bodies at which a lunge has gone far enough.
+const LUNGE_STOP := 1.35
+## Metres kept between the middle of the player and the middle of a creature of a man's size.
+const BODY_ROOM := 1.05
+
 var is_invulnerable: bool = false
 var is_dodging: bool = false
 
@@ -86,6 +99,7 @@ var _stamina: Stamina = Stamina.new()
 var _health: Health = Health.new()
 ## What is worn, drunk and held in the left hand (I-ITEMS); null in tests that build a bare player.
 var _gear: PlayerGear = null
+var _lock: PlayerLock = null
 var _fall: PlayerFallTracker = PlayerFallTracker.new()
 var _dodge: PlayerDodge = PlayerDodge.new()
 var _jump: PlayerJump = PlayerJump.new()
@@ -102,6 +116,9 @@ var _inventory: Node
 var _state_playing: int = -1
 var _sprinting: bool = false
 var _wish_dir: Vector3 = Vector3.ZERO
+var _swing_yaw: float = 0.0
+var _lunge: Vector3 = Vector3.ZERO
+var _lunge_left: float = 0.0
 var _reported_band: int = PlayerSwim.Band.WALK
 
 
@@ -112,6 +129,9 @@ func _ready() -> void:
 	_health.set_max(max_health, false)
 	_health.reset()
 	_gear = get_node_or_null(^"Gear") as PlayerGear
+	_lock = get_node_or_null(^"Lock") as PlayerLock
+	if _melee != null:
+		_melee.swing_started.connect(_on_swing_started)
 	if _game == null:
 		_inject(get_node_or_null(^"/root/Game"), get_node_or_null(^"/root/Inventory"))
 	_auto_equip()
@@ -172,6 +192,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0.0
 	else:
 		velocity.y = maxf(velocity.y - gravity * delta, -terminal_velocity)
+	if playing and not is_dodging:
+		_keep_apart()
 	move_and_slide()
 	if playing and step_up_enabled:
 		if _swim.swimming():
@@ -245,6 +267,19 @@ func get_swim() -> PlayerSwim:
 
 
 ## The ladder state (S2-A); `active` while on one.
+func get_lock() -> PlayerLock:
+	return _lock
+
+
+func is_locked() -> bool:
+	return _lock != null and _lock.locked() and is_instance_valid(_lock.target)
+
+
+## True while the body keeps to the enemy it has its eye on whichever way it walks: not in a sprint, a roll or water.
+func is_facing_foe() -> bool:
+	return is_locked() and not _sprinting and not is_dodging and not _swim.swimming()
+
+
 func get_climb() -> Climb:
 	return _climb
 
@@ -372,14 +407,20 @@ func _update_locomotion(delta: float) -> bool:
 	var wading: bool = _swim.in_water()
 	_sprinting = has_input and not wading and Input.is_action_pressed(&"sprint") and _stamina.drain(sprint_drain_per_sec, delta)
 	_wish_dir = wish_dir
-	if is_guarding():
+	var swinging: bool = not _swing_idle()
+	if is_guarding() or swinging:
 		_sprinting = false
 	var target_speed: float = _swim.speed() if wading else (sprint_speed if _sprinting else walk_speed)
 	if _gear != null:
 		target_speed *= _gear.pace()
+	if swinging:
+		target_speed *= swing_pace
 	var control: float = 1.0 if grounded else air_control
 	var horizontal: Vector3 = Vector3(velocity.x, 0.0, velocity.z)
 	horizontal = PlayerMotion.steer(horizontal, wish_dir, target_speed, acceleration * control, friction * control, delta)
+	if _lunge_left > 0.0:
+		_lunge_left -= delta
+		horizontal = _lunge
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
 	if launch:
@@ -408,6 +449,7 @@ func _swing_idle() -> bool:
 
 func _start_dodge(direction: Vector3) -> void:
 	_dodge.start(direction, dodge_duration)
+	_lunge_left = 0.0
 	_jump.reset()
 	is_dodging = true
 	is_invulnerable = true
@@ -429,7 +471,41 @@ func _try_step_up() -> void:
 	PlayerStepUp.try_step_up(self, _wish_dir, max_step_height, step_probe_distance)
 
 
+# Two bodies are not one: nobody is walked into, and whoever leans on the player shoves them back a little. The
+# creatures are no part of the player's collision mask, so a crowd can never wedge them against a wall.
+func _keep_apart() -> void:
+	if _melee == null:
+		return
+	for body: Variant in _melee.bodies_within(BODY_ROOM + 0.6):
+		var other: Damageable = body as Damageable
+		if other == null or other.is_dead():
+			continue
+		velocity = PlayerMotion.apart(velocity, global_position - other.global_position, BODY_ROOM + other.girth)
+
+
+# A swing has been let go: the body turns to whoever it is meant for, or where the player is pushing.
+func _on_swing_started(heavy: bool) -> void:
+	var way: Vector3 = _wish_dir if PlayerMotion.has_input(_wish_dir) else -global_basis.z
+	var foe: Node3D = PlayerAim.pick(global_position, way, _melee.effective_reach(), _melee.bodies_within(_melee.effective_reach() + PlayerAim.SPARE + 1.0))
+	if is_locked():
+		foe = _lock.target
+	if foe != null:
+		way = foe.global_position - global_position
+	_swing_yaw = PlayerMotion.facing_yaw(way)
+	_lunge_left = _melee.windup_time(heavy) + _melee.active_time
+	var stand_off: float = LUNGE_STOP + ((foe as Damageable).girth if foe != null else 0.0)
+	var gap: float = minf(Vector2(way.x, way.z).length() - stand_off, lunge_most) if foe != null else lunge_free
+	_lunge = Vector3(way.x, 0.0, way.z).normalized() * clampf(gap / _lunge_left, 0.0, lunge_speed_max)
+
+
 func _face_velocity(delta: float) -> void:
+	if not _swing_idle():
+		rotation.y = lerp_angle(rotation.y, _swing_yaw, minf(swing_turn * delta, 1.0))
+		return
+	if is_facing_foe():
+		var to: Vector3 = _lock.target.global_position - global_position
+		rotation.y = PlayerMotion.turn_toward(rotation.y, Vector3(to.x, 0.0, to.z), rotation_speed, delta)
+		return
 	rotation.y = PlayerMotion.turn_toward(rotation.y, Vector3(velocity.x, 0.0, velocity.z), rotation_speed, delta)
 
 

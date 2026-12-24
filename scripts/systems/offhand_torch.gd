@@ -25,6 +25,9 @@ const FALLBACK_GRIP := Transform3D(Basis.IDENTITY, Vector3(-0.32, 1.28, -0.42))
 ## Up the stick from the fist to the middle of the burning head, and from there to the light.
 const HEAD_HEIGHT := 0.47
 const LIGHT_LIFT := 0.22
+## How the flame rises, and how far each metre a second of the torch lays it over.
+const FLAME_RISE := 0.9
+const FLAME_BEND := 0.6
 const DEFAULTS := {
 	"energy": 5.0, "range": 14.0, "attenuation": 1.05, "color": [1.0, 0.66, 0.34], "flicker": 0.13, "fog": 2.2,
 	"shadows": true, "by_day": 0.45, "relight_seconds": 0.8, "hint_delay_seconds": 6.0,
@@ -51,6 +54,8 @@ var _prop: Node3D
 var _light: OmniLight3D
 var _flame: GPUParticles3D
 var _embers: GPUParticles3D
+var _was_at: Vector3 = Vector3.INF
+var _draught: Vector3 = Vector3.ZERO
 var _coal: StandardMaterial3D
 var _coals: ShaderMaterial = null
 
@@ -116,6 +121,8 @@ func is_lit() -> bool:
 ## Why the hand is wanted elsewhere this frame; "" when it is free.
 func stowed_by() -> String:
 	if _player != null:
+		if _game != null and _game.state == _game.State.DEAD:
+			return "death"
 		if _player.has_method(&"is_swimming") and _player.is_swimming():
 			return "water"
 		if _player.has_method(&"get_climb") and _player.get_climb() != null and _player.get_climb().active:
@@ -157,7 +164,7 @@ func step(delta: float) -> void:
 	var up: bool = _raised and why == ""
 	_drive_arm(up, why, delta)
 	# Water puts it out on the spot; lowering lets the head die as the hand comes down.
-	if why == "water":
+	if why == "water" or why == "death":
 		glow = 0.0
 	var target: float = 1.0 if up and _weight > SHOW_WEIGHT else 0.0
 	var seconds: float = maxf(0.05, float(_spec["relight_seconds"])) if target > glow else 0.15
@@ -190,10 +197,12 @@ func _apply(_delta: float) -> void:
 	_flame.emitting = _light.visible
 	_embers.emitting = _light.visible
 	if not _prop.visible:
+		_was_at = Vector3.INF
 		_flame.visible = false
 		_embers.visible = false
 		return
 	_flame.visible = true
+	_blow(_delta)
 	_embers.visible = true
 	var f: float = PlayerWeapons.flicker(_time * 0.8)
 	var amount: float = float(_spec["flicker"])
@@ -205,6 +214,18 @@ func _apply(_delta: float) -> void:
 		_coals.set_shader_parameter(&"glow", COAL_GLOW * glow * (1.0 + amount * f))
 	# The light leans with the flame, never with the stick: straight up from the head in the world.
 	_light.position = Vector3(0.0, HEAD_HEIGHT, 0.0) + basis.inverse() * Vector3(0.012 * f, LIGHT_LIFT, 0.0)
+
+
+# The flame stands up in the world however the stick is held, and leans away from where the torch is going.
+func _blow(delta: float) -> void:
+	if not is_inside_tree() or delta <= 0.0:
+		return
+	var at: Vector3 = _flame.global_position
+	var speed: Vector3 = ((at - _was_at) / delta).limit_length(9.0) if _was_at != Vector3.INF else Vector3.ZERO
+	_was_at = at
+	_draught = _draught.lerp(speed, minf(delta * 10.0, 1.0))
+	_flame.global_basis = Basis.IDENTITY
+	(_flame.process_material as ParticleProcessMaterial).gravity = Vector3(0.0, FLAME_RISE, 0.0) - _draught * FLAME_BEND
 
 
 ## 1 through the night, `by_day` from mid-morning to mid-afternoon, sliding between.
@@ -296,9 +317,11 @@ static func _plain(colour: Color, roughness: float, metallic: float = 0.0) -> St
 	return m
 
 
-# World-space particles, so the flame streams behind a runner instead of standing to attention.
+# The flame goes with the head and the wind of running bends it back (_blow). Left in the world it broke up at a sprint
+# into a string of separate puffs.
 static func _build_flame() -> GPUParticles3D:
-	var p: GPUParticles3D = _particles("Flame", 22, 0.5, 0.16)
+	var p: GPUParticles3D = _particles("Flame", 26, 0.5, 0.16)
+	p.local_coords = true
 	var m: ParticleProcessMaterial = p.process_material
 	m.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
 	m.emission_sphere_radius = 0.026
@@ -306,7 +329,7 @@ static func _build_flame() -> GPUParticles3D:
 	m.spread = 12.0
 	m.initial_velocity_min = 0.25
 	m.initial_velocity_max = 0.55
-	m.gravity = Vector3(0.0, 0.9, 0.0)
+	m.gravity = Vector3(0.0, FLAME_RISE, 0.0)
 	m.scale_min = 0.75
 	m.scale_max = 1.2
 	m.angle_min = -25.0
@@ -327,6 +350,7 @@ static func _build_embers() -> GPUParticles3D:
 	m.initial_velocity_min = 0.35
 	m.initial_velocity_max = 0.95
 	m.gravity = Vector3(0.15, 0.35, 0.0)
+	m.inherit_velocity_ratio = 0.35
 	m.turbulence_enabled = true
 	m.turbulence_noise_strength = 0.6
 	m.turbulence_noise_scale = 3.0

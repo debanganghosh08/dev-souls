@@ -22,7 +22,7 @@ void fragment() {
 	float light = mix(1.0, mix(rest.w, min(rest.w, UV2.x), hooded), shade);
 	NORMAL_MAP = texture(normal_map, UV).rgb;
 	NORMAL_MAP_DEPTH = bump;
-	ALBEDO = mix(col, vec3(0.55, 0.42, 0.34), hurt * 0.4) * mix(1.0, light, 0.4);
+	ALBEDO = (col * (1.0 + hurt * 0.4) + vec3(0.085, 0.02, 0.012) * hurt) * mix(1.0, light, 0.4);
 	AO = light * orm.r;
 	AO_LIGHT_AFFECT = 0.3;
 	ROUGHNESS = mix(mix(orm.g, 0.85, dirt), 0.25, damp * 0.7);

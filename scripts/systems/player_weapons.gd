@@ -64,6 +64,8 @@ var _flame: TorchFlame
 var _flame_quad: MeshInstance3D
 var _shown: StringName = UNARMED
 var _time: float = 0.0
+var _afloat: bool = false
+var _stowed: bool = false
 
 
 func _ready() -> void:
@@ -77,6 +79,21 @@ func _ready() -> void:
 			push_warning("PlayerWeapons: sword node %s not found; the sword will not show" % sword_path)
 		_inject(get_node_or_null(melee_path), get_node_or_null(^"/root/Inventory"), hand, sword)
 		_fists = HandHold.on(hand)
+		var player: Node = get_parent()
+		if player != null and player.has_signal(&"water_state_changed"):
+			player.connect(&"water_state_changed", _on_water_changed)
+	refresh()
+
+
+# Nobody swims with a drawn sword: it is put by until there is ground underfoot.
+func _on_water_changed(band: int) -> void:
+	_afloat = band == PlayerSwim.Band.SWIM
+	refresh()
+
+
+## Both hands are wanted elsewhere: a ladder.
+func stow(on: bool) -> void:
+	_stowed = on
 	refresh()
 
 
@@ -138,7 +155,7 @@ func press_torch() -> void:
 
 func refresh() -> void:
 	var equipped: StringName = _melee.equipped() if _melee != null and _melee.has_method(&"equipped") else UNARMED
-	show_weapon(resolve(equipped, _inventory))
+	show_weapon(UNARMED if _afloat or _stowed else resolve(equipped, _inventory))
 
 
 # Exactly one prop, or none. An id with no prop (unarmed, unknown, or sword with the node missing) empties the hand.

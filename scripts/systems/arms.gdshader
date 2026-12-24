@@ -53,7 +53,7 @@ void fragment() {
 	vec3 orm = texture(orm_map, UV).rgb;
 	vec3 col = texture(albedo_map, UV).rgb;
 	float wet = wetness * (1.0 - orm.b) * 0.8;
-	ALBEDO = mix(col * mix(1.0, 0.62, wet), vec3(0.55, 0.42, 0.34), hurt * 0.4);
+	ALBEDO = col * mix(1.0, 0.62, wet) * (1.0 + hurt * 0.35);
 	NORMAL_MAP = texture(normal_map, UV).rgb;
 	NORMAL_MAP_DEPTH = bump;
 	AO = orm.r;

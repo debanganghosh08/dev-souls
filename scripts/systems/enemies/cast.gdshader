@@ -95,7 +95,7 @@ void fragment() {
 	RIM_TINT = 0.55;
 	// the soft edge that keeps a dark figure off dark ground: a little extra albedo, so it still needs light
 	col = mix(col, col * 1.6 + vec3(0.035, 0.037, 0.04), edge * rim);
-	ALBEDO = mix(col, vec3(0.55, 0.42, 0.34), hurt * 0.55);
+	ALBEDO = col * (1.0 + hurt * 0.4) + vec3(0.085, 0.02, 0.012) * hurt;
 
 	float cracks = smoothstep(0.055, 0.0, abs(noise3(p * 9.0) - 0.5)) * smoothstep(0.3, 0.7, noise3(p * 2.7 + 5.0));
 	vec3 glow = vec3(1.0, 0.30, 0.07) * cracks * heat * 2.6;

@@ -164,7 +164,7 @@ Generated from `tools/assets-manifest.json` by `node tools/fetch-assets.mjs --cr
 
 | Asset | Author | Source | Licence | Files |
 |---|---|---|---|---|
-| Universal Animation Library 1 and 2 (43 clips, retargeted) (`universal-animation-library-1-2`) | Quaternius | https://opengameart.org/content/universal-animation-library and https://opengameart.org/content/universal-animation-library-2 | CC0 1.0 | 13 (10.9 MB) |
+| Universal Animation Library 1 and 2 (43 clips for the folk, 51 for the player, retargeted) (`universal-animation-library-1-2`) | Quaternius | https://opengameart.org/content/universal-animation-library and https://opengameart.org/content/universal-animation-library-2 | CC0 1.0 | 14 (11.9 MB) |
 
 ## MakeHuman (https://www.makehumancommunity.org)
 

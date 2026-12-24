@@ -3,16 +3,17 @@ class_name PlayerAnimRig
 ## Builds and drives the Wick's AnimationTree. It owns the graph and its parameter paths and knows nothing
 ## about game state. Stages, lowest to highest priority, each one overriding the stage before it:
 ##   Locomotion (BlendSpace1D: idle 0, walk 1, run 2) -> LocoScale (foot planting)
-##   -> Hit (OneShot) -> Air (Blend2 faded in while airborne, holding one frame of a clip: AirSeek picks the
-##   frame, AirScale at 0 keeps it) -> Attack (OneShot whose shot is chosen by the AttackPick transition, timed
-##   by AttackScale) -> Roll (OneShot through RollScale) -> Death (Blend2 held at 1 while dead; DeathSeek
+##   -> Ready (Blend2: the guard a swordsman stands in) -> Hit (OneShot) -> Air (Blend2 faded in while airborne, holding one frame of a clip: AirSeek picks the
+##   frame, AirScale at 0 keeps it) -> Water (Blend2 of the swimming strokes) -> Attack (Blend2 whose clip is
+##   chosen by the AttackPick transition and timed by AttackScale; tick() raises and lowers it) -> Roll (OneShot through RollScale) -> Death (Blend2 held at 1 while dead; DeathSeek
 ##   restarts the clip).
+## Ready and Water exist only with the captured moves (PlayerMoves).
 ## Built in code rather than saved in player.tscn so a renamed clip is one export away, not a graph rewire.
 
 const SHOT_HIT := &"Hit"
 const SHOT_ATTACK := &"Attack"
 const SHOT_ROLL := &"Roll"
-const SHOTS: Array[StringName] = [SHOT_HIT, SHOT_ATTACK, SHOT_ROLL]
+const SHOTS: Array[StringName] = [SHOT_HIT, SHOT_ROLL]
 const P_BLEND := &"parameters/Locomotion/blend_position"
 const P_LOCO_SCALE := &"parameters/LocoScale/scale"
 const P_ATTACK_PICK := &"parameters/AttackPick/transition_request"
@@ -23,6 +24,10 @@ const P_DEATH_SEEK := &"parameters/DeathSeek/seek_request"
 const P_AIR_BLEND := &"parameters/Air/blend_amount"
 const P_AIR_SEEK := &"parameters/AirSeek/seek_request"
 const P_AIR_SCALE := &"parameters/AirScale/scale"
+const P_ATTACK_MIX := &"parameters/Attack/blend_amount"
+const P_READY := &"parameters/Ready/blend_amount"
+const P_WATER := &"parameters/Water/blend_amount"
+const P_STROKE := &"parameters/Strokes/blend_position"
 const FADE_IN := 0.08
 const FADE_OUT := 0.12
 const FIRE := AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
@@ -30,11 +35,20 @@ const ABORT := AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT
 # Blend-space positions of the gait clips: idle sits at 0.
 const WALK_BLEND := 1.0
 const RUN_BLEND := 2.0
+## Seconds an attack takes to come up over the pose below it and to leave it, and one blow to pass into the next.
+const ATTACK_IN := 0.07
+const ATTACK_OUT := 0.2
+const ATTACK_CROSS := 0.09
 
 var tree: AnimationTree
 var _player: AnimationPlayer
 var _request: Dictionary = {}
 var _active: Dictionary = {}
+var _captured: bool = false
+var _attack_left: float = 0.0
+var _attack_mix: float = 0.0
+var _rise_left: float = 0.0
+var _fall: float = 1.0
 
 
 static func build(
@@ -47,22 +61,30 @@ static func build(
 	death: StringName,
 	air: StringName,
 	attacks: Array[StringName],
+	captured: bool = false,
 ) -> PlayerAnimRig:
 	var rig: PlayerAnimRig = PlayerAnimRig.new()
 	rig._player = player
+	rig._captured = captured
 	var root: AnimationNodeBlendTree = AnimationNodeBlendTree.new()
 	var space: AnimationNodeBlendSpace1D = AnimationNodeBlendSpace1D.new()
 	space.min_space = 0.0
 	space.max_space = 2.0
 	space.sync = true
 	space.add_blend_point(_anim(idle), 0.0, -1, &"idle")
+	if captured:
+		space.add_blend_point(_anim(PlayerMoves.clip(PlayerMoves.SLOW[0])), PlayerMoves.SLOW[1], -1, &"slow")
 	space.add_blend_point(_anim(walk), WALK_BLEND, -1, &"walk")
 	space.add_blend_point(_anim(run), RUN_BLEND, -1, &"run")
 	root.add_node(&"Locomotion", space)
 	root.add_node(&"LocoScale", AnimationNodeTimeScale.new())
 	root.connect_node(&"LocoScale", 0, &"Locomotion")
+	var stance: StringName = &"LocoScale"
+	if captured:
+		stance = &"Ready"
+		_add_layer(root, &"Ready", &"LocoScale", &"ReadyAnim", _anim(PlayerMoves.clip(PlayerMoves.READY)))
 	root.add_node(&"HitAnim", _anim(hit))
-	_add_shot(root, SHOT_HIT, &"LocoScale", &"HitAnim")
+	_add_shot(root, SHOT_HIT, stance, &"HitAnim")
 	root.add_node(&"AirAnim", _anim(air))
 	root.add_node(&"AirScale", AnimationNodeTimeScale.new())
 	root.connect_node(&"AirScale", 0, &"AirAnim")
@@ -71,18 +93,37 @@ static func build(
 	root.add_node(&"Air", AnimationNodeBlend2.new())
 	root.connect_node(&"Air", 0, SHOT_HIT)
 	root.connect_node(&"Air", 1, &"AirSeek")
+	var below: StringName = &"Air"
+	if captured:
+		below = &"Water"
+		var strokes: AnimationNodeBlendSpace1D = AnimationNodeBlendSpace1D.new()
+		strokes.min_space = 0.0
+		strokes.max_space = 1.0
+		strokes.sync = true
+		strokes.add_blend_point(_anim(PlayerMoves.clip(PlayerMoves.FLOAT)), 0.0, -1, &"float")
+		strokes.add_blend_point(_anim(PlayerMoves.clip(PlayerMoves.SWIM)), 1.0, -1, &"swim")
+		_add_layer(root, &"Water", &"Air", &"Strokes", strokes)
 	var pick: AnimationNodeTransition = AnimationNodeTransition.new()
-	pick.xfade_time = 0.0
+	pick.xfade_time = ATTACK_CROSS if captured else 0.0
 	pick.input_count = attacks.size()
 	root.add_node(&"AttackPick", pick)
 	for i: int in attacks.size():
 		var node_name: StringName = StringName("Attack%d" % i)
-		pick.set_input_name(i, attacks[i])
-		root.add_node(node_name, _anim(attacks[i]))
+		pick.set_input_name(i, input_of(attacks[i]))
+		var blow: AnimationNodeAnimation = _anim(attacks[i])
+		var cut: float = float((PlayerMoves.BLOWS.get(PlayerMoves.short(attacks[i]), [0.0]) as Array)[0]) if captured else 0.0
+		if cut > 0.0:
+			blow.use_custom_timeline = true
+			blow.start_offset = cut
+			blow.timeline_length = player.get_animation(attacks[i]).length - cut
+			blow.stretch_time_scale = false
+		root.add_node(node_name, blow)
 		root.connect_node(&"AttackPick", i, node_name)
 	root.add_node(&"AttackScale", AnimationNodeTimeScale.new())
 	root.connect_node(&"AttackScale", 0, &"AttackPick")
-	_add_shot(root, SHOT_ATTACK, &"Air", &"AttackScale")
+	root.add_node(SHOT_ATTACK, AnimationNodeBlend2.new())
+	root.connect_node(SHOT_ATTACK, 0, below)
+	root.connect_node(SHOT_ATTACK, 1, &"AttackScale")
 	root.add_node(&"RollAnim", _anim(roll))
 	root.add_node(&"RollScale", AnimationNodeTimeScale.new())
 	root.connect_node(&"RollScale", 0, &"RollAnim")
@@ -108,8 +149,9 @@ func attach(model_root: Node) -> void:
 	model_root.add_child(tree)
 	tree.anim_player = tree.get_path_to(_player)
 	tree.active = true
-	# The airborne pose is a held frame: a seek passes through a zero time scale, nothing else moves it.
-	tree.set(P_AIR_SCALE, 0.0)
+	# The airborne pose is a held frame: a seek passes through a zero time scale, nothing else moves it. The
+	# captured fall is a clip of its own and plays.
+	tree.set(P_AIR_SCALE, 1.0 if _captured else 0.0)
 
 
 func set_locomotion(blend: float, time_scale: float) -> void:
@@ -121,10 +163,47 @@ func fire_hit() -> void:
 	tree.set(_request[SHOT_HIT], FIRE)
 
 
-func fire_attack(clip: StringName, time_scale: float) -> void:
-	tree.set(P_ATTACK_PICK, clip)
+## Shows `clip` for `seconds` at `time_scale`; after `rise` seconds, when given, at `fall` instead.
+func fire_attack(clip: StringName, time_scale: float, seconds: float, rise: float = 0.0, fall: float = 1.0) -> void:
+	tree.set(P_ATTACK_PICK, String(input_of(clip)))
 	tree.set(P_ATTACK_SCALE, time_scale)
-	tree.set(_request[SHOT_ATTACK], FIRE)
+	_attack_left = maxf(seconds, 0.0)
+	_rise_left = rise
+	_fall = fall
+	# a layer at nought is not walked, and would miss the request
+	_attack_mix = maxf(_attack_mix, 0.02)
+	tree.set(P_ATTACK_MIX, _attack_mix)
+
+
+## Lets the follow-through go: the player has somewhere to be.
+func end_attack() -> void:
+	_attack_left = 0.0
+
+
+## Once a physics frame.
+func tick(delta: float) -> void:
+	if _rise_left > 0.0:
+		_rise_left -= delta
+		if _rise_left <= 0.0:
+			tree.set(P_ATTACK_SCALE, _fall)
+	_attack_left = maxf(_attack_left - delta, 0.0)
+	var wanted: float = 1.0 if _attack_left > 0.0 else 0.0
+	if not is_equal_approx(_attack_mix, wanted):
+		_attack_mix = move_toward(_attack_mix, wanted, delta / (ATTACK_IN if wanted > 0.0 else ATTACK_OUT))
+		tree.set(P_ATTACK_MIX, smoothstep(0.0, 1.0, _attack_mix))
+
+
+## 1 = standing on guard, 0 = at ease. Only the captured moves have the stance.
+func set_ready(amount: float) -> void:
+	if _captured:
+		tree.set(P_READY, clampf(amount, 0.0, 1.0))
+
+
+## `amount` of the swimmer's pose, and how far it is a stroke rather than treading water.
+func set_water(amount: float, stroke: float) -> void:
+	if _captured:
+		tree.set(P_WATER, clampf(amount, 0.0, 1.0))
+		tree.set(P_STROKE, clampf(stroke, 0.0, 1.0))
 
 
 func fire_roll(time_scale: float) -> void:
@@ -150,11 +229,15 @@ func set_dead(dead: bool) -> void:
 
 
 func abort_shots() -> void:
+	_attack_left = 0.0
+	_rise_left = 0.0
 	for shot: StringName in SHOTS:
 		tree.set(_request[shot], ABORT)
 
 
 func is_active(shot: StringName) -> bool:
+	if shot == SHOT_ATTACK:
+		return _attack_left > 0.0
 	return bool(tree.get(_active[shot]))
 
 
@@ -197,10 +280,22 @@ static func missing_clips(available: PackedStringArray, required: Array[StringNa
 	return out
 
 
+## A transition's inputs may not carry the slash of a library's clip name.
+static func input_of(clip: StringName) -> StringName:
+	return StringName(String(clip).replace("/", "_").replace(".", "_"))
+
+
 static func _anim(clip: StringName) -> AnimationNodeAnimation:
 	var node: AnimationNodeAnimation = AnimationNodeAnimation.new()
 	node.animation = clip
 	return node
+
+
+static func _add_layer(root: AnimationNodeBlendTree, layer: StringName, from: StringName, over: StringName, node: AnimationNode) -> void:
+	root.add_node(over, node)
+	root.add_node(layer, AnimationNodeBlend2.new())
+	root.connect_node(layer, 0, from)
+	root.connect_node(layer, 1, over)
 
 
 static func _add_shot(root: AnimationNodeBlendTree, shot_name: StringName, from: StringName, shot_from: StringName) -> void:

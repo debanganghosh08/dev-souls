@@ -110,7 +110,7 @@ func try_attack(heavy: bool) -> bool:
 
 
 func can_attack() -> bool:
-	return _state == State.IDLE and _is_playing() and not _body_is_dodging() and not (gear != null and gear.is_guarding())
+	return _state == State.IDLE and _is_playing() and not _body_is_dodging() and not _body_is_swimming() and not (gear != null and gear.is_guarding())
 
 
 func step(delta: float) -> void:
@@ -270,17 +270,22 @@ func _enter(state: State) -> void:
 func _sweep() -> void:
 	if _body == null or not is_inside_tree() or not _is_playing():
 		return
+	apply_hits(bodies_within(effective_reach()), _body.global_position, facing())
+
+
+## Everything alive or solid that a blow could meet within `radius` metres of the body.
+func bodies_within(radius: float) -> Array:
+	var found: Array = []
+	if _body == null or not is_inside_tree() or _query == null:
+		return found
 	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	if space == null:
-		return
-	var origin: Vector3 = _body.global_position
-	_query_shape.radius = effective_reach()
-	_query.transform = Transform3D(Basis.IDENTITY, origin + Vector3.UP * HIT_HEIGHT)
-	var results: Array[Dictionary] = space.intersect_shape(_query, MAX_TARGETS)
-	var candidates: Array = []
-	for result: Dictionary in results:
-		candidates.append(result["collider"])
-	apply_hits(candidates, origin, facing())
+		return found
+	_query_shape.radius = radius
+	_query.transform = Transform3D(Basis.IDENTITY, _body.global_position + Vector3.UP * HIT_HEIGHT)
+	for result: Dictionary in space.intersect_shape(_query, MAX_TARGETS):
+		found.append(result["collider"])
+	return found
 
 
 func _is_playing() -> bool:
@@ -289,6 +294,10 @@ func _is_playing() -> bool:
 
 func _body_is_dodging() -> bool:
 	return _body != null and _body.get(&"is_dodging") == true
+
+
+func _body_is_swimming() -> bool:
+	return _body != null and _body.has_method(&"is_swimming") and _body.call(&"is_swimming") == true
 
 
 func _weapon_entry() -> Dictionary:

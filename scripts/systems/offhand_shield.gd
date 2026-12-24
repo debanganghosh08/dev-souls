@@ -21,7 +21,7 @@ const DEPTH := {"barrel_lid": 0.060, "round_shield": 0.040, "sluice_door": 0.068
 ## A lowered arm is drawn by the weight of the shield to the outer side of its straps.
 const SAG := 0.02
 ## Slung: centre between the shoulder blades, face to the rear, tipped as a strap would tip it.
-const SLUNG := Vector3(0.02, 1.13, 0.235)
+const SLUNG := Vector3(0.02, 1.13, 0.2)
 const SLUNG_TIP_DEG := 24.0
 
 @export var skeleton_path: NodePath = ^"../Body/Model/RootNode/CharacterArmature/Skeleton3D"
@@ -31,6 +31,7 @@ var _player: Node = null
 var _skeleton: Skeleton3D = null
 var _elbow: int = -1
 var _wrist: int = -1
+var _chest: int = -1
 var _shown: StringName = &""
 var _model: Node3D = null
 var _round: bool = false
@@ -46,6 +47,7 @@ func _ready() -> void:
 	if _skeleton != null:
 		_elbow = ArmModifier.find_bone(_skeleton, "LowerArm")
 		_wrist = ArmModifier.find_bone(_skeleton, "Wrist")
+		_chest = _skeleton.find_bone("Chest")
 	set_process(false)
 
 
@@ -70,10 +72,21 @@ func show_item(id: StringName, definition: Dictionary) -> void:
 
 func _process(delta: float) -> void:
 	var guards: bool = _player != null and _player.has_method(&"is_guarding") and _player.is_guarding()
-	var carries: bool = not guards and _torch != null and _torch.is_raised()
+	var climbs: bool = _player != null and _player.has_method(&"get_climb") and _player.get_climb() != null and _player.get_climb().active
+	var carries: bool = not guards and (climbs or (_torch != null and _torch.is_raised()))
 	_guard = move_toward(_guard, 1.0 if guards else 0.0, delta * EASE_PER_SEC)
 	_slung = move_toward(_slung, 1.0 if carries else 0.0, delta * EASE_PER_SEC)
-	transform = strapped(smoothstep(0.0, 1.0, _guard)).interpolate_with(slung(), smoothstep(0.0, 1.0, _slung))
+	transform = strapped(smoothstep(0.0, 1.0, _guard)).interpolate_with(_on_back(), smoothstep(0.0, 1.0, _slung))
+
+
+# Slung between the shoulder blades of the figure as it is this frame, bent, rolling or lying dead.
+func _on_back() -> Transform3D:
+	if _skeleton == null or _chest < 0 or not is_inside_tree():
+		return slung()
+	var to_body: Transform3D = (_player as Node3D).global_transform.affine_inverse() * _skeleton.global_transform
+	var now: Transform3D = (to_body * _skeleton.get_bone_global_pose(_chest)).orthonormalized()
+	var rest: Transform3D = (to_body * _skeleton.get_bone_global_rest(_chest)).orthonormalized()
+	return now * rest.affine_inverse() * slung()
 
 
 static func slung() -> Transform3D:

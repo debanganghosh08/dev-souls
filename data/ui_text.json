@@ -78,7 +78,7 @@
 	"in_quick_slot": "Kept ready",
 	"quick_line": "[%s]  %s  ×%d",
 	"running_line": "%s  %d s",
-	"controls_hint": "[%s]  torch    [%s]  use    [%s]  next    [%s]  guard",
+	"controls_hint": "[%s]  torch    [%s]  use    [%s]  next    [%s]  guard    [%s]  hold an enemy in view",
 	"torch_hint": "It is dark. Press %s to raise your torch.",
 	"use_whole": "You are whole. Save it.",
 	"use_no_weapon": "There is nothing in your hand to coat.",

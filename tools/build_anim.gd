@@ -6,7 +6,7 @@ extends SceneTree
 
 const MODELS: Dictionary = {"a": "wick", "b": "man_tunic", "c": "traveller_pack", "folk_man": "folk_man", "folk_lad": "folk_lad",
 		"folk_broad": "folk_broad", "folk_elder": "folk_elder", "folk_woman": "folk_woman", "folk_crone": "folk_crone",
-		"folk_youth": "folk_youth", "folk_dead": "folk_dead", "folk_bones": "folk_bones", "folk_unlaid": "folk_unlaid"}
+		"folk_youth": "folk_youth", "folk_dead": "folk_dead", "folk_bones": "folk_bones", "folk_unlaid": "folk_unlaid", "wanderer": "wanderer"}
 
 
 func _init() -> void:
