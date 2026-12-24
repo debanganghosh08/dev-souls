@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled, alpha_to_coverage;
 #include "res://scripts/systems/human.gdshaderinc"
+#include "res://scripts/systems/face.gdshaderinc"
 // Strands are cut out, never blended: they keep their place in the depth buffer and take shadows.
 uniform float cut : hint_range(0.0, 1.0) = 0.4;
 // how far the light strands of the sheet stand out, in metres, so that a head of hair does not shine like a helmet
@@ -8,6 +9,8 @@ uniform float strands : hint_range(0.0, 0.01) = 0.003;
 
 void vertex() {
 	rest = CUSTOM0;
+	// the figures are built in hundredths of a metre
+	VERTEX += NORMAL * face_swell(CUSTOM0.xyz) * 0.01;
 }
 
 void fragment() {

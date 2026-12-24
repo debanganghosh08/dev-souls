@@ -210,3 +210,18 @@ func test_the_bones_know_their_moves_and_close_their_fist() -> void:
 			var fists: Array[Node] = figure.find_children("*", "HandHold", true, false)
 			assert_eq(fists.size(), 1, "%s has a hand to close" % kind)
 			assert_true(fists.size() == 1 and (fists[0] as HandHold).holding, "%s holds what it swings" % kind)
+
+
+func test_nobody_wears_another_ones_face() -> void:
+	var shape := preload("res://scripts/systems/face_shape.gd")
+	var seen: Dictionary = {}
+	var looks: Dictionary = _looks()
+	for who: String in looks:
+		var face: Dictionary = shape.of(str(looks[who]["model"]), who)
+		assert_false(face.is_empty(), "%s has a face of the eight measured heads" % who)
+		seen[str(face)] = who
+		assert_eq(face, shape.of(str(looks[who]["model"]), who), "%s is known again tomorrow" % who)
+		assert_true(shape.tone(who) >= 0.85 and shape.tone(who) <= 1.13, "%s is neither chalk nor soot" % who)
+	assert_eq(seen.size(), looks.size(), "as many faces as people")
+	assert_ne(shape.of("characters/folk_man.glb", "castle_guard", 0), shape.of("characters/folk_man.glb", "castle_guard", 1), "two guards are two men")
+	assert_true(shape.of("animals/wolf.glb", "wolf").is_empty(), "a wolf keeps its own")

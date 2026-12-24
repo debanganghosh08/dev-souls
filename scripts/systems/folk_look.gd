@@ -10,10 +10,13 @@ extends RefCounted
 ##   less                         what the dress hides anyway: ["Face"] behind a closed helm, a skeleton's ["Hidebits"]
 ##   bone sinew                   a skeleton's two colours
 ##   ways                         [{...}, ...]: every new figure takes the next one's keys over these
+## Nobody has the same face as another: face_shape.gd draws one from `key`.
 ## A colour is the average the finished cloth has, whatever sheet it is woven of. What is not worn is freed.
 
 const SHEETS := "res://data/people_sheets.json"
 const PREFIX := "folk_"
+const FaceShape := preload("res://scripts/systems/face_shape.gd")
+const ON_THE_FACE: Array[String] = ["Brows", "Brows_thin", "Brows_old", "Beard"]
 const ALWAYS: Array[String] = ["Skin", "Face"]
 ## What a skeleton is made of, and which colour of the look each has.
 const BONES := {"Skull": "bone", "Spine": "bone", "Cage": "bone", "Limbs": "bone", "Sinew": "sinew", "Hidebits": "sinew", "Grip": "sinew"}
@@ -40,6 +43,7 @@ const TUCKED := {
 static var _sheets: Dictionary = {}
 static var _made: Dictionary = {}
 static var _turn: Dictionary = {}
+static var _faces: Dictionary = {}
 
 
 static func is_folk(path: String) -> bool:
@@ -57,6 +61,8 @@ static func dress(model: Node3D, said: Dictionary, key: String, gear: Dictionary
 	var look: Dictionary = next_way(said, key)
 	var worn: Dictionary = look.get("parts", {})
 	var hood: float = 1.0 if worn.has("Hood") or worn.has("Helm") else (0.55 if worn.has("Scarf") or worn.has("Wide") or worn.has("Straw") else 0.0)
+	var turn: int = _next_face(said, key)
+	var face: Dictionary = FaceShape.of(str(look.get("model", "")), key, turn)
 	var ghost: ShaderMaterial = CastLook.material_for(look, key) if bool(look.get("ghost", false)) else null
 	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
 		var part: MeshInstance3D = node as MeshInstance3D
@@ -81,7 +87,8 @@ static func dress(model: Node3D, said: Dictionary, key: String, gear: Dictionary
 			match sheet:
 				"Skin":
 					sheet = "Skin_" + str(look.get("skin", "man_worn"))
-					own = {"hooded": hood, "grime": float(look.get("dirty_skin", 0.3))}
+					own = {"hooded": hood, "grime": float(look.get("dirty_skin", 0.3)), "lift": FaceShape.tone(key, turn)}
+					own.merge(face)
 				"Eyes":
 					sheet = "Eyes" if str(look.get("eyes", "")) == "" else "Eyes_" + str(look["eyes"])
 				_:
@@ -94,6 +101,8 @@ static func dress(model: Node3D, said: Dictionary, key: String, gear: Dictionary
 				own["fray"] = 0.004 # hemmed: its face is cut out by the same distance
 			if own.get("tint", "") == "" and (HAIR_SHEETS.has(sheet) or sheet.begins_with("Hair")):
 				own["tint"] = str(look.get("hair", "#3a2c20"))
+			if ON_THE_FACE.has(sheet):
+				own.merge(face)
 			if TUCKED.has(String(part.name)) and (TUCKED[String(part.name)][0] as Array).any(func(n: String) -> bool: return worn.has(n)):
 				own["tucked"] = TUCKED[String(part.name)][1]
 			part.set_surface_override_material(s, paint(sheet, look, own))
@@ -107,6 +116,16 @@ static func dress(model: Node3D, said: Dictionary, key: String, gear: Dictionary
 		if hidden != null:
 			hidden.get_parent().remove_child(hidden)
 			hidden.free()
+
+
+## A person of the village is always the same one; the fighters of a kind (they alone name their `eyes` dead or have
+## dirt on their skin) take the next face each time one is made.
+static func _next_face(look: Dictionary, key: String) -> int:
+	if not look.has("dirty_skin"):
+		return 0
+	var turn: int = int(_faces.get(key, 0))
+	_faces[key] = turn + 1
+	return turn
 
 
 ## The look with one of its `ways` laid over it; they are taken in turn, so a group is never all alike.
@@ -173,6 +192,9 @@ static func paint(sheet: String, look: Dictionary, own: Dictionary) -> ShaderMat
 	for number: String in HumanLook.NUMBERS:
 		if said.has(number):
 			made.set_shader_parameter(StringName(number), float(said[number]))
+	for shape: String in ["nose_at", "face_nose", "face_side", "face_brow"]:
+		if said.has(shape):
+			made.set_shader_parameter(StringName(shape), said[shape])
 	if said.has("tucked"):
 		made.set_shader_parameter(&"tucked", said["tucked"])
 	if said.has("grime_colour"):
