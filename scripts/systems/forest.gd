@@ -45,6 +45,10 @@ const LOD_HYSTERESIS := 3.0
 ## grass its cluster points (the resident trees) from this.
 signal residency_changed()
 
+const Job := preload("res://scripts/systems/side_job.gd")
+const Turn := preload("res://scripts/systems/frame_turn.gd")
+const NOWHERE := Vector2i(1 << 30, 1 << 30)
+
 @export var archetype_mix: Dictionary = {"fir": 6.0, "pine": 3.0, "dead": 1.0}
 @export var count: int = 200
 @export var radius: float = 60.0
@@ -137,6 +141,10 @@ var _chunk_node_counts: Dictionary = {}
 var _pending: Array[Vector2i] = []
 var _last_centre: Vector3 = FAR
 var _rows_dirty: bool = false
+# What a worker thread is busy with in play: the next chunk, or the flat rows after the last one.
+var _grow_job: Job = null
+var _growing: Vector2i = NOWHERE
+var _flat_job: Job = null
 var _mismatches: int = 0
 var _builds: int = 0
 var _frees: int = 0
@@ -165,13 +173,59 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _tracked == null or not is_instance_valid(_tracked):
 		return
-	update(_tracked.global_position)
+	_play(_tracked.global_position)
 	deal(_tracked.global_position)
+
+
+func _exit_tree() -> void:
+	_drop_jobs()
+
+
+# update() for a running game. A chunk of trees is 5 to 20 ms, most of it arithmetic (grounding, sorting, the flat
+# rows the colliders and the grass read), and that happens on a worker thread, one chunk at a time; a frame only hangs
+# one finished chunk, and only when nothing else is being put into the world in it.
+func _play(centre: Vector3) -> void:
+	if _last_centre == FAR or _last_centre.distance_squared_to(centre) >= stream_step * stream_step:
+		_last_centre = centre
+		_rescan(centre)
+		_pending.erase(_growing)
+	if _grow_job != null:
+		if _grow_job.done() and Turn.take():
+			var made: Dictionary = _grow_job.take()
+			_grow_job = null
+			if chunk_distance(_growing, maxf(1.0, chunk_size), Vector2(centre.x - position.x, centre.z - position.z)) <= maxf(stream_free_radius, stream_build_radius):
+				_build_chunk(_growing, made)
+			_growing = NOWHERE
+	elif not _pending.is_empty():
+		_growing = _pending.pop_front()
+		_grow_job = Job.begin(_prepare.bind(_growing, global_position))
+	elif _flat_job != null:
+		if _flat_job.done():
+			var flat: Dictionary = _flat_job.take()
+			_flat_job = null
+			_take_flat(flat)
+	elif _rows_dirty:
+		_rows_dirty = false
+		_flat_job = Job.begin(_flatten.bind(_resident_rows()))
+
+
+# Nothing may be in the air while the chunks are changed in one go.
+func _drop_jobs() -> void:
+	if _grow_job != null:
+		_grow_job.take()
+		_grow_job = null
+		_pending.push_front(_growing)
+		_growing = NOWHERE
+	if _flat_job != null:
+		_flat_job.take()
+		_flat_job = null
+		_rows_dirty = true
 
 
 ## Plans the candidates, builds the per-archetype meshes and the chunk buckets, then either builds every
 ## chunk (stream_build_radius 0) or leaves them for settle() / update().
 func rebuild() -> void:
+	_drop_jobs()
 	for key: Vector2i in _chunk_nodes.keys():
 		_free_chunk(key)
 	var in_tree: bool = is_inside_tree()
@@ -239,6 +293,7 @@ func rebuild() -> void:
 ## One streaming step at `centre` (world): frees chunks beyond the free radius, builds those inside the
 ## build radius nearest first and within the budget. Returns true when anything changed.
 func update(centre: Vector3) -> bool:
+	_drop_jobs()
 	var moved: bool = _last_centre == FAR or _last_centre.distance_squared_to(centre) >= stream_step * stream_step
 	var changed: bool = false
 	if moved:
@@ -260,6 +315,7 @@ func update(centre: Vector3) -> bool:
 ## Everything inside the build radius of `centre` built, everything beyond the free radius gone, nothing
 ## pending. With stream_build_radius 0 this builds every chunk.
 func settle(centre: Vector3) -> void:
+	_drop_jobs()
 	_last_centre = centre
 	_rescan(centre)
 	while not _pending.is_empty():
@@ -742,6 +798,10 @@ func _rescan(centre: Vector3) -> bool:
 
 ## One planned chunk's trees standing on the ground, the ones the level refuses left out: four parallel arrays.
 func grounded_chunk(key: Vector2i) -> Dictionary:
+	return _grounded_at(key, global_position if is_inside_tree() else position)
+
+
+func _grounded_at(key: Vector2i, origin: Vector3) -> Dictionary:
 	var positions := PackedVector3Array()
 	var names := PackedStringArray()
 	var yaws := PackedFloat32Array()
@@ -751,7 +811,8 @@ func grounded_chunk(key: Vector2i) -> Dictionary:
 		names.append((_plan["archetypes"] as PackedStringArray)[i])
 		yaws.append((_plan["yaws"] as PackedFloat32Array)[i])
 		scales.append((_plan["scales"] as PackedFloat32Array)[i])
-	return _grounded({"positions": positions, "archetypes": names, "yaws": yaws, "scales": scales, "clusters": PackedVector2Array()})
+	return GroundPlacement.ground_layout({"positions": positions, "archetypes": names, "yaws": yaws, "scales": scales, "clusters": PackedVector2Array()},
+			origin, height_sampler, placement_filter)
 
 
 ## The crown of `archetype` at its simplest, for forest_far.gd; null for a kind this forest does not grow.
@@ -791,15 +852,13 @@ func groups_of(key: Vector2i, positions: PackedVector3Array, names: PackedString
 	return out
 
 
-# Grounds one chunk's candidates through the level's sampler and filter and builds its multimeshes. The
-# sub-layout goes through GroundPlacement exactly as the whole forest used to, so a chunk holds the trees
-# the full build would have put there.
-func _build_chunk(key: Vector2i) -> void:
-	if _chunk_rows.has(key) or not _chunk_plan.has(key):
-		return
+# Grounds one chunk's candidates through the level's sampler and filter and sorts them into what is drawn together. The
+# sub-layout goes through GroundPlacement exactly as the whole forest used to, so a chunk holds the trees the full
+# build would have put there. Arithmetic only: _play runs it on a worker thread.
+func _prepare(key: Vector2i, origin: Vector3) -> Dictionary:
 	var started: int = Time.get_ticks_usec()
-	var grounded: Dictionary = grounded_chunk(key)
-	_ground_usec += Time.get_ticks_usec() - started
+	var grounded: Dictionary = _grounded_at(key, origin)
+	var ground_usec: int = Time.get_ticks_usec() - started
 	started = Time.get_ticks_usec()
 	var positions: PackedVector3Array = grounded["positions"]
 	var names: PackedStringArray = grounded["archetypes"]
@@ -808,24 +867,45 @@ func _build_chunk(key: Vector2i) -> void:
 	var rows: Array[Dictionary] = []
 	for i: int in positions.size():
 		rows.append({"at": positions[i], "yaw": yaws[i], "scale": scales[i], "archetype": names[i]})
-	var nodes: Array[Node] = []
+	var stands: Array[Dictionary] = []
 	for group: Dictionary in groups_of(key, positions, names):
 		var archetype: String = group["kind"]
 		var members: Array = group["members"]
 		var tree: Dictionary = _trees[archetype][group["shape"]]
 		var near: float = minf(lod1_distance, NEAR_RANGE_CAP - (chunk_size * 0.35 if group["crowded"] else 0.0))
-		var xforms: Array[Transform3D] = []
+		var places := PackedFloat32Array()
 		for i: int in members:
 			rows[i]["radius"] = float(tree["lod0"]["collider_radius"]) * scales[i]
 			rows[i]["height"] = float(tree["lod0"]["height"]) * scales[i]
-			xforms.append(Transform3D(Basis.from_euler(Vector3(0.0, yaws[i], 0.0)).scaled(Vector3.ONE * scales[i]), positions[i]))
-		_add_levels(nodes, "%s%d_%d_%d_%d" % [archetype, group["shape"], key.x, key.y, group["cell"]], tree, xforms, near)
+			var b: Basis = Basis.from_euler(Vector3(0.0, yaws[i], 0.0)).scaled(Vector3.ONE * scales[i])
+			var o: Vector3 = positions[i]
+			# as MultiMesh.buffer wants it: three rows of the 3 x 4 matrix
+			places.append_array(PackedFloat32Array([b.x.x, b.y.x, b.z.x, o.x, b.x.y, b.y.y, b.z.y, o.y, b.x.z, b.y.z, b.z.z, o.z]))
+		stands.append({"tag": "%s%d_%d_%d_%d" % [archetype, group["shape"], key.x, key.y, group["cell"]], "tree": tree, "places": places, "near": near,
+			"kind": archetype, "count": members.size()})
+	return {"rows": rows, "stands": stands, "ground_usec": ground_usec, "usec": Time.get_ticks_usec() - started}
+
+
+# Puts a chunk's multimeshes into the world, from what _prepare made of it.
+func _build_chunk(key: Vector2i, made: Dictionary = {}) -> void:
+	if _chunk_rows.has(key) or not _chunk_plan.has(key):
+		return
+	if made.is_empty():
+		made = _prepare(key, global_position if is_inside_tree() else position)
+	_ground_usec += int(made["ground_usec"])
+	var started: int = Time.get_ticks_usec() - int(made["usec"])
+	var rows: Array[Dictionary] = made["rows"]
+	var nodes: Array[Node] = []
+	for stand: Dictionary in made["stands"]:
+		_add_levels(nodes, stand["tag"], stand["tree"], stand["places"], stand["near"])
+		var archetype: String = stand["kind"]
+		var count_here: int = stand["count"]
 		var per: Dictionary = _stats["per_archetype"]
-		per[archetype] = int(per.get(archetype, 0)) + members.size()
+		per[archetype] = int(per.get(archetype, 0)) + count_here
 		var v: Dictionary = _verts[archetype]
-		_stats["trunk_vertices"] += int(v["trunk"]) * members.size()
-		_stats["card_vertices"] += int(v["cards"]) * members.size()
-		_stats["card_vertices_lod1"] += int(v["cards1"]) * members.size()
+		_stats["trunk_vertices"] += int(v["trunk"]) * count_here
+		_stats["card_vertices"] += int(v["cards"]) * count_here
+		_stats["card_vertices_lod1"] += int(v["cards1"]) * count_here
 	_chunk_nodes[key] = nodes
 	_chunk_rows[key] = rows
 	var print_now: int = _rows_fingerprint(rows)
@@ -873,26 +953,46 @@ func _after_change() -> void:
 	if not _rows_dirty:
 		return
 	_rows_dirty = false
-	_tree_rows.clear()
-	_tree_index.clear()
+	_take_flat(_flatten(_resident_rows()))
+
+
+func _resident_rows() -> Array[Array]:
+	var out: Array[Array] = []
+	for key: Vector2i in chunk_keys():
+		out.append(_chunk_rows[key])
+	return out
+
+
+# Every resident tree in one list, which of them stand in which square, and the layout as packed arrays. Reads rows
+# that nobody changes once their chunk stands, so _play has a worker thread do it.
+static func _flatten(chunks: Array[Array]) -> Dictionary:
+	var rows: Array[Dictionary] = []
+	var index: Dictionary = {}
 	var positions := PackedVector3Array()
 	var names := PackedStringArray()
 	var yaws := PackedFloat32Array()
 	var scales := PackedFloat32Array()
-	for key: Vector2i in chunk_keys():
-		for row: Dictionary in _chunk_rows[key] as Array:
-			var i: int = _tree_rows.size()
-			_tree_rows.append(row)
-			positions.append(row["at"])
+	for chunk: Array in chunks:
+		for row: Dictionary in chunk:
+			var i: int = rows.size()
+			rows.append(row)
+			var at: Vector3 = row["at"]
+			positions.append(at)
 			names.append(row["archetype"])
 			yaws.append(row["yaw"])
 			scales.append(row["scale"])
 			# Plain Array, not PackedInt32Array: see _crowded. A packed array out of a Dictionary is a copy.
-			var bucket := Vector2i(floori((row["at"] as Vector3).x / INDEX_BUCKET), floori((row["at"] as Vector3).z / INDEX_BUCKET))
-			if not _tree_index.has(bucket):
-				_tree_index[bucket] = []
-			(_tree_index[bucket] as Array).append(i)
-	_layout = {"positions": positions, "archetypes": names, "yaws": yaws, "scales": scales,
+			var bucket := Vector2i(floori(at.x / INDEX_BUCKET), floori(at.z / INDEX_BUCKET))
+			if not index.has(bucket):
+				index[bucket] = []
+			(index[bucket] as Array).append(i)
+	return {"rows": rows, "index": index, "positions": positions, "archetypes": names, "yaws": yaws, "scales": scales}
+
+
+func _take_flat(flat: Dictionary) -> void:
+	_tree_rows = flat["rows"]
+	_tree_index = flat["index"]
+	_layout = {"positions": flat["positions"], "archetypes": flat["archetypes"], "yaws": flat["yaws"], "scales": flat["scales"],
 		"clusters": _plan.get("clusters", PackedVector2Array())}
 	_ensure_pool()
 	_dealt_at = FAR
@@ -914,21 +1014,15 @@ static func _rows_fingerprint(rows: Array[Dictionary]) -> int:
 	return hash([positions, names, yaws, scales])
 
 
-func _grounded(layout: Dictionary) -> Dictionary:
-	var origin: Vector3 = global_position if is_inside_tree() else position
-	return GroundPlacement.ground_layout(layout, origin, height_sampler, placement_filter)
-
-
-func _add_multimesh(into: Array[Node], node_name: String, mesh: ArrayMesh, xforms: Array[Transform3D], range_begin: float, range_end: float,
+func _add_multimesh(into: Array[Node], node_name: String, mesh: ArrayMesh, places: PackedFloat32Array, range_begin: float, range_end: float,
 		shadows: GeometryInstance3D.ShadowCastingSetting = GeometryInstance3D.SHADOW_CASTING_SETTING_ON) -> void:
-	if mesh.get_surface_count() == 0 or xforms.is_empty():
+	if mesh.get_surface_count() == 0 or places.is_empty():
 		return
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = mesh
-	mm.instance_count = xforms.size()
-	for i: int in xforms.size():
-		mm.set_instance_transform(i, xforms[i])
+	mm.instance_count = places.size() / 12
+	mm.buffer = places
 	var mmi := MultiMeshInstance3D.new()
 	mmi.name = node_name
 	mmi.multimesh = mm
@@ -974,21 +1068,21 @@ func _ensure_pool() -> void:
 ## switching together at `near` and at FAR_RANGE_FRACTION of the way to cull_distance. Near and mid trees
 ## are drawn in full but cast the shadow of the level below: four shadow cascades of 5k-triangle trees cost
 ## more than the picture they are in, and no one can tell a spray's shadow from a spray's.
-func _add_levels(nodes: Array[Node], tag: String, tree: Dictionary, xforms: Array[Transform3D], near: float) -> void:
+func _add_levels(nodes: Array[Node], tag: String, tree: Dictionary, places: PackedFloat32Array, near: float) -> void:
 	var lod0: Dictionary = tree["lod0"]
 	var lod1: Dictionary = tree["lod1"]
 	var lod2: Dictionary = tree["lod2"]
 	var far: float = clampf(maxf(cull_distance * FAR_RANGE_FRACTION, near + FAR_MIN_BAND), near, cull_distance)
-	_add_multimesh(nodes, "Trunk0_" + tag, lod0["trunk"], xforms, 0.0, near, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
-	_add_multimesh(nodes, "Cards0_" + tag, lod0["cards"], xforms, 0.0, near, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
-	_add_multimesh(nodes, "TrunkShade_" + tag, lod1["trunk"], xforms, 0.0, near, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
-	_add_multimesh(nodes, "CardsShade_" + tag, lod1["cards"], xforms, 0.0, near, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
-	_add_multimesh(nodes, "Trunk1_" + tag, lod1["trunk"], xforms, near, far, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
-	_add_multimesh(nodes, "Cards1_" + tag, lod1["cards"], xforms, near, far, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
-	_add_multimesh(nodes, "TrunkShade1_" + tag, lod2["trunk"], xforms, near, far, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
-	_add_multimesh(nodes, "CardsShade1_" + tag, lod2["cards"], xforms, near, far, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
-	_add_multimesh(nodes, "Trunk2_" + tag, lod2["trunk"], xforms, far, cull_distance)
-	_add_multimesh(nodes, "Cards2_" + tag, lod2["cards"], xforms, far, cull_distance)
+	_add_multimesh(nodes, "Trunk0_" + tag, lod0["trunk"], places, 0.0, near, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	_add_multimesh(nodes, "Cards0_" + tag, lod0["cards"], places, 0.0, near, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	_add_multimesh(nodes, "TrunkShade_" + tag, lod1["trunk"], places, 0.0, near, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	_add_multimesh(nodes, "CardsShade_" + tag, lod1["cards"], places, 0.0, near, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	_add_multimesh(nodes, "Trunk1_" + tag, lod1["trunk"], places, near, far, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	_add_multimesh(nodes, "Cards1_" + tag, lod1["cards"], places, near, far, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	_add_multimesh(nodes, "TrunkShade1_" + tag, lod2["trunk"], places, near, far, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	_add_multimesh(nodes, "CardsShade1_" + tag, lod2["cards"], places, near, far, GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY)
+	_add_multimesh(nodes, "Trunk2_" + tag, lod2["trunk"], places, far, cull_distance)
+	_add_multimesh(nodes, "Cards2_" + tag, lod2["cards"], places, far, cull_distance)
 
 
 ## The three detail levels of one archetype's tree, built once per (archetype, params, seed) for the whole

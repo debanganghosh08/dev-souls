@@ -29,7 +29,7 @@ func launch(from: Vector3, at: Vector3, shot: Dictionary) -> void:
 	_ray = PhysicsRayQueryParameters3D.new()
 	_ray.collision_mask = MASK
 	global_position = from
-	_dress(str(shot.get("model", "")))
+	dress(str(shot.get("model", "")))
 	_point()
 
 
@@ -39,7 +39,7 @@ static func velocity_for(from: Vector3, at: Vector3, speed: float, drop: float) 
 	return way / time + Vector3.UP * drop * time * 0.5
 
 
-func _dress(model: String) -> void:
+func dress(model: String) -> void:
 	var shaft: MeshInstance3D = Arms.part(&"arrow") if model == ARROW_MODEL else null
 	if shaft != null:
 		shaft.rotation.x = -PI * 0.5

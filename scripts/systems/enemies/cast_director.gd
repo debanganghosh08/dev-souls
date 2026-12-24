@@ -4,6 +4,7 @@ extends Node3D
 ## player alive: one body at most is made per frame, no more than MAX_ENEMIES at once, the nearest first.
 ## The fallen stay down until the player rests or dies; a boss stays down for good (a flag in the save).
 
+const Turn := preload("res://scripts/systems/frame_turn.gd")
 const PEOPLE := "res://data/npcs.json"
 const MAX_ENEMIES := 25
 const MAX_PEOPLE := 16
@@ -126,12 +127,17 @@ func _warm() -> void:
 func _on_site_built(site: Node) -> void:
 	if not is_instance_valid(site) or not is_inside_tree():
 		return
-	for hud: Node in get_tree().root.find_children("*", "Hud", true, false):
+	for hud: Node in get_tree().get_nodes_in_group(Hud.GROUP):
 		hud.call(&"bind_level", site)
 
 
 func posts() -> Array[Post]:
 	return _posts
+
+
+## What a post's person looks like (data/npcs.json).
+func look_of(post: Post) -> Dictionary:
+	return (_people.get(post.kind, {}) as Dictionary).get("look", {})
 
 
 func boss_bar() -> BossBar:
@@ -157,7 +163,14 @@ func _process(delta: float) -> void:
 	if _scan <= 0.0:
 		_scan = SCAN_SEC
 		_look_round(_player.global_position)
-	elif not _queue.is_empty():
+	elif not _queue.is_empty() and Turn.take():
+		_make(_queue.pop_front())
+
+
+## Everyone who should be about at `centre` made now: for a loading screen, not for play.
+func settle(centre: Vector3) -> void:
+	_look_round(centre)
+	while not _queue.is_empty():
 		_make(_queue.pop_front())
 
 

@@ -14,6 +14,10 @@ extends CanvasLayer
 
 const FADE_SEC := 0.45
 const HOLD_FRAMES := 3
+## Then the dark lasts until the renderer has met the new land: this many frames without a new program, at most so long.
+const QUIET_FRAMES := 5
+const LONGEST_MS := 1500
+const WarmUp := preload("res://scripts/systems/warm_up.gd")
 const LAYER := 90
 
 static var _active: WaygateTravel = null
@@ -95,6 +99,14 @@ func _run() -> void:
 		place(_player, _to)
 	for _i: int in HOLD_FRAMES:
 		await get_tree().process_frame
+	var since: int = Time.get_ticks_msec()
+	var quiet: int = 0
+	var pipes: int = -1
+	while quiet < QUIET_FRAMES and Time.get_ticks_msec() - since < LONGEST_MS:
+		await get_tree().process_frame
+		var now: int = WarmUp.pipelines()
+		quiet = quiet + 1 if now == pipes else 0
+		pipes = now
 	var back: Tween = create_tween()
 	back.tween_property(_shade, ^"color:a", 0.0, FADE_SEC)
 	await back.finished

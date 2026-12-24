@@ -9,6 +9,7 @@ extends Node3D
 ## GrassLattice. Density thins with distance per ring (visible_instance_count) and the shaders sink blades
 ## into the ground over the last metres, so the field dissolves into fog instead of ending in a wall.
 
+const Job := preload("res://scripts/systems/side_job.gd")
 const NO_CELL := Vector2i(1 << 30, 1 << 30)
 const THIN_MOVE := 2.0
 
@@ -66,6 +67,7 @@ const CLUSTER_BUCKET := 64.0
 # cost nothing while the wood was six hundred trees and broke the sprint fill the day it became three
 # thousand four hundred (W19). The index is built once per bind and read once per cell.
 var _cluster_index: Dictionary = {}
+var _sorting: Job = null
 ## The area's zones (density, palette, tall grass and flowers by place), built from the data file's
 ## `zones` path once a Heightfield is bound; null leaves every layer on the land alone.
 var zones: GrassZones
@@ -148,15 +150,38 @@ func bind_heightfield(hf: Heightfield, filter: Callable = Callable(), clusters: 
 ## Buckets every cluster point by position. Cheap, and it is the whole of the fix: the cost of preparing a
 ## cell stops depending on how many trees the level planted anywhere else.
 func _index_clusters() -> void:
-	_cluster_index.clear()
-	for p: Vector3 in cluster_points:
+	if _sorting != null:
+		_sorting.take()
+		_sorting = null
+	_cluster_index = _indexed(cluster_points)
+
+
+## The trees have changed while the game runs: they are sorted on a worker thread and used from the frame they are
+## ready. bind() is the same thing at once.
+func follow_clusters(points: PackedVector3Array) -> void:
+	if _sorting != null:
+		_sorting.take()
+	cluster_points = points
+	_sorting = Job.begin(_indexed.bind(points))
+
+
+func _exit_tree() -> void:
+	if _sorting != null:
+		_sorting.take()
+		_sorting = null
+
+
+static func _indexed(points: PackedVector3Array) -> Dictionary:
+	var out: Dictionary = {}
+	for p: Vector3 in points:
 		# Plain Array, not PackedVector3Array: a packed array read back out of a Dictionary is a copy, so
 		# the append would be thrown away and every bucket would stay empty -- which reads as "no tree is
 		# near any cell" and quietly removes the clustering this index exists to serve.
 		var key := Vector2i(int(floor(p.x / CLUSTER_BUCKET)), int(floor(p.z / CLUSTER_BUCKET)))
-		if not _cluster_index.has(key):
-			_cluster_index[key] = []
-		(_cluster_index[key] as Array).append(p)
+		if not out.has(key):
+			out[key] = []
+		(out[key] as Array).append(p)
+	return out
 
 
 ## The cluster points that could reach into the cell at `origin`, gathered from the buckets that overlap it
@@ -305,6 +330,9 @@ func _process(_delta: float) -> void:
 func step(p: Vector3) -> void:
 	if not _built or not _height_sampler.is_valid():
 		return
+	if _sorting != null and _sorting.done():
+		_cluster_index = _sorting.take()
+		_sorting = null
 	var centre: Vector2i = GrassLattice.cell_of(p.x, p.z, cell_size)
 	if centre != _centre:
 		_relayout(centre)

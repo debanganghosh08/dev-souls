@@ -36,6 +36,8 @@ extends Node3D
 
 var _forest: Forest = null
 var _hf: Heightfield = null
+## The ground by area file: reading it again for every stand took 20 ms each time an island came into range.
+static var _fields: Dictionary = {}
 var _build_usec: int = 0
 
 
@@ -49,7 +51,9 @@ func build() -> void:
 	if _forest != null:
 		remove_child(_forest)
 		_forest.free()
-	_hf = Heightfield.from_dict(JSON.parse_string(FileAccess.get_file_as_string(area_path)) as Dictionary)
+	if not _fields.has(area_path):
+		_fields[area_path] = Heightfield.from_dict(JSON.parse_string(FileAccess.get_file_as_string(area_path)) as Dictionary)
+	_hf = _fields[area_path]
 	_forest = Forest.new()
 	_forest.name = "Trees"
 	_forest.auto_build = false

@@ -264,7 +264,7 @@ func test_the_corner_map_does_no_relief_work() -> void:
 	assert_false(code.contains("Heightfield") or code.contains(".step(") or code.contains("build_all("),
 			"the view never samples or builds; it draws the texture it is handed")
 	var panel_src: String = FileAccess.get_file_as_string("res://scripts/ui/map_panel.gd")
-	assert_true(panel_src.contains("step(RELIEF_BUDGET_USEC)"), "the panel slices the build per frame, on a budget")
+	assert_true(panel_src.contains("_relief.follow()"), "the panel leaves the build to a worker thread")
 	var before: int = MapRelief.builds
 	var view := MapView.new()
 	view.span = MapDraw.MINI_SPAN

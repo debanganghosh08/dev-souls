@@ -8,7 +8,9 @@ extends Node
 ## back and recaptures. So at most one holds the screen, and none can open over DEAD or MENU. The death
 ## screen and HUD never touch the mouse or the state; Main owns the MENU <-> PLAYING transitions.
 
+const WarmUp := preload("res://scripts/systems/warm_up.gd")
 const LEVEL_PATH := "res://scenes/levels/vale.tscn"
+const FIRST_FRAMES := 20
 const PROBE_SLOT := "user://probe_ui_slot.json"
 const HUD_SCENE := preload("res://scenes/ui/hud.tscn")
 const DEATH_SCENE := preload("res://scenes/ui/death_screen.tscn")
@@ -38,6 +40,7 @@ var _ending_card: EndingCard
 var _loading_path: String = ""
 var _continue_after_load: bool = false
 var _probe: MainProbe
+var _ahead: bool = false
 
 
 func _ready() -> void:
@@ -75,6 +78,13 @@ func _show_title() -> void:
 		_game.state = _game.State.MENU
 	UiUtil.set_mouse_captured(false)
 	_menu.open()
+	_read_ahead()
+
+
+## The level's files are read while the player looks at the title: ten seconds of the wait that nobody sees.
+func _read_ahead() -> void:
+	if _probe == null and not _ahead and DisplayServer.get_name() != "headless":
+		_ahead = ResourceLoader.load_threaded_request(LEVEL_PATH, "", true) == OK
 
 
 ## The one place a level is loaded. Threaded so a large area shows "Awakening..." instead of a hang.
@@ -86,7 +96,10 @@ func _begin_level(path: String, continue_save: bool) -> void:
 		_save.begin_new()
 	_menu.visible = false
 	_loading.visible = true
-	var err: Error = ResourceLoader.load_threaded_request(path)
+	var err: Error = OK
+	if not (_ahead and path == LEVEL_PATH):
+		err = ResourceLoader.load_threaded_request(path, "", true)
+	_ahead = false
 	if err != OK:
 		push_error("Main: cannot load %s (%s)" % [path, error_string(err)])
 		_loading.visible = false
@@ -142,7 +155,6 @@ func _enter_level(scene: PackedScene) -> void:
 			_map.bind_player(player as Node3D)
 	_hud.bind_level(_level)
 	_map.bind_level(_level)
-	_loading.visible = false
 	if _game != null:
 		_game.state = _game.State.PLAYING
 	# load_slot only after the level is in the tree, so restored state lands on live nodes.
@@ -154,7 +166,31 @@ func _enter_level(scene: PackedScene) -> void:
 	elif player is Node3D:
 		WaygateTravel.make_ready(player as Node3D, (player as Node3D).global_position)
 	_push_settings_to_player()
+	if _probe != null or DisplayServer.get_name() == "headless":
+		_open_level(player)
+		return
+	# The rest of the load, still behind the cover: nobody moves or is met until it is done.
+	if player != null:
+		player.process_mode = Node.PROCESS_MODE_DISABLED
+	if _game != null:
+		_game.state = _game.State.MENU
+	var warm: WarmUp = WarmUp.new()
+	_level.add_child(warm)
+	warm.finished.connect(_open_level.bind(player))
+	warm.begin(_level)
+
+
+func _open_level(player: Node) -> void:
+	if player != null:
+		player.process_mode = Node.PROCESS_MODE_INHERIT
+	if _game != null:
+		_game.state = _game.State.PLAYING
 	UiUtil.set_mouse_captured(true)
+	# everything that waited for the game to begin does so in its first few frames: under the cover, not in sight
+	if _probe == null and DisplayServer.get_name() != "headless":
+		for _i: int in FIRST_FRAMES:
+			await get_tree().process_frame
+	_loading.visible = false
 
 
 func _leave_level() -> void:

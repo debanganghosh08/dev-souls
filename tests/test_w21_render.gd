@@ -78,8 +78,10 @@ func test_project_turns_on_taa_anisotropy_debanding_and_sharper_shadows() -> voi
 	assert_true(int(ProjectSettings.get_setting("rendering/textures/default_filters/anisotropic_filtering_level", 2)) >= 3,
 		"anisotropic filtering is 8x or 16x (level 2 = the 4x default: caught)")
 	assert_true(text.contains("textures/default_filters/anisotropic_filtering_level="), "the anisotropic level is written in project.godot, not inherited")
-	assert_true(int(ProjectSettings.get_setting("rendering/lights_and_shadows/directional_shadow/size", 4096)) >= 8192,
-		"directional shadow atlas is at least 8192 for a 260 m reach (4096 default: caught)")
+	assert_true(int(ProjectSettings.get_setting("rendering/lights_and_shadows/directional_shadow/size", 2048)) >= 4096,
+		"directional shadow atlas is at least 4096; the sun's near split in sky.tscn keeps the grain fine")
+	var sky: String = FileAccess.get_file_as_string("res://scenes/environment/sky.tscn")
+	assert_true(sky.contains("directional_shadow_split_1 = 0.055"), "the near split is 14 m: at 26 m a 4096 atlas shows its pixels")
 	assert_true(int(ProjectSettings.get_setting("rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality", 2)) >= 3,
 		"soft shadow filter is Soft Medium or better (Soft Low default: caught)")
 

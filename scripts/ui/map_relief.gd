@@ -7,9 +7,9 @@ extends RefCounted
 ## single draw_texture_rect by both the corner map and the full one.
 ##
 ## Building it means tens of thousands of height_at calls, which is too much for one frame on the laptop,
-## so the work is sliced: MapPanel calls step() with a microsecond budget each frame while playing, and
-## build_all() finishes it in one go if the full map is opened before the slices are done. Nothing here
-## runs per frame once `is_ready()`.
+## so a worker thread does it: MapPanel calls follow() each frame while playing, and build_all() waits for the rest if
+## the full map is opened before that. It used to be cut into slices of 3 ms a frame, which was a fifth of every frame of
+## the first minute. step() is the same work on the caller's own time. Nothing here runs per frame once `is_ready()`.
 
 ## Pixels per side of the relief image. One constant: raise it for crisper contours at more build cost.
 ## 480 over the 2,048 m world is 4.27 m a pixel, which is what 256 over the Vale's 1,100 m was (4.30): the
@@ -62,6 +62,10 @@ var span: float = 1100.0
 var centre: Vector2 = Vector2.ZERO
 var image: Image
 var texture: ImageTexture
+
+const Job := preload("res://scripts/systems/side_job.gd")
+var _job: Job = null
+var _stop: bool = false
 
 var _hf: Heightfield
 var _heights := PackedFloat32Array()
@@ -184,7 +188,38 @@ func step(budget_usec: int) -> bool:
 	return _done
 
 
+## Starts the work on a worker thread the first time, and is true once the texture exists. While it runs nothing else may
+## read the picture, and whoever lets go of the relief calls stop() first.
+func follow() -> bool:
+	if _done:
+		return true
+	if _job == null:
+		_job = Job.begin(_all_rows)
+	elif _job.done():
+		build_all()
+	return _done
+
+
+func stop() -> void:
+	_stop = true
+	if _job != null:
+		_job.take()
+		_job = null
+
+
+func _all_rows() -> void:
+	while _row < px and not _stop:
+		_sample(_row)
+		_row += 1
+	while _paint_row < px and not _stop:
+		_paint(_paint_row)
+		_paint_row += 1
+
+
 func build_all() -> void:
+	if _job != null:
+		_job.take()
+		_job = null
 	while not _done:
 		step(1 << 30)
 

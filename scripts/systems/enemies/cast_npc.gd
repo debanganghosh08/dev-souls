@@ -122,7 +122,7 @@ func _make_talk() -> void:
 	add_child(talk)
 	talk.spoke.connect(_on_spoke)
 	# the HUD listens to every inscription under the level it was given; this one came later
-	for hud: Node in get_tree().root.find_children("*", "Hud", true, false):
+	for hud: Node in get_tree().get_nodes_in_group(Hud.GROUP):
 		hud.call(&"bind_level", self)
 
 

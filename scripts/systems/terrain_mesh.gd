@@ -133,19 +133,26 @@ static func _add_skirt(verts: PackedVector3Array, normals: PackedVector3Array, u
 static func build_lod_nodes(grid: PackedFloat32Array, cells: int, spacing: float, skirt_depth: float,
 		uv_origin: Vector2, uv_scale: float, origin: Vector2, holes: Array[Rect2],
 		lod_distances: PackedFloat32Array, fade_margin: float, material: Material) -> Array[MeshInstance3D]:
-	var out: Array[MeshInstance3D] = []
-	var levels: int = lod_distances.size() + 1
-	for level: int in levels:
-		var step: int = 1 << level
-		if cells / step < 1:
+	var levels: Array[Array] = []
+	for level: int in lod_distances.size() + 1:
+		if cells / (1 << level) < 1:
 			break
-		var mesh: ArrayMesh = build_lod(grid, cells, step, spacing, skirt_depth, uv_origin, uv_scale, origin, holes)
+		levels.append(lod_arrays(grid, cells, 1 << level, spacing, skirt_depth, uv_origin, uv_scale, origin, holes))
+	return lod_nodes(levels, lod_distances, fade_margin, material)
+
+
+## The nodes of build_lod_nodes from surface arrays that are already cut (terrain_job.gd cuts them on a worker thread).
+static func lod_nodes(arrays: Array[Array], lod_distances: PackedFloat32Array, fade_margin: float, material: Material) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	for level: int in arrays.size():
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays[level])
 		mesh.surface_set_material(0, material)
 		var mi := MeshInstance3D.new()
 		mi.name = "LOD%d" % level
 		mi.mesh = mesh
 		mi.visibility_range_begin = 0.0 if level == 0 else maxf(0.0, lod_distances[level - 1] - fade_margin)
-		mi.visibility_range_end = 0.0 if level == levels - 1 else lod_distances[level]
+		mi.visibility_range_end = 0.0 if level == lod_distances.size() else lod_distances[level]
 		mi.visibility_range_begin_margin = 0.0
 		mi.visibility_range_end_margin = 0.0
 		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
@@ -157,8 +164,13 @@ static func build_lod_nodes(grid: PackedFloat32Array, cells: int, spacing: float
 ## itself. Not yet in any tree.
 static func build_collision(grid: PackedFloat32Array, cells: int, spacing: float, origin: Vector2,
 		holes: Array[Rect2], layer: int) -> StaticBody3D:
+	return body_of(collision_faces(grid, cells, spacing, origin, holes), layer)
+
+
+## The same from triangles that are already cut.
+static func body_of(faces: PackedVector3Array, layer: int) -> StaticBody3D:
 	var shape := ConcavePolygonShape3D.new()
-	shape.set_faces(collision_faces(grid, cells, spacing, origin, holes))
+	shape.set_faces(faces)
 	var body := StaticBody3D.new()
 	body.name = "Collision"
 	body.collision_layer = layer

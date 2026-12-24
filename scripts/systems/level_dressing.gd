@@ -51,6 +51,10 @@ const Mats := preload("res://scripts/systems/dressing_materials.gd")
 ## Fired after a build, update or settle that built or freed at least one cell.
 signal residency_changed()
 
+const Turn := preload("res://scripts/systems/frame_turn.gd")
+## Frame time a half-raised cell gets in play.
+const SLICE_MS := 1.2
+
 @export_file("*.json") var data_path: String = ""
 @export var chunk_size: float = 24.0
 ## Off when a level sets height_sampler / placement_filter first and calls build() itself.
@@ -90,6 +94,7 @@ var _chunk_prints: Dictionary = {}
 var _chunk_counts: Dictionary = {}
 var _chunk_node_counts: Dictionary = {}
 var _resident_instances: int = 0
+var _half: Dictionary = {} # a cell being raised over several frames
 var _pending: Array[Vector2i] = []
 var _last_centre: Vector3 = FAR
 var _tracked: Node3D = null
@@ -116,7 +121,37 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _tracked == null or not is_instance_valid(_tracked):
 		return
-	update(_tracked.global_position)
+	_play(_tracked.global_position)
+
+
+# update() for a running game: a cell can be fifty nodes, so it is put up a slice at a time, and never in a frame in
+# which something else is being put into the world (frame_turn.gd).
+func _play(centre: Vector3) -> void:
+	if _half.is_empty():
+		var moved: bool = _last_centre == FAR or _last_centre.distance_squared_to(centre) >= stream_step * stream_step
+		if not moved and _pending.is_empty():
+			return
+		if not Turn.take():
+			return
+		if moved:
+			_last_centre = centre
+			if _rescan(centre):
+				residency_changed.emit()
+				return
+		while not _pending.is_empty() and _half.is_empty():
+			_half = _begin_chunk(_pending.pop_front())
+	elif not Turn.take():
+		return
+	if not _half.is_empty() and _raise_chunk(_half, SLICE_MS):
+		_half = {}
+		residency_changed.emit()
+
+
+# A cell half up is finished before anything else is asked of the stream.
+func _finish_half() -> void:
+	if not _half.is_empty():
+		_raise_chunk(_half, INF)
+		_half = {}
 
 
 ## instances planned · multimeshes resident (one draw each, before culling) · colliders resident · LOD0
@@ -233,6 +268,7 @@ static func scatter_points(zone: Dictionary, count: int, min_gap: float, keep_ou
 
 ## Plans every set, then builds every cell (stream_build_radius 0) or leaves them to settle() / update().
 func build(data: Dictionary) -> void:
+	_finish_half()
 	for key: Vector2i in _chunk_nodes.keys():
 		_free_chunk(key)
 	for node: Node in _far_nodes:
@@ -307,6 +343,7 @@ func track(player: Node3D) -> void:
 
 ## One streaming step at `centre` (world). Returns true when anything was built or freed.
 func update(centre: Vector3) -> bool:
+	_finish_half()
 	var moved: bool = _last_centre == FAR or _last_centre.distance_squared_to(centre) >= stream_step * stream_step
 	var changed: bool = false
 	if moved:
@@ -328,6 +365,7 @@ func update(centre: Vector3) -> bool:
 ## Everything inside the build radius of `centre` built, everything beyond the free radius gone, nothing
 ## pending. With stream_build_radius 0 this builds every cell.
 func settle(centre: Vector3) -> void:
+	_finish_half()
 	_last_centre = centre
 	var changed: bool = _rescan(centre)
 	while not _pending.is_empty():
@@ -621,12 +659,31 @@ func _rescan(centre: Vector3) -> bool:
 
 
 func _build_chunk(key: Vector2i) -> void:
+	var half: Dictionary = _begin_chunk(key)
+	if not half.is_empty():
+		_raise_chunk(half, INF)
+
+
+func _begin_chunk(key: Vector2i) -> Dictionary:
 	if _chunk_nodes.has(key) or not _chunk_plan.has(key):
-		return
+		return {}
+	return {"key": key, "next": 0, "nodes": [] as Array[Node], "instances": 0}
+
+
+# Puts up the sets of a cell one after another for `ms` milliseconds (one at least); true when the cell stands.
+func _raise_chunk(half: Dictionary, ms: float) -> bool:
+	var key: Vector2i = half["key"]
 	var started: int = Time.get_ticks_usec()
-	var nodes: Array[Node] = []
-	var instances: int = 0
-	for entry: Dictionary in _chunk_plan[key] as Array:
+	var nodes: Array[Node] = half["nodes"]
+	var instances: int = half["instances"]
+	var entries: Array = _chunk_plan[key]
+	while int(half["next"]) < entries.size():
+		if int(half["next"]) > 0 and float(Time.get_ticks_usec() - started) / 1000.0 >= ms:
+			half["instances"] = instances
+			_build_usec += Time.get_ticks_usec() - started
+			return false
+		var entry: Dictionary = entries[int(half["next"])]
+		half["next"] = int(half["next"]) + 1
 		var set: Dictionary = _sets[int(entry["set"])]
 		var xforms: Array[Transform3D] = entry["xforms"]
 		var parts: Array[Dictionary] = (set["levels"] as Array)[0]["parts"]
@@ -657,6 +714,7 @@ func _build_chunk(key: Vector2i) -> void:
 		_chunk_node_counts[key] = node_count
 	_builds += 1
 	_build_usec += Time.get_ticks_usec() - started
+	return true
 
 
 func _free_chunk(key: Vector2i) -> void:

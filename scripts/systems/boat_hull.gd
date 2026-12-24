@@ -14,9 +14,22 @@ const WORN := Color(0.62, 0.55, 0.47)
 const WET := Color(0.27, 0.27, 0.21)
 
 static var _paint: StandardMaterial3D = null
+## The planked hull by its measures: every skiff of a size is the same skiff.
+static var _hulls: Dictionary = {}
 
 
 static func build(hull: Vector3, draft: float) -> MeshInstance3D:
+	var key := Vector4(hull.x, hull.y, hull.z, draft)
+	if not _hulls.has(key):
+		_hulls[key] = _shape(hull, draft)
+	var out := MeshInstance3D.new()
+	out.name = "Skiff"
+	out.mesh = _hulls[key]
+	out.material_override = _material()
+	return out
+
+
+static func _shape(hull: Vector3, draft: float) -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_smooth_group(-1)
@@ -35,11 +48,7 @@ static func build(hull: Vector3, draft: float) -> MeshInstance3D:
 		_oar(tool, hull, side)
 	tool.generate_normals()
 	tool.generate_tangents()
-	var out := MeshInstance3D.new()
-	out.name = "Skiff"
-	out.mesh = tool.commit()
-	out.material_override = _material()
-	return out
+	return tool.commit()
 
 
 ## Half the beam at `s`, 0 the bow and 1 the stern; fullest a little aft of the middle.

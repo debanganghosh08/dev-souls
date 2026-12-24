@@ -20,10 +20,6 @@ signal closed()
 ## its coast, the sea and the three islands, the furthest of which reaches to 977 m from the middle. It was
 ## 1,100 while the world ended at the ridge, and the islands then lay off the map at any size (S1-M).
 @export var full_span: float = 2048.0
-## Microseconds of relief building per frame while playing (W21-C). Three milliseconds leaves the rest of
-## a 60 fps frame alone; the whole picture is done a few seconds after the level loads.
-const RELIEF_BUDGET_USEC := 3000
-
 var _mini: MapView
 var _full: MapView
 var _frame: Panel
@@ -60,6 +56,8 @@ func load_world(area: String) -> void:
 	# The relief is sampled from the Heightfield once per area and kept: bind_level calls this a second
 	# time for the grove, and the grove is drawn over the relief, not into it.
 	if _relief == null or _relief.key != area:
+		if _relief != null:
+			_relief.stop()
 		_relief = MapRelief.create(_world["area"], area, MapRelief.DEFAULT_PX, full_span)
 	_mini.relief = _relief
 	_full.relief = _relief
@@ -103,7 +101,7 @@ func open() -> void:
 	_game.state = _game.State.PAUSED
 	UiUtil.set_mouse_captured(false)
 	_full_root.visible = true
-	# Opened before the per-frame slices finished: finish now, once, rather than show half a map.
+	# Opened before the worker finished: finish now, once, rather than show half a map.
 	if _relief != null and not _relief.is_ready():
 		_relief.build_all()
 		_full.queue_redraw()
@@ -140,8 +138,13 @@ func _input(event: InputEvent) -> void:
 		close()
 
 
+func _exit_tree() -> void:
+	if _relief != null and not _relief.is_ready():
+		_relief.stop()
+
+
 func _process(_delta: float) -> void:
-	if _relief != null and not _relief.is_ready() and _relief.step(RELIEF_BUDGET_USEC):
+	if _relief != null and not _relief.is_ready() and _relief.follow():
 		_mini.queue_redraw()
 		_full.queue_redraw()
 	_refresh()

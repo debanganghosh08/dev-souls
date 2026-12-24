@@ -100,6 +100,9 @@ light_color = Color(0.83, 0.82, 0.78, 1)
 light_energy = 1.8
 shadow_enabled = true
 shadow_blur = 1.5
+directional_shadow_split_1 = 0.055
+directional_shadow_split_2 = 0.16
+directional_shadow_split_3 = 0.42
 directional_shadow_max_distance = 260.0
 sky_mode = 1
 

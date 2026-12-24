@@ -218,7 +218,7 @@ func _load_fields() -> String:
 
 func _on_forest_changed() -> void:
 	if _grass_bound:
-		_grass.bind(_terrain, _grass_density, _forest.positions())
+		_grass.follow_clusters(_forest.positions())
 
 
 func _process(_delta: float) -> void:

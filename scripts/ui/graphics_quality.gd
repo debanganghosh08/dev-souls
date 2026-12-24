@@ -13,12 +13,15 @@ const NAMES: Array[String] = ["quality_low", "quality_medium", "quality_high", "
 ## A little softer than the engine's 0.2, which puts a grain on bare ground.
 const SHARPNESS := 0.5
 ## scale: share of the window's width that is really drawn. shadow: the sun's atlas in pixels. filter: soft shadow quality.
+## The top two used to draw 0.9 and 1.0 of the width with an 8192 atlas: over 60 FPS' 16.7 ms once the card was hot, and
+## side by side nobody can tell. The 8192 atlas alone was 17 % of a frame; the sun's splits (sky.tscn) now sit closer in,
+## which gives the near shadows the same grain from half the size.
 ## lod: how many pixels of error a simplified mesh may show.
 const TIERS: Array[Dictionary] = [
 	{"scale": 0.6, "shadow": 2048, "filter": 1, "lod": 3.0},
-	{"scale": 0.77, "shadow": 4096, "filter": 2, "lod": 1.5},
-	{"scale": 0.9, "shadow": 8192, "filter": 2, "lod": 1.0},
-	{"scale": 1.0, "shadow": 8192, "filter": 3, "lod": 1.0},
+	{"scale": 0.67, "shadow": 4096, "filter": 1, "lod": 1.5},
+	{"scale": 0.77, "shadow": 4096, "filter": 2, "lod": 1.0},
+	{"scale": 0.85, "shadow": 4096, "filter": 3, "lod": 1.0},
 ]
 
 

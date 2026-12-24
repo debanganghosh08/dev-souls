@@ -14,6 +14,10 @@ extends Node3D
 ## chunk) is built SYNCHRONOUSLY the frame the player's chunk changes -- begin_build, a walk, a teleport,
 ## a respawn -- so nobody stands over a hole; normally it is already resident and the prime is free.
 ## Heightfield.height_at is pure, so a released chunk rebuilds vertex-identical.
+##
+## In play the queue is cut on worker threads (terrain_job.gd, WORKERS at a time) and a frame only hangs what is ready:
+## one chunk is 15 ms of arithmetic, which no per-frame budget can hold. step_build() is the same thing in one thread,
+## for a loading screen, a tool or a test.
 
 signal build_finished()
 
@@ -21,6 +25,13 @@ const WORLD_LAYER := 1
 ## Metres between the points of the ground beyond the chunks: the coarsest chunk level has the same.
 const FAR_SPACING := 16.0
 const Cliff := preload("res://scripts/systems/terrain_cliff.gd")
+const Job := preload("res://scripts/systems/terrain_job.gd")
+## Chunks being cut at once, and the frame time that hanging finished ones may take (always at least one).
+const WORKERS := 3
+const HANG_BUDGET_MS := 1.0
+## The same behind a loading screen, where nobody counts frames (`hurry`, set by warm_up.gd).
+const HURRY_WORKERS := 8
+const HURRY_MS := 12.0
 ## Chunk-centre distance within which steep ground is cut finer, and beyond which it is let go again.
 const CLIFF_NEAR := 175.0
 const CLIFF_FAR := 260.0
@@ -87,6 +98,14 @@ var _refreshes: int = 0  # streaming passes, one per chunk the player crossed in
 var _ever_built: Dictionary = {}
 # The one chunk whose cliffs a worker thread is cutting: {key, root, task, out}
 var _cutting: Dictionary = {}
+# Chunks on worker threads: key -> Job. They are neither queued nor resident.
+var _flying: Dictionary = {}
+# In play, near chunks still without a body beyond the ring round the player: they get one a frame.
+var _bodies_due: Array[Vector2i] = []
+var _gently: bool = false
+var hurry: bool = false
+# Nothing near is left to cut until a chunk comes or the player moves on.
+var _cliffs_rest: bool = false
 
 
 func _ready() -> void:
@@ -141,9 +160,12 @@ func _process(delta: float) -> void:
 		if _refresh_timer <= 0.0:
 			_refresh_timer = collision_refresh_sec
 			_player = get_tree().get_first_node_in_group(&"player") as Node3D
+	_gently = true
 	if _player != null:
 		update_streaming(_player.global_position)
-	step_build()
+	_gently = false
+	step_workers()
+	_step_bodies()
 	step_cliffs()
 
 
@@ -151,11 +173,57 @@ func _exit_tree() -> void:
 	if not _cutting.is_empty():
 		WorkerThreadPool.wait_for_task_completion(_cutting["task"])
 		_cutting = {}
+	for key: Vector2i in _flying:
+		(_flying[key] as Job).wait()
+	_flying.clear()
+
+
+## One frame of play: hangs the chunks the workers have finished and hands out the next ones. Returns how many it hung.
+func step_workers() -> int:
+	var n: int = 0
+	var deadline: int = Time.get_ticks_usec() + int((HURRY_MS if hurry else HANG_BUDGET_MS) * 1000.0)
+	for key: Vector2i in _flying.keys():
+		if n > 0 and Time.get_ticks_usec() >= deadline:
+			break
+		if (_flying[key] as Job).done():
+			_land(key)
+			n += 1
+	while _flying.size() < (HURRY_WORKERS if hurry else WORKERS) and not _queue.is_empty():
+		var key: Vector2i = _queue.pop_back()
+		_queued.erase(key)
+		var job: Job = _job(key)
+		_flying[key] = job
+		job.start()
+	if n > 0:
+		_build_frames += 1
+		_open_far()
+		_check_finished()
+	return n
+
+
+# Takes a chunk off its worker, waiting if it must, and hangs it unless the player has left it behind meanwhile.
+func _land(key: Vector2i) -> void:
+	var job: Job = _flying[key]
+	_flying.erase(key)
+	job.wait()
+	if not _chunks.has(key) and _chunk_centre(key).distance_to(_stream_centre) <= free_radius:
+		_hang(job)
+
+
+# In play the collision of a chunk the player is only nearing can wait its turn.
+func _step_bodies() -> void:
+	while not _bodies_due.is_empty():
+		var key: Vector2i = _bodies_due.pop_back()
+		if _chunks.has(key) and _chunks[key]["body"] == null and _is_near(key):
+			_add_collision(key)
+			return
 
 
 ## Hands the nearest steep chunk to a worker thread, or hangs up what the worker has finished: one chunk at a time, so
 ## no more than one core is ever busy with it. Returns false when there is nothing left to do.
 func step_cliffs() -> bool:
+	if _cliffs_rest:
+		return false
 	if not _cutting.is_empty():
 		if not WorkerThreadPool.is_task_completed(_cutting["task"]):
 			return true
@@ -186,6 +254,7 @@ func step_cliffs() -> bool:
 			chunk.erase("plain")
 			chunk.erase("cliff")
 	if best == NO_CHUNK or _material == null:
+		_cliffs_rest = true
 		return false
 	var out: Array = []
 	var task: int = WorkerThreadPool.add_task(_cut_cliff.bind(_chunks[best]["grid"], _chunk_origin(best), out), false, "cliffs")
@@ -220,6 +289,7 @@ func update_streaming(centre: Vector3) -> void:
 	_collision_centre = Vector3(centre.x, 0.0, centre.z)
 	_stream_centre = _collision_centre
 	_refreshes += 1
+	_cliffs_rest = false
 	_primed_total += _prime()
 	_update_collision()
 	_release_far()
@@ -246,7 +316,7 @@ func step_build() -> int:
 
 
 func _check_finished() -> void:
-	if _finished or not _queue.is_empty():
+	if _finished or not _queue.is_empty() or not _flying.is_empty():
 		return
 	_finished = true
 	_build_ms = Time.get_ticks_msec() - _build_start_ms
@@ -258,6 +328,9 @@ func _prime() -> int:
 	var n: int = 0
 	for key: Vector2i in _keys_within(_near_radius()):
 		if not _chunks.has(key):
+			if _flying.has(key):
+				_land(key)
+				continue
 			if _queued.erase(key):
 				_queue.erase(key)
 			_build_chunk(key)
@@ -267,7 +340,7 @@ func _prime() -> int:
 
 func _enqueue_around() -> void:
 	for key: Vector2i in _keys_within(build_radius):
-		if not _chunks.has(key) and not _queued.has(key):
+		if not _chunks.has(key) and not _queued.has(key) and not _flying.has(key):
 			_queue.append(key)
 			_queued[key] = true
 	var c: Vector3 = _stream_centre
@@ -345,6 +418,8 @@ func covered_radius() -> float:
 	var reach: float = build_radius
 	if not _queue.is_empty():
 		reach = minf(reach, _chunk_centre(_queue.back()).distance_to(_stream_centre))
+	for key: Vector2i in _flying:
+		reach = minf(reach, _chunk_centre(key).distance_to(_stream_centre))
 	return maxf(1.0, reach - chunk_size * 0.72)
 
 
@@ -372,25 +447,33 @@ func _chunk_key(world: Vector3) -> Vector2i:
 	return Vector2i(floori((world.x + half) / chunk_size), floori((world.z + half) / chunk_size))
 
 
+func _job(key: Vector2i) -> Job:
+	return Job.new(key, _chunk_origin(key), heightfield, _cells, lod0_spacing, skirt_depth, _holes, lod_levels(), _is_near(key))
+
+
 func _build_chunk(key: Vector2i) -> void:
+	var job: Job = _job(key)
+	job.run()
+	_hang(job)
+
+
+# The part of building a chunk that nodes and servers need: main thread only.
+func _hang(job: Job) -> void:
 	var t0: int = Time.get_ticks_usec()
-	var origin: Vector2 = _chunk_origin(key)
-	var grid: PackedFloat32Array = TerrainMesh.sample_grid(heightfield, origin, _cells, lod0_spacing)
-	var t1: int = Time.get_ticks_usec()
-	_sample_usec += t1 - t0
+	var key: Vector2i = job.key
 	var root := Node3D.new()
 	root.name = "Chunk_%d_%d" % [key.x, key.y]
-	root.position = Vector3(origin.x, 0.0, origin.y)
-	add_child(root)
-	var uv_origin: Vector2 = origin + Vector2.ONE * heightfield.size() * 0.5
-	for mi: MeshInstance3D in TerrainMesh.build_lod_nodes(grid, _cells, lod0_spacing, skirt_depth, uv_origin,
-			1.0 / maxf(1.0, heightfield.size()), origin, _holes, lod_distances, lod_fade_margin, _material):
+	root.position = Vector3(job.origin.x, 0.0, job.origin.y)
+	for mi: MeshInstance3D in TerrainMesh.lod_nodes(job.levels, lod_distances, lod_fade_margin, _material):
 		root.add_child(mi)
-	_mesh_usec += Time.get_ticks_usec() - t1
-	_chunks[key] = {"root": root, "grid": grid, "body": null}
-	if _chunk_centre(key).distance_to(_collision_centre) <= _near_radius():
-		_add_collision(key)
-	var cost: int = Time.get_ticks_usec() - t0
+	add_child(root)
+	_chunks[key] = {"root": root, "grid": job.grid, "body": null}
+	_cliffs_rest = false
+	_sample_usec += job.sample_usec
+	_mesh_usec += job.mesh_usec + Time.get_ticks_usec() - t0
+	if _is_near(key):
+		_add_collision(key, job.faces)
+	var cost: int = job.sample_usec + job.mesh_usec + Time.get_ticks_usec() - t0
 	_chunk_usec += cost
 	_worst_chunk_usec = maxi(_worst_chunk_usec, cost)
 	_built_total += 1
@@ -400,23 +483,32 @@ func _build_chunk(key: Vector2i) -> void:
 		_ever_built[key] = true
 
 
+func _is_near(key: Vector2i) -> bool:
+	return _chunk_centre(key).distance_to(_collision_centre) <= _near_radius()
+
+
 func _update_collision() -> void:
+	_bodies_due.clear()
 	for key: Vector2i in _chunks:
-		var near: bool = _chunk_centre(key).distance_to(_collision_centre) <= _near_radius()
+		var near: bool = _is_near(key)
 		var chunk: Dictionary = _chunks[key]
 		if near and chunk["body"] == null:
-			_add_collision(key)
+			if _gently and maxi(absi(key.x - _last_player_chunk.x), absi(key.y - _last_player_chunk.y)) > 1:
+				_bodies_due.append(key)
+			else:
+				_add_collision(key)
 		elif not near and chunk["body"] != null:
 			(chunk["body"] as Node).queue_free()
 			chunk["body"] = null
 			_collision_chunks -= 1
 
 
-func _add_collision(key: Vector2i) -> void:
+func _add_collision(key: Vector2i, faces := PackedVector3Array()) -> void:
 	var t0: int = Time.get_ticks_usec()
 	var chunk: Dictionary = _chunks[key]
-	var body: StaticBody3D = TerrainMesh.build_collision(chunk["grid"], _cells, lod0_spacing, _chunk_origin(key),
-			_holes, WORLD_LAYER)
+	if faces.is_empty():
+		faces = TerrainMesh.collision_faces(chunk["grid"], _cells, lod0_spacing, _chunk_origin(key), _holes)
+	var body: StaticBody3D = TerrainMesh.body_of(faces, WORLD_LAYER)
 	(chunk["root"] as Node3D).add_child(body)
 	chunk["body"] = body
 	_collision_chunks += 1
@@ -440,7 +532,7 @@ func built_count() -> int:
 
 ## True once the first fill has drained and nothing is pending for the player's current position.
 func is_built() -> bool:
-	return _finished and _queue.is_empty()
+	return _finished and _queue.is_empty() and _flying.is_empty()
 
 
 func collision_chunk_count() -> int:
@@ -489,7 +581,7 @@ func first_face_normal() -> Vector3:
 ## built_total - freed == resident. Costs are CPU microsecond sums (see the counters above).
 func stats() -> Dictionary:
 	return {"chunks": chunk_count(), "built": _chunks.size(), "resident": _chunks.size(), "built_total": _built_total,
-		"freed": _freed_total, "rebuilt": _rebuilt_total, "primed": _primed_total, "queued": _queue.size(),
+		"freed": _freed_total, "rebuilt": _rebuilt_total, "primed": _primed_total, "queued": _queue.size() + _flying.size(),
 		"refreshes": _refreshes, "finished": _finished, "build_ms": _build_ms, "collision_chunks": _collision_chunks,
 		"lod_levels": lod_levels(), "chunk_size": chunk_size, "build_radius": build_radius, "free_radius": free_radius,
 		"lod0_vertices": (_cells + 1) * (_cells + 1) * _chunks.size(), "build_frames": _build_frames,

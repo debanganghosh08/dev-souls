@@ -9,6 +9,8 @@ const PLAYER_GROUP := &"player"
 const HudQuick := preload("res://scripts/ui/hud_quick.gd")
 const VIGNETTE_PARAM := HudGauges.VIGNETTE_PARAM
 
+## Whoever comes into the world later finds the HUD by this: searching the whole tree for it took 60 ms a villager.
+const GROUP := &"hud"
 @onready var _overlay: Control = %Overlay
 @onready var _gauges: HudGauges = %Gauges
 @onready var _prompt: HudPrompt = %PromptLine
@@ -24,6 +26,7 @@ var _gear: Node
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	_game = get_node_or_null(^"/root/Game")
 	_inventory = get_node_or_null(^"/root/Inventory")
 	_quick = HudQuick.new()

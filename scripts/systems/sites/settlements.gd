@@ -31,6 +31,8 @@ const FAR := Vector3(INF, INF, INF)
 ## Fired after an update or settle that built or freed at least one site.
 signal residency_changed()
 
+const Turn := preload("res://scripts/systems/frame_turn.gd")
+
 ## Metres beyond which a site's meshes stop drawing. A house is a few metres across; at 300 m it is pixels.
 @export var draw_distance: float = 320.0
 @export var draw_fade: float = 30.0
@@ -68,12 +70,16 @@ var _frees: int = 0
 var _pending: Array[int] = []
 var _last_centre: Vector3 = FAR
 var _tracked: Node3D = null
+var _primed: int = 0
 
 
 func _process(_delta: float) -> void:
 	if _tracked == null or not is_instance_valid(_tracked):
 		return
-	update(_tracked.global_position)
+	var at: Vector3 = _tracked.global_position
+	# one heavy thing a frame (frame_turn.gd)
+	if (not _pending.is_empty() or _last_centre == FAR or _last_centre.distance_squared_to(at) >= stream_step * stream_step) and Turn.take():
+		update(at)
 
 
 ## The W8-H entry point, kept: registers the area's sites and builds every one of them now.
@@ -113,9 +119,38 @@ func prepare(hf: Heightfield) -> void:
 	_builds = 0
 	_frees = 0
 	_last_centre = FAR
+	_primed = 0
 	for site: Dictionary in SiteRegistry.load_area(area):
 		if not bool(site.get("fixed", false)):
 			_registry.append(site)
+
+
+## Makes the pieces of every site once and lets go of the nodes, a few sites a call: a layout's meshes are kept after
+## the first build (StructureBuilder.share_pieces), and that first one costs 50 to 70 ms for a monastery or a
+## catacomb. For a loading screen. True when there is nothing left to make.
+func prime(budget_ms: float) -> bool:
+	var started: int = Time.get_ticks_usec()
+	while _primed < _registry.size() and float(Time.get_ticks_usec() - started) / 1000.0 < budget_ms:
+		var site: Dictionary = _registry[_primed]
+		var id: String = id_of(site, _primed)
+		_primed += 1
+		if _resident.has(id):
+			continue
+		if not _floor_cache.has(id):
+			_floor_cache[id] = ground_height(site, _hf, sample_step)
+		builder_for(site, _hf, _floor_cache[id]).free()
+	return _primed >= _registry.size()
+
+
+## Every prop scene the area's sites name, once each: what a loading screen may read ahead of the walk.
+func prop_scenes() -> PackedStringArray:
+	var out: PackedStringArray = []
+	for site: Dictionary in _registry:
+		for raw: Variant in site.get("props", []):
+			var path: String = str((raw as Dictionary).get("scene", "")) if raw is Dictionary else ""
+			if path != "" and not out.has(path):
+				out.append(path)
+	return out
 
 
 ## Follows `player` from the next frame on.
