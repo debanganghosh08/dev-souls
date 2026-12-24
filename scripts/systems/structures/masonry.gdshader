@@ -46,6 +46,11 @@ uniform vec3 soil = vec3(0.070, 0.055, 0.040);
 uniform float bounce = 0.13;
 // 0..1 rain on the stone (W-WEATHER, project.godot [shader_globals]). Dry leaves every pixel as it was.
 global uniform float wetness;
+// The snowed-in island: x, z and radius as in the area's `biomes` (tests/test_ragged_rock.gd holds them together).
+// Snow lies on whatever looks at the sky from above `snow_from` metres, so roofs and wall tops wear it and the
+// floor of a hall, which looks up just the same, does not.
+uniform vec3 snow_land = vec3(-840.0, 230.0, 160.0);
+uniform float snow_from = 1.7;
 
 varying vec3 v_world;
 varying vec3 v_normal;
@@ -58,6 +63,7 @@ varying flat float v_mode;
 varying flat float v_moss;
 // 1 for a piece of a buried room (green of nought, see kit_context.gd): no sun comes back to it and little grows.
 varying flat float v_deep;
+varying flat float v_snow;
 
 vec2 own_shift(float tone) {
 	return fract(vec2(tone * 7.31, tone * 13.17));
@@ -82,6 +88,7 @@ void vertex() {
 	v_uv = UV * (dressed ? dressed_tile : tile);
 	v_deep = COLOR.g < 0.002 ? 1.0 : 0.0;
 	v_height = v_world.y - MODEL_MATRIX[3].y + (1.0 - v_deep) * (COLOR.g * 32.0 - 24.0 + INSTANCE_CUSTOM.x);
+	v_snow = (1.0 - v_deep) * (1.0 - smoothstep(snow_land.z - 25.0, snow_land.z, distance(MODEL_MATRIX[3].xz, snow_land.xy)));
 	NORMAL = normalize(NORMAL);
 	TANGENT = normalize(t * mat3(MODEL_MATRIX));
 	BINORMAL = normalize(b * mat3(MODEL_MATRIX));
@@ -144,7 +151,7 @@ void fragment() {
 	// Moss: level faces first, then joints, then wherever it is wet. The noise decides, not a gradient.
 	float level = smoothstep(0.35, 0.9, gn.y);
 	float grow = 0.05 + level * 0.45 + wet * 0.55 + v_moss * 0.5 + (1.0 - cavity) * 0.3 + (broad - 0.5) * 1.1 + (fine - 0.5) * 0.9;
-	float mossy = smoothstep(0.42, 0.78, grow) * moss * (1.0 - 0.85 * v_deep);
+	float mossy = smoothstep(0.42, 0.78, grow) * moss * (1.0 - 0.85 * v_deep) * (1.0 - 0.8 * v_snow);
 	col = mix(col, mix(moss_dark, moss_light, fine * 0.8 + 0.4 * (cavity - 0.4)), mossy);
 
 	// Worn arrises: the bevels are the only places where the normal turns fast, so curvature finds them.
@@ -158,10 +165,18 @@ void fragment() {
 	float rained = wetness * (1.0 - v_deep) * mix(0.4, 1.0, smoothstep(0.0, 0.6, gn.y)) * (1.0 - smoothstep(0.3, 0.8, -gn.y)) * (0.65 + 0.7 * broad);
 	col *= 1.0 - 0.36 * rained;
 
+	// Snow: thick on the flat, thinner down a pitch, where the slates' own relief breaks its edge.
+	float snowed = 0.0;
+	if (v_snow > 0.0) {
+		float lies = gn.y + (broad - 0.5) * 0.5 + (fine - 0.5) * 0.35 + (cavity - 0.7) * 0.25;
+		snowed = v_snow * smoothstep(0.42, 0.62, lies) * smoothstep(snow_from, snow_from + 0.5, v_height);
+		col = mix(col, vec3(0.62, 0.65, 0.70) * (0.92 + 0.16 * fine), snowed);
+	}
+
 	ALBEDO = col;
 	NORMAL_MAP = nm;
-	NORMAL_MAP_DEPTH = (dressed ? dressed_normal_strength : normal_strength) * (1.0 - 0.45 * mossy);
-	ROUGHNESS = clamp(rough + 0.12 * (fine - 0.5) - 0.32 * wet * (1.0 - mossy) - 0.42 * rained * (1.0 - 0.6 * mossy) - 0.12 * streak + 0.1 * mossy, 0.3, 1.0);
+	NORMAL_MAP_DEPTH = (dressed ? dressed_normal_strength : normal_strength) * (1.0 - 0.45 * mossy) * (1.0 - 0.75 * snowed);
+	ROUGHNESS = clamp(rough + 0.12 * (fine - 0.5) - 0.32 * wet * (1.0 - mossy) - 0.42 * rained * (1.0 - 0.6 * mossy) - 0.12 * streak + 0.1 * mossy + 0.3 * snowed, 0.3, 1.0);
 	SPECULAR = 0.32;
 	// Mild on the ambient, plain on the sun: a wall in shade has to stay readable.
 	AO = mix(1.0, cavity, 0.4);

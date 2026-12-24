@@ -43,6 +43,8 @@ var dry_tint: Color = Color.WHITE
 var dry_amount: float = 0.0
 ## "" (the land only), "grass", "tall" or "flowers": which GrassZones channel scales this layer.
 var zone_channel: String = ""
+## Circles (x, z, radius) this layer never grows in, whatever the land says: no green ferns in the snow.
+var keep_from: Array[Vector3] = []
 ## Candidates per cell are sized for the densest zone; a zone's density then accepts its share of them.
 var zone_max: float = 1.0
 ## Flower heads pick one of these per instance (kind "flower").
@@ -98,6 +100,9 @@ static func from_dict(d: Dictionary, seed_v: int, index: int) -> GrassLayer:
 	if not layer.zone_channel in ["", "grass", "tall", "flowers"]:
 		push_error("GrassLayer %s: unknown zone channel '%s'" % [layer.name, layer.zone_channel])
 		layer.zone_channel = ""
+	for v: Variant in d.get("keep_from", []):
+		if v is Array and (v as Array).size() >= 3:
+			layer.keep_from.append(Vector3(float(v[0]), float(v[1]), float(v[2])))
 	for v: Variant in d.get("colors", []):
 		if v is String and Color.html_is_valid(v):
 			layer.colors.append(GrassZones.palette(v, Color.WHITE))
@@ -248,6 +253,9 @@ func step(cell: GrassCell, mmi: MultiMeshInstance3D, out: PackedVector3Array, fi
 			d *= lerpf(1.0, cluster_outside, smoothstep(cluster_radius, cluster_radius + cluster_falloff, cell.nearest_cluster(x, z)))
 		if filter.is_valid():
 			d *= float(filter.call(x, z))
+		for c: Vector3 in keep_from:
+			if Vector2(x - c.x, z - c.y).length_squared() < c.z * c.z:
+				d = 0.0
 		if prof:
 			_lap(Phase.LAND)
 		if zoned:

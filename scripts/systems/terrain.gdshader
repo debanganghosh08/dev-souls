@@ -291,6 +291,22 @@ vec3 gully(vec3 p, float metres) {
 	return vec3((ridged(q + vec2(e, 0.0)) - c) / e, (ridged(q + vec2(0.0, e)) - c) / e, c) * vec3(0.35, 0.35, 1.0);
 }
 
+// Height of wind-blown snow at p, 0..1: swells some nine metres long with finer ripples lying across the wind.
+float snow_height(vec2 p, float fine) {
+	vec2 along = vec2(p.x * 0.82 + p.y * 0.57, p.y * 0.82 - p.x * 0.57);
+	float bend = vnoise(p / 6.0 + 63.0) * 1.6;
+	float swell = vnoise(vec2(along.x / 5.0, along.y / 11.0) + 27.0) * 0.75 + vnoise(p / 2.1 + 14.0) * 0.25;
+	return swell * 0.8 + ridged(vec2(along.x / 0.55 + bend, along.y / 2.6)) * 0.2 * fine;
+}
+
+// xy: slope of the blown snow along world x and z. z: its height.
+vec3 snow_field(vec2 p, float far) {
+	float fine = 1.0 - far;
+	float e = 0.09 + far * 0.5;
+	float c = snow_height(p, fine);
+	return vec3(snow_height(p + vec2(e, 0.0), fine) - c, snow_height(p + vec2(0.0, e), fine) - c, 0.0) / e * 0.55 + vec3(0.0, 0.0, c);
+}
+
 // One face of the triplanar stone: adds its share of both albedos and the roughness, returns the normal.
 vec3 rock_face(vec2 uv, vec2 uv_big, float share, float far, inout vec3 near_sum, inout vec3 far_sum, inout float rough_sum) {
 	near_sum += texture(rock_albedo, uv).rgb * share;
@@ -455,11 +471,13 @@ void fragment() {
 			float lean = mix(n_geo.y, normalize(n_world).y, 0.5);
 			float fleck = vnoise(vec2(p.x + p.y, world_pos.y * 1.8) / 0.9) * 0.6 + vnoise(vec2(p.x - p.y, world_pos.y * 1.8) / 0.35) * 0.4;
 			float lie = smoothstep(0.6, 0.8, lean + (vnoise(p / 6.3 + 3.3) - 0.5) * 0.25 + (fleck - 0.5) * 0.45 * (1.0 - smoothstep(0.85, 0.97, n_geo.y)));
-			float drift = smoothstep(0.25, 0.6, vnoise(p / 17.0 + 21.0) * 0.6 + vnoise(p / 3.7 + 5.0) * 0.4 + w_rock * 0.25);
+			float drift = smoothstep(0.30, 0.48, vnoise(p / 17.0 + 21.0) * 0.55 + vnoise(p / 3.7 + 5.0) * 0.45 + w_rock * 0.25);
 			float snow = fx.y * lie * mix(drift, 1.0, w_rock);
-			albedo = mix(albedo, snow_colour * (0.9 + 0.2 * vnoise(p / 0.7)), snow);
-			rough = mix(rough, 0.82, snow);
-			n_world = mix(n_world, n_geo, snow * 0.7);
+			// Blown snow: long swells and the wind's ripples across them, lit as shapes, blue where they are hollow.
+			vec3 blown = snow_field(p, far);
+			albedo = mix(albedo, snow_colour * mix(vec3(0.62, 0.72, 0.90), vec3(1.04), blown.z), snow);
+			rough = mix(rough, 0.62 + 0.25 * blown.z, snow);
+			n_world = mix(n_world, n_geo - vec3(blown.x, 0.0, blown.y), snow * 0.85);
 		}
 		if (fx.x > 0.0) {
 			// Burnt crust: plates with broken edges at two sizes. Heat comes up in patches, so most cracks are

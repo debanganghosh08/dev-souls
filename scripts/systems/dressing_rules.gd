@@ -20,6 +20,7 @@ extends RefCounted
 ##         noise {scale, min, max, seed} (clusters: only where a 0..1 noise falls in [min, max]) ·
 ##         toward {"at": [x, z], "dot": [lo, hi]} (which way the slope faces: 1 is straight at the point) ·
 ##         near_site R (only within R metres of built ground; the fences still keep it off the footprint).
+##         away [[x, z, r], ...] (never inside these circles: no green weeds on the snowed-in island).
 
 const SITE_COARSE := 16.0
 const SITE_REACH := 14.0
@@ -172,6 +173,9 @@ func water_at(x: float, z: float) -> float:
 
 ## [height, normal] when (x, z) passes `rules`, else an empty array. Cheap tests first.
 func evaluate(x: float, z: float, rules: Dictionary) -> Array:
+	for spot: Array in rules.get("away", []):
+		if Vector2(x - float(spot[0]), z - float(spot[1])).length() < float(spot[2]):
+			return []
 	if rules.has("noise"):
 		var n: Dictionary = rules["noise"]
 		var v: float = _noise(n).get_noise_2d(x, z) * 0.5 + 0.5

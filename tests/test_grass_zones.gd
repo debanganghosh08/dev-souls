@@ -229,7 +229,7 @@ func test_degenerate_input_and_the_zone_table() -> void:
 	var tint: Color = _zones.tint_at(NAN, NAN)
 	assert_false(is_nan(tint.r) or is_nan(tint.g) or is_nan(tint.b), "a degenerate point still has a sane tint")
 	var w: Dictionary = _zones.weights(0.0, 150.0)
-	assert_eq(_zones.zone_names().size(), 12, "the vale has twelve zones")
+	assert_eq(_zones.zone_names().size(), 13, "the vale has thirteen zones")
 	assert_true(is_equal_approx(float(w["meadow"]), 1.0), "the meadow is the base everywhere")
 	for name: String in w:
 		assert_true(float(w[name]) >= 0.0 and float(w[name]) <= 1.0, "weight of %s is 0..1 (%s)" % [name, w[name]])
