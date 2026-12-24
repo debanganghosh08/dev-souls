@@ -72,3 +72,24 @@ func test_the_first_gate_stands_in_a_clearing() -> void:
 	assert_true(level._in_clearing(_hf, Vector2(65.9, 106.6)), "no tree at the gate")
 	assert_true(level._in_clearing(_hf, Vector2(59.0, 93.0)), "nor on the ride to it")
 	assert_false(level._in_clearing(_hf, Vector2(90.0, 120.0)), "the wood beyond still grows")
+
+
+func test_rocks_know_the_burnt_and_the_snowed_in_island() -> void:
+	var code: String = FileAccess.get_file_as_string("res://scripts/systems/dressing_rock.gdshader")
+	for row: Dictionary in _data["material"]["biomes"]:
+		var land: String = {"cinder": "ash_land", "hoar": "snow_land"}.get(row["name"], "")
+		if land != "":
+			var want: String = "%s = vec3(%.1f, %.1f, %.1f)" % [land, row["centre"][0], row["centre"][1], row["radius"]]
+			assert_true(code.contains(want), "the rock shader's %s is the biome's circle (%s)" % [land, want])
+
+
+func test_a_fallen_standing_stone_lies_in_the_ground() -> void:
+	var fallen: int = 0
+	for seed: int in range(1, 40):
+		for row: Dictionary in StructureKitRock.make("standing_stones", {"radius": 16.5, "count": 9, "h": 3.8, "seed": seed})["shapes"]:
+			var size: Vector3 = (row["shape"] as BoxShape3D).size
+			var box: AABB = (row["transform"] as Transform3D) * AABB(-size * 0.5, size)
+			assert_true(box.position.y < -2.0, "a stone reaches down past the slope it stands on (%.2f)" % box.position.y)
+			if box.end.y < 1.2:
+				fallen += 1
+	assert_true(fallen > 10, "some stones have fallen, and are no taller than they look (%d)" % fallen)

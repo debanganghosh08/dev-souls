@@ -174,7 +174,7 @@ func test_shader_keeps_slope_height_road_and_normal_strength() -> void:
 	assert_true(code.contains("road_weight(world_pos.xz) * (1.0 - w_rock)"), "the road still wears the ground and fades out on rock")
 	assert_true(code.count("* normal_strength") >= 2, "normal_strength still scales both the planar and the rock perturbation")
 	assert_true(code.contains("uniform vec4 road_segments[%d]" % TerrainMaterial.MAX_ROAD_SEGMENTS), "the road array still matches MAX_ROAD_SEGMENTS")
-	assert_true(code.contains("ROUGHNESS = clamp(mix(rough, rough * 0.45, wet), 0.25, 1.0)") and code.contains("SPECULAR = 0.3"), "roughness is clamped, and only the wet shoreline shines")
+	assert_true(code.contains("ROUGHNESS = clamp(mix(rough, rough * 0.58, wet), 0.36, 1.0)") and code.contains("SPECULAR = 0.3"), "roughness is clamped, and only the wet shoreline shines")
 	var mat: ShaderMaterial = _material({})
 	assert_eq(mat.shader.resource_path, SHADER, "the material uses scripts/systems/terrain.gdshader")
 	assert_true(is_same(mat, TerrainMaterial.get_material({"tile_break_metres": 1.0}, WATER)), "the material is still cached: a second call returns the same object")

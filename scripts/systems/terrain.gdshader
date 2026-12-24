@@ -68,6 +68,7 @@ uniform float edge_noise_deg = 9.0;     // how raggedly grass gives way to grave
 uniform float rock_strata : hint_range(0.0, 1.0) = 0.5;
 uniform float rock_relief : hint_range(0.0, 2.0) = 0.9;
 uniform vec3 rock_tint : source_color = vec3(0.78, 0.79, 0.82);
+uniform float rock_grey = 0.62;         // how far cliff stone is taken from the scan's brown to the grey of the scanned rocks beside it
 uniform vec3 moss_tint : source_color = vec3(0.30, 0.36, 0.24);
 uniform float macro_metres = 61.0;      // the slow brightness mottle; a second octave sits at 0.27x
 uniform float macro_variation = 0.12;   // +- fraction of albedo the mottle may move
@@ -235,6 +236,43 @@ float ridged(vec2 p) {
 	return n * n;
 }
 
+vec2 plate_centre(vec2 cell) {
+	uvec2 u = uvec2(ivec2(cell) + 32768) * uvec2(1597334673u, 3812015801u);
+	uint h = (u.x ^ u.y) * 1597334673u;
+	return vec2(float(h & 0xffffu), float(h >> 16u)) / 65535.0 * 0.8 + 0.1;
+}
+
+// Distance from p to the nearest border between two cells of a scattered lattice: a cracked crust.
+float plate_edge(vec2 p) {
+	vec2 cell = floor(p);
+	vec2 f = p - cell;
+	vec2 nearest = vec2(0.0);
+	float best = 8.0;
+	for (int j = -1; j <= 1; j++) {
+		for (int i = -1; i <= 1; i++) {
+			vec2 r = vec2(float(i), float(j));
+			r += plate_centre(cell + r) - f;
+			float d = dot(r, r);
+			if (d < best) {
+				best = d;
+				nearest = r;
+			}
+		}
+	}
+	float edge = 8.0;
+	for (int j = -2; j <= 2; j++) {
+		for (int i = -2; i <= 2; i++) {
+			vec2 r = vec2(float(i), float(j));
+			r += plate_centre(cell + r) - f;
+			vec2 apart = r - nearest;
+			if (dot(apart, apart) > 0.0001) {
+				edge = min(edge, dot(0.5 * (nearest + r), normalize(apart)));
+			}
+		}
+	}
+	return edge;
+}
+
 // xy: slope of the ridged field along world x and z. z: its height, 0 in the bottom of a gully.
 vec3 gully(vec3 p, float metres) {
 	vec2 q = (p.xz + vec2(p.y, -p.y) * 0.22) / metres;
@@ -378,6 +416,7 @@ void fragment() {
 		vec3 relief = g0 * 1.0 + g1 * 0.55 * (1.0 - 0.6 * far) * calm;
 		rock_perturb -= vec3(relief.x, (fract(bed) - 0.5) * 0.5 * rock_strata, relief.y) * rock_relief;
 		rock *= mix(1.0, 0.55 + 0.7 * g0.z, 0.6 * rock_relief);
+		rock = mix(rock, vec3(1.0, 0.985, 0.95) * dot(rock, vec3(0.3, 0.59, 0.11)) * 1.25, rock_grey);
 		rock *= rock_tint;
 		// Moss and lichen hold on where the stone leans back.
 		float moss = smoothstep(0.62, 0.95, n_geo.y + (vnoise(world_pos.xz / 11.0) - 0.5) * 0.35 + (vnoise(world_pos.xz / 1.9) - 0.5) * 0.35);
@@ -413,14 +452,22 @@ void fragment() {
 			n_world = mix(n_world, n_geo, snow * 0.7);
 		}
 		if (fx.x > 0.0) {
-			// Cracks: the ridge lines of a bent noise, at two sizes, in patches, on ground and not on cliffs.
-			vec2 q = p + (vec2(vnoise(p / 6.0 + 40.0), vnoise(p / 6.0 + 80.0)) - 0.5) * 5.0;
-			float crack = max(smoothstep(0.9, 0.99, ridged(q / 11.0)), 0.7 * smoothstep(0.93, 0.995, ridged(q / 3.4 + 13.0)));
-			float spots = smoothstep(0.34, 0.58, vnoise(p / 38.0 + 60.0));
-			float glow = crack * spots * fx.x * (1.0 - w_rock) * smoothstep(-11.0, -8.0, world_pos.y);
+			// Burnt crust: plates with broken edges at two sizes. Heat comes up in patches, so most cracks are
+			// dead and dark, some glow, and the hottest are pale at the heart and redden the crust beside them.
+			vec2 q = p + (vec2(vnoise(p / 5.0 + 40.0), vnoise(p / 5.0 + 80.0)) - 0.5) * 3.0
+					+ (vec2(vnoise(p / 0.9 + 11.0), vnoise(p / 0.9 + 57.0)) - 0.5) * 0.7;
+			float big = plate_edge(q / 6.5) * 6.5;
+			float small = plate_edge(q / 1.7 + 31.0) * 1.7;
+			float heat = smoothstep(0.42, 0.72, vnoise(p / 21.0 + 60.0) * 0.65 + vnoise(p / 6.0 + 13.0) * 0.35);
+			float ground = fx.x * (1.0 - w_rock) * smoothstep(-11.0, -8.0, world_pos.y);
+			float gape = 0.03 + 0.13 * heat * vnoise(p / 2.1 + 90.0);
+			float core = max(1.0 - smoothstep(gape * 0.4, gape, big), (1.0 - smoothstep(0.008, 0.04, small)) * smoothstep(0.55, 0.8, vnoise(p / 3.3 + 25.0)) * heat * 0.55);
+			float spill = exp(-big * 3.2) * 0.16 + exp(-big * 11.0) * 0.3;
 			float breathe = 0.72 + 0.28 * sin(TIME * 0.7 + vnoise(p / 9.0) * 12.0);
-			albedo *= 1.0 - 0.6 * smoothstep(0.75, 0.95, ridged(q / 11.0)) * spots * fx.x;
-			emission += ember_colour * ember_energy * glow * breathe;
+			float dead = max(1.0 - smoothstep(0.02, 0.16, big), 0.6 * (1.0 - smoothstep(0.0, 0.07, small)));
+			albedo *= 1.0 - 0.75 * dead * ground;
+			vec3 hot = mix(ember_colour, vec3(1.0, 0.62, 0.22), core * core * heat);
+			emission += (hot * core * ember_energy + ember_colour * vec3(1.0, 0.6, 0.5) * spill) * heat * ground * breathe;
 		}
 		bio_wet = max(bio_wet, fx.z);
 	}
@@ -433,7 +480,7 @@ void fragment() {
 		wet = max(wet, wetness * (0.5 + 0.3 * vnoise(world_pos.xz / 2.3)));
 	}
 	ALBEDO = albedo * macro * mix(1.0, 0.52, wet);
-	ROUGHNESS = clamp(mix(rough, rough * 0.45, wet), 0.25, 1.0);
+	ROUGHNESS = clamp(mix(rough, rough * 0.58, wet), 0.36, 1.0);
 	EMISSION = emission;
 	METALLIC = 0.0;
 	SPECULAR = 0.3;

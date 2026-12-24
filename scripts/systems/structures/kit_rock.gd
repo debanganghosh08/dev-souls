@@ -10,6 +10,8 @@ extends RefCounted
 ## placements of one layout share meshes and still read as different rock.
 
 const SINK := 2.4
+## How far the top of a fallen standing stone stands out of the ground.
+const LYING := 0.55
 const Dress := preload("res://scripts/systems/structures/kit_dress.gd")
 
 
@@ -95,10 +97,19 @@ static func standing_stones(radius: float, count: int, h: float, seed: int, mat:
 		var fallen: bool = rng.randf() < 0.22
 		var basis := Basis(Vector3.UP, -a + rng.randf_range(-0.2, 0.2))
 		if fallen:
-			basis = basis * Basis(Vector3.RIGHT, 1.45)
-		else:
-			basis = basis * Basis(Vector3.BACK, rng.randf_range(-0.1, 0.1))
-		var at := Vector3(cos(a) * radius, (tall - sink) * 0.5 if not fallen else 0.35, sin(a) * radius)
+			# On its side, its top a knee's height up and its underside `sink` deep: a ring is floored at the
+			# highest ground under it, and a thin slab laid at that height hung in the air on the low side.
+			var deep: float = LYING + sink
+			basis = basis * Basis(Vector3.RIGHT, 1.5)
+			var lies := Transform3D(basis, Vector3(cos(a) * radius, LYING - deep * 0.5, sin(a) * radius))
+			var slab := Vector3(tall * 0.42, tall, deep)
+			b.add_box(lies, slab, false)
+			var low := BoxShape3D.new()
+			low.size = slab
+			b.shapes.append({"shape": low, "transform": lies})
+			continue
+		basis = basis * Basis(Vector3.BACK, rng.randf_range(-0.1, 0.1))
+		var at := Vector3(cos(a) * radius, (tall - sink) * 0.5, sin(a) * radius)
 		b.add_box(Transform3D(basis, at), Vector3(tall * 0.42, tall + sink, tall * 0.2), false)
 		var cs := BoxShape3D.new()
 		cs.size = Vector3(tall * 0.5, tall + sink, tall * 0.5)

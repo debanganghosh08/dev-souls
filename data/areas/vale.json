@@ -237,6 +237,7 @@
 			"half_width": 6.0,
 			"height": 14.0,
 			"name": "spine_stack_1",
+			"ragged": 6.0,
 			"points": [
 				[
 					826.0,
@@ -253,6 +254,7 @@
 			"half_width": 6.0,
 			"height": 18.0,
 			"name": "spine_stack_2",
+			"ragged": 6.0,
 			"points": [
 				[
 					842.0,
@@ -269,6 +271,7 @@
 			"half_width": 6.0,
 			"height": 12.0,
 			"name": "spine_stack_3",
+			"ragged": 6.0,
 			"points": [
 				[
 					858.0,

@@ -162,7 +162,7 @@ static func _make(d: Dictionary) -> ArrayMesh:
 			if mat == "roof" or wood:
 				skin = Roof.lean_roof(a["w"], a["d"], a["drop"], a["t"], a["overhang"], name)
 		"rock":
-			return Round.rocks((d["parts"][0][0] as StructureMeshBuilder).boxes, a["swell"], name + str(a["seed"]), StructureMaterials.surface_material("rock"))
+			return Round.rocks((d["parts"][0][0] as StructureMeshBuilder).boxes, a["swell"], name + str(a["seed"]), StructureMaterials.surface_material("burnt_rock" if d["parts"][0][1] == "char" else "rock"))
 	if skin != null:
 		return skin.commit(StructureMaterials.surface_material(surface))
 	var mesh := ArrayMesh.new()

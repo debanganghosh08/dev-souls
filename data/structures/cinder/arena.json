@@ -1,5 +1,6 @@
 {
-	"_comment": "The crater floor on the Cinder (W-GATES): the arena. No ground piece, so it is placed by its origin alone: a ring of nine burnt stones 16 m out, a low slab in the middle and coals round it. Left open on purpose for a boss.", "name": "cinder_arena",
+	"_comment": "The crater floor on the Cinder (W-GATES): the arena. No ground piece, so it is placed by its origin alone: a ring of nine burnt stones 16 m out, a low slab in the middle and coals round it. Left open on purpose for a boss. Five braziers stand between the stones, or the crater is black after noon.",
+	"name": "cinder_arena",
 	"pieces": [
 		{"name": "stones", "group": "arena", "kind": "standing_stones", "at": [0.0, 0.0, 0.0], "yaw": 0.0, "params": {"radius": 16.5, "count": 9, "h": 3.8, "mat": "char", "seed": 31}},
 		{"name": "slab", "group": "arena", "kind": "block", "at": [0.0, -0.1, 0.0], "yaw": 12.0, "params": {"w": 3.4, "h": 0.5, "d": 2.2, "mat": "char"}},
@@ -7,6 +8,11 @@
 		{"name": "coals_1", "group": "arena", "kind": "rubble", "at": [-5.0, 0.0, 1.5], "yaw": 0.0, "params": {"radius": 1.0, "count": 9, "mat": "ember", "seed": 61}},
 		{"name": "coals_2", "group": "arena", "kind": "rubble", "at": [1.0, 0.0, -6.0], "yaw": 0.0, "params": {"radius": 1.4, "count": 9, "mat": "ember", "seed": 62}},
 		{"name": "coals_3", "group": "arena", "kind": "rubble", "at": [-8.5, 0.0, -7.0], "yaw": 0.0, "params": {"radius": 1.1, "count": 9, "mat": "ember", "seed": 63}},
-		{"name": "coals_4", "group": "arena", "kind": "rubble", "at": [9.0, 0.0, -3.0], "yaw": 0.0, "params": {"radius": 0.9, "count": 9, "mat": "ember", "seed": 64}}
+		{"name": "coals_4", "group": "arena", "kind": "rubble", "at": [9.0, 0.0, -3.0], "yaw": 0.0, "params": {"radius": 0.9, "count": 9, "mat": "ember", "seed": 64}},
+		{"name": "fire_0", "group": "arena", "kind": "brazier", "at": [17.48, 0.0, 6.36], "yaw": 0.0, "params": {}},
+		{"name": "fire_1", "group": "arena", "kind": "brazier", "at": [-3.23, 0.0, 18.32], "yaw": 0.0, "params": {}},
+		{"name": "fire_2", "group": "arena", "kind": "brazier", "at": [-18.6, 0.0, 0.0], "yaw": 0.0, "params": {}},
+		{"name": "fire_3", "group": "arena", "kind": "brazier", "at": [-3.23, 0.0, -18.32], "yaw": 0.0, "params": {}},
+		{"name": "fire_4", "group": "arena", "kind": "brazier", "at": [17.48, 0.0, -6.36], "yaw": 0.0, "params": {}}
 	]
 }
