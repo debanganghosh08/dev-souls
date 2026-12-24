@@ -54,6 +54,14 @@ uniform float normal_strength = 0.8;
 // so the owner's "the starting area is not the desert area" is a colour problem as much as a density one.
 uniform vec3 grass_tint : source_color = vec3(1.0);
 uniform float grass_saturation : hint_range(0.0, 1.0) = 0.5;
+// Under the blades there is shade and wet earth, so close by the soil is darker than the field that stands on it;
+// from canopy_start to canopy_end, where the blades themselves run out, it takes the colour of their tips instead.
+uniform vec3 grass_soil : source_color = vec3(0.82, 0.86, 0.80);
+uniform vec3 grass_canopy = vec3(1.12, 1.30, 1.42);
+// Mud and gravel seen from across the water: weeds and damp the texture cannot show at that size.
+uniform vec3 bare_far = vec3(0.66, 0.70, 0.62);
+uniform float canopy_start = 26.0;
+uniform float canopy_end = 58.0;
 // W21-E knobs. All scales are in METRES (not tiles, not uv units) so none of them can quietly be a
 // multiple of the tile: a region or a noise cell that is exactly n tiles wide lines up with the grid it
 // is meant to hide. tile_break_metres <= 0 turns the tile breaking off (one sample per map, as before).
@@ -357,20 +365,21 @@ void fragment() {
 	if (w_grass > 0.001) {
 		ground_layer(grass_albedo, grass_normal, grass_rough, uv, index, far, layer_albedo, layer_normal, layer_rough);
 		// The photo is a dry, yellow field; pull it most of the way to grey before the tint decides its hue.
-		albedo += mix(vec3(dot(layer_albedo, vec3(0.3, 0.59, 0.11))), layer_albedo, grass_saturation) * tint * w_grass;
+		albedo += mix(vec3(dot(layer_albedo, vec3(0.3, 0.59, 0.11))), layer_albedo, grass_saturation) * tint
+				* mix(grass_soil, grass_canopy, smoothstep(canopy_start, canopy_end, view_dist)) * w_grass;
 		rough += layer_rough * w_grass;
 		nm_planar += layer_normal * w_grass;
 	}
 	if (w_mud > 0.001) {
 		ground_layer(mud_albedo, mud_normal, mud_rough, uv, index, far, layer_albedo, layer_normal, layer_rough);
-		albedo += layer_albedo * w_mud;
+		albedo += layer_albedo * mix(vec3(1.0), bare_far, far) * w_mud;
 		rough += layer_rough * w_mud;
 		nm_planar += layer_normal * w_mud;
 	}
 	float w_gravel_road = w_gravel + w_road;
 	if (w_gravel_road > 0.001) {
 		ground_layer(gravel_albedo, gravel_normal, gravel_rough, uv, index, far, layer_albedo, layer_normal, layer_rough);
-		albedo += layer_albedo * w_gravel_road;
+		albedo += layer_albedo * mix(vec3(1.0), bare_far, far) * w_gravel_road;
 		rough += layer_rough * w_gravel_road;
 		// As before W21-E the road's share of the gravel normal is left out: a worn track is flatter than scree.
 		nm_planar += layer_normal * w_gravel;

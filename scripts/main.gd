@@ -147,9 +147,12 @@ func _enter_level(scene: PackedScene) -> void:
 		_game.state = _game.State.PLAYING
 	# load_slot only after the level is in the tree, so restored state lands on live nodes.
 	if _continue_after_load and _save != null and _save.load_slot() and player is Node3D and _game != null:
+		WaygateTravel.make_ready(player as Node3D, _game.player_position)
 		(player as Node3D).global_position = _game.player_position
 		if player.has_method(&"get_camera_rig") and player.get_camera_rig() != null:
 			player.get_camera_rig().snap_to_target()
+	elif player is Node3D:
+		WaygateTravel.make_ready(player as Node3D, (player as Node3D).global_position)
 	_push_settings_to_player()
 	UiUtil.set_mouse_captured(true)
 

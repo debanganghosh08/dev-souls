@@ -318,6 +318,21 @@ func step(p: Vector3) -> void:
 		_thin_count += 1
 
 
+## Fills every cell within `within` metres of `p` before returning; the rest follows on the first-fill budget. For
+## when the player is put somewhere new behind a dark screen (a gate, a death, a loaded game): on the play budget
+## the field took six seconds to grow back round them.
+func settle(p: Vector3, within: float = 45.0) -> void:
+	if not _built or not _height_sampler.is_valid():
+		return
+	var centre: Vector2i = GrassLattice.cell_of(p.x, p.z, cell_size)
+	if centre != _centre:
+		_relayout(centre)
+	_first_fill = true
+	while unfilled_within(p, within) > 0 and not (_pending.is_empty() and _partial_slot < 0):
+		_fill_pending(p)
+	_update_thinning(p)
+
+
 # The only allocation on a cell crossing: the wanted-set and its diff. That is once per cell_size metres
 # walked, never per frame; every fill below writes into buffers sized at rebuild().
 func _relayout(centre: Vector2i) -> void:

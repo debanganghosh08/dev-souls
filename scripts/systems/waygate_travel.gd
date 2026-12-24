@@ -43,18 +43,27 @@ static func begin(player: Node3D, to: Transform3D) -> bool:
 static func place(player: Node3D, to: Transform3D) -> void:
 	if player == null:
 		return
-	var level: Node = _level_of(player)
-	if level != null:
-		var terrain: Node = level.get_node_or_null(^"%Terrain")
-		if terrain != null and terrain.has_method(&"update_streaming"):
-			terrain.call(&"update_streaming", to.origin)
-		level.call(&"_settle_streams", to.origin)
+	make_ready(player, to.origin)
 	if player.has_method(&"warp"):
 		player.call(&"warp", to.origin, Waygates.yaw_of(to))
 	elif player.is_inside_tree():
 		player.global_position = to.origin
 	else:
 		player.position = to.origin
+
+
+## Builds the world round `at`, ground first, in the level `player` stands in: whoever moves the player a long
+## way calls this before showing the new place.
+static func make_ready(player: Node3D, at: Vector3) -> void:
+	var level: Node = _level_of(player)
+	if level == null:
+		return
+	var terrain: Node = level.get_node_or_null(^"%Terrain")
+	if terrain != null and terrain.has_method(&"update_streaming"):
+		terrain.call(&"update_streaming", at)
+	level.call(&"_settle_streams", at)
+	if level.has_method(&"settle_grass"):
+		level.call(&"settle_grass", at)
 
 
 # The level is whichever ancestor can settle its streams (scenes/levels/vale.gd).

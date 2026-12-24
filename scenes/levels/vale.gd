@@ -34,6 +34,11 @@ const TREE_MAX_SLOPE := 38.0
 const TREE_SHORE_CLEARANCE := 0.8
 const PROP_MAX_SLOPE := 34.0
 const RIDGE_MARGIN := 15.0
+## The Rim Woods (data/forest/vale_groves.json, `rings`) climb the inside of the ridge this far and no farther.
+const RIM_WOODS_END := 515.0
+## Pines hold on to a hillside no field tree would: only the faces the shader paints as bare cliff stay empty.
+const RIM_MAX_SLOPE := 50.0
+const ForestFar := preload("res://scripts/systems/forest_far.gd")
 const WATER_COLOUR := Color(0.33, 0.37, 0.39, 0.62)
 ## Fitting the Sluice Wheel in the castle sets this; the pond then empties and the basin can be walked into,
 ## which is the only way down to the Hearth (docs/GAME_DESIGN.md). The wheel itself is found in the Barrens,
@@ -147,6 +152,10 @@ func _ready() -> void:
 	_forest.rebuild()
 	_forest.settle(_spawn)
 	_forest.track(_player)
+	var far_woods: Node3D = ForestFar.new()
+	far_woods.name = "FarWoods"
+	add_child(far_woods)
+	far_woods.call(&"begin", _forest, _spawn)
 	t = _lap("forest", t)
 	var forest_stats: Dictionary = _forest.stats()
 	for key: String in ["plan", "mesh", "ground", "build"]:
@@ -181,6 +190,8 @@ func _ready() -> void:
 	if _game != null:
 		_game.state = _game.State.PLAYING
 		_game.set_respawn(&"vale", _spawn)
+		if not _game.respawned.is_connected(_on_respawned):
+			_game.respawned.connect(_on_respawned)
 	_sprint = OS.get_cmdline_user_args().has("--probe-sprint") and get_tree().current_scene == self
 	_phases = _sprint and OS.get_cmdline_user_args().has("--probe-phases")
 	_probe = (OS.get_cmdline_user_args().has("--probe") and get_tree().current_scene == self) or _sprint
@@ -305,13 +316,15 @@ func pond_drained() -> bool:
 
 func _tree_allowed(x: float, z: float) -> bool:
 	var hf: Heightfield = _terrain.heightfield
-	if hf.height_at(x, z) < hf.water_level() + TREE_SHORE_CLEARANCE or hf.slope_at(x, z) > TREE_MAX_SLOPE:
+	var from_heart: float = Vector2(x, z).length()
+	var steepest: float = RIM_MAX_SLOPE if from_heart > hf.ridge_inner_radius() - RIDGE_MARGIN else TREE_MAX_SLOPE
+	if hf.height_at(x, z) < hf.water_level() + TREE_SHORE_CLEARANCE or hf.slope_at(x, z) > steepest:
 		return false
 	# A river is not the pond and has its own surface, falling from -4.2 m to -7.5 m along its length. The
 	# pond's water_level says nothing about it, which is why the owner filmed trees standing in the water.
 	if hf.in_river(x, z, TREE_SHORE_CLEARANCE):
 		return false
-	if Vector2(x, z).length() > hf.ridge_inner_radius() - RIDGE_MARGIN:
+	if from_heart > RIM_WOODS_END:
 		return false
 	if _keep_out != null and _keep_out.blocks_near(x, z, TREE_SITE_CLEARANCE):
 		return false
@@ -625,6 +638,17 @@ func _settle_streams(centre: Vector3) -> void:
 		_settlements.settle(centre)
 	_forest.settle(centre)
 	_dressing.settle(centre)
+
+
+## The grass round `at`, there before the screen clears. Not part of _settle_streams, which a probe calls for the
+## whole map.
+func settle_grass(at: Vector3) -> void:
+	if _grass_bound:
+		_grass.settle(at)
+
+
+func _on_respawned() -> void:
+	WaygateTravel.make_ready(_player, _game.respawn_point)
 
 
 ## The lit kit (W9-F). `drawing` is how many fires passed their distance cull on the last frame, which is

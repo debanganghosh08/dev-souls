@@ -18,6 +18,7 @@ extends Node3D
 ## stream_build_radius 0 builds every chunk at once and never frees, which is what every level did before
 ## W22 and what treetest.tscn and the forest tests still do.
 
+const Ring := preload("res://scripts/systems/forest_ring.gd")
 const WORLD_LAYER := 1
 const MIN_SPACING := 1.6
 ## Edge of the buckets the trees are indexed into, for asking which are near a point.
@@ -197,6 +198,7 @@ func rebuild() -> void:
 		merge_layout(plan, plan_grove(_vec(g.get("centre")), float(g.get("radius", 0.0)),
 				float(g.get("clearing", 0.0)), int(g.get("count", 0)),
 				seed_value + 104729 + (i + 1) * 7717, archetype_mix))
+	merge_layout(plan, Ring.plan_all(groves_path, seed_value, archetype_mix))
 	_plan = plan
 	_chunk_plan = bucket_plan(plan, chunk_size)
 	_plan_usec = Time.get_ticks_usec() - started
@@ -727,6 +729,25 @@ func _rescan(centre: Vector3) -> bool:
 	return changed
 
 
+## One planned chunk's trees standing on the ground, the ones the level refuses left out: four parallel arrays.
+func grounded_chunk(key: Vector2i) -> Dictionary:
+	var positions := PackedVector3Array()
+	var names := PackedStringArray()
+	var yaws := PackedFloat32Array()
+	var scales := PackedFloat32Array()
+	for i: int in _chunk_plan.get(key, PackedInt32Array()) as PackedInt32Array:
+		positions.append((_plan["positions"] as PackedVector3Array)[i])
+		names.append((_plan["archetypes"] as PackedStringArray)[i])
+		yaws.append((_plan["yaws"] as PackedFloat32Array)[i])
+		scales.append((_plan["scales"] as PackedFloat32Array)[i])
+	return _grounded({"positions": positions, "archetypes": names, "yaws": yaws, "scales": scales, "clusters": PackedVector2Array()})
+
+
+## The crown of `archetype` at its simplest, for forest_far.gd; null for a kind this forest does not grow.
+func far_crown(archetype: String) -> ArrayMesh:
+	return ((_trees[archetype] as Dictionary)["lod2"] as Dictionary)["cards"] if _trees.has(archetype) else null
+
+
 # Grounds one chunk's candidates through the level's sampler and filter and builds its multimeshes. The
 # sub-layout goes through GroundPlacement exactly as the whole forest used to, so a chunk holds the trees
 # the full build would have put there.
@@ -734,29 +755,13 @@ func _build_chunk(key: Vector2i) -> void:
 	if _chunk_rows.has(key) or not _chunk_plan.has(key):
 		return
 	var started: int = Time.get_ticks_usec()
-	var ids: PackedInt32Array = _chunk_plan[key]
-	var src_positions: PackedVector3Array = _plan["positions"]
-	var src_names: PackedStringArray = _plan["archetypes"]
-	var src_yaws: PackedFloat32Array = _plan["yaws"]
-	var src_scales: PackedFloat32Array = _plan["scales"]
-	var positions := PackedVector3Array()
-	var names := PackedStringArray()
-	var yaws := PackedFloat32Array()
-	var scales := PackedFloat32Array()
-	for i: int in ids:
-		positions.append(src_positions[i])
-		names.append(src_names[i])
-		yaws.append(src_yaws[i])
-		scales.append(src_scales[i])
-	var sub: Dictionary = {"positions": positions, "archetypes": names, "yaws": yaws, "scales": scales,
-		"clusters": PackedVector2Array()}
-	var grounded: Dictionary = _grounded(sub)
+	var grounded: Dictionary = grounded_chunk(key)
 	_ground_usec += Time.get_ticks_usec() - started
 	started = Time.get_ticks_usec()
-	positions = grounded["positions"]
-	names = grounded["archetypes"]
-	yaws = grounded["yaws"]
-	scales = grounded["scales"]
+	var positions: PackedVector3Array = grounded["positions"]
+	var names: PackedStringArray = grounded["archetypes"]
+	var yaws: PackedFloat32Array = grounded["yaws"]
+	var scales: PackedFloat32Array = grounded["scales"]
 	var rows: Array[Dictionary] = []
 	var by_archetype: Dictionary = {}
 	for i: int in positions.size():
