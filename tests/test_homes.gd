@@ -15,6 +15,10 @@ const HOUSES: Dictionary = {
 	"village/townhouse": [2.8, 3.8, 24, 2.92],
 	"village/mill": [2.8, 2.8, 14, 0.0],
 	"village/chapel": [4.2, 7.2, 40, 0.0],
+	"towers/watchtower": [2.9, 2.9, 12, 3.4],
+	"keel/keel_lamp_tower": [2.9, 2.9, 12, 3.4],
+	"keel/keel_hold": [2.3, 3.3, 14, 0.0],
+	"keel/keel_chapel": [2.5, 3.7, 14, 0.0],
 }
 
 
@@ -111,6 +115,51 @@ func test_nothing_lies_inside_the_furniture() -> void:
 			for box: AABB in bodies[house][name]:
 				assert_false(box.intersects(small), "%s: %s lies inside %s" % [thing["site"], thing["id"], name])
 	assert_true(checked >= 25, "there is something to look at in the houses (%d)" % checked)
+
+
+## A gable closes the triangle at the end of a ridge: a roof turned a quarter leaves the room open to the sky at
+## its eaves, which seven buildings did until somebody stood inside one and looked up.
+func test_every_roof_runs_from_gable_to_gable() -> void:
+	var met: int = 0
+	for path: String in _layouts(FOLDER.trim_suffix("/")):
+		var pieces: Array = StructureBuilder.load_layout(path).get("pieces", [])
+		for roof: Dictionary in pieces:
+			if roof["kind"] != "pitched_roof" and roof["kind"] != "collapsed_roof":
+				continue
+			for r: Transform3D in StructureBuilder.placements_of(roof):
+				for gable: Dictionary in pieces:
+					if gable["kind"] != "gable":
+						continue
+					for g: Transform3D in StructureBuilder.placements_of(gable):
+						var to: Vector3 = g.origin - r.origin
+						if absf(to.y) > 0.4 or to.length() > float(roof["params"]["w"]) * 0.5 + 1.2:
+							continue
+						met += 1
+						assert_true(absf(r.basis.x.dot(g.basis.x)) < 0.1, "%s: '%s' runs along its gable '%s' instead of up to it" % [path, roof["name"], gable["name"]])
+	assert_true(met >= 20, "roofs with gables were found (%d)" % met)
+
+
+## Grass and scatter only make way for a floor they can tell from the ground (footprint.gd).
+func test_no_floor_lies_so_low_that_grass_grows_through_it() -> void:
+	for path: String in _layouts(FOLDER.trim_suffix("/")):
+		if "castle" in path: # their yards and halls are cleared by keep_out rects and terrain holes
+			continue
+		for floor: Dictionary in StructureBuilder.load_layout(path).get("pieces", []):
+			if floor["kind"] != "floor_slab" or not str(floor["name"]).contains("floor"):
+				continue
+			for t: Transform3D in StructureBuilder.placements_of(floor):
+				var top: float = t.origin.y + float(floor["params"].get("t", 0.2))
+				assert_false(absf(top) < 0.2 and t.origin.y < Footprint.GROUND_Y_MIN, "%s: '%s' lies flush with the ground" % [path, floor["name"]])
+
+
+func _layouts(folder: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for sub: String in DirAccess.get_directories_at(folder):
+		out.append_array(_layouts(folder + "/" + sub))
+	for file: String in DirAccess.get_files_at(folder):
+		if file.ends_with(".json") and file != "materials.json":
+			out.append(folder + "/" + file)
+	return out
 
 
 func _bodies(house: String) -> Dictionary:

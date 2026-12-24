@@ -3,7 +3,7 @@
 	"name": "keel_lamp_tower",
 	"pieces": [
 		{"name": "foundation", "kind": "block", "at": [0, -2.4, 0], "yaw": 0, "params": {"w": 6.7, "h": 2.4, "d": 6.7, "mat": "castle_wall"}},
-		{"name": "ground_floor", "kind": "floor_slab", "at": [0, -0.2, 0], "yaw": 0, "params": {"w": 5.6, "d": 5.6, "t": 0.2, "mat": "castle_wall"}},
+		{"name": "ground_floor", "kind": "floor_slab", "at": [0, -0.08, 0], "yaw": 0, "params": {"w": 5.6, "d": 5.6, "t": 0.2, "mat": "stone"}},
 		{"name": "s0_wall_0", "kind": "wall", "at": [-3.2, 0.0, 0], "yaw": 90, "params": {"w": 6.4, "h": 3.4, "t": 0.6, "mat": "castle_wall", "opening": {"width": 0.8, "height": 1.3, "sill": 1.1}, "plinth": {"h": 0.45, "out": 0.14}}},
 		{"name": "s0_wall_1", "kind": "wall", "at": [3.2, 0.0, 0], "yaw": -90, "params": {"w": 6.4, "h": 3.4, "t": 0.6, "mat": "castle_wall", "plinth": {"h": 0.45, "out": 0.14}}},
 		{"name": "s0_wall_2", "kind": "wall", "at": [0, 0.0, -3.2], "yaw": 0, "params": {"w": 6.4, "h": 3.4, "t": 0.6, "mat": "castle_wall", "opening": {"width": 0.8, "height": 1.3, "sill": 1.1}, "plinth": {"h": 0.45, "out": 0.14}}},
@@ -21,6 +21,12 @@
 		{"name": "lamp_parapet", "kind": "broken_wall", "at": [-3.1, 6.8, 0], "yaw": 90, "params": {"w": 6.4, "h": 1.1, "t": 0.22, "mat": "castle_wall", "seed": 635, "keep": 0.6}},
 		{"name": "lamp_plinth", "kind": "block", "at": [-1.3, 6.8, -1.2], "yaw": 0, "params": {"w": 0.9, "h": 0.9, "d": 0.9, "mat": "castle_wall"}},
 		{"name": "lamp_bowl", "kind": "pillar", "at": [-1.3, 7.7, -1.2], "yaw": 0, "params": {"radius": 0.4, "h": 0.35, "mat": "iron", "sides": 8}},
-		{"name": "tower_rubble", "kind": "rubble", "at": [-4.4, 0, 1.4], "yaw": 0, "params": {"radius": 2.6, "count": 7, "mat": "castle_wall", "seed": 636}}
+		{"name": "tower_rubble", "kind": "rubble", "at": [-4.4, 0, 1.4], "yaw": 0, "params": {"radius": 2.6, "count": 7, "mat": "castle_wall", "seed": 636}},
+		{"name": "home_table", "kind": "laid_table", "repeat": [[2.4, 0.12, 0.55, 90]], "params": {"w": 1.1, "d": 0.65, "seed": 80}},
+		{"name": "home_stool", "kind": "stool", "repeat": [[1.75, 0.12, 0.5, 0]], "params": {"seed": 81}},
+		{"name": "home_barrels", "kind": "barrel", "repeat": [[2.45, 0.12, 2.4, 0], [1.8, 0.12, 2.45, 40]], "params": {"seed": 82}},
+		{"name": "home_crates", "kind": "block", "repeat": [[2.3, 0.12, -2.3, 7]], "params": {"w": 0.7, "h": 0.65, "d": 0.7, "mat": "timber"}},
+		{"name": "home_sacks", "kind": "sacks", "repeat": [[1.2, 0.12, -2.5, 0]], "params": {"count": 2, "seed": 84}},
+		{"name": "home_torch", "kind": "wall_torch", "repeat": [[2.86, 1.95, -0.6, -90]], "params": {"out": 0.34, "flame": 0.3, "energy": 1.9, "range": 8.0, "day": 0.9, "seed": 85}}
 	]
 }

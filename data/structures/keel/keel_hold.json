@@ -2,12 +2,18 @@
 	"_comment": "The Keel fort's hold (S2-K2): a low vaulted storeroom standing on the crown's ground, 4.6 by 6.6 m inside under a 2.7 m roof. The doorway is the arch in the +Z wall (1.4 m wide, 2.4 m to its crown: 2.3 m of headroom across a 0.7 m body); two arched ribs carry the roof slab. Built at ground level, not sunk: the terrain has no hole here and tests/test_terrain_holes.gd pins the two that exist.",
 	"name": "keel_hold",
 	"pieces": [
-		{"name": "floor", "kind": "floor_slab", "at": [0, -0.2, 0], "yaw": 0, "params": {"w": 4.6, "d": 6.6, "t": 0.2, "mat": "blocks"}},
+		{"name": "floor", "kind": "floor_slab", "at": [0, -0.08, 0], "yaw": 0, "params": {"w": 4.6, "d": 6.6, "t": 0.2, "mat": "stone"}},
 		{"name": "side_walls", "kind": "wall", "repeat": [[-2.65, 0, 0, 90], [2.65, 0, 0, -90]], "params": {"w": 7.3, "h": 2.7, "t": 0.7, "mat": "castle_wall"}},
 		{"name": "back_wall", "kind": "wall", "at": [0, 0, -3.65], "yaw": 0, "params": {"w": 6.0, "h": 2.7, "t": 0.7, "mat": "castle_wall"}},
 		{"name": "doorway", "kind": "arch", "at": [0, 0, 3.65], "yaw": 0, "params": {"w": 6.0, "h": 2.7, "t": 0.7, "ow": 1.4, "oh": 2.4, "mat": "castle_wall"}},
 		{"name": "ribs", "kind": "arch", "repeat": [[0, 0, -1.2, 0], [0, 0, 1.2, 0]], "params": {"w": 4.6, "h": 2.7, "t": 0.4, "ow": 3.4, "oh": 2.45, "mat": "blocks"}},
 		{"name": "roof", "kind": "floor_slab", "at": [0, 2.7, 0], "yaw": 0, "params": {"w": 6.4, "d": 8.0, "t": 0.4, "mat": "castle_wall"}},
-		{"name": "hold_rubble", "kind": "rubble", "at": [3.9, 0, 2.6], "yaw": 0, "params": {"radius": 1.8, "count": 6, "mat": "castle_wall", "seed": 641}}
+		{"name": "hold_rubble", "kind": "rubble", "at": [3.9, 0, 2.6], "yaw": 0, "params": {"radius": 1.8, "count": 6, "mat": "castle_wall", "seed": 641}},
+		{"name": "home_barrels", "kind": "barrel", "repeat": [[-1.88, 0.12, -2.85, 0], [-1.2, 0.12, -2.9, 40], [-1.9, 0.12, -2.12, 75]], "params": {"seed": 86}},
+		{"name": "home_crates", "kind": "block", "repeat": [[1.85, 0.12, 0.2, 5], [1.86, 0.12, -0.55, -9]], "params": {"w": 0.68, "h": 0.62, "d": 0.68, "mat": "timber"}},
+		{"name": "home_crate_top", "kind": "block", "repeat": [[1.86, 0.74, -0.12, 24]], "params": {"w": 0.52, "h": 0.45, "d": 0.52, "mat": "timber"}},
+		{"name": "home_sacks", "kind": "sacks", "repeat": [[-1.8, 0.12, 0.1, 90]], "params": {"count": 3, "seed": 89}},
+		{"name": "home_torch", "kind": "wall_torch", "repeat": [[-2.28, 1.75, 0.0, 90]], "params": {"out": 0.3, "flame": 0.28, "energy": 2.0, "range": 8.0, "day": 0.95, "seed": 90}},
+		{"name": "home_shelf", "kind": "wall_shelf", "repeat": [[-2.28, 1.4, 2.35, 90]], "params": {"w": 1.1, "seed": 91}}
 	]
 }

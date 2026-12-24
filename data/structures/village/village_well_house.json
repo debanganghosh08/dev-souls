@@ -121,7 +121,8 @@
 				"t": 0.12,
 				"overhang": 0.3,
 				"mat": "roof"
-			}
+			},
+			"yaw": 90
 		},
 		{
 			"name": "well",

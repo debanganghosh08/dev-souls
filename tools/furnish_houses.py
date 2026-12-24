@@ -115,6 +115,59 @@ HOUSES = {
         put("tools", "tools", [-2.54, F, 1.95, 90]),
         put("crates", "block", [-0.75, F, -2.2, 8], w=0.6, h=0.55, d=0.6, mat="timber"),
     ]),
+    # The watch's room at the foot of a tower: stairs up the west side, the door to the south.
+    "towers/watchtower": dict(pieces=[
+        put("bed", "block", [2.38, F, -1.75, 90], **BED),
+        put("table", "laid_table", [2.4, F, 0.55, 90], w=1.1, d=0.65),
+        put("stool", "stool", [1.75, F, 0.5, 0]),
+        put("barrels", "barrel", [2.45, F, 2.4, 0], [1.8, F, 2.45, 40]),
+        put("sacks", "sacks", [0.2, F, -2.55, 0], count=2),
+        put("torch", "wall_torch", [2.86, 1.95, -0.6, -90], out=0.34, flame=0.3, energy=1.9, range=8.0, day=0.9),
+        put("crates", "block", [2.15, 3.4, -2.2, 7], w=0.7, h=0.65, d=0.7, mat="timber"),
+        put("up_torch", "wall_torch", [0.0, 5.1, -2.86, 0], out=0.34, flame=0.3, energy=1.7, range=7.5, day=0.8),
+    ]),
+    "keel/keel_lamp_tower": dict(pieces=[
+        put("table", "laid_table", [2.4, F, 0.55, 90], w=1.1, d=0.65),
+        put("stool", "stool", [1.75, F, 0.5, 0]),
+        put("barrels", "barrel", [2.45, F, 2.4, 0], [1.8, F, 2.45, 40]),
+        put("crates", "block", [2.3, F, -2.3, 7], w=0.7, h=0.65, d=0.7, mat="timber"),
+        put("sacks", "sacks", [1.2, F, -2.5, 0], count=2),
+        put("torch", "wall_torch", [2.86, 1.95, -0.6, -90], out=0.34, flame=0.3, energy=1.9, range=8.0, day=0.9),
+    ]),
+    "keel/keel_hold": dict(pieces=[
+        put("barrels", "barrel", [-1.88, F, -2.85, 0], [-1.2, F, -2.9, 40], [-1.9, F, -2.12, 75]),
+        put("crates", "block", [1.85, F, 0.2, 5], [1.86, F, -0.55, -9], w=0.68, h=0.62, d=0.68, mat="timber"),
+        put("crate_top", "block", [1.86, F + 0.62, -0.12, 24], w=0.52, h=0.45, d=0.52, mat="timber"),
+        put("sacks", "sacks", [-1.8, F, 0.1, 90], count=3),
+        put("torch", "wall_torch", [-2.28, 1.75, 0.0, 90], out=0.3, flame=0.28, energy=2.0, range=8.0, day=0.95),
+        put("shelf", "wall_shelf", [-2.28, 1.4, 2.35, 90], w=1.1),
+    ]),
+    "keel/keel_chapel": dict(pieces=[
+        put("pews", "pew", *[[x, F, z, 0] for z in (0.3, 1.6) for x in (-1.45, 1.45)], w=1.7),
+        put("runner", "rug", [0, F, 0.6, 0], w=1.0, d=5.4, style="runner"),
+        put("cloth", "altar_cloth", [0, 0.9, -2.9, 0], w=1.0, d=0.7, drop=0.45),
+        put("candles", "candles", [-0.55, 0.91, -2.9, 0], [0.55, 0.91, -2.9, 60], count=6, radius=0.18, energy=0.8, range=4.5, day=1.0),
+        put("floor_candles", "candles", [-1.15, F, -2.95, 30], count=8, radius=0.26, energy=0.8, range=4.0, day=1.0),
+        put("lamp", "chain_lamp", [0, 4.8, 0.8, 0], drop=2.1, radius=0.42, energy=2.2, range=9.0, seed=4),
+    ]),
+    "houses/watch_intact": dict(move={"hearth_fire": [0.82, 0.14, -0.82]}, pieces=[
+        put("barrel", "barrel", [-0.92, F, 0.92, 0], radius=0.26, h=0.74),
+        put("stool", "stool", [0.85, F, 0.1, 0]),
+        put("shelf", "wall_shelf", [-1.24, 1.55, -0.3, 90], w=1.1),
+        put("hung", "hung", [0.0, 2.95, -0.9, 0], w=1.3),
+    ]),
+    "hoar/monastery": dict(pieces=[
+        put("runner", "rug", [0, 0.2, -15.6, 0], w=1.5, d=12.0, style="runner"),
+        put("cloth", "altar_cloth", [0, 1.3, -23.2, 0], w=1.7, d=1.2, drop=0.7),
+        put("banners", "banner", [-3.6, 5.2, -24.95, 0], [3.6, 5.2, -24.95, 0], w=1.3, h=3.6, seed=8),
+        put("lamps", "chain_lamp", [0, 9.0, -13.2, 0], [0, 9.0, -19.2, 40], drop=5.2, radius=0.6, energy=2.8, range=13.0, seed=6),
+        put("candles", "candles", [-2.1, 0.2, -23.0, 0], [2.1, 0.2, -23.0, 70], count=11, radius=0.42, energy=1.0, range=5.5, day=1.0),
+        put("fire", "fireplace", [-8.7, 0.2, -13.2, 90], w=1.8, h=4.6, mat="castle_wall", energy=3.2, range=11.0),
+        put("log_pile", "block", [-8.35, 0.2, -11.4, 90], w=1.2, h=0.45, d=0.6, mat="timber"),
+        put("shelves", "bookcase", [8.7, 0.2, -13.0, -90], [8.7, 0.2, -21.3, -90], w=2.0, h=2.4),
+        put("table", "laid_table", [-6.2, 0.2, -21.6, 0], w=2.6, d=0.9),
+        put("chest", "chest", [6.6, 0.2, -24.6, 0]),
+    ]),
     "village/chapel": dict(pieces=[
         put("pews", "pew", *[[x, 0.2, z, 0] for z in (-2.7, -1.35, 0.0, 1.35, 2.7, 4.05) for x in (-2.05, 2.05)], w=2.5),
         put("runner", "rug", [0, 0.2, 0.55, 0], w=1.25, d=10.4, style="runner"),
@@ -138,6 +191,17 @@ def main():
             if p["name"] in plan.get("move", {}):
                 p["at"] = plan["move"][p["name"]]
         data["pieces"] = kept + plan["pieces"]
+        if '\n\t\t{"name"' in raw:  # laid out by hand, a piece to a line: only the home_ lines are ours
+            lines = [l for l in raw.split("\n") if not l.startswith('\t\t{"name": "home_')]
+            end = max(i for i, l in enumerate(lines) if l == "\t]")
+            lines[end - 1] = lines[end - 1].rstrip(",") + ","
+            lines[end:end] = ["\t\t" + json.dumps(p, ensure_ascii=False) + "," for p in plan["pieces"]]
+            lines[end + len(plan["pieces"]) - 1] = lines[end + len(plan["pieces"]) - 1][:-1]
+            text = "\n".join(lines)
+            assert json.loads(text)["pieces"] == data["pieces"], house
+            path.write_text(text, encoding="utf-8", newline="\n")
+            print(house, len(plan["pieces"]))
+            continue
         path.write_text(json.dumps(data, indent="\t", ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         print(house, len(plan["pieces"]))
 

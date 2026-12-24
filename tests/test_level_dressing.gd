@@ -56,6 +56,8 @@ func test_prop_scenes_keep_nodes_scripts_colliders_and_wear_real_meshes() -> voi
 		assert_not_null(glow, "%s %%Glow is a MeshInstance3D" % name)
 		if glow != null:
 			assert_true(glow.material_override is StandardMaterial3D, "%s %%Glow keeps a StandardMaterial3D the base can brighten" % name)
+		if root is LoreStone: # carved by its script as it enters the level
+			root.call("_carve")
 		assert_true(_visible_array_meshes(root, root) > 0, "%s shows at least one real (imported) mesh" % name)
 	var chest: Node = _spawn("res://scenes/props/chest.tscn")
 	assert_eq(_visible_array_meshes(chest, chest), 5, "chest shows exactly bottom, two handles, lock and lid (duplicates hidden)")

@@ -92,11 +92,11 @@
 		{"id": "keel_fort_wall_right_fire_pot", "item": "fire_pot", "amount": 4, "site": "keel_fort_wall_right", "at": [-3.6, 0.9], "yaw": 0},
 		{"id": "keel_fort_wall_back_keel_longsword", "item": "keel_longsword", "site": "keel_fort_wall_back", "at": [-1.5, 0.9], "yaw": 0, "pose": "stuck"},
 		{"id": "keel_fort_wall_left_ash_ward", "item": "ash_ward", "amount": 2, "site": "keel_fort_wall_left", "at": [-1.5, 0.9], "yaw": 0},
-		{"id": "keel_fort_lamp_tower_keel_watch_order", "item": "keel_watch_order", "site": "keel_fort_lamp_tower", "at": [-2.4, 0, -2.4], "yaw": 20},
+		{"id": "keel_fort_lamp_tower_keel_watch_order", "item": "keel_watch_order", "site": "keel_fort_lamp_tower", "at": [-2.4, 0.12, -2.4], "yaw": 20},
 		{"id": "keel_fort_lamp_tower_keel_kite", "item": "keel_kite", "site": "keel_fort_lamp_tower", "at": [2.4, 3.4, 2.4], "yaw": 20},
 		{"id": "keel_fort_lamp_tower_castellans_hammer", "item": "castellans_hammer", "site": "keel_fort_lamp_tower", "at": [-2.4, 6.8, -2.4], "yaw": 30},
-		{"id": "keel_fort_chapel_chest", "chest": {"keel_crown_nail": 1, "hearth_draught": 1}, "site": "keel_fort_chapel", "at": [1.8, 0, -3.0], "yaw": 0},
-		{"id": "keel_fort_chapel_ember_ring", "item": "ember_ring", "site": "keel_fort_chapel", "at": [-1.8, -3.0], "yaw": 0},
-		{"id": "keel_fort_hold_chest", "chest": {"castellans_breastplate": 1, "castellans_helm": 1}, "needs": "wardens_key", "site": "keel_fort_hold", "at": [1.7, -2.7], "yaw": 0}
+		{"id": "keel_fort_chapel_chest", "chest": {"keel_crown_nail": 1, "hearth_draught": 1}, "site": "keel_fort_chapel", "at": [1.8, 0.12, -3.0], "yaw": 0},
+		{"id": "keel_fort_chapel_ember_ring", "item": "ember_ring", "site": "keel_fort_chapel", "at": [-1.8, 0.12, -3.0], "yaw": 0},
+		{"id": "keel_fort_hold_chest", "chest": {"castellans_breastplate": 1, "castellans_helm": 1}, "needs": "wardens_key", "site": "keel_fort_hold", "at": [1.7, 0.12, -2.7], "yaw": 0}
 	]
 }

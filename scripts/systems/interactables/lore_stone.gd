@@ -6,11 +6,37 @@ signal reading_requested(title: String, body: String)
 
 const LORE_PATH := "res://data/lore.json"
 const MISSING_KEY := "_missing"
+const Slab := preload("res://scripts/systems/interactables/lore_slab.gd")
 
 @export var lore_key: String
 
 static var _lore: Dictionary = {}
 static var _lore_loaded: bool = false
+
+
+func _ready() -> void:
+	_carve()
+	super()
+
+
+## The slab and the writing on it (lore_slab.gd). The glow is the writing: it is what the base class lights.
+func _carve() -> void:
+	var body := get_node_or_null(^"Stone") as MeshInstance3D
+	var lines := get_node_or_null(^"%Glow") as MeshInstance3D
+	if body == null or lines == null:
+		return
+	body.mesh = Slab.mesh()
+	body.material_override = Slab.stone()
+	var ink := lines.material_override.duplicate() as StandardMaterial3D
+	var writing: Array = Slab.writing(lore_key)
+	ink.albedo_texture = writing[0]
+	ink.emission_texture = writing[0]
+	ink.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+	ink.normal_enabled = true
+	ink.normal_texture = writing[1]
+	lines.mesh = Slab.sheet()
+	lines.position = Slab.sheet_at()
+	lines.material_override = ink
 
 
 func _on_interact(_who: Node) -> void:
