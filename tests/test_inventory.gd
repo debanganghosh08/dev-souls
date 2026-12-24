@@ -19,7 +19,7 @@ func teardown() -> void:
 
 
 func test_definitions_loaded() -> void:
-	assert_eq(inv.all_definitions().size(), 111, "69 ids in items_gear.json and 42 in items.json (13, the 20 W8-H house items, the four W9-C garments, the spear and the four W10 finds)")
+	assert_eq(inv.all_definitions().size(), 113, "71 ids in items_gear.json and 42 in items.json (13, the 20 W8-H house items, the four W9-C garments, the spear and the four W10 finds)")
 	assert_eq(inv.definition(&"torch")["kind"], "tool", "torch is a tool")
 	assert_eq(inv.definition(&"nope"), {}, "unknown definition is empty")
 

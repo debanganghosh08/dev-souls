@@ -179,10 +179,10 @@
 			"name": "north_wall_w",
 			"group": "curtain",
 			"kind": "broken_wall",
-			"at": [-14, 0, -26],
+			"at": [-19.6, 0, -26],
 			"yaw": 0,
 			"params": {
-				"w": 24,
+				"w": 12.8,
 				"h": 6.5,
 				"t": 1.3,
 				"mat": "castle_wall",
@@ -1469,7 +1469,10 @@
 				"range": 13.0
 			}
 		},
-		{"_comment": "E-CASTLE. Everything from here down was added above and around the castle that was already here; nothing above this line was moved. The great keep stands outside the north curtain, clear of the crypt (x 5..16, down to z -31).", "name": "great_keep", "group": "great_keep", "kind": "keep", "at": [-11.0, 0, -37.0], "yaw": 0, "params": {"w": 15, "h": 43, "burst": 40, "lit": 0.6, "seed": 7, "mat": "castle_wall"}},
+		{"_comment": "E-CASTLE. Everything from here down was added above and around the castle that was already here; nothing above this line was moved. The great keep stands outside the north curtain, clear of the crypt (x 5..16, down to z -31).", "name": "great_keep", "group": "great_keep", "kind": "keep", "at": [-11.0, 0, -37.0], "yaw": 0, "params": {"w": 15, "h": 43, "burst": 40, "lit": 0.6, "seed": 7, "mat": "castle_wall", "door": 2.1}},
+		{"_comment": "The postern: the way through the north curtain into the porch of the keep. The rooms behind it are castle_morrow_keep.json.", "name": "postern", "group": "great_keep", "kind": "arch", "at": [-11.0, 0, -26.0], "yaw": 0, "params": {"w": 4.4, "h": 6.5, "t": 1.3, "mat": "castle_wall", "ow": 2.0, "oh": 3.2}},
+		{"name": "north_wall_w2", "group": "curtain", "kind": "broken_wall", "at": [-5.4, 0, -26], "yaw": 0, "params": {"w": 6.8, "h": 6.5, "t": 1.3, "mat": "castle_wall", "seed": 14, "keep": 0.45}},
+		{"name": "postern_torches", "group": "great_keep", "kind": "wall_torch", "repeat": [[-12.7, 2.5, -25.33, 0], [-9.3, 2.5, -25.33, 0]], "params": {}},
 		{"name": "keep_beacon", "group": "great_keep", "kind": "beacon", "at": [-6.8, 33.97, -33.0], "yaw": 0, "params": {"h": 1.5, "radius": 0.8, "sink": 0, "cull": 420, "energy": 4.0, "range": 20.0, "flame": 2.6, "seed": 3}},
 		{"name": "keep_banner", "group": "great_keep", "kind": "banner", "at": [-11.0, 22.8, -28.28], "yaw": 0, "params": {"w": 1.7, "h": 9.5, "seed": 4}, "far": 330},
 		{"_comment": "Twin drums in front of the old square gate towers. They stop 1 m short of the outer gate torches at x +-2.6 and leave the 3.5 m gate recess alone.", "name": "gate_drum_w", "group": "gatehouse", "kind": "drum", "at": [-6.6, 0, 29.2], "yaw": 0, "params": {"radius": 3.0, "h": 16, "top": "cone", "roof": 7.5, "lit": 2, "batter": true, "seed": 11, "mat": "castle_wall"}},

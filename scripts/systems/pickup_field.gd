@@ -181,7 +181,7 @@ static func place(entry: Dictionary, sites: Dictionary, hf: Heightfield, floors:
 			floors[key] = Settlements.ground_height(site, hf)
 		y = float(floors[key]) + float(a[1])
 	else:
-		y = hf.height_at(flat.x, flat.y)
+		y = float(entry["y"]) if entry.has("y") else hf.height_at(flat.x, flat.y)
 	return Transform3D(Basis(Vector3.UP, turn), Vector3(flat.x, y, flat.y))
 
 

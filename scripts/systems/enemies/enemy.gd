@@ -29,6 +29,7 @@ const FEELERS: Array[float] = [0.0, 35.0, 70.0, 110.0, -35.0, -70.0, -110.0]
 const HIT_HEIGHT := 2.0
 const STUCK_SEC := 6.0
 const Trail := preload("res://scripts/systems/enemies/enemy_trail.gd")
+const Dust := preload("res://scripts/systems/dust.gd")
 ## How long it keeps to the track after a wall has turned it.
 const DETOUR_SEC := 2.5
 const PHASE_HEAT := 0.55
@@ -38,6 +39,9 @@ const PHASE_HEAT := 0.55
 @export var patrol: float = 5.0
 ## A boss wakes when the player stands within this many metres of its post, and lets go outside it.
 @export var arena: float = 0.0
+## The room a boss fights in (world x, z, width, depth), for one whose walls are nearer than its ring: it wakes and
+## lets go by the walls instead. Empty for a boss under the open sky.
+@export var room: Rect2 = Rect2()
 
 var brain: EnemyBrain = EnemyBrain.new()
 var kind: Dictionary = {}
@@ -46,7 +50,6 @@ var model: Node3D
 
 static var _shapes: Dictionary = {}
 static var _attackers: Dictionary = {}
-static var _motes: Array = []
 
 var _home: Vector3 = Vector3.ZERO
 var _home_yaw: float = 0.0
@@ -274,6 +277,8 @@ func _sense(away: float, dt: float) -> void:
 
 
 func _look(to: Vector3, away: float) -> bool:
+	if room.has_area():
+		return in_room(room, _player.global_position, _home.y, _engaged)
 	if arena > 0.0:
 		return Vector2(_player.global_position.x - _home.x, _player.global_position.z - _home.z).length() <= arena * (1.25 if _engaged else 1.0) \
 				and absf(_player.global_position.y - _home.y) < 9.0
@@ -287,6 +292,11 @@ func _look(to: Vector3, away: float) -> bool:
 	_ray.from = global_position + Vector3.UP * maxf(_tall * 0.85, 0.5)
 	_ray.to = _player.global_position + Vector3.UP * 1.4
 	return get_world_3d().direct_space_state.intersect_ray(_ray).is_empty()
+
+
+## Whether somebody at `at` stands in a boss's room: a step inside the walls to wake it, up against them to keep it.
+static func in_room(walls: Rect2, at: Vector3, floor_y: float, awake: bool) -> bool:
+	return walls.grow(0.6 if awake else -0.6).has_point(Vector2(at.x, at.z)) and absf(at.y - floor_y) < 5.0
 
 
 func facing() -> Vector3:
@@ -617,45 +627,12 @@ func _fade_away(dt: float) -> void:
 		queue_free()
 
 
-## The same golden dust the wolves leave.
+## The same golden dust the wolves leave. It hangs in the air a little after the body is gone, so it is not the body's.
 func _rise_motes() -> void:
-	if _motes.is_empty():
-		var process := ParticleProcessMaterial.new()
-		process.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
-		process.emission_sphere_radius = 0.55
-		process.direction = Vector3.UP
-		process.spread = 70.0
-		process.initial_velocity_min = 0.4
-		process.initial_velocity_max = 1.2
-		process.gravity = Vector3(0.0, 0.35, 0.0)
-		process.damping_min = 0.4
-		process.damping_max = 0.9
-		process.scale_min = 0.5
-		process.scale_max = 1.1
-		var ramp := Gradient.new()
-		ramp.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
-		ramp.colors = PackedColorArray([Color(1.0, 0.86, 0.5, 1.0), Color(1.0, 0.74, 0.35, 0.8), Color(1.0, 0.6, 0.25, 0.0)])
-		var strip := GradientTexture1D.new()
-		strip.gradient = ramp
-		process.color_ramp = strip
-		var quad := QuadMesh.new()
-		quad.size = Vector2(0.045, 0.045)
-		var glow := StandardMaterial3D.new()
-		glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		glow.vertex_color_use_as_albedo = true
-		glow.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-		quad.material = glow
-		_motes = [process, quad]
-	var dust := GPUParticles3D.new()
-	dust.amount = 28 if not is_boss() else 160
-	dust.lifetime = 1.6
-	dust.one_shot = true
-	dust.explosiveness = 0.6
-	dust.process_material = _motes[0]
-	dust.draw_pass_1 = _motes[1]
-	dust.position.y = 0.25
-	add_child(dust)
+	var dust: GPUParticles3D = Dust.burst(40 if not is_boss() else 220)
+	dust.finished.connect(dust.queue_free)
+	get_parent().add_child(dust)
+	dust.global_position = global_position + Vector3.UP * 0.25
 	dust.emitting = true
 
 

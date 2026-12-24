@@ -123,6 +123,30 @@ def headstone_greatsword():
     return parts
 
 
+def _tally(s):
+    """What he counted while he waited: strokes in fives down one side of the bar."""
+    rng, lines = np.random.default_rng(11), []
+    for k in range(9):
+        y = 0.30 + 0.034 * k
+        lines += [(-0.030 + 0.006 * i + rng.uniform(-0.001, 0.001), y, -0.030 + 0.006 * i + rng.uniform(-0.001, 0.001), y + 0.020) for i in range(4)]
+        lines += [(-0.034, y + 0.004, -0.007, y + 0.017)] if k < 8 else []
+    return strokes(s, lines, 0.0010)
+
+
+@arm((512, 1024))
+def gate_bolt():
+    """The Last Bolt: the bar of a castle gate drawn out to an edge; its two staples are the guard, its end is square."""
+    parts = [blade(0.100, 1.30, [(0, 0.062), (0.12, 0.062), (0.15, 0.106), (0.55, 0.102), (0.93, 0.108), (1, 0.104)], [(0, 0.0125), (0.16, 0.0105), (0.6, 0.0080), (1, 0.0062)], fuller=(0.42, 0.0, 0.0), tip=0.030, tip_power=3.4,
+                   nicks=((0.33, -1, 0.0040), (0.52, 1, 0.0055), (0.70, -1, 0.0030), (0.86, 1, 0.0035)), rows=36, look={"ground": 0.014, "rust": 0.50, "tone": 0.46, "etch": _tally}),
+             cross(0.092, 0.118, 0.026, 0.026, ends=1.0, droop=-0.004, end_len=0.12, look={"rust": 0.55, "dents": 1.4}, skin="steel"),
+             grip(-0.056, 0.078, 0.0180, 0.0150, look={"tint": BLACK, "pitch": 0.0150}, risers=(0.04,)), ring(-0.066, -0.055, 0.0190, 0.0160, 0.0030),
+             grip(-0.275, -0.063, 0.0168, 0.0146, look={"tint": BLACK, "pitch": 0.0150}, risers=(-0.17,)), ring(-0.281, -0.271, 0.0180, 0.0156, 0.0026),
+             beam([(-0.021, 0.022, 0.021), (0.021, 0.022, 0.021)], y=-0.303, cut=0.005)]
+    for y in (0.165, 0.245):
+        parts += [rivet((x, y, 0.0125 * s), (0, 0, s), 0.0075, 0.0040) for x in (-0.018, 0.018) for s in (-1, 1)]
+    return parts
+
+
 @arm((256, 512))
 def candle_knife():
     """A trimming knife: straight back, belly to the edge, a horn handle; the wax never came off."""

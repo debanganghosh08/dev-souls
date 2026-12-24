@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/arms_prop.gd" id="1"]
+
+[node name="GateBolt" type="Node3D"]
+script = ExtResource("1")
+arm = &"gate_bolt"
+plain = {"shape": "sword", "blade": 1.34, "width": 0.106, "grip": 0.36}

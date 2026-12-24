@@ -17,6 +17,7 @@ const REPAINT_SEC := 0.1
 const PLACE_SEC := 0.25
 const GLOBAL_STEP := 0.004
 const WIND_STEP := 0.02
+const Vault := preload("res://scripts/systems/structures/vault.gd")
 ## Under the ground: the fill there is at the hour, and the seconds the eye takes to get used to it.
 const DEEP_FILL := 0.34
 const DEEP_SEC := 1.2
@@ -252,7 +253,7 @@ func _blow() -> void:
 
 
 func _under(at: Vector3) -> bool:
-	return _terrain != null and at.y < float(_terrain.call(&"height_at", at.x, at.z)) - 2.5
+	return Vault.holds(at) or _terrain != null and at.y < float(_terrain.call(&"height_at", at.x, at.z)) - 2.5
 
 
 func _fall(delta: float, at: Vector3) -> void:

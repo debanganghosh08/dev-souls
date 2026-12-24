@@ -192,7 +192,8 @@ func test_doors_and_routes_stay_open() -> void:
 	}
 	for name: String in routes:
 		assert_eq(_blocked(added, routes[name], 0.0), "", "%s is not blocked by anything new" % name)
-	assert_ne(_blocked(added, [[-11.0, -20.0], [-11.0, -40.0]], 0.0), "", "negative control: the great keep does stop a body")
+	assert_ne(_blocked(added, [[-15.0, -20.0], [-15.0, -40.0]], 0.0), "", "negative control: the great keep does stop a body beside its door")
+	assert_eq(_blocked(added, [[-11.0, -23.5], [-11.0, -40.0]], 0.0), "", "and its door lets one in, through the curtain and the porch")
 	for torch: Vector3 in [Vector3(-2.6, 2.8, 28.9), Vector3(2.6, 2.8, 28.9), Vector3(-2.6, 2.8, 23.1), Vector3(2.6, 2.8, 23.1)]:
 		assert_eq(_first_hit(added, torch, 0.35), "", "the gate torches burn in the open")
 	for x: float in [-0.6, 0.0, 0.6]:

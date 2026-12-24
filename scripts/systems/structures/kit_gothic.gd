@@ -10,6 +10,8 @@ extends RefCounted
 const KitSkin := preload("res://scripts/systems/structures/kit_skin.gd")
 const Forms := preload("res://scripts/systems/structures/kit_forms.gd")
 const Parts := preload("res://scripts/systems/structures/kit_gothic_parts.gd")
+const Hollow := preload("res://scripts/systems/structures/kit_keep.gd")
+const Rooms := preload("res://scripts/systems/structures/kit_keep_rooms.gd")
 const DRESSED := KitSkin.DRESSED
 const I := Transform3D.IDENTITY
 
@@ -20,14 +22,15 @@ static func make(kind: String, p: Dictionary, name: String = "") -> Dictionary:
 	match kind:
 		"keep":
 			return keep(Forms.f(p, "w", 15.0), Forms.f(p, "h", 36.0), deg_to_rad(Forms.f(p, "burst", 60.0)),
-					Forms.f(p, "lit", 0.3), seed, mat, name)
+					Forms.f(p, "lit", 0.3), seed, mat, name, Forms.f(p, "door", 0.0))
 		"drum":
 			return drum(Forms.f(p, "radius", 2.4), Forms.f(p, "h", 9.0), str(p.get("top", "crenel")), Forms.f(p, "roof", 5.0),
 					deg_to_rad(Forms.f(p, "burst", 0.0)), int(p.get("lit", 1)), bool(p.get("batter", false)), seed, mat, name)
 		"battlement":
 			return battlement(Forms.f(p, "w", 10.0), Forms.f(p, "t", 1.3), Forms.f(p, "out", 0.0), Forms.f(p, "ruin", 0.15),
 					seed, mat, name)
-	return Parts.make(kind, p, name)
+	var inner: Dictionary = Rooms.make(kind, p, name)
+	return inner if not inner.is_empty() else Parts.make(kind, p, name)
 
 
 static func _sq(a: float) -> Vector2:
@@ -43,8 +46,9 @@ static func _band(s: KitSkin, x: Transform3D, a: float, out: float, y: float, ta
 
 ## The great tower: three solid stages stepping in, clasping buttresses that step in with them, a pilaster on every
 ## face, and above them a hollow crown `h` high whose corner toward `burst` has come down. Four corner turrets of
-## four heights: the one over the fall is a stump, the one opposite keeps its slate cone.
-static func keep(w: float, h: float, burst: float, lit: float, seed: int, mat: String, name: String) -> Dictionary:
+## four heights: the one over the fall is a stump, the one opposite keeps its slate cone. With a `door` metres wide it
+## is hollow (kit_keep.gd): a porch on its +Z face, rooms for another layout to furnish, a roof to stand on.
+static func keep(w: float, h: float, burst: float, lit: float, seed: int, mat: String, name: String, door: float = 0.0) -> Dictionary:
 	var b := StructureKit.builder(mat, name)
 	var s: KitSkin = Forms.skin("keep%s%d" % [name, seed])
 	var dark: KitSkin = Forms.skin("keepd")
@@ -57,32 +61,44 @@ static func keep(w: float, h: float, burst: float, lit: float, seed: int, mat: S
 	var y1: float = h * 0.28
 	var y2: float = h * 0.57
 	var y3: float = h * 0.79
-	Forms.frustum(s, I, _sq(half + 1.1), _sq(half + 0.5), 0.0, 2.8)
-	Forms.frustum(s, I, _sq(half + 0.5), _sq(half + 0.5), 2.8, y1)
+	if door > 0.0:
+		Hollow.lower_stage(s, half, y1)
+		Hollow.porch(s, door)
+		Hollow.roof(s, half, y3)
+		Hollow.shell(b, half, y1, y3, door)
+	else:
+		Forms.frustum(s, I, _sq(half + 1.1), _sq(half + 0.5), 0.0, 2.8)
+		Forms.frustum(s, I, _sq(half + 0.5), _sq(half + 0.5), 2.8, y1)
+		Forms.cap(s, I, _sq(half), y3, KitSkin.MASONRY, 0.25)
+		b.add_box(Forms.at(0.0, y1 * 0.5, 0.0), Vector3(w + 1.6, y1, w + 1.6))
+		b.add_box(Forms.at(0.0, (y1 + y3) * 0.5, 0.0), Vector3(w + 0.4, y3 - y1, w + 0.4))
+		b.add_box(Forms.at(0.0, (y3 + h) * 0.5, 0.0), Vector3(w, h - y3, w))
 	Forms.frustum(s, I, _sq(half + 0.5), _sq(half + 0.2), y1, y1 + 0.5, DRESSED, 0.66)
 	Forms.frustum(s, I, _sq(half + 0.2), _sq(half + 0.2), y1 + 0.5, y2)
 	Forms.frustum(s, I, _sq(half + 0.2), _sq(half), y2, y2 + 0.4, DRESSED, 0.66)
 	Forms.frustum(s, I, _sq(half), _sq(half), y2 + 0.4, y3)
-	Forms.cap(s, I, _sq(half), y3, KitSkin.MASONRY, 0.25)
 	_band(s, I, half + 0.5, 0.14, y1 - 0.5, 0.3)
 	_band(s, I, half + 0.2, 0.12, y2 - 0.45, 0.28)
 	_band(s, I, half, 0.12, y3 - 0.2, 0.26)
-	b.add_box(Forms.at(0.0, y1 * 0.5, 0.0), Vector3(w + 1.6, y1, w + 1.6))
-	b.add_box(Forms.at(0.0, (y1 + y3) * 0.5, 0.0), Vector3(w + 0.4, y3 - y1, w + 0.4))
-	b.add_box(Forms.at(0.0, (y3 + h) * 0.5, 0.0), Vector3(w, h - y3, w))
 	var tile: float = StructureMaterials.surface_tile(mat)
 	var fallen: Vector3 = Vector3(cos(burst), 0.0, sin(burst)) * half * 1.3
 	var order: Array[float] = [h + 5.5, h + 2.6, h + 4.2, h + 1.2]
 	for k: int in 4:
 		var a: float = PI * 0.25 + PI * 0.5 * float(k)
 		var c := Transform3D(Basis.IDENTITY, Vector3(signf(cos(a)) * half, 0.0, signf(sin(a)) * half))
-		Forms.frustum(s, c, _sq(2.3), _sq(1.9), 0.0, 2.8)
-		Forms.frustum(s, c, _sq(1.9), _sq(1.9), 2.8, y1)
-		Forms.frustum(s, c, _sq(1.9), _sq(1.5), y1, y1 + 0.7, DRESSED, 0.66)
-		Forms.frustum(s, c, _sq(1.5), _sq(1.5), y1 + 0.7, y2)
-		Forms.frustum(s, c, _sq(1.5), _sq(1.15), y2, y2 + 0.6, DRESSED, 0.66)
-		Forms.frustum(s, c, _sq(1.15), _sq(1.15), y2 + 0.6, y3 - 0.3)
-		b.add_box(c * Forms.at(0.0, y1 * 0.5, 0.0), Vector3(3.8, y1, 3.8))
+		var stages: Array[Array] = [[2.3, 1.9, 0.0, 2.8], [1.9, 1.9, 2.8, y1], [1.9, 1.5, y1, y1 + 0.7], [1.5, 1.5, y1 + 0.7, y2],
+				[1.5, 1.15, y2, y2 + 0.6], [1.15, 1.15, y2 + 0.6, y3 - 0.3]]
+		for i: int in stages.size():
+			var g: Array = stages[i]
+			var cut: bool = i == 2 or i == 4 # the weathering between two stages
+			if door > 0.0:
+				Hollow.corner(s, k, half, g, DRESSED if cut else KitSkin.MASONRY, 0.66 if cut else 0.5)
+			else:
+				Forms.frustum(s, c, _sq(g[0]), _sq(g[1]), g[2], g[3], DRESSED if cut else KitSkin.MASONRY, 0.66 if cut else 0.5)
+		if door > 0.0:
+			Hollow.corner_body(b, k, half, y1)
+		else:
+			b.add_box(c * Forms.at(0.0, y1 * 0.5, 0.0), Vector3(3.8, y1, 3.8))
 		# Turrets take their heights in order of how far they stand from the fall: nearest is the stump.
 		var rank: int = 0
 		for j: int in 4:
@@ -96,6 +112,11 @@ static func keep(w: float, h: float, burst: float, lit: float, seed: int, mat: S
 		if not stump:
 			prof.append_array(PackedVector2Array([Vector2(tr + 0.28, top - 0.6), Vector2(tr + 0.28, top)]))
 		Forms.Round.lathe(s, c, prof, 12, KitSkin.MASONRY_UV, tile)
+		if door > 0.0:
+			var drum_body := CylinderShape3D.new()
+			drum_body.radius = tr
+			drum_body.height = top - y3 + 0.9
+			b.shapes.append({"shape": drum_body, "transform": c * Forms.at(0.0, (top + y3 - 0.9) * 0.5, 0.0)})
 		if stump:
 			for i: int in 7:
 				var q: float = rng.randf() * TAU
@@ -110,9 +131,13 @@ static func keep(w: float, h: float, burst: float, lit: float, seed: int, mat: S
 			_merlons(s, c, tr + 0.28, top, 6, rng, 0.2)
 	for f: int in 4:
 		var turn := Transform3D(Basis(Vector3.UP, PI * 0.5 * float(f)), Vector3.ZERO)
-		Forms.cbox(s, turn * Forms.at(0.0, (y2 - 1.2) * 0.5, half + 0.7), Vector3(2.2, y2 - 1.2, 1.0))
+		var foot: float = Hollow.PORCH_H + 0.2 if door > 0.0 and f == 0 else 0.0 # the front one is carried on the porch
+		Forms.cbox(s, turn * Forms.at(0.0, (foot + y2 - 1.2) * 0.5, half + 0.7), Vector3(2.2, y2 - 1.2 - foot, 1.0))
 		Forms.frustum(s, turn * Forms.at(0.0, 0.0, half + 0.7), Vector2(1.1, 0.5), Vector2(1.1, 0.0), y2 - 1.2, y2 - 0.2, DRESSED, 0.66)
-		_crown(s, turn, w, y3, h, fallen, rng)
+		_crown(s, turn, w, y3, h, fallen, rng, b if door > 0.0 else null)
+		if door > 0.0 and (f == 0 or f == 3): # the hall's own windows
+			for side: float in [-1.0, 1.0]:
+				Forms.window(s, dark, turn * Forms.at(side * 2.1, 6.3, half + 0.5), 1.0, 3.2)
 		for side: float in [-1.0, 1.0]:
 			Forms.window(s, glow if rng.randf() < lit else dark, turn * Forms.at(side * w * 0.26, lerpf(y1, y2, 0.42), half + 0.2), 0.9, 2.7)
 		Forms.window(s, glow if rng.randf() < lit else dark, turn * Forms.at(0.0, lerpf(y2, y3, 0.25), half), 1.2, 3.2)
@@ -127,7 +152,8 @@ static func keep(w: float, h: float, burst: float, lit: float, seed: int, mat: S
 
 ## One face of the hollow crown: a wall with two tall empty windows, torn down toward `fallen`, a corbel table and
 ## merlons wherever it still stands to its full height.
-static func _crown(s: KitSkin, turn: Transform3D, w: float, y3: float, h: float, fallen: Vector3, rng: RandomNumberGenerator) -> void:
+static func _crown(s: KitSkin, turn: Transform3D, w: float, y3: float, h: float, fallen: Vector3, rng: RandomNumberGenerator,
+		b: StructureMeshBuilder = null) -> void:
 	var half: float = w * 0.5
 	var n: int = roundi(w / 0.5)
 	var sw: float = w / float(n)
@@ -136,6 +162,8 @@ static func _crown(s: KitSkin, turn: Transform3D, w: float, y3: float, h: float,
 		var x: float = -half + sw * (float(i) + 0.5)
 		var bite: float = smoothstep(w * 0.95, w * 0.2, (turn * Vector3(x, 0.0, half)).distance_to(fallen))
 		tops.append(h if bite < 0.08 else lerpf(h, y3 + 0.7, bite) + rng.randf_range(-0.5, 0.5))
+	if b != null:
+		Hollow.parapet(b, turn, w, y3, tops)
 	var tall: float = h - y3
 	Forms.screen(s, turn * Forms.at(0.0, 0.0, half - 0.65), w, 1.3, y3, tops,
 			[[-w * 0.24, y3 + tall * 0.44, 1.3, tall * 0.6, Forms.LANCET], [w * 0.24, y3 + tall * 0.44, 1.3, tall * 0.6, Forms.LANCET]])

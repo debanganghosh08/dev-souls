@@ -7,6 +7,7 @@ class_name Creature
 enum Disposition { PASSIVE, SKITTISH, HOSTILE }
 enum State { IDLE, WANDER, FLEE, CHASE, ATTACK, RETURN_HOME, DEAD }
 
+const Dust := preload("res://scripts/systems/dust.gd")
 const PLAYER_GROUP := &"player"
 const DISSOLVE_SEC := 1.2
 const SINK_DEPTH := 0.35
@@ -61,6 +62,9 @@ func _ready() -> void:
 	_flags = get_node_or_null(^"/root/Flags")
 	_collider = get_node_or_null(^"CollisionShape3D") as CollisionShape3D
 	_motes = get_node_or_null(^"Motes") as GPUParticles3D
+	if _motes != null:
+		_motes.process_material = Dust.process()
+		_motes.draw_pass_1 = Dust.mesh()
 	var body: GeometryInstance3D = get_node_or_null(^"Body") as GeometryInstance3D
 	if body != null:
 		_collect_fade_targets(body)

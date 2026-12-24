@@ -53,7 +53,7 @@ func build() -> void:
 	if share_pieces and _shared.has(seen):
 		beside = _shared[seen]
 	else:
-		beside = KitContext.of(entries)
+		beside = KitContext.of(entries, bool(_layout.get("indoors", false)))
 		if share_pieces:
 			_shared[seen] = beside
 	Dress.begin(share_pieces, site_transform.origin)

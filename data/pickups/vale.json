@@ -1,6 +1,11 @@
 {
-	"_comment": "I-ITEMS. What lies about in the Vale, Farrow and the Keel; scripts/systems/pickup_field.gd reads it and its header explains the fields. Add a line to add a thing. `at` is site space: three numbers = on a floor of that site, two = on the ground there. Ids are save flags (picked_<id>, opened_<id>): never rename one. tests/test_i_items.gd checks that every spot can be walked to.",
+	"_comment": "I-ITEMS. What lies about in the Vale, Farrow and the Keel; scripts/systems/pickup_field.gd reads it and its header explains the fields. Add a line to add a thing. `at` is site space: three numbers = on a floor of that site, two = on the ground there. A thing inside the castle, which is a scene and no site, gives world x, z and the world height of its floor as `y`. Ids are save flags (picked_<id>, opened_<id>): never rename one. tests/test_i_items.gd checks that every spot can be walked to.",
 	"pickups": [
+		{"id": "keep_hall_tincture", "item": "red_tincture", "at": [194.5, -195.0], "y": 16.88, "yaw": 20},
+		{"id": "keep_solar_order", "item": "morrow_order", "at": [188.0, -200.4], "y": 28.82, "yaw": 185},
+		{"id": "keep_solar_draught", "item": "hearth_draught", "at": [193.6, -199.8], "y": 28.03, "yaw": 0},
+		{"id": "keep_loft_fire_pot", "item": "fire_pot", "at": [185.0, -192.0], "y": 40.03, "yaw": 40},
+		{"id": "keep_roof_ward", "item": "ash_ward", "at": [184.6, -192.6], "y": 50.0, "yaw": 0},
 		{"id": "quest_kindling_green", "item": "kindling_green", "site": "sallow_catacomb", "at": [19.6, -12.1, 0.0], "yaw": 80},
 		{"id": "quest_kindling_red", "item": "kindling_red", "site": "cinder_forge", "at": [0.0, 0.25, -7.2], "yaw": 15},
 		{"id": "quest_sluice_wheel", "item": "sluice_wheel", "site": "hoar_monastery", "at": [0.0, 0.2, -21.9], "yaw": 0},

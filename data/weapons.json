@@ -79,6 +79,15 @@
 		"speed_multiplier": 1.28,
 		"stagger": 0.16
 	},
+	"gate_bolt": {
+		"name": "The Last Bolt",
+		"damage_multiplier": 2.15,
+		"stamina_multiplier": 1.85,
+		"reach_bonus": 0.8,
+		"speed_multiplier": 0.58,
+		"stagger": 1.0,
+		"two_handed": 1
+	},
 	"headstone_greatsword": {
 		"name": "Headstone Greatsword",
 		"damage_multiplier": 2.0,

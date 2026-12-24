@@ -23,6 +23,7 @@ class Post:
 	var yaw: float = 0.0
 	var patrol: float = 5.0
 	var arena: float = 0.0
+	var room: Rect2 = Rect2()
 	var person: bool = false
 	var boss: StringName = &""
 	var node: Node3D = null
@@ -82,6 +83,9 @@ static func _post(entry: Dictionary, kind: String) -> Post:
 	post.yaw = float(entry.get("yaw", 0.0))
 	post.patrol = float(entry.get("patrol", 5.0))
 	post.arena = float(entry.get("arena", 0.0))
+	var room: Variant = entry.get("room", null)
+	if room is Array and (room as Array).size() == 4:
+		post.room = Rect2(float(room[0]), float(room[1]), float(room[2]), float(room[3]))
 	return post
 
 
@@ -221,6 +225,7 @@ func _make(post: Post) -> void:
 	var enemy: Enemy = _enemy(post.kind, at, post.yaw)
 	enemy.patrol = post.patrol
 	enemy.arena = post.arena
+	enemy.room = post.room
 	post.node = enemy
 	enemy.died.connect(_on_enemy_died.bind(post, enemy))
 	if post.boss != &"":

@@ -24,6 +24,9 @@ class_name CameraRig
 ## camera would look up from under the surface. INF means no cap. Re-applied every frame with the tuning.
 var pitch_ceiling_deg: float = INF
 
+## Half the width kept free round the point the arm hangs from.
+const SIDE_ROOM := 0.22
+
 @onready var _arm: SpringArm3D = %SpringArm
 @onready var _camera: Camera3D = %Camera
 
@@ -33,6 +36,8 @@ var _pitch: float = 0.0
 var _held: Node3D
 var _held_height: float = 1.1
 var _hold: float = 0.0
+var _side: float = 1.0
+var _probe := SphereShape3D.new()
 var _shake_strength: float = 0.0
 var _shake_duration: float = 0.0
 var _shake_time_left: float = 0.0
@@ -41,6 +46,7 @@ var _shake_time_left: float = 0.0
 func _ready() -> void:
 	top_level = true
 	_target = get_node_or_null(target_path) as Node3D
+	_probe.radius = SIDE_ROOM
 	_pitch = deg_to_rad(start_pitch_deg)
 	_arm.rotation.x = _pitch
 	_apply_tuning()
@@ -73,6 +79,32 @@ func _process(delta: float) -> void:
 		global_position = global_position.lerp(_target.global_position, minf(follow_lag * delta, 1.0))
 	_follow_held(delta)
 	_update_shake(delta)
+
+
+## The arm hangs beside the player's head, so with a wall at that shoulder it would hang inside the wall and look
+## out of the far side of it. The way from the head to that point is swept first and cut short at the wall: in at
+## once, out again gently.
+func _physics_process(delta: float) -> void:
+	if _target == null:
+		return
+	var head: Vector3 = _target.global_position + Vector3.UP * height
+	var ask := PhysicsShapeQueryParameters3D.new()
+	ask.shape = _probe
+	ask.collision_mask = _arm.collision_mask
+	ask.transform = Transform3D(Basis.IDENTITY, head)
+	ask.motion = to_global(_arm_rest()) - head
+	var free: float = get_world_3d().direct_space_state.cast_motion(ask)[0]
+	_side = side_step(_side, free, delta)
+
+
+## How much of the way out to the shoulder is used, given how much is `free`; pure, for tests.
+static func side_step(now: float, free: float, delta: float) -> float:
+	return free if free < now else move_toward(now, free, delta * 2.5)
+
+
+## Where the arm hangs with nothing in the way, in the rig's own space.
+func _arm_rest() -> Vector3:
+	return Vector3(lerpf(shoulder, held_shoulder, smoothstep(0.0, 1.0, _hold)), height, 0.0)
 
 
 ## Keeps `target` in the picture until told to hold null. `height` is that of its chest over its feet.
@@ -125,7 +157,10 @@ func add_shake(strength: float, duration: float) -> void:
 func _apply_tuning() -> void:
 	var by: float = smoothstep(0.0, 1.0, _hold)
 	_arm.spring_length = lerpf(distance, held_distance, by)
-	_arm.position = Vector3(lerpf(shoulder, held_shoulder, by), height, 0.0)
+	_arm.position = _arm_rest()
+	if _side < 1.0 and _target != null:
+		var head: Vector3 = to_local(_target.global_position + Vector3.UP * height)
+		_arm.position = head.lerp(_arm.position, _side)
 	var capped: float = clamped_pitch(_pitch, pitch_max_deg, pitch_ceiling_deg)
 	if capped != _pitch:
 		_pitch = capped

@@ -67,6 +67,9 @@ const PLACED: Array = [
 	["ward_west", "castle_guard", 184.0, 16.2, -150.0, 160.0, 4.0], ["ward_middle", "castle_guard", 203.0, 16.2, -158.0, 180.0, 5.0],
 	["ward_east", "castle_guard", 216.0, 16.2, -150.0, 200.0, 4.0], ["ward_bow", "archer", 208.0, 16.2, -165.0, 180.0, 2.0],
 	["ward_soldier", "ruined_soldier", 193.0, 16.2, -165.0, 180.0, 4.0], ["keep_guard", "castle_guard", 216.0, 16.2, -170.0, 180.0, 1.5],
+	["keep_postern", "castle_guard", 193.0, 16.1, -183.2, 180.0, 1.0], ["keep_solar", "castle_guard", 190.5, 28.1, -197.0, 180.0, 1.5],
+	["keep_loft", "ruined_soldier", 191.0, 40.1, -194.5, 150.0, 2.0], ["keep_loft_bow", "archer", 185.5, 40.1, -196.0, 230.0, 0.0],
+	["keep_roof", "archer", 185.5, 50.1, -200.0, 180.0, 1.0],
 	["chapel_bones", "skeleton", 183.5, 16.2, -172.0, 180.0, 1.5],
 	["unlaid_door", "castle_guard", 206.0, 16.2, -176.0, 180.0, 1.5],
 	# the Sallow's catacomb, room by room (floor at -9.55)
@@ -86,6 +89,7 @@ const PLACED: Array = [
 const BOSSES: Array = [
 	["boss_keel", "boss_keel", -337.0, 839.0, 60.0, 19.0, 5.0, null],
 	["boss_unlaid", "boss_unlaid", 731.0, 714.0, 148.0, 14.0, 0.0, -9.5],
+	["boss_morrow", "boss_morrow", 189.0, -198.9, 180.0, 7.0, 0.0, 16.1], # and its "room", by hand
 	["boss_weaver", "boss_weaver", 894.0, 34.0, 90.0, 24.0, 8.0, null],
 ]
 

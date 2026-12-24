@@ -195,7 +195,7 @@ static func chain_lamp(drop: float, r: float, fire: bool, seed: int, p: Dictiona
 			Vector2(r * 0.94, 0.3), Vector2(r * 0.3, 0.08)]), 12, KitSkin.DRESSED_UV, 1.0)
 	for k: int in 5:
 		var a: float = TAU * float(k) / 5.0
-		Forms.cbox(coal, Forms.at(cos(a) * r * 0.42, -drop - 0.06, sin(a) * r * 0.42, a), Vector3(r * 0.5, 0.14, r * 0.5))
+		Forms.cbox(coal, Forms.at(cos(a) * r * 0.36, -drop - 0.01, sin(a) * r * 0.36, a), Vector3(r * 0.38, 0.12, r * 0.38))
 	return Forms.piece("chain_lamp", b, [[iron, "iron"], [coal, "ember"]], [{"at": [0.0, -drop + 0.12, 0.0], "energy": Forms.f(p, "energy", 3.0),
 			"range": Forms.f(p, "range", 14.0), "flame": Forms.f(p, "flame", 0.55), "flicker": 0.3, "day": Forms.f(p, "day", 1.0), "cull": Forms.f(p, "cull", 70.0)}])
 

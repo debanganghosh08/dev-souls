@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://castlemorrow01"]
+[gd_scene load_steps=12 format=3 uid="uid://castlemorrow01"]
 
 [ext_resource type="Script" path="res://scripts/systems/structures/structure_builder.gd" id="1_builder"]
 [ext_resource type="Script" path="res://scripts/systems/structures/bell_puzzle.gd" id="2_puzzle"]
@@ -9,12 +9,40 @@
 [ext_resource type="PackedScene" uid="uid://proplore0104" path="res://scenes/props/lore_stone.tscn" id="7_lore"]
 [ext_resource type="PackedScene" uid="uid://proppickup14" path="res://scenes/props/pickup.tscn" id="8_pickup"]
 [ext_resource type="PackedScene" uid="uid://propwsock2610" path="res://scenes/props/wheel_socket.tscn" id="9_socket"]
+[ext_resource type="Script" path="res://scripts/systems/structures/vault.gd" id="10_vault"]
+[ext_resource type="Script" path="res://scripts/systems/structures/occluders.gd" id="11_hides"]
 
 [node name="CastleMorrow" type="Node3D"]
 
 [node name="Builder" type="Node3D" parent="."]
 script = ExtResource("1_builder")
 layout_path = "res://data/structures/castle_morrow.json"
+
+[node name="KeepInside" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, -37)
+script = ExtResource("1_builder")
+layout_path = "res://data/structures/castle_morrow_keep.json"
+
+[node name="KeepHides" type="OccluderInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, -37)
+script = ExtResource("11_hides")
+layout_path = "res://data/structures/castle_morrow_keep.json"
+
+[node name="KeepVault" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 16.4, -37)
+script = ExtResource("10_vault")
+size = Vector3(13.4, 34, 13.4)
+
+[node name="PorchVault" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 1.5, -28)
+script = ExtResource("10_vault")
+size = Vector3(2.6, 4, 4.6)
+
+[node name="KeepStairDoor" parent="." instance=ExtResource("3_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1, 0.05, -41.8)
+id = &"keep_stair"
+prompt = "Open the stair door"
+locked_flag = &"boss_morrow_down"
 
 [node name="GateDoor" parent="." instance=ExtResource("3_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 26)

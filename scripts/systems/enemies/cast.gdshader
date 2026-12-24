@@ -15,6 +15,7 @@ uniform float lift : hint_range(0.5, 2.5) = 1.5;
 uniform float bump : hint_range(0.0, 2.0) = 1.0;
 uniform float eye_glow : hint_range(0.0, 8.0) = 0.0;
 uniform vec3 eye_colour : source_color = vec3(1.0, 0.55, 0.2);
+#include "res://scripts/systems/burn.gdshaderinc"
 instance uniform float fade : hint_range(0.0, 1.0) = 0.0;
 instance uniform float hurt : hint_range(0.0, 1.0) = 0.0;
 instance uniform float heat : hint_range(0.0, 1.0) = 0.0;
@@ -97,11 +98,11 @@ void fragment() {
 	col = mix(col, col * 1.6 + vec3(0.035, 0.037, 0.04), edge * rim);
 	ALBEDO = col * (1.0 + hurt * 0.4) + vec3(0.085, 0.02, 0.012) * hurt;
 
-	float cracks = smoothstep(0.055, 0.0, abs(noise3(p * 9.0) - 0.5)) * smoothstep(0.3, 0.7, noise3(p * 2.7 + 5.0));
-	vec3 glow = vec3(1.0, 0.30, 0.07) * cracks * heat * 2.6;
+	vec3 glow = burn_veins(abs(noise3(p * 9.0) - 0.5), smoothstep(0.36, 0.62, noise3(p * 2.7 + 5.0)), heat);
 	if (fade > 0.001) {
 		float gone = broad * 0.75 + fine * 0.25;
-		glow += vec3(1.0, 0.62, 0.25) * smoothstep(0.09, 0.0, gone - fade * 1.05) * 1.4;
+		glow += burn_rim(gone - fade * 1.05);
+		ALBEDO *= burn_char(gone - fade * 1.05);
 	}
 	// class 0.5 of a part named Eye is painted as bone by CastLook with a pure black colour
 	glow += eye_colour * eye_glow * step(length(COLOR.rgb), 0.02) * bone;

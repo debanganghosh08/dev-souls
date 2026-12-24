@@ -86,7 +86,7 @@ func test_every_boss_has_its_fog_and_every_wall_its_place() -> void:
 	for post: CastDirector.Post in _posts():
 		if post.boss != &"":
 			bosses.append(post.id)
-	assert_eq(bosses.size(), 3, "three bosses stand in the Vale")
+	assert_eq(bosses.size(), 4, "four bosses stand in the Vale")
 	assert_eq(closures.size(), bosses.size(), "and each has its fog")
 	for closure: FogWalls.Closure in closures:
 		assert_true(closure.id in bosses, "%s is a boss's post" % closure.id)

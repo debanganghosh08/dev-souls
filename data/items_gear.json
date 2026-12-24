@@ -1058,6 +1058,32 @@
 			"shape": "paper"
 		}
 	},
+	"morrow_order": {
+		"name": "Morrow's Last Order",
+		"kind": "writing",
+		"lore": "'Gate shut at the sixth hour. Let in no one. Let in no one who says he is my son.' The second line is in the steadier hand.",
+		"slot": "",
+		"order": 7,
+		"listed": false,
+		"look": {
+			"shape": "paper"
+		}
+	},
+	"gate_bolt": {
+		"name": "The Last Bolt",
+		"kind": "weapon",
+		"lore": "He drew it across the gate from the inside, and while he waited he gave it an edge.",
+		"effect": "Damage 215%, speed 58%, reach 3.0 m, stagger 1.00 s. Two hands.",
+		"slot": "weapon",
+		"order": 20,
+		"listed": false,
+		"look": {
+			"shape": "sword",
+			"blade": 1.34,
+			"width": 0.106,
+			"grip": 0.36
+		}
+	},
 	"keel_hammer": {
 		"name": "Hadrec's Relief",
 		"kind": "weapon",

@@ -16,6 +16,7 @@ uniform float polish : hint_range(0.0, 1.0) = 0.78;
 uniform float sun_on_steel : hint_range(0.0, 1.0) = 0.6;
 // what the ground and the air throw back into the side away from the sun, as on the people who hold these
 uniform float bounce : hint_range(0.0, 0.5) = 0.10;
+#include "res://scripts/systems/burn.gdshaderinc"
 instance uniform float fade : hint_range(0.0, 1.0) = 0.0;
 instance uniform float hurt : hint_range(0.0, 1.0) = 0.0;
 instance uniform float heat : hint_range(0.0, 1.0) = 0.0;
@@ -43,17 +44,19 @@ float noise3(vec3 p) {
 
 void fragment() {
 	vec3 burn = vec3(0.0);
+	float black = 1.0;
 	if (fade > 0.001) {
 		float gone = noise3(rest * 13.0) * 0.6 + noise3(rest * 60.0) * 0.4;
 		if (gone < fade * 1.05) {
 			discard;
 		}
-		burn = vec3(1.0, 0.62, 0.25) * smoothstep(0.09, 0.0, gone - fade * 1.05) * 1.4;
+		burn = burn_rim(gone - fade * 1.05);
+		black = burn_char(gone - fade * 1.05);
 	}
 	vec3 orm = texture(orm_map, UV).rgb;
 	vec3 col = texture(albedo_map, UV).rgb;
 	float wet = wetness * (1.0 - orm.b) * 0.8;
-	ALBEDO = col * mix(1.0, 0.62, wet) * (1.0 + hurt * 0.35);
+	ALBEDO = col * mix(1.0, 0.62, wet) * (1.0 + hurt * 0.35) * black;
 	NORMAL_MAP = texture(normal_map, UV).rgb;
 	NORMAL_MAP_DEPTH = bump;
 	AO = orm.r;
@@ -62,7 +65,7 @@ void fragment() {
 	METALLIC = orm.b * polish;
 	SPECULAR = 0.4;
 	if (heat > 0.001) {
-		burn += vec3(1.0, 0.30, 0.07) * smoothstep(0.055, 0.0, abs(noise3(rest * 21.0) - 0.5)) * heat * 2.6;
+		burn += burn_veins(abs(noise3(rest * 21.0) - 0.5), smoothstep(0.36, 0.62, noise3(rest * 6.0 + 5.0)), heat);
 	}
 	EMISSION = burn + glow_colour * texture(glow_map, UV).r * glow;
 }

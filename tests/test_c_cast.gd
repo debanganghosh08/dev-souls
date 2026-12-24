@@ -59,7 +59,7 @@ func _run(brain: EnemyBrain, seconds: float) -> int:
 
 func test_every_kind_is_whole() -> void:
 	var kinds: Array = EnemyTable.kinds()
-	assert_true(kinds.size() >= 13, "ten kinds and three bosses")
+	assert_true(kinds.size() >= 13, "ten kinds and four bosses")
 	var bosses: int = 0
 	for id: String in kinds:
 		var kind: Dictionary = EnemyTable.kind(id)
@@ -76,7 +76,7 @@ func test_every_kind_is_whole() -> void:
 			assert_true(move.damage < 45.0, tag + " never takes half a life at once")
 			assert_true(move.windup >= (0.45 if move.weight > 0.0 else 0.35), tag + " can be seen coming")
 			assert_true(move.next == "" or move.next_index >= 0, tag + " leads to a move that exists")
-	assert_eq(bosses, 3, "three bosses")
+	assert_eq(bosses, 4, "four bosses")
 
 
 func test_every_kind_stands_up_dressed() -> void:
@@ -414,7 +414,7 @@ func test_the_spawns_stand_on_dry_open_ground() -> void:
 		assert_true(EnemyTable.has_kind(str(row["kind"])), tag + " is of a known kind")
 		var boss: bool = EnemyTable.kind(str(row["kind"])).has("boss")
 		bosses += 1 if boss else 0
-		assert_true(not boss or float(row.get("arena", 0.0)) >= 10.0, tag + " has a ring to wake in")
+		assert_true(not boss or float(row.get("arena", 0.0)) >= 10.0 or row.has("room"), tag + " has a ring to wake in")
 		assert_true(at.distance_to(Vector2(start.x, start.z)) >= 40.0, tag + " leaves the player's first steps alone")
 		for village: Array in VILLAGES:
 			assert_true(at.distance_to(Vector2(village[0], village[1])) > 48.0, tag + " is not in a village")

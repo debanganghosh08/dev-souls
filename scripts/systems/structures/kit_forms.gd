@@ -41,14 +41,18 @@ static func piece(kind: String, b: StructureMeshBuilder, skins: Array, lights: A
 
 ## The kit's own surfaces plus the few flat ones only these pieces need.
 static func material(name: String) -> Material:
-	if not ["glow", "pane", "void", "banner", "trim", "wax", "deadwood"].has(name):
+	if not ["glow", "pane", "void", "banner", "trim", "wax", "deadwood", "daypane", "leather", "leather_red", "leather_dark"].has(name):
 		return StructureMaterials.surface_material(name)
-	if name == "glow" or name == "pane":
+	if name == "glow" or name == "pane" or name == "daypane":
 		if not _mats.has(name):
 			var glass := ShaderMaterial.new()
 			glass.shader = preload("res://scripts/systems/structures/window_glass.gdshader")
 			if name == "pane": # nobody home
 				glass.set_shader_parameter(&"strength", 0.0)
+			elif name == "daypane": # from inside the room: the sky through it, and next to nothing at night
+				glass.set_shader_parameter(&"fire", Color(0.62, 0.72, 0.88))
+				glass.set_shader_parameter(&"strength", 0.05)
+				glass.set_shader_parameter(&"by_day", 22.0)
 			_mats[name] = glass
 		return _mats[name]
 	if not _mats.has(name):
@@ -74,6 +78,9 @@ static func material(name: String) -> Material:
 				m.normal_scale = 1.4
 				m.uv1_triplanar = true
 				m.uv1_scale = Vector3.ONE * 1.4
+			"leather", "leather_red", "leather_dark": # the spines of books
+				m.albedo_color = {"leather": Color(0.20, 0.125, 0.07), "leather_red": Color(0.135, 0.035, 0.028), "leather_dark": Color(0.05, 0.052, 0.045)}[name]
+				m.roughness = 0.7
 			"wax":
 				m.albedo_color = Color(0.80, 0.74, 0.60)
 				m.roughness = 0.6

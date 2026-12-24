@@ -73,6 +73,6 @@ void fragment() {
 	METALLIC = orm.b * (1.0 - max(dirt * 0.85, matt));
 	// loose fibres catch the light along the edge of wool
 	float edge = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
-	ALBEDO *= 1.0 + edge * fuzz * 1.6;
+	ALBEDO *= (1.0 + edge * fuzz * 1.6) * charred(n);
 	EMISSION = burning(n);
 }

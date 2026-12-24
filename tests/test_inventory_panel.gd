@@ -97,7 +97,7 @@ func test_progress_header_maths_including_the_edges() -> void:
 	var everything: Dictionary = {}
 	for id: StringName in _inv.all_definitions():
 		everything[id] = 2
-	assert_eq(InventoryRows.progress(_rows(everything)), Vector2i(111, 111), "all found: the 69 of the gear catalogue count once they are held")
+	assert_eq(InventoryRows.progress(_rows(everything)), Vector2i(113, 113), "all found: the 71 of the gear catalogue count once they are held")
 	assert_eq(InventoryRows.unknown_count(_rows(everything)), 0, "nothing unknown once all are found")
 	assert_eq(InventoryRows.kindling_progress(_rows({})), Vector2i(0, 3), "no kindling of three")
 	assert_eq(InventoryRows.kindling_progress(_rows({&"kindling_red": 5})), Vector2i(1, 3), "kindling counts distinct kinds, not pieces")

@@ -21,6 +21,7 @@ uniform float wrap : hint_range(0.0, 0.6) = 0.1;
 uniform vec3 wrap_colour : source_color = vec3(1.0);
 // what another garment covers is not drawn, so it cannot come through: nearer the middle than x, between y and z
 uniform vec3 tucked = vec3(0.0);
+#include "res://scripts/systems/burn.gdshaderinc"
 instance uniform float fade : hint_range(0.0, 1.0) = 0.0;
 instance uniform float hurt : hint_range(0.0, 1.0) = 0.0;
 instance uniform float heat : hint_range(0.0, 1.0) = 0.0;
@@ -51,11 +52,19 @@ float gone(vec2 n) {
 }
 
 vec3 burning(vec2 n) {
-	vec3 glow = vec3(1.0, 0.30, 0.07) * smoothstep(0.055, 0.0, abs(noise3(rest.xyz * 9.0) - 0.5)) * heat * 2.6;
+	vec3 glow = vec3(0.0);
+	if (heat > 0.001) {
+		glow = burn_veins(abs(noise3(rest.xyz * 9.0) - 0.5), smoothstep(0.36, 0.62, noise3(rest.xyz * 2.7 + 5.0)), heat);
+	}
 	if (fade > 0.001) {
-		glow += vec3(1.0, 0.62, 0.25) * smoothstep(0.09, 0.0, gone(n) - fade * 1.05) * 1.4;
+		glow += burn_rim(gone(n) - fade * 1.05);
 	}
 	return glow;
+}
+
+// how black the fire has made it
+float charred(vec2 n) {
+	return fade > 0.001 ? burn_char(gone(n) - fade * 1.05) : 1.0;
 }
 
 // Burley and GGX as the engine has them, and two things more: light that wraps a little round the edge, and the sun

@@ -20,7 +20,8 @@ const BURIED := -2.0
 const CLEAR := 1.6
 
 
-static func of(entries: Array) -> Array[Dictionary]:
+## `indoors`: the whole layout is the inside of something (`"indoors": true` in the file) and grows no moss.
+static func of(entries: Array, indoors: bool = false) -> Array[Dictionary]:
 	var boxes: Array[Dictionary] = []
 	var mine: Array[Dictionary] = []
 	var flat := PackedVector2Array()
@@ -47,7 +48,7 @@ static func of(entries: Array) -> Array[Dictionary]:
 	for e: int in mine.size():
 		var box: Dictionary = mine[e]
 		if box.is_empty():
-			out.append({"base": _base(entries[e]), "deep": _deep(entries[e], rooms)})
+			out.append({"base": _base(entries[e]), "deep": indoors or _deep(entries[e], rooms)})
 			continue
 		var here: Vector2 = _flat((box["at"] as Transform3D).origin)
 		var far: float = float(box["reach"]) + (CLEAR if WALLS.has(str(box["kind"])) else NEAR * 2.0)
@@ -57,7 +58,7 @@ static func of(entries: Array) -> Array[Dictionary]:
 				around.append(boxes[i])
 		var found: Dictionary = _look_around(box, around)
 		found["base"] = _base(entries[e])
-		found["deep"] = _deep(entries[e], rooms)
+		found["deep"] = indoors or _deep(entries[e], rooms)
 		out.append(found)
 	return out
 

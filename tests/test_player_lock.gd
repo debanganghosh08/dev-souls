@@ -56,3 +56,10 @@ func test_the_camera_looks_down_on_a_man_and_up_at_a_giant() -> void:
 	assert_true(man < deg_to_rad(-10.0), "down on level ground")
 	assert_true(giant > man + 0.15, "higher for something tall")
 	assert_true(CameraRig.held_pitch(0.3, 40.0, -13.0) <= deg_to_rad(14.01) and CameraRig.held_pitch(0.3, -40.0, -13.0) >= deg_to_rad(-38.01), "inside its limits")
+
+
+func test_the_camera_gives_way_to_a_wall_at_the_shoulder() -> void:
+	assert_eq(CameraRig.side_step(1.0, 0.25, 0.016), 0.25, "in at once, or it is inside the wall for a moment")
+	var out: float = CameraRig.side_step(0.25, 1.0, 0.016)
+	assert_true(out > 0.25 and out < 0.35, "out again gently (%.2f)" % out)
+	assert_eq(CameraRig.side_step(1.0, 1.0, 0.016), 1.0, "and not at all in the open")

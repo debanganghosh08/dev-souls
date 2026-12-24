@@ -48,6 +48,7 @@
 		"sword": {"model": "../../scenes/props/arms/sword.tscn", "scale": 1.05},
 		"greatsword": {"model": "../../scenes/props/arms/headstone_greatsword.tscn", "scale": 1.2},
 		"axe": {"model": "../../scenes/props/arms/bearded_axe.tscn", "scale": 1.12, "turn": [0, 180, 0]},
+		"gate_bolt": {"model": "../../scenes/props/arms/gate_bolt.tscn", "scale": 1.2},
 		"great_axe": {"model": "../../scenes/props/arms/unlaid_axe.tscn", "scale": 1.7, "turn": [0, 180, 0]},
 		"hammer": {"model": "../../scenes/props/arms/keel_hammer.tscn", "scale": 1.25},
 		"spear": {"model": "../../scenes/props/arms/spear.tscn", "scale": 1.15},
@@ -218,6 +219,29 @@
 				{"id": "third_blow", "clip": "Sword_Over", "windup": 0.85, "active": 0.18, "recovery": 1.7, "damage": 34, "reach": 4.2, "arc": 55, "max": 0, "weight": 0, "lunge": 3.6, "heavy": true}
 			],
 			"loot": {"keel_hammer": 1.0}
+		},
+		"boss_morrow": {
+			"name": "Lord Morrow, Who Shut the Gate",
+			"look": {
+				"model": "characters/folk_elder.glb", "scale": 1.5, "skin": "corpse", "eyes": "dead", "dirty_skin": 0.7, "hair": "#8d887b",
+				"parts": {"Mail": {"tint": "#4a4843", "fray": 0.05}, "Gown": {"tint": "#3a1716", "fray": 0.16, "hem": 0.4}, "Halfplate": "#565a5e", "Mantle": {"tint": "#2a1213", "hem": 0.4, "fray": 0.12}, "Belt": "#231a13", "Bracers": "#3b2d22", "Boots": "#241e19", "Swept": {}, "Greatbeard": {}},
+				"grime": 0.5, "damp": 0.1, "right": "gate_bolt", "right_scale": 0.95, "rust": 0.55
+			},
+			"radius": 0.58, "height": 2.75, "hp": 700, "poise": 130, "walk": 1.25, "chase": 3.4, "strafe": 1.1, "turn": 4.2, "sight": 40, "hear": 30, "leash": 40, "prefer": 3.4,
+			"aggression": 0.85, "block": 0.0, "block_cut": 0.0, "dodge": 0.0,
+			"clips": {"idle": "Sword_Idle", "walk": "Walk_Formal", "run": "Jog", "hit": "", "stagger": "Knockback", "death": "Fall_Dead"},
+			"boss": {"id": "morrow", "phase_at": 0.5, "roar": 1.7, "speed_up": 1.2, "line": "He barred it from the inside, and nobody ever asked him to open."},
+			"moves": [
+				{"id": "draw_bolt", "clip": "Sword_A", "windup": 0.8, "active": 0.18, "recovery": 0.9, "damage": 23, "reach": 3.8, "arc": 130, "max": 3.8, "weight": 5, "lunge": 2.2, "heavy": true, "next": "shut_bolt"},
+				{"id": "shut_bolt", "clip": "Sword_B", "windup": 0.62, "active": 0.18, "recovery": 1.15, "damage": 23, "reach": 3.8, "arc": 130, "max": 0, "weight": 0, "lunge": 2.2, "heavy": true},
+				{"id": "drop_bar", "clip": "Sword_Over", "windup": 1.15, "active": 0.18, "recovery": 1.4, "damage": 36, "reach": 4.0, "arc": 50, "max": 4.2, "weight": 4, "lunge": 2.8, "heavy": true, "cooldown": 4},
+				{"id": "turn_out", "clip": "Sword_C", "windup": 0.95, "active": 0.22, "recovery": 1.3, "damage": 28, "reach": 3.5, "arc": 75, "min": 4.0, "max": 8.5, "weight": 5, "lunge": 11.0, "heavy": true, "cooldown": 6},
+				{"id": "door_shut", "clip": "Chop", "windup": 1.4, "active": 0.2, "recovery": 1.6, "damage": 33, "reach": 5.0, "arc": 360, "max": 4.6, "weight": 5, "lunge": 0.0, "heavy": true, "phase": 2, "cooldown": 9, "slam": true},
+				{"id": "three_knocks", "clip": "Sword_A", "windup": 0.65, "active": 0.17, "recovery": 0.4, "damage": 19, "reach": 3.8, "arc": 130, "max": 3.8, "weight": 5, "lunge": 2.8, "heavy": true, "phase": 2, "cooldown": 6, "next": "second_knock"},
+				{"id": "second_knock", "clip": "Sword_B", "windup": 0.48, "active": 0.17, "recovery": 0.5, "damage": 19, "reach": 3.8, "arc": 130, "max": 0, "weight": 0, "lunge": 2.8, "heavy": true, "next": "third_knock"},
+				{"id": "third_knock", "clip": "Sword_Over", "windup": 1.0, "active": 0.18, "recovery": 1.7, "damage": 34, "reach": 4.0, "arc": 55, "max": 0, "weight": 0, "lunge": 3.4, "heavy": true}
+			],
+			"loot": {"gate_bolt": 1.0}
 		},
 		"boss_unlaid": {
 			"name": "The Unlaid",

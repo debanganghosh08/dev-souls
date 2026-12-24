@@ -362,6 +362,18 @@
       "dest": "assets/models/arms/fellers_great_axe.glb"
     },
     {
+      "id": "arms-gate_bolt",
+      "source": "ambientcg",
+      "name": "Gate bolt (built here, painted with ambientCG scans)",
+      "author": "Dev Souls (shape, painting); Lennart Demes, ambientCG (Metal062C, Metal052C, Metal046B, Metal025, Rust007, Leather033C, Wood060, Wood062, Wood049)",
+      "source_url": "https://ambientcg.com and https://docs.ambientcg.com/license/",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/build_arms.py",
+      "bytes": 1042340,
+      "sha256": "6801a2763c06a47e4b3f8fc3a645f29b13624ccb1a00814024d3f415f5b53c32",
+      "dest": "assets/models/arms/gate_bolt.glb"
+    },
+    {
       "id": "arms-grey_bodkin",
       "source": "ambientcg",
       "name": "Grey bodkin (built here, painted with ambientCG scans)",
