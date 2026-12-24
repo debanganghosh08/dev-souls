@@ -50,18 +50,19 @@ func trees() -> int:
 func _build(key: Vector2i) -> void:
 	var rows: Dictionary = _forest.grounded_chunk(key)
 	var positions: PackedVector3Array = rows["positions"]
-	var by_kind: Dictionary = {}
-	for i: int in positions.size():
-		var kind: String = rows["archetypes"][i]
-		if not by_kind.has(kind):
-			by_kind[kind] = []
-		(by_kind[kind] as Array).append(Transform3D(
-				Basis.from_euler(Vector3(0.0, rows["yaws"][i], 0.0)).scaled(Vector3.ONE * float(rows["scales"][i])), positions[i]))
-	for kind: String in by_kind:
-		var crown: ArrayMesh = _forest.far_crown(kind)
+	var by_tree: Dictionary = {}
+	for group: Dictionary in _forest.groups_of(key, positions, rows["archetypes"]):
+		var tree: Array = [group["kind"], group["shape"]]
+		if not by_tree.has(tree):
+			by_tree[tree] = []
+		for i: int in group["members"] as Array:
+			(by_tree[tree] as Array).append(Transform3D(
+					Basis.from_euler(Vector3(0.0, rows["yaws"][i], 0.0)).scaled(Vector3.ONE * float(rows["scales"][i])), positions[i]))
+	for tree: Array in by_tree:
+		var crown: ArrayMesh = _forest.far_crown(tree[0], tree[1])
 		if crown == null or crown.get_surface_count() == 0:
 			continue
-		var xforms: Array = by_kind[kind]
+		var xforms: Array = by_tree[tree]
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = crown
@@ -69,7 +70,7 @@ func _build(key: Vector2i) -> void:
 		for i: int in xforms.size():
 			mm.set_instance_transform(i, xforms[i])
 		var node := MultiMeshInstance3D.new()
-		node.name = "Far_%s_%d_%d" % [kind, key.x, key.y]
+		node.name = "Far_%s%d_%d_%d" % [tree[0], tree[1], key.x, key.y]
 		node.multimesh = mm
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		node.visibility_range_begin = maxf(0.0, _forest.cull_distance - OVERLAP)

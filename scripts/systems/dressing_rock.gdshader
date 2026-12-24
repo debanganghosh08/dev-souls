@@ -37,12 +37,13 @@ void vertex() {
 void fragment() {
 	vec3 scan = texture(albedo_tex, UV).rgb;
 	float grey = dot(scan, vec3(0.299, 0.587, 0.114));
-	vec3 base = mix(vec3(grey), scan, saturation) * tint;
+	// The moss in the scan itself is dead on either island.
+	vec3 base = mix(vec3(grey), scan, saturation * (1.0 - 0.9 * max(ash, snow))) * tint;
 	vec3 orm = texture(orm_tex, UV).rgb;
 	float up = normalize(world_normal).y * (FRONT_FACING ? 1.0 : -1.0);
 	// The scan's own light and dark break the moss line up, so it is never a clean contour.
 	float cover = smoothstep(moss_from, moss_from + 0.3, up + (grey - 0.3) * 0.6) * max(moss, max(ash * 0.8, snow));
-	base *= 1.0 - 0.55 * ash;
+	base *= 1.0 - 0.65 * ash;
 	vec3 lies = mix(moss_color * (0.55 + grey * 1.2), vec3(0.05, 0.047, 0.05), ash);
 	lies = mix(lies, vec3(0.62, 0.65, 0.70), snow);
 	// Rain darkens and polishes what looks up; the underside of an overhang stays dry.

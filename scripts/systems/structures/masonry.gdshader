@@ -51,6 +51,8 @@ global uniform float wetness;
 // floor of a hall, which looks up just the same, does not.
 uniform vec3 snow_land = vec3(-840.0, 230.0, 160.0);
 uniform float snow_from = 1.7;
+// The burnt island, held the same way: soot climbs its walls and ash lies where moss would.
+uniform vec3 ash_land = vec3(832.0, -560.0, 150.0);
 
 varying vec3 v_world;
 varying vec3 v_normal;
@@ -64,6 +66,7 @@ varying flat float v_moss;
 // 1 for a piece of a buried room (green of nought, see kit_context.gd): no sun comes back to it and little grows.
 varying flat float v_deep;
 varying flat float v_snow;
+varying flat float v_ash;
 
 vec2 own_shift(float tone) {
 	return fract(vec2(tone * 7.31, tone * 13.17));
@@ -89,6 +92,7 @@ void vertex() {
 	v_deep = COLOR.g < 0.002 ? 1.0 : 0.0;
 	v_height = v_world.y - MODEL_MATRIX[3].y + (1.0 - v_deep) * (COLOR.g * 32.0 - 24.0 + INSTANCE_CUSTOM.x);
 	v_snow = (1.0 - v_deep) * (1.0 - smoothstep(snow_land.z - 25.0, snow_land.z, distance(MODEL_MATRIX[3].xz, snow_land.xy)));
+	v_ash = 1.0 - smoothstep(ash_land.z - 25.0, ash_land.z, distance(MODEL_MATRIX[3].xz, ash_land.xy));
 	NORMAL = normalize(NORMAL);
 	TANGENT = normalize(t * mat3(MODEL_MATRIX));
 	BINORMAL = normalize(b * mat3(MODEL_MATRIX));
@@ -152,7 +156,13 @@ void fragment() {
 	float level = smoothstep(0.35, 0.9, gn.y);
 	float grow = 0.05 + level * 0.45 + wet * 0.55 + v_moss * 0.5 + (1.0 - cavity) * 0.3 + (broad - 0.5) * 1.1 + (fine - 0.5) * 0.9;
 	float mossy = smoothstep(0.42, 0.78, grow) * moss * (1.0 - 0.85 * v_deep) * (1.0 - 0.8 * v_snow);
-	col = mix(col, mix(moss_dark, moss_light, fine * 0.8 + 0.4 * (cavity - 0.4)), mossy);
+	col = mix(col, mix(mix(moss_dark, moss_light, fine * 0.8 + 0.4 * (cavity - 0.4)), vec3(0.05, 0.047, 0.05), v_ash), mossy);
+
+	// Soot: heavy and ragged at the foot, in tongues above it, thin at the top.
+	if (v_ash > 0.0) {
+		float tongue = smoothstep(0.25, 0.75, run + (broad - 0.5) * 0.7 - v_height * 0.06);
+		col = mix(col, vec3(0.030, 0.027, 0.026) * (0.7 + 0.6 * fine), v_ash * clamp(0.38 + 0.5 * tongue, 0.0, 0.88) * (1.0 - 0.5 * v_deep));
+	}
 
 	// Worn arrises: the bevels are the only places where the normal turns fast, so curvature finds them.
 	float turn = length(fwidth(v_normal)) / max(length(fwidth(v_world)), 0.0005);

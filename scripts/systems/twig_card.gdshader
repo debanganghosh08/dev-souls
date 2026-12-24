@@ -44,9 +44,12 @@ uniform float wind_speed : hint_range(0.0, 4.0) = 1.0;
 // The weather's wind (W-WEATHER, project.godot [shader_globals]): 1 is the calm these trees were tuned in.
 // It scales the sway only; the speed is a phase, and easing a phase makes every tree jump.
 global uniform float weather_wind;
+// The snowed-in island: x, z and radius as in the area's `biomes` (tests/test_ragged_rock.gd holds them together).
+uniform vec3 snow_land = vec3(-840.0, 230.0, 160.0);
 
 varying vec4 v_shade;
 varying float v_tree;
+varying float v_snow;
 
 float hash21(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -56,6 +59,9 @@ void vertex() {
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	v_tree = hash21(floor(origin.xz * 8.0));
 	v_shade = COLOR;
+	// Snow lies on the outer needles that look up, and more on some sprays than on others.
+	v_snow = 1.0 - smoothstep(snow_land.z - 25.0, snow_land.z, distance(origin.xz, snow_land.xy));
+	v_snow *= smoothstep(0.3, 0.95, normalize(MODEL_NORMAL_MATRIX * NORMAL).y + (COLOR.g - 0.5) * 0.7) * smoothstep(0.25, 0.8, COLOR.r);
 	float phase = v_tree * 6.2831853 + origin.x * 0.05 + origin.z * 0.037;
 	float t = TIME * wind_speed;
 	float w = COLOR.b * sqrt(0.6 + 0.4 * weather_wind);
@@ -77,7 +83,7 @@ void fragment() {
 	c *= 1.0 + card_variation * cv;
 	c = mix(c, vec3(dot(c, vec3(0.3333))) * vec3(1.08, 0.98, 0.8), smoothstep(0.86, 1.0, v_shade.g) * 0.5);
 	float shade = mix(inner_dark, 1.0, v_shade.r);
-	ALBEDO = c * shade;
+	ALBEDO = mix(c * shade, vec3(0.62, 0.65, 0.70), v_snow * 0.8);
 	AO = mix(0.55, 1.0, v_shade.r);
 	AO_LIGHT_AFFECT = 0.25;
 	NORMAL = FRONT_FACING ? NORMAL : -NORMAL;

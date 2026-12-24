@@ -81,9 +81,11 @@ func test_rocks_know_the_burnt_and_the_snowed_in_island() -> void:
 		if land != "":
 			var want: String = "%s = vec3(%.1f, %.1f, %.1f)" % [land, row["centre"][0], row["centre"][1], row["radius"]]
 			assert_true(code.contains(want), "the rock shader's %s is the biome's circle (%s)" % [land, want])
+			var walls: String = FileAccess.get_file_as_string("res://scripts/systems/structures/masonry.gdshader")
+			assert_true(walls.contains(want), "walls wear snow or soot on the same island (%s)" % want)
 			if land == "snow_land":
-				var walls: String = FileAccess.get_file_as_string("res://scripts/systems/structures/masonry.gdshader")
-				assert_true(walls.contains(want), "roofs and wall tops wear snow on the same island (%s)" % want)
+				var needles: String = FileAccess.get_file_as_string("res://scripts/systems/twig_card.gdshader")
+				assert_true(needles.contains(want), "and the pines wear snow there")
 
 
 func test_a_fallen_standing_stone_lies_in_the_ground() -> void:

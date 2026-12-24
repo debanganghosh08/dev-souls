@@ -31,6 +31,8 @@ extends Node3D
 @export var collider_count: int = 96
 @export var lod1_distance: float = 45.0
 @export var cull_distance: float = 140.0
+## Multiplies the bark's own colour, [r, g, b]: a burnt wood is charred. Empty leaves it as it grew.
+@export var bark_tint: Array = []
 
 var _forest: Forest = null
 var _hf: Heightfield = null
@@ -55,6 +57,7 @@ func build() -> void:
 	_forest.count = 0
 	_forest.archetype_mix = mix
 	_forest.seed_value = seed_value
+	_forest.mix_shapes = true
 	_forest.grove_centre = Vector2(centre_x, centre_z)
 	_forest.grove_radius = radius
 	_forest.grove_clearing = 0.0
@@ -68,7 +71,26 @@ func build() -> void:
 	_forest.placement_filter = allows
 	add_child(_forest)
 	_forest.rebuild()
+	_tint_bark()
 	_build_usec = Time.get_ticks_usec() - started
+
+
+func _tint_bark() -> void:
+	if bark_tint.size() < 3:
+		return
+	var charred: Dictionary = {}
+	for child: Node in _forest.get_children():
+		if not (child is MultiMeshInstance3D and String(child.name).begins_with("Trunk")):
+			continue
+		var node := child as MultiMeshInstance3D
+		var bark := node.multimesh.mesh.surface_get_material(0) as StandardMaterial3D
+		if bark == null:
+			continue
+		if not charred.has(bark):
+			var own := bark.duplicate() as StandardMaterial3D
+			own.albedo_color = bark.albedo_color * Color(float(bark_tint[0]), float(bark_tint[1]), float(bark_tint[2]))
+			charred[bark] = own
+		node.material_override = charred[bark]
 
 
 ## Whether a trunk may stand at world (x, z).

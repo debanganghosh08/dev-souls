@@ -31,6 +31,12 @@ const FAR := Vector3(INF, INF, INF)
 const NEAR_RANGE_CAP := 40.0
 ## A chunk holding more trees of one archetype than this is drawn as four quarters (see _build_chunk).
 const SPLIT_ABOVE := 36
+## How many different trees each kind is grown as (one when not named). A patch of forest (a chunk, or a quarter of a
+## crowded one) wears one of them, so the variety costs no draws; `mix_shapes` deals them out tree by tree instead.
+const SHAPES := {"fir": 3, "pine": 3, "dead": 5}
+## The trees are grown from this and not from seed_value, so every wood in the world shares one set of meshes and an
+## island's stand streams in without growing its own.
+const MESH_SEED := 20261024
 const FAR_RANGE_FRACTION := 0.32
 const FAR_MIN_BAND := 30.0
 const LOD_HYSTERESIS := 3.0
@@ -44,6 +50,8 @@ signal residency_changed()
 @export var radius: float = 60.0
 @export var clearing_radius: float = 8.0
 @export var seed_value: int = 1
+## Deal the shapes tree by tree: for a small stand, where one draw more per shape is nothing.
+@export var mix_shapes: bool = false
 @export var lod1_distance: float = 45.0
 @export var cull_distance: float = 140.0
 ## How many trees carry a StaticBody3D at once. The bodies are a POOL: they are made once and moved onto
@@ -118,8 +126,8 @@ var _plan: Dictionary = {}
 var _chunk_plan: Dictionary = {}
 var _trees: Dictionary = {}
 static var _mesh_cache: Dictionary = {}
-# Vertex counts per archetype ({"trunk", "cards", "cards1"}), read once per mesh: surface_get_arrays copies
-# the whole surface, which is nothing per build and a hitch per freed tree.
+# Vertex counts of each archetype's first shape, which stands for the others ({"trunk", "cards", "cards1"}), read
+# once: surface_get_arrays copies the whole surface, which is nothing per build and a hitch per freed tree.
 var _verts: Dictionary = {}
 var _chunk_nodes: Dictionary = {}
 var _chunk_rows: Dictionary = {}
@@ -210,12 +218,15 @@ func rebuild() -> void:
 	for archetype: String in names:
 		if _trees.has(archetype):
 			continue
-		_trees[archetype] = _tree_meshes(archetype, hash(archetype) ^ seed_value)
+		var shapes: Array[Dictionary] = []
+		for shape: int in int(SHAPES.get(archetype, 1)):
+			shapes.append(_tree_meshes(archetype, hash(archetype) ^ (MESH_SEED + shape * 7919)))
+		_trees[archetype] = shapes
 	_mesh_usec = Time.get_ticks_usec() - started
 	_verts.clear()
 	for archetype: String in _trees:
-		var lod0: Dictionary = (_trees[archetype] as Dictionary)["lod0"]
-		var lod1: Dictionary = (_trees[archetype] as Dictionary)["lod1"]
+		var lod0: Dictionary = _trees[archetype][0]["lod0"]
+		var lod1: Dictionary = _trees[archetype][0]["lod1"]
 		_verts[archetype] = {"trunk": _vertex_count(lod0["trunk"]), "cards": _vertex_count(lod0["cards"]),
 			"cards1": _vertex_count(lod1["cards"])}
 	_rows_dirty = true
@@ -744,8 +755,40 @@ func grounded_chunk(key: Vector2i) -> Dictionary:
 
 
 ## The crown of `archetype` at its simplest, for forest_far.gd; null for a kind this forest does not grow.
-func far_crown(archetype: String) -> ArrayMesh:
-	return ((_trees[archetype] as Dictionary)["lod2"] as Dictionary)["cards"] if _trees.has(archetype) else null
+func far_crown(archetype: String, shape: int = 0) -> ArrayMesh:
+	return _trees[archetype][shape]["lod2"]["cards"] if _trees.has(archetype) else null
+
+
+## A grounded chunk's trees sorted into what is drawn together: rows of {kind, shape, cell, crowded, members}.
+## forest_far.gd asks the same question, so a tree keeps its shape when it changes hands at cull_distance.
+func groups_of(key: Vector2i, positions: PackedVector3Array, names: PackedStringArray) -> Array[Dictionary]:
+	var by_kind: Dictionary = {}
+	for i: int in positions.size():
+		if not by_kind.has(names[i]):
+			by_kind[names[i]] = []
+		(by_kind[names[i]] as Array).append(i)
+	var out: Array[Dictionary] = []
+	for kind: String in by_kind:
+		var members: Array = by_kind[kind]
+		var crowded: bool = members.size() > SPLIT_ABOVE
+		var shapes: int = (_trees[kind] as Array).size()
+		var first: int = posmod(hash([key.x, key.y, kind]), shapes)
+		var mid := Vector3.ZERO
+		for i: int in members:
+			mid += positions[i] / float(members.size())
+		var groups: Dictionary = {}
+		for i: int in members:
+			# G-TREES: a visibility range is measured to the node's centre, so a 40 m chunk can only promise full
+			# detail within 12 m by keeping every tree within 40 m of its centre at the near level -- 1,400 trees
+			# in the densest wood. A crowded chunk is cut into quarters instead, each switching on its own.
+			var cell: int = (1 if positions[i].x > mid.x else 0) + (2 if positions[i].z > mid.z else 0) if crowded else 0
+			var shape: int = (first + (i if mix_shapes else cell)) % shapes
+			var at := Vector2i(cell, shape)
+			if not groups.has(at):
+				groups[at] = {"kind": kind, "shape": shape, "cell": cell, "crowded": crowded, "members": []}
+				out.append(groups[at])
+			(groups[at]["members"] as Array).append(i)
+	return out
 
 
 # Grounds one chunk's candidates through the level's sampler and filter and builds its multimeshes. The
@@ -763,45 +806,20 @@ func _build_chunk(key: Vector2i) -> void:
 	var yaws: PackedFloat32Array = grounded["yaws"]
 	var scales: PackedFloat32Array = grounded["scales"]
 	var rows: Array[Dictionary] = []
-	var by_archetype: Dictionary = {}
 	for i: int in positions.size():
-		var tree: Dictionary = (_trees[names[i]] as Dictionary)["lod0"]
-		rows.append({
-			"at": positions[i],
-			"yaw": yaws[i],
-			"scale": scales[i],
-			"archetype": names[i],
-			"radius": float(tree["collider_radius"]) * scales[i],
-			"height": float(tree["height"]) * scales[i],
-		})
-		if not by_archetype.has(names[i]):
-			by_archetype[names[i]] = []
-		(by_archetype[names[i]] as Array).append(i)
+		rows.append({"at": positions[i], "yaw": yaws[i], "scale": scales[i], "archetype": names[i]})
 	var nodes: Array[Node] = []
-	for archetype: String in by_archetype.keys():
-		var members: Array = by_archetype[archetype]
-		# G-TREES: a visibility range is measured to the node's centre, so a 40 m chunk can only promise full
-		# detail within 12 m by keeping every tree within 40 m of its centre at the near level -- 1,400 trees
-		# in the densest wood. A crowded chunk is cut into quarters instead, each switching on its own.
-		var cells: Dictionary = {0: members}
-		var near: float = minf(lod1_distance, NEAR_RANGE_CAP)
-		if members.size() > SPLIT_ABOVE:
-			cells = {}
-			near = minf(lod1_distance, NEAR_RANGE_CAP - chunk_size * 0.35)
-			var mid := Vector3.ZERO
-			for i: int in members:
-				mid += positions[i]
-			mid /= float(members.size())
-			for i: int in members:
-				var cell: int = (1 if positions[i].x > mid.x else 0) + (2 if positions[i].z > mid.z else 0)
-				if not cells.has(cell):
-					cells[cell] = []
-				(cells[cell] as Array).append(i)
-		for cell: int in cells:
-			var xforms: Array[Transform3D] = []
-			for i: int in cells[cell] as Array:
-				xforms.append(Transform3D(Basis.from_euler(Vector3(0.0, yaws[i], 0.0)).scaled(Vector3.ONE * scales[i]), positions[i]))
-			_add_levels(nodes, "%s_%d_%d_%d" % [archetype, key.x, key.y, cell], _trees[archetype], xforms, near)
+	for group: Dictionary in groups_of(key, positions, names):
+		var archetype: String = group["kind"]
+		var members: Array = group["members"]
+		var tree: Dictionary = _trees[archetype][group["shape"]]
+		var near: float = minf(lod1_distance, NEAR_RANGE_CAP - (chunk_size * 0.35 if group["crowded"] else 0.0))
+		var xforms: Array[Transform3D] = []
+		for i: int in members:
+			rows[i]["radius"] = float(tree["lod0"]["collider_radius"]) * scales[i]
+			rows[i]["height"] = float(tree["lod0"]["height"]) * scales[i]
+			xforms.append(Transform3D(Basis.from_euler(Vector3(0.0, yaws[i], 0.0)).scaled(Vector3.ONE * scales[i]), positions[i]))
+		_add_levels(nodes, "%s%d_%d_%d_%d" % [archetype, group["shape"], key.x, key.y, group["cell"]], tree, xforms, near)
 		var per: Dictionary = _stats["per_archetype"]
 		per[archetype] = int(per.get(archetype, 0)) + members.size()
 		var v: Dictionary = _verts[archetype]
