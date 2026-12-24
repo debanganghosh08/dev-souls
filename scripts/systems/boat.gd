@@ -376,27 +376,12 @@ func _landing() -> Vector3:
 	return Vector3(beside.x, surface_here - Water.SWIM_DEPTH - 0.05, beside.z)
 
 
-## A plank hull from boxes, so the scene holds no binary: a bottom, two gunwales, a thwart to stand by.
+## The skiff that is seen (BoatHull) and the box that is bumped into.
 func _build_hull() -> void:
-	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color(0.3, 0.22, 0.15)
-	wood.roughness = 0.95
-	var dark := StandardMaterial3D.new()
-	dark.albedo_color = Color(0.17, 0.12, 0.09)
-	dark.roughness = 0.95
 	var root := Node3D.new()
 	root.name = "Hull"
+	root.add_child(BoatHull.build(hull, draft))
 	add_child(root)
-	var bottom_h: float = 0.14
-	_plank(root, Vector3(hull.x * 0.8, bottom_h, hull.z * 0.92), Vector3(0.0, bottom_h * 0.5, 0.0), dark)
-	var wall_h: float = hull.y - bottom_h
-	var wall_t: float = 0.09
-	# Gunwales along the length, a transom at each end, and a thwart across the beam behind the seat.
-	_plank(root, Vector3(wall_t, wall_h, hull.z), Vector3(hull.x * 0.5 - wall_t * 0.5, bottom_h + wall_h * 0.5, 0.0), wood)
-	_plank(root, Vector3(wall_t, wall_h, hull.z), Vector3(-hull.x * 0.5 + wall_t * 0.5, bottom_h + wall_h * 0.5, 0.0), wood)
-	_plank(root, Vector3(hull.x, wall_h, wall_t), Vector3(0.0, bottom_h + wall_h * 0.5, hull.z * 0.5 - wall_t * 0.5), wood)
-	_plank(root, Vector3(hull.x, wall_h, wall_t), Vector3(0.0, bottom_h + wall_h * 0.5, -hull.z * 0.5 + wall_t * 0.5), wood)
-	_plank(root, Vector3(hull.x * 0.8, 0.05, 0.3), Vector3(0.0, hull.y * 0.6, hull.z * 0.3), wood)
 	var shape := CollisionShape3D.new()
 	shape.name = "HullShape"
 	var box := BoxShape3D.new()
@@ -404,13 +389,3 @@ func _build_hull() -> void:
 	shape.shape = box
 	shape.position = Vector3(0.0, hull.y * 0.5, 0.0)
 	add_child(shape)
-
-
-static func _plank(parent: Node3D, size: Vector3, at: Vector3, material: Material) -> void:
-	var m := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = size
-	m.mesh = box
-	m.material_override = material
-	m.position = at
-	parent.add_child(m)
