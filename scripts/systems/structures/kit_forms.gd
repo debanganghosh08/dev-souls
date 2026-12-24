@@ -41,7 +41,7 @@ static func piece(kind: String, b: StructureMeshBuilder, skins: Array, lights: A
 
 ## The kit's own surfaces plus the few flat ones only these pieces need.
 static func material(name: String) -> Material:
-	if not ["glow", "pane", "void", "banner", "trim", "wax", "deadwood", "daypane", "leather", "leather_red", "leather_dark"].has(name):
+	if not ["glow", "pane", "void", "candle", "banner", "trim", "wax", "deadwood", "daypane", "leather", "leather_red", "leather_dark"].has(name):
 		return StructureMaterials.surface_material(name)
 	if name == "glow" or name == "pane" or name == "daypane":
 		if not _mats.has(name):
@@ -62,6 +62,11 @@ static func material(name: String) -> Material:
 		match name:
 			"void":
 				m.albedo_color = Color(0.012, 0.012, 0.014)
+			"candle":
+				m.albedo_color = Color.BLACK
+				m.emission_enabled = true
+				m.emission = Color(1.0, 0.36, 0.07)
+				m.emission_energy_multiplier = 3.5
 			"banner":
 				m.albedo_color = Color(0.23, 0.035, 0.04)
 				m.cull_mode = BaseMaterial3D.CULL_DISABLED

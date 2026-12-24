@@ -24,6 +24,7 @@ const SINK := 1.8
 const Dress := preload("res://scripts/systems/structures/kit_dress.gd")
 const POST := 0.12
 const Garden := preload("res://scripts/systems/structures/kit_garden.gd")
+const Hay := preload("res://scripts/systems/structures/kit_hay.gd")
 
 
 static func make(kind: String, p: Dictionary, name: String = "") -> Dictionary:
@@ -137,8 +138,8 @@ static func fence(length: float, h: float, spacing: float, rails: int, broken: b
 	return finish("fence", [[b, mat]])
 
 
-## A rounded stack that swells at a third of its height and closes to a point. No hay texture exists in the
-## kit, so it wears whatever `mat` says (plaster by default, UNVERIFIED by eye).
+## A rounded stack that swells at a third of its height and closes to a point. The lathe is what one bumps into;
+## what shows is kit_hay.gd's, whatever `mat` says.
 static func haystack(r: float, h: float, sides: int, mat: String, sink: float, name: String) -> Dictionary:
 	var b := StructureKit.builder(mat, name)
 	var shape := CylinderShape3D.new()
@@ -147,7 +148,10 @@ static func haystack(r: float, h: float, sides: int, mat: String, sink: float, n
 	b.add_lathe(Transform3D.IDENTITY, PackedVector2Array([Vector2(r * 0.85, -sink), Vector2(r * 0.95, 0.0),
 			Vector2(r, h * 0.35), Vector2(r * 0.86, h * 0.7), Vector2(r * 0.5, h * 0.92), Vector2(0.03, h)]),
 			maxi(5, sides), shape, Vector3(0.0, (h - sink) * 0.5, 0.0))
-	return finish("haystack", [[b, mat]])
+	var out: Dictionary = finish("haystack", [[b, mat]])
+	out["dress"] = {"kind": "haystack"}
+	out["drawn"] = Hay.stack(r, h, sink, name)
+	return out
 
 
 ## A post with a crossbar, a slab of coat hanging under it, a head on top and one sleeve drooping off the

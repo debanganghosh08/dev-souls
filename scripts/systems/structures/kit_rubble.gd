@@ -3,6 +3,7 @@ extends RefCounted
 ## Fallen stones reach SPILL from the face, or TIGHT where a stair or a doorway is near.
 
 const KitSkin := preload("res://scripts/systems/structures/kit_skin.gd")
+const KitRound := preload("res://scripts/systems/structures/kit_skin_round.gd")
 const SPILL := 0.28
 const TIGHT := 0.1
 
@@ -96,3 +97,22 @@ static func turned(s: KitSkin, most: float) -> Basis:
 static func lump(s: KitSkin, lo: float, hi: float) -> Vector3:
 	var a: float = s.rng.randf_range(lo, hi)
 	return Vector3(a, a * s.rng.randf_range(0.5, 0.8), a * s.rng.randf_range(0.65, 1.0))
+
+
+## A bed of live coals raked into a low uneven heap `r` metres across its middle, thinning to single coals at the rim.
+static func coals(r: float, count: int, seed: int, name: String) -> Dictionary:
+	var forms: GDScript = load("res://scripts/systems/structures/kit_forms.gd")
+	var b := StructureKit.builder("stone", name)
+	var s: KitSkin = forms.skin("coals%s%d" % [name, seed])
+	var tall: float = r * 0.16
+	KitRound.lathe(s, Transform3D.IDENTITY, PackedVector2Array([Vector2(r * 0.82, -0.05), Vector2(r * 0.55, tall * 0.55), Vector2(0.02, tall)]), 11,
+			KitSkin.MASONRY_UV, 1.0)
+	for _i: int in count:
+		var a: float = s.rng.randf() * TAU
+		var out: float = pow(s.rng.randf(), 0.62)
+		var bed: float = tall * maxf(0.0, 1.0 - out * 1.15)
+		var size: Vector3 = lump(s, 0.09, 0.27) * (1.0 - out * 0.35)
+		s.stone(turned(s, 0.9), Vector3(cos(a) * out * r, bed + size.y * s.rng.randf_range(0.05, 0.4), sin(a) * out * r), size)
+	b.add_box(Transform3D(Basis.IDENTITY, Vector3(0.0, tall * 0.4, 0.0)), Vector3(r * 1.3, tall * 0.8, r * 1.3))
+	return forms.piece("coals", b, [[s, "ember"]], [{"at": [0.0, tall + 0.3, 0.0], "energy": 1.6 + r, "range": 3.0 + r * 3.0,
+			"flame": 0.0, "flicker": 0.12, "day": 0.5, "cull": 70.0}])

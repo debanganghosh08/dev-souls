@@ -666,13 +666,13 @@
 			"yaw": 90,
 			"params": {
 				"w": 4.800000000000001,
-				"h": 2.4,
+				"h": 3.3,
 				"t": 0.3,
 				"mat": "blocks",
 				"opening": {
-					"width": 2.7,
-					"height": 1.5,
-					"sill": 0.6
+					"width": 3.0,
+					"height": 2.2,
+					"sill": 0.75
 				}
 			}
 		},
@@ -688,13 +688,13 @@
 			"yaw": -90,
 			"params": {
 				"w": 4.800000000000001,
-				"h": 2.4,
+				"h": 3.3,
 				"t": 0.3,
 				"mat": "blocks",
 				"opening": {
-					"width": 2.7,
-					"height": 1.5,
-					"sill": 0.6
+					"width": 3.0,
+					"height": 2.2,
+					"sill": 0.75
 				}
 			}
 		},
@@ -710,13 +710,13 @@
 			"yaw": 0,
 			"params": {
 				"w": 4.800000000000001,
-				"h": 2.4,
+				"h": 3.3,
 				"t": 0.3,
 				"mat": "blocks",
 				"opening": {
-					"width": 2.7,
-					"height": 1.5,
-					"sill": 0.6
+					"width": 3.0,
+					"height": 2.2,
+					"sill": 0.75
 				}
 			}
 		},
@@ -732,33 +732,14 @@
 			"yaw": 180,
 			"params": {
 				"w": 4.800000000000001,
-				"h": 2.4,
+				"h": 3.3,
 				"t": 0.3,
 				"mat": "blocks",
 				"opening": {
-					"width": 2.7,
-					"height": 1.5,
-					"sill": 0.6
+					"width": 3.0,
+					"height": 2.2,
+					"sill": 0.75
 				}
-			}
-		},
-		{
-			"name": "lantern_cap",
-			"group": "top",
-			"kind": "pitched_roof",
-			"at": [
-				0,
-				15.6,
-				0
-			],
-			"yaw": 0,
-			"params": {
-				"w": 4.800000000000001,
-				"d": 4.800000000000001,
-				"rise": 0.9,
-				"t": 0.14,
-				"overhang": 0.35,
-				"mat": "roof"
 			}
 		},
 		{
@@ -767,12 +748,12 @@
 			"kind": "beacon",
 			"at": [
 				0,
-				13.9,
+				13.2,
 				0
 			],
 			"yaw": 0,
 			"params": {
-				"h": 1.5,
+				"h": 1.55,
 				"radius": 0.6,
 				"sink": 0,
 				"energy": 5.4,
@@ -812,6 +793,30 @@
 				"riser": 0.3,
 				"tread": 0.35,
 				"mat": "blocks"
+			}
+		},
+		{
+			"name": "dress",
+			"kind": "tower_dress",
+			"at": [
+				0,
+				0,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"half": 3.25,
+				"storey": 3.3,
+				"whole": 4,
+				"door": 1.4,
+				"gallery": 3.7,
+				"spire": {
+					"half": 2.55,
+					"at": 16.5,
+					"h": 4.8
+				},
+				"mat": "blocks",
+				"seed": 5
 			}
 		}
 	]

@@ -17,6 +17,7 @@ extends RefCounted
 
 const SHADER := preload("res://scripts/systems/enemies/cast.gdshader")
 const GHOST := preload("res://scripts/systems/enemies/cast_ghost.gdshader")
+const CoatLook := preload("res://scripts/systems/coat_look.gd")
 const MODELS := "res://assets/models/"
 const CLOTH := 0.0
 const SKIN := 0.25
@@ -76,6 +77,9 @@ static func build(look: Dictionary, key: String, gear: Dictionary = {}) -> Node3
 	model.name = "Model"
 	if FolkLook.is_folk(path):
 		FolkLook.dress(model, look, key, gear)
+		return model
+	if CoatLook.is_coat(path):
+		CoatLook.dress(model, look, key)
 		return model
 	var material: ShaderMaterial = material_for(look, key)
 	for node: Node in model.find_children("*", "MeshInstance3D", true, false):

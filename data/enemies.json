@@ -152,7 +152,7 @@
 		},
 		"giant_spider": {
 			"name": "Fen Weaver",
-			"look": {"model": "animals/spider.glb", "smooth": true, "scale": 0.4, "paint": {"Material": "#2b2722 leather", "Material.001": "#120d0b bone"}, "grime": 0.5, "rim": 0.55, "damp": 0.35, "lift": 1.8},
+			"look": {"model": "animals/spider_coat.glb", "scale": 0.4, "grime": 0.35},
 			"radius": 0.7, "height": 0.95, "hp": 66, "poise": 26, "walk": 1.2, "chase": 3.9, "strafe": 1.7, "turn": 7.0,
 			"sight": 13, "hear": 7, "leash": 26, "prefer": 2.8, "aggression": 0.8,
 			"block": 0.0, "block_cut": 0.0, "dodge": 0.0,
@@ -165,7 +165,7 @@
 		},
 		"rat": {
 			"name": "Grave Rat",
-			"look": {"model": "animals/rat.glb", "smooth": true, "scale": 0.17, "paint": {"Grey": "#3a342e cloth", "Pink": "#574239 skin"}, "grime": 0.6, "rim": 0.45},
+			"look": {"model": "animals/rat_coat.glb", "scale": 0.17, "grime": 0.5, "dense": 420},
 			"radius": 0.28, "height": 0.42, "hp": 16, "poise": 1, "walk": 1.3, "chase": 5.0, "strafe": 2.2, "turn": 9.0,
 			"sight": 10, "hear": 6, "leash": 22, "prefer": 2.0, "aggression": 0.9,
 			"block": 0.0, "block_cut": 0.0, "dodge": 0.2,
@@ -177,7 +177,7 @@
 		},
 		"bat": {
 			"name": "Belfry Bat",
-			"look": {"model": "animals/bat.glb", "smooth": true, "scale": 0.24, "paint": {"Main": "#2f2a27 cloth", "Belly": "#3d342b cloth", "Black": "#1d1a18 leather", "Nose": "#3a2a26 skin"}, "grime": 0.35, "rim": 0.6},
+			"look": {"model": "animals/bat_coat.glb", "scale": 0.24, "grime": 0.2, "dense": 380},
 			"radius": 0.4, "height": 0.8, "hp": 20, "poise": 1, "walk": 2.2, "chase": 4.8, "strafe": 3.0, "turn": 7.0, "fly": 1.35,
 			"sight": 13, "hear": 8, "leash": 30, "prefer": 3.6, "aggression": 0.7,
 			"block": 0.0, "block_cut": 0.0, "dodge": 0.35,
@@ -189,7 +189,7 @@
 		},
 		"wolf": {
 			"name": "Vale Wolf",
-			"look": {"model": "animals/wolf.glb", "smooth": true, "scale": 0.36, "paint": {"Main": "#3b3833 cloth", "Main_Light": "#5b564c cloth"}, "grime": 0.35, "rim": 0.45},
+			"look": {"model": "animals/wolf_coat.glb", "scale": 0.36, "grime": 0.35},
 			"radius": 0.4, "height": 0.95, "hp": 58, "poise": 14, "walk": 1.6, "chase": 5.6, "strafe": 2.4, "turn": 7.5,
 			"sight": 18, "hear": 9, "leash": 40, "prefer": 3.4, "aggression": 0.75,
 			"block": 0.0, "block_cut": 0.0, "dodge": 0.25,
@@ -265,7 +265,7 @@
 		},
 		"boss_weaver": {
 			"name": "Mother of the Reef",
-			"look": {"model": "animals/spider.glb", "smooth": true, "scale": 1.12, "paint": {"Material": "#2f2c28 leather", "Material.001": "#0e0b0a bone"}, "grime": 0.9, "rim": 0.6, "damp": 0.3, "lift": 1.9, "eye_glow": 0.0},
+			"look": {"model": "animals/spider_coat.glb", "scale": 1.12, "grime": 0.7, "dense": 150},
 			"radius": 1.05, "height": 2.3, "hp": 700, "poise": 140, "walk": 1.5, "chase": 4.4, "strafe": 2.0, "turn": 4.0,
 			"sight": 45, "hear": 30, "leash": 60, "prefer": 3.4, "aggression": 0.8, "wade": 1.4,
 			"block": 0.0, "block_cut": 0.0, "dodge": 0.0,

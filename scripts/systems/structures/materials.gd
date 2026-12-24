@@ -195,6 +195,10 @@ static func _first(folders: Array) -> String:
 static func _build_surface(kind: String) -> Material:
 	var s: Dictionary = SURFACES.get(kind, {})
 	var main: String = _first(s.get("main", []))
+	if kind == "ember":
+		var coals := ShaderMaterial.new()
+		coals.shader = preload("res://scripts/systems/structures/ember.gdshader")
+		return coals
 	if main.is_empty():
 		return get_material("stone" if kind == "paving" else kind)
 	var second: String = _first(s["dressed"])

@@ -807,6 +807,24 @@
 				"tread": 0.35,
 				"mat": "castle_wall"
 			}
+		},
+		{
+			"name": "dress",
+			"kind": "tower_dress",
+			"at": [
+				0,
+				0,
+				0
+			],
+			"yaw": 0,
+			"params": {
+				"half": 3.5,
+				"storey": 3.4,
+				"whole": 3,
+				"door": 1.4,
+				"mat": "castle_wall",
+				"seed": 7
+			}
 		}
 	]
 }

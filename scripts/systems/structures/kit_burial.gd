@@ -169,7 +169,7 @@ static func candles(count: int, radius: float, seed: int, p: Dictionary, name: S
 		for turn: float in [0.0, PI * 0.5, PI, PI * 1.5]:
 			var x := Transform3D(Basis(Vector3.UP, turn), at + Vector3(0.0, tall, 0.0))
 			fire.quad(x * Vector3(-0.011, 0.035, 0.0), x * Vector3(0.0, 0.008, 0.0), x * Vector3(0.011, 0.035, 0.0), x * Vector3(0.0, 0.085, 0.0))
-	return Forms.piece("candles", b, [[wax, "wax"], [fire, "ember"]], [{"at": [0.0, 0.42, 0.0], "energy": Forms.f(p, "energy", 0.9),
+	return Forms.piece("candles", b, [[wax, "wax"], [fire, "candle"]], [{"at": [0.0, 0.42, 0.0], "energy": Forms.f(p, "energy", 0.9),
 			"range": Forms.f(p, "range", 4.5), "flame": 0.0, "flicker": 0.2, "day": Forms.f(p, "day", 1.0), "cull": Forms.f(p, "cull", 45.0)}])
 
 

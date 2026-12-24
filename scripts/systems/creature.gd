@@ -8,6 +8,7 @@ enum Disposition { PASSIVE, SKITTISH, HOSTILE }
 enum State { IDLE, WANDER, FLEE, CHASE, ATTACK, RETURN_HOME, DEAD }
 
 const Dust := preload("res://scripts/systems/dust.gd")
+const CoatLook := preload("res://scripts/systems/coat_look.gd")
 const PLAYER_GROUP := &"player"
 const DISSOLVE_SEC := 1.2
 const SINK_DEPTH := 0.35
@@ -67,6 +68,9 @@ func _ready() -> void:
 		_motes.draw_pass_1 = Dust.mesh()
 	var body: GeometryInstance3D = get_node_or_null(^"Body") as GeometryInstance3D
 	if body != null:
+		var model: Node = body.get_node_or_null(^"Model")
+		if model != null and CoatLook.is_coat(model.scene_file_path):
+			CoatLook.dress(model, {}, "creature")
 		_collect_fade_targets(body)
 	_begin_idle()
 
@@ -228,7 +232,10 @@ func _start_dissolve() -> void:
 	var tween: Tween = create_tween().set_parallel(true)
 	tween.tween_property(self, ^"position:y", position.y - SINK_DEPTH, DISSOLVE_SEC).set_ease(Tween.EASE_IN)
 	for target: GeometryInstance3D in _fade_targets:
-		tween.tween_property(target, ^"transparency", 1.0, DISSOLVE_SEC)
+		if CoatLook.is_dressed(target):
+			tween.tween_method(func(gone: float) -> void: target.set_instance_shader_parameter(&"fade", gone), 0.0, 1.0, DISSOLVE_SEC)
+		else:
+			tween.tween_property(target, ^"transparency", 1.0, DISSOLVE_SEC)
 	tween.chain().tween_callback(queue_free)
 
 

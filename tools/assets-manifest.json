@@ -182,6 +182,18 @@
       "dest": "assets/models/animals/bat.glb"
     },
     {
+      "id": "hNO9XvjlKa-coat",
+      "source": "polypizza",
+      "name": "Bat in its coat (rounded, painted and combed here from Quaternius's bat)",
+      "author": "Quaternius",
+      "source_url": "https://poly.pizza/m/hNO9XvjlKa",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/build_beasts.py",
+      "bytes": 991400,
+      "sha256": "33164134d0a1761b8a912799e5bd494c00324761020fb7e67398d34f3991e301",
+      "dest": "assets/models/animals/bat_coat.glb"
+    },
+    {
       "id": "T6Cs7tmMHJ",
       "source": "polypizza",
       "name": "Deer",
@@ -192,6 +204,18 @@
       "bytes": 1007564,
       "sha256": "fabf360b22eaccccd056ee99d698a9562d15aa245821f96e4fbad6db3751604e",
       "dest": "assets/models/animals/deer.glb"
+    },
+    {
+      "id": "T6Cs7tmMHJ-coat",
+      "source": "polypizza",
+      "name": "Deer in its coat (rounded, painted and combed here from Quaternius's deer)",
+      "author": "Quaternius",
+      "source_url": "https://poly.pizza/m/T6Cs7tmMHJ",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/build_beasts.py",
+      "bytes": 2675632,
+      "sha256": "b384f3d4db42440160cf22bf4f85feb4f6cf2295023c725914e7fd75835d33c2",
+      "dest": "assets/models/animals/deer_coat.glb"
     },
     {
       "id": "2kUk0QqpCg",
@@ -242,6 +266,18 @@
       "dest": "assets/models/animals/rat.glb"
     },
     {
+      "id": "iltq5bVNaV-coat",
+      "source": "polypizza",
+      "name": "Rat in its coat (rounded, painted and combed here from Quaternius's rat)",
+      "author": "Quaternius",
+      "source_url": "https://poly.pizza/m/iltq5bVNaV",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/build_beasts.py",
+      "bytes": 1271716,
+      "sha256": "9f29a6268bc40a1a5a53a0c9f1a94084ae2445b02169ca8d6372ae1bdf485dd1",
+      "dest": "assets/models/animals/rat_coat.glb"
+    },
+    {
       "id": "yRYJiAJyiM",
       "source": "polypizza",
       "name": "Spider",
@@ -254,6 +290,18 @@
       "dest": "assets/models/animals/spider.glb"
     },
     {
+      "id": "yRYJiAJyiM-coat",
+      "source": "polypizza",
+      "name": "Spider in its coat (rounded, painted and combed here from Quaternius's spider)",
+      "author": "Quaternius",
+      "source_url": "https://poly.pizza/m/yRYJiAJyiM",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/build_beasts.py",
+      "bytes": 902180,
+      "sha256": "c944c9c2e0201ecf02bd64ae5e0cabeaae54ce9b82c5fd31ea95e3f231c0daf2",
+      "dest": "assets/models/animals/spider_coat.glb"
+    },
+    {
       "id": "P1gU3Qkr9r",
       "source": "polypizza",
       "name": "Wolf",
@@ -264,6 +312,18 @@
       "bytes": 986712,
       "sha256": "16ac96339d06f7def9af20d5d9b27622d61e53580dab43970c9edb1bffbe8f84",
       "dest": "assets/models/animals/wolf.glb"
+    },
+    {
+      "id": "P1gU3Qkr9r-coat",
+      "source": "polypizza",
+      "name": "Wolf in its coat (rounded, painted and combed here from Quaternius's wolf)",
+      "author": "Quaternius",
+      "source_url": "https://poly.pizza/m/P1gU3Qkr9r",
+      "licence": "CC0 1.0",
+      "file_url": "built by tools/build_beasts.py",
+      "bytes": 2528604,
+      "sha256": "7aff7c9b23af014c27b8e67f88d7bd65dd0911d57af15b1775c8dadec007f5dc",
+      "dest": "assets/models/animals/wolf_coat.glb"
     },
     {
       "id": "arms-arrow",

@@ -137,9 +137,11 @@ Generated from `tools/assets-manifest.json` by `node tools/fetch-assets.mjs --cr
 | Axe Double (`uHXdfMmO8g`) | Quaternius | https://poly.pizza/m/uHXdfMmO8g | CC0 1.0 | 1 (82.3 KB) |
 | Axe Small (`o54NXjRI4V`) | Quaternius | https://poly.pizza/m/o54NXjRI4V | CC0 1.0 | 1 (53.3 KB) |
 | Bat (`hNO9XvjlKa`) | Quaternius | https://poly.pizza/m/hNO9XvjlKa | CC0 1.0 | 1 (226.1 KB) |
+| Bat in its coat (rounded, painted and combed here from Quaternius's bat) (`hNO9XvjlKa-coat`) | Quaternius | https://poly.pizza/m/hNO9XvjlKa | CC0 1.0 | 1 (968.2 KB) |
 | Beach Character (`DojKLcO34E`) | Quaternius | https://poly.pizza/m/DojKLcO34E | CC0 1.0 | 1 (1.4 MB) |
 | Casual Character (`kZ3DmIoGip`) | Quaternius | https://poly.pizza/m/kZ3DmIoGip | CC0 1.0 | 1 (1.4 MB) |
 | Deer (`T6Cs7tmMHJ`) | Quaternius | https://poly.pizza/m/T6Cs7tmMHJ | CC0 1.0 | 1 (983.9 KB) |
+| Deer in its coat (rounded, painted and combed here from Quaternius's deer) (`T6Cs7tmMHJ-coat`) | Quaternius | https://poly.pizza/m/T6Cs7tmMHJ | CC0 1.0 | 1 (2.6 MB) |
 | Dog (`2kUk0QqpCg`) | Quaternius | https://poly.pizza/m/2kUk0QqpCg | CC0 1.0 | 1 (289.9 KB) |
 | Doublesided Hammer (`UIXvQ73DS1`) | Quaternius | https://poly.pizza/m/UIXvQ73DS1 | CC0 1.0 | 1 (103.4 KB) |
 | Farmer (`7pn3R6hPvE`) | Quaternius | https://poly.pizza/m/7pn3R6hPvE | CC0 1.0 | 1 (1.3 MB) |
@@ -150,14 +152,17 @@ Generated from `tools/assets-manifest.json` by `node tools/fetch-assets.mjs --cr
 | King (`I1gTjmuK2m`) | Quaternius | https://poly.pizza/m/I1gTjmuK2m | CC0 1.0 | 1 (1.9 MB) |
 | Lantern (`CtHBJ1ufeW`) | Kay Lousberg | https://poly.pizza/m/CtHBJ1ufeW | CC0 1.0 | 1 (28.9 KB) |
 | Rat (`iltq5bVNaV`) | Quaternius | https://poly.pizza/m/iltq5bVNaV | CC0 1.0 | 1 (537.9 KB) |
+| Rat in its coat (rounded, painted and combed here from Quaternius's rat) (`iltq5bVNaV-coat`) | Quaternius | https://poly.pizza/m/iltq5bVNaV | CC0 1.0 | 1 (1.2 MB) |
 | Shield (`xoHSnOjsBG`) | Quaternius | https://poly.pizza/m/xoHSnOjsBG | CC0 1.0 | 1 (95.5 KB) |
 | Shield Round (`lWajrVXcnA`) | Quaternius | https://poly.pizza/m/lWajrVXcnA | CC0 1.0 | 1 (59.0 KB) |
 | Skeleton (`wODZYCgX5Z`) | Quaternius | https://poly.pizza/m/wODZYCgX5Z | CC0 1.0 | 1 (174.3 KB) |
 | Spear (`fH1zmvjPNx`) | Quaternius | https://poly.pizza/m/fH1zmvjPNx | CC0 1.0 | 1 (68.3 KB) |
 | Spider (`yRYJiAJyiM`) | Quaternius | https://poly.pizza/m/yRYJiAJyiM | CC0 1.0 | 1 (438.5 KB) |
+| Spider in its coat (rounded, painted and combed here from Quaternius's spider) (`yRYJiAJyiM-coat`) | Quaternius | https://poly.pizza/m/yRYJiAJyiM | CC0 1.0 | 1 (881.0 KB) |
 | Staff (`PnGRvO4Lwd`) | Quaternius | https://poly.pizza/m/PnGRvO4Lwd | CC0 1.0 | 1 (13.0 KB) |
 | Sword (`ajOJ2NLz5m`) | Quaternius | https://poly.pizza/m/ajOJ2NLz5m | CC0 1.0 | 1 (48.9 KB) |
 | Wolf (`P1gU3Qkr9r`) | Quaternius | https://poly.pizza/m/P1gU3Qkr9r | CC0 1.0 | 1 (963.6 KB) |
+| Wolf in its coat (rounded, painted and combed here from Quaternius's wolf) (`P1gU3Qkr9r-coat`) | Quaternius | https://poly.pizza/m/P1gU3Qkr9r | CC0 1.0 | 1 (2.4 MB) |
 | Wooden Bow (`QnpqjLSKFU`) | Quaternius | https://poly.pizza/m/QnpqjLSKFU | CC0 1.0 | 1 (38.2 KB) |
 
 ## OpenGameArt (https://opengameart.org)
@@ -242,7 +247,7 @@ Generated from `tools/assets-manifest.json` by `node tools/fetch-assets.mjs --cr
 | Candle knife (built here, painted with ambientCG scans) (`arms-candle_knife`) | Dev Souls (shape, painting); Lennart Demes, ambientCG (Metal062C, Metal052C, Metal046B, Metal025, Rust007, Leather033C, Wood060, Wood062, Wood049) | https://ambientcg.com and https://docs.ambientcg.com/license/ | CC0 1.0 | 1 (198.1 KB) |
 | Eel spear (built here, painted with ambientCG scans) (`arms-eel_spear`) | Dev Souls (shape, painting); Lennart Demes, ambientCG (Metal062C, Metal052C, Metal046B, Metal025, Rust007, Leather033C, Wood060, Wood062, Wood049) | https://ambientcg.com and https://docs.ambientcg.com/license/ | CC0 1.0 | 1 (1.2 MB) |
 | Fellers great axe (built here, painted with ambientCG scans) (`arms-fellers_great_axe`) | Dev Souls (shape, painting); Lennart Demes, ambientCG (Metal062C, Metal052C, Metal046B, Metal025, Rust007, Leather033C, Wood060, Wood062, Wood049) | https://ambientcg.com and https://docs.ambientcg.com/license/ | CC0 1.0 | 1 (860.2 KB) |
-| Gate bolt (built here, painted with ambientCG scans) (`arms-gate_bolt`) | Dev Souls (shape, painting); Lennart Demes, ambientCG (Metal062C, Metal052C, Metal046B, Metal025, Rust007, Leather033C, Wood060, Wood062, Wood049) | https://ambientcg.com and https://docs.ambientcg.com/license/ | CC0 1.0 | 1 (1.0 MB) |
+| Gate bolt (built here, painted with ambientCG scans) (`arms-gate_bolt`) | Dev Souls (shape, painting); Lennart Demes, ambientCG (Metal062C, Metal052C, Metal046B, Metal025, Rust007, Leather033C, Wood060, Wood062, Wood049) | https://ambientcg.com and https://docs.ambientcg.com/license/ | CC0 1.0 | 1 (1017.9 KB) |
 | Grey bodkin (built here, painted with ambientCG scans) (`arms-grey_bodkin`) | Dev Souls (shape, painting); Lennart Demes, ambientCG (Metal062C, Metal052C, Metal046B, Metal025, Rust007, Leather033C, Wood060, Wood062, Wood049) | https://ambientcg.com and https://docs.ambientcg.com/license/ | CC0 1.0 | 1 (279.5 KB) |
 | Hammer (built here, painted with ambientCG scans) (`arms-hammer`) | Dev Souls (shape, painting); Lennart Demes, ambientCG (Metal062C, Metal052C, Metal046B, Metal025, Rust007, Leather033C, Wood060, Wood062, Wood049) | https://ambientcg.com and https://docs.ambientcg.com/license/ | CC0 1.0 | 1 (629.8 KB) |
 | Hand torch (built here, painted with ambientCG scans) (`arms-hand_torch`) | Dev Souls (shape, painting); Lennart Demes, ambientCG (Metal062C, Metal052C, Metal046B, Metal025, Rust007, Leather033C, Wood060, Wood062, Wood049) | https://ambientcg.com and https://docs.ambientcg.com/license/ | CC0 1.0 | 1 (693.1 KB) |

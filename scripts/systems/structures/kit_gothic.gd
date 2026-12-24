@@ -12,6 +12,8 @@ const Forms := preload("res://scripts/systems/structures/kit_forms.gd")
 const Parts := preload("res://scripts/systems/structures/kit_gothic_parts.gd")
 const Hollow := preload("res://scripts/systems/structures/kit_keep.gd")
 const Rooms := preload("res://scripts/systems/structures/kit_keep_rooms.gd")
+const Rubble := preload("res://scripts/systems/structures/kit_rubble.gd")
+const Tower := preload("res://scripts/systems/structures/kit_tower.gd")
 const DRESSED := KitSkin.DRESSED
 const I := Transform3D.IDENTITY
 
@@ -29,6 +31,10 @@ static func make(kind: String, p: Dictionary, name: String = "") -> Dictionary:
 		"battlement":
 			return battlement(Forms.f(p, "w", 10.0), Forms.f(p, "t", 1.3), Forms.f(p, "out", 0.0), Forms.f(p, "ruin", 0.15),
 					seed, mat, name)
+		"coals":
+			return Rubble.coals(Forms.f(p, "radius", 1.2), int(p.get("count", 90)), seed, name)
+		"tower_dress":
+			return Tower.dress(p, seed, mat, name)
 	var inner: Dictionary = Rooms.make(kind, p, name)
 	return inner if not inner.is_empty() else Parts.make(kind, p, name)
 

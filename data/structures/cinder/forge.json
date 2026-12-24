@@ -22,7 +22,7 @@
 		{"name": "roof", "group": "nave", "kind": "collapsed_roof", "at": [0.0, 7.2, 9.3], "yaw": 0.0, "params": {"w": 14.4, "d": 8.0, "rise": 3.0, "t": 0.14, "mat": "roof", "seed": 7}},
 		{"name": "forge_base", "group": "forge", "kind": "block", "at": [0.0, 0.25, -9.4], "yaw": 0.0, "params": {"w": 4.6, "h": 1.0, "d": 3.0, "mat": "blocks"}},
 		{"name": "forge_bed", "group": "forge", "kind": "block", "at": [0.0, 1.25, -9.4], "yaw": 0.0, "params": {"w": 3.6, "h": 0.25, "d": 2.0, "mat": "char"}},
-		{"name": "coals", "group": "forge", "kind": "rubble", "at": [0.0, 1.45, -9.4], "yaw": 0.0, "params": {"radius": 1.2, "count": 14, "mat": "ember", "seed": 5}},
+		{"name": "coals", "group": "forge", "kind": "coals", "at": [0.0, 1.45, -9.4], "yaw": 0.0, "params": {"radius": 1.2, "count": 72, "mat": "ember", "seed": 5}},
 		{"name": "chimney", "group": "forge", "kind": "block", "at": [0.0, 0.25, -11.6], "yaw": 0.0, "params": {"w": 3.0, "h": 10.5, "d": 1.6, "mat": "castle_wall", "plinth": {"h": 0.6, "out": 0.15}}},
 		{"name": "hood_w", "group": "forge", "kind": "block", "at": [-2.0, 3.6, -10.2], "yaw": 0.0, "params": {"w": 0.5, "h": 2.2, "d": 2.6, "mat": "char"}},
 		{"name": "hood_e", "group": "forge", "kind": "block", "at": [2.0, 3.6, -10.2], "yaw": 0.0, "params": {"w": 0.5, "h": 2.2, "d": 2.6, "mat": "char"}},
@@ -32,6 +32,6 @@
 		{"name": "brazier", "group": "forge", "kind": "brazier", "at": [-4.6, 0.25, 11.2], "yaw": 0.0, "params": {}},
 		{"name": "cinders_a", "group": "nave", "kind": "rubble", "at": [2.2, 0.25, 1.0], "yaw": 0.0, "params": {"radius": 2.4, "count": 10, "mat": "char", "seed": 11}},
 		{"name": "cinders_b", "group": "nave", "kind": "rubble", "at": [-1.5, 0.25, -12.8], "yaw": 0.0, "params": {"radius": 2.8, "count": 12, "mat": "castle_wall", "seed": 12}},
-		{"name": "embers_b", "group": "nave", "kind": "rubble", "at": [1.8, 0.3, -3.2], "yaw": 0.0, "params": {"radius": 0.9, "count": 7, "mat": "ember", "seed": 13}}
+		{"name": "embers_b", "group": "nave", "kind": "coals", "at": [1.8, 0.3, -3.2], "yaw": 0.0, "params": {"radius": 0.9, "count": 54, "mat": "ember", "seed": 13}}
 	]
 }

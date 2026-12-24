@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://creaturwolf1"]
 
 [ext_resource type="Script" path="res://scripts/systems/creature.gd" id="1_creature"]
-[ext_resource type="PackedScene" path="res://assets/models/animals/wolf.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://assets/models/animals/wolf_coat.glb" id="2_model"]
 
 [sub_resource type="BoxShape3D" id="Shape_wolf"]
 size = Vector3(0.45, 0.8, 1.1)

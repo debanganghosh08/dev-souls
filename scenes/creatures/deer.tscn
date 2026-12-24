@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://creaturdeer1"]
 
 [ext_resource type="Script" path="res://scripts/systems/creature.gd" id="1_creature"]
-[ext_resource type="PackedScene" path="res://assets/models/animals/deer.glb" id="2_model"]
+[ext_resource type="PackedScene" path="res://assets/models/animals/deer_coat.glb" id="2_model"]
 
 [sub_resource type="BoxShape3D" id="Shape_deer"]
 size = Vector3(0.5, 1.1, 1.3)
