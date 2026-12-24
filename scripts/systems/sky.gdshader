@@ -238,7 +238,9 @@ void sky() {
 		c = (v_angle - PI * 0.5) / (PI * 0.5);
 		vec3 ground = mix(ground_horizon_color, ground_bottom_color, clamp(1.0 - pow(1.0 - c, 1.0 / ground_curve), 0.0, 1.0));
 		sky += flash * vec3(0.10, 0.11, 0.15);
-		vec3 col = mix(ground, sky, step(0.0, EYEDIR.y));
+		// The drawn sea ends 3.8 km out, a degree or so short of the level: the sky comes down to meet it, or a strip
+		// of ground colour lies between the two like a second horizon.
+		vec3 col = mix(ground, sky, smoothstep(-0.07, -0.04, EYEDIR.y));
 		COLOR = mix(col, HALF_RES_COLOR.rgb, HALF_RES_COLOR.a);
 	}
 }
