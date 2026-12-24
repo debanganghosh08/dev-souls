@@ -14,7 +14,13 @@ uniform float grime : hint_range(0.0, 1.0) = 0.45;
 uniform float mud_line : hint_range(0.0, 2.0) = 0.62;
 uniform float damp : hint_range(0.0, 1.0) = 0.0;
 uniform float shade : hint_range(0.0, 1.0) = 0.85;
-uniform float rim : hint_range(0.0, 1.0) = 0.0;
+// how much of the sun comes back off the ground and the air into a figure's own shadow side
+uniform float bounce : hint_range(0.0, 0.5) = 0.08;
+// how far light creeps round the edge into the shadow, and in what colour
+uniform float wrap : hint_range(0.0, 0.6) = 0.1;
+uniform vec3 wrap_colour : source_color = vec3(1.0);
+// what another garment covers is not drawn, so it cannot come through: nearer the middle than x, between y and z
+uniform vec3 tucked = vec3(0.0);
 instance uniform float fade : hint_range(0.0, 1.0) = 0.0;
 instance uniform float hurt : hint_range(0.0, 1.0) = 0.0;
 instance uniform float heat : hint_range(0.0, 1.0) = 0.0;
@@ -50,4 +56,34 @@ vec3 burning(vec2 n) {
 		glow += vec3(1.0, 0.62, 0.25) * smoothstep(0.09, 0.0, gone(n) - fade * 1.05) * 1.4;
 	}
 	return glow;
+}
+
+// Burley and GGX as the engine has them, and two things more: light that wraps a little round the edge, and the sun
+// thrown back by the ground. The second is asked of the sun alone and not of its shadow map, so somebody standing
+// against the light keeps a face; by night, with no sun, it is nothing.
+void light() {
+	float nl = dot(NORMAL, LIGHT);
+	float lit = clamp(nl, 0.0, 1.0);
+	float nv = max(dot(NORMAL, VIEW), 0.0001);
+	vec3 h = normalize(VIEW + LIGHT);
+	float lh = clamp(dot(LIGHT, h), 0.0, 1.0);
+	float nh = clamp(dot(NORMAL, h), 0.0, 1.0);
+	float graze = 2.0 * lh * lh * ROUGHNESS - 0.5;
+	float burley = (1.0 + graze * pow(1.0 - nv, 5.0)) * (1.0 + graze * pow(1.0 - lit, 5.0));
+	float soft = clamp((nl + wrap) / (1.0 + wrap), 0.0, 1.0);
+	vec3 round = mix(wrap_colour * soft, vec3(1.0), lit) * soft;
+	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * mix(round, vec3(lit * burley), lit) / PI;
+	if (LIGHT_IS_DIRECTIONAL) {
+		float up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
+		float high = 0.45 + 0.55 * clamp((INV_VIEW_MATRIX * vec4(LIGHT, 0.0)).y, 0.0, 1.0);
+		// what comes back has been over grass and stone: most of the evening red is out of it
+		vec3 back = mix(LIGHT_COLOR, vec3(dot(LIGHT_COLOR, vec3(0.2126, 0.7152, 0.0722))), 0.65);
+		DIFFUSE_LIGHT += back * vec3(1.0, 0.97, 0.9) * bounce * high * (0.75 - 0.35 * up) * (1.0 - lit * ATTENUATION) / PI;
+	}
+	float a = ROUGHNESS * ROUGHNESS;
+	float d = nh * nh * (a * a - 1.0) + 1.0;
+	float g = 0.5 / max(mix(2.0 * lit * nv, lit + nv, a), 0.0001);
+	vec3 f0 = mix(vec3(0.04), ALBEDO, METALLIC);
+	vec3 fresnel = f0 + (clamp(50.0 * f0.g, METALLIC, 1.0) - f0) * pow(1.0 - lh, 5.0);
+	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * lit * (a * a / (PI * d * d)) * g * fresnel * SPECULAR_AMOUNT;
 }

@@ -1,7 +1,9 @@
 shader_type spatial;
-render_mode diffuse_burley, specular_schlick_ggx;
+render_mode cull_back;
 #include "res://scripts/systems/human.gdshaderinc"
 uniform float scatter : hint_range(0.0, 1.0) = 0.22;
+// 1 = under a hood: UV2.x then holds the light that is left there
+uniform float hooded : hint_range(0.0, 1.0) = 0.0;
 
 void vertex() {
 	rest = CUSTOM0;
@@ -17,7 +19,7 @@ void fragment() {
 	// dirt sits in the creases and blotches, thinner than on cloth
 	float dirt = clamp(smoothstep(0.42, 0.85, n.x * 0.75 + n.y * 0.3 + (1.0 - rest.w) * 0.25), 0.0, 1.0) * grime * 0.6;
 	col = mix(col, col * grime_colour * 2.2, dirt);
-	float light = mix(1.0, rest.w, shade);
+	float light = mix(1.0, mix(rest.w, min(rest.w, UV2.x), hooded), shade);
 	NORMAL_MAP = texture(normal_map, UV).rgb;
 	NORMAL_MAP_DEPTH = bump;
 	ALBEDO = mix(col, vec3(0.55, 0.42, 0.34), hurt * 0.4) * mix(1.0, light, 0.4);

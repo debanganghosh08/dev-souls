@@ -1,12 +1,13 @@
 extends RefCounted
 ## What every item looks like, in one place (I-ITEMS): in the hand, on the ground and in the inventory's
-## picture. An item's `look` names a downloaded CC0 model when there is one (`model`, a folder in
+## picture. Weapons and shields built by tools/build_arms.py come first (ArmsLook). Else an item's `look` names a downloaded CC0 model when there is one (`model`, a folder in
 ## assets/models/props, with a `fit`) and always a procedural `shape`, used when the model is not there:
 ## assets/ is not in git (D-005) and the game must run without it.
 ##
 ## Everything is authored in metres in the frame the hand uses (PlayerWeapons): the grip at the origin, the
 ## blade running down -Y, its width across X.
 
+const Arms := preload("res://scripts/systems/arms_look.gd")
 const PROPS := "res://assets/models/props/"
 const TEXTURES := "res://assets/textures/shared/"
 ## Kinds of story item (items.json has no `look`) and the shape that stands for them.
@@ -46,6 +47,10 @@ static func build(id: StringName, definition: Dictionary) -> Node3D:
 	var look: Dictionary = look_of(id, definition)
 	var root := Node3D.new()
 	root.name = String(id).to_pascal_case()
+	var arm: MeshInstance3D = Arms.held(id)
+	if arm != null:
+		root.add_child(arm)
+		return root
 	if has_model(look):
 		var packed: PackedScene = load(model_path(str(look["model"]))) as PackedScene
 		if packed != null:

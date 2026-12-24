@@ -9,13 +9,19 @@ where align is the shortest arc laying the target's bind bone direction on the s
 library rests in a T-pose, this family in an A-pose). Feet hang off Root in this rig, not off the shin, so
 their position is baked from the shin every frame. The hips are then lowered or raised so the lower foot
 stands where the source's lower foot stands."""
-import json, os, struct, sys
+import json, os, site, struct, sys
+sys.path.append(site.getusersitepackages())  # python -I leaves it out
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHARS = os.path.join(ROOT, "assets", "models", "characters")
 # one library per bind group (docs/reports/G-ASSETS-CHARS.md)
 GROUPS = {"a": "wick.glb", "b": "man_tunic.glb", "c": "traveller_pack.glb"}
+# the textured people (tools/build_folk.py) have a library each; `--only a,folk_man` retargets just those
+FOLK = ("man", "lad", "broad", "elder", "woman", "crone", "youth", "dead")
+GROUPS |= {f"folk_{n}": f"folk_{n}.glb" for n in FOLK if os.path.exists(os.path.join(CHARS, f"folk_{n}.glb"))}
+if "--only" in sys.argv:
+    GROUPS = {g: f for g, f in GROUPS.items() if g in sys.argv[sys.argv.index("--only") + 1].split(",")}
 FPS = 30
 # out name: (library, [source clips joined end to end], loops)
 CLIPS = {

@@ -4,25 +4,20 @@
 		"maren": {
 			"name": "Old Maren, Gravekeeper",
 			"look": {
-				"model": "characters/woman_dress.glb",
+				"model": "characters/folk_crone.glb",
 				"scale": 0.9,
-				"paint": {
-					"LimeGreen": "#35342f cloth",
-					"Red": "#2b241f leather",
-					"Formad_Head/Red": "#7c7870 bone",
-					"Formad_Head/Brown": "#7c7870 bone",
-					"Gold": "#4a4132 leather",
-					"Skin": "#8a7565"
+				"skin": "woman_old",
+				"hair": "#8a857b",
+				"parts": {
+					"Gown": "#35342f",
+					"Shirt": "#2f2e2b",
+					"Cape": "#43403a",
+					"Hood": "#33322e",
+					"Boots": "#2b241f",
+					"Belt": "#3a2e24"
 				},
 				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "hood",
-				"hat_colour": "#2f2e2b cloth",
-				"wear": {
-					"robe": "#35342f cloth",
-					"mantle": "#43403a cloth"
-				},
-				"left": "lantern"
+				"right": "lantern"
 			},
 			"idle": [
 				"Idle_Lantern",
@@ -46,27 +41,26 @@
 		"aldous": {
 			"name": "Ser Aldous",
 			"look": {
-				"model": "characters/knight_crowned.glb",
+				"model": "characters/folk_elder.glb",
 				"scale": 1.02,
-				"paint": {
-					"Metal": "#585b5e metal",
-					"Metal_Dark": "#3d3f41 metal",
-					"Blue": "#4a4641 cloth",
-					"Beige": "#5d5445 cloth",
-					"Hair_White": "#6f6a61 bone",
-					"Skin": "#8a7260"
+				"skin": "man_old",
+				"hair": "#726d64",
+				"parts": {
+					"Mail": "#5c5a54",
+					"Trousers": "#4a4641",
+					"Boots": "#33291f",
+					"Halfplate": "#5a5d60",
+					"Mantle": {
+						"tint": "#4a3a34",
+						"hem": 0.62,
+						"fray": 0.06
+					},
+					"Crop": "",
+					"Greatbeard": ""
 				},
 				"grime": 0.4,
-				"rim": 0.4,
-				"drop": [
-					"King_Head/Gold"
-				],
-				"wear": {
-					"halfcloak": "#3d3a36 cloth",
-					"skirt": "#4a4641 cloth"
-				},
-				"rust": 0.55,
-				"right": "sword"
+				"right": "sword",
+				"rust": 0.55
 			},
 			"idle": [
 				"Fold_Arms",
@@ -84,21 +78,17 @@
 		"bell_ringer": {
 			"name": "The Bell-Ringer",
 			"look": {
-				"model": "characters/man_tunic.glb",
+				"model": "characters/folk_man.glb",
 				"scale": 1.0,
-				"paint": {
-					"LightBrown": "#9aa2a6 cloth",
-					"LightBlue": "#828a90 cloth",
-					"Skin": "#a8b0b4 skin",
-					"Hair": "#8b9398 bone"
+				"skin": "man_worn",
+				"hair": "#8b9398",
+				"parts": {
+					"Habit": "",
+					"Cape": "",
+					"Hood": "",
+					"Boots": ""
 				},
 				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "hood",
-				"hat_colour": "#8f979c cloth",
-				"wear": {
-					"robe": "#8b9398 cloth"
-				},
 				"ghost": true
 			},
 			"idle": [
@@ -120,27 +110,20 @@
 		"pell": {
 			"name": "Pell",
 			"look": {
-				"model": "characters/youth_hood.glb",
+				"model": "characters/folk_youth.glb",
 				"scale": 0.7,
-				"paint": {
-					"Purple": "#5b5346 cloth",
-					"LightBlue": "#4a4235 cloth",
-					"Casual_Legs/Skin": "#4a4235 cloth",
-					"Casual_Feet/White": "#3a3027 leather",
-					"Casual_Feet/Purple": "#3a3027 leather",
-					"Skin": "#93796a",
-					"Hair": "#5a4630 bone"
+				"skin": "youth",
+				"hair": "#5a4630",
+				"parts": {
+					"Tunic": "#5b5346",
+					"Shirt": "#7a705c",
+					"Trousers": "#4a4235",
+					"Boots": "#3a3027",
+					"Belt": "#4a3828",
+					"Cape": "#6d5a43",
+					"Short": ""
 				},
-				"grime": 0.4,
-				"rim": 0.4,
-				"wear": {
-					"skirt": "#5b5346 cloth"
-				},
-				"hat": "hood",
-				"hat_colour": "#6d5a43 cloth",
-				"shrink": {
-					"Head": 1.12
-				}
+				"grime": 0.4
 			},
 			"idle": [
 				"Crouch",
@@ -158,25 +141,21 @@
 		"oduya": {
 			"name": "Oduya, Hermit",
 			"look": {
-				"model": "characters/woman_ranger.glb",
+				"model": "characters/folk_woman.glb",
 				"scale": 0.98,
-				"paint": {
-					"LightGreen": "#4c4a3c cloth",
-					"Green": "#3f3a2f cloth",
-					"Adventurer_Body/White": "#6b6353 cloth",
-					"Adventurer_Legs/White": "#4b4335 cloth",
-					"Adventurer_Legs/Skin": "#4b4335 cloth",
-					"Skin": "#4a3428",
-					"Hair_Brown": "#23201d bone"
+				"skin": "woman_dark",
+				"eyes": "brown",
+				"hair": "#23201d",
+				"parts": {
+					"Coat": "#4c4a3c",
+					"Shirt": "#6b6353",
+					"Cape": "#51493a",
+					"Trousers": "#4b4335",
+					"Boots": "#33291f",
+					"Belt": "#3f3024",
+					"Scarf": "#7a5a36"
 				},
 				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "kerchief",
-				"hat_colour": "#6a5236 cloth",
-				"wear": {
-					"mantle": "#51493a cloth",
-					"skirt": "#4b4335 cloth"
-				},
 				"right": "staff"
 			},
 			"idle": [
@@ -195,23 +174,27 @@
 		"bram": {
 			"name": "Bram",
 			"look": {
-				"model": "characters/man_tunic.glb",
+				"model": "characters/folk_broad.glb",
 				"scale": 1.05,
-				"paint": {
-					"LightBrown": "#5a5040 cloth",
-					"LightBlue": "#3d3a33 cloth",
-					"Casual2_Feet/White": "#33291f leather",
-					"Red_Dark": "#2a221b leather",
-					"Hair": "#4d3a28 bone"
+				"skin": "man_worn",
+				"eyes": "brown",
+				"hair": "#4d3a28",
+				"parts": {
+					"Tunic": "#5a5040",
+					"Shirt": "#6f6653",
+					"Trousers": "#3d3a33",
+					"Boots": "#33291f",
+					"Belt": "#3f3024",
+					"Cap": "#4b3a2a",
+					"Cloak": {
+						"tint": "#5b4733",
+						"hem": 0.75,
+						"fray": 0.05
+					},
+					"Beard": "",
+					"Crop_low": ""
 				},
 				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "cap",
-				"hat_colour": "#4b3a2a leather",
-				"wear": {
-					"halfcloak": "#5b4733 cloth",
-					"skirt": "#5a5040 cloth"
-				},
 				"right": "staff"
 			},
 			"idle": [
@@ -229,22 +212,24 @@
 		"bog_fisher": {
 			"name": "The Bog Fisher",
 			"look": {
-				"model": "characters/farmer.glb",
+				"model": "characters/folk_elder.glb",
 				"scale": 1.0,
-				"paint": {
-					"Farmer_Head/Beige": "#5a5442 leather",
-					"Red": "#4a4335 cloth",
-					"Beige": "#565142 cloth",
-					"Brown": "#3b3429 leather",
-					"LightBlue": "#3a3d38 cloth",
-					"Skin": "#7f6a58"
+				"skin": "man_old",
+				"eyes": "brown",
+				"hair": "#6f685c",
+				"parts": {
+					"Coat": "#4a4a3c",
+					"Shirt": "#5c5a4a",
+					"Trousers": "#3a3d38",
+					"Boots": "#2e281f",
+					"Belt": "#3b3024",
+					"Cape": "#3f4138",
+					"Wide": "#5a5442",
+					"Beard": "",
+					"Short_low": ""
 				},
 				"grime": 0.4,
-				"rim": 0.4,
 				"damp": 0.45,
-				"wear": {
-					"mantle": "#3f4138 leather"
-				},
 				"right": "spear"
 			},
 			"idle": [
@@ -263,24 +248,24 @@
 		"deer_speaker": {
 			"name": "The Deer-Speaker",
 			"look": {
-				"model": "characters/woman_tunic.glb",
+				"model": "characters/folk_woman.glb",
 				"scale": 0.97,
-				"paint": {
-					"Casual_Body/White": "#625c4b cloth",
-					"Orange": "#4d4636 cloth",
-					"Grey": "#2f281f leather",
-					"Hair_Blond": "#6d5f45 bone",
-					"Hair_Brown": "#5a4c37 bone",
-					"Skin": "#8c7462"
+				"skin": "woman_worn",
+				"eyes": "brown",
+				"hair": "#5a4c37",
+				"parts": {
+					"Gown": "#625c4b",
+					"Shirt": "#6f6853",
+					"Boots": "#3a2e22",
+					"Belt": "#4a3828",
+					"Cloak": {
+						"tint": "#5a4630",
+						"sheet": "Hide",
+						"hem": 0.35
+					},
+					"Braid": ""
 				},
-				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "hood",
-				"hat_colour": "#5b4a35 leather",
-				"wear": {
-					"cloak": "#57452f leather",
-					"skirt": "#4d4636 cloth"
-				}
+				"grime": 0.4
 			},
 			"idle": [
 				"Stand",
@@ -298,24 +283,23 @@
 		"salt_merchant": {
 			"name": "The Salt Merchant",
 			"look": {
-				"model": "characters/traveller_pack.glb",
+				"model": "characters/folk_broad.glb",
 				"scale": 1.0,
-				"paint": {
-					"Green": "#5a4b36 cloth",
-					"LightGreen": "#6b5a41 cloth",
-					"Brown": "#4a3a2a leather",
-					"Brown2": "#3c3025 leather",
-					"Gold": "#6b5a3a metal",
-					"Black": "#221d18 leather",
-					"Grey": "#2e2a25 leather"
+				"skin": "man_burnt",
+				"eyes": "brown",
+				"hair": "#2e2219",
+				"parts": {
+					"Coat": "#6a4034",
+					"Shirt": "#857a62",
+					"Trousers": "#45403a",
+					"Boots": "#33291f",
+					"Belt": "#4a3828",
+					"Bag": "#5a4028",
+					"Wide": "#54452f",
+					"Beard": "",
+					"Crop_low": ""
 				},
-				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "wide",
-				"hat_colour": "#54452f leather",
-				"wear": {
-					"skirt": "#5a4b36 cloth"
-				}
+				"grime": 0.4
 			},
 			"idle": [
 				"Stand",
@@ -334,24 +318,24 @@
 		"vesna": {
 			"name": "Vesna, Cartographer",
 			"look": {
-				"model": "characters/woman_dress.glb",
+				"model": "characters/folk_woman.glb",
 				"scale": 0.98,
-				"paint": {
-					"LimeGreen": "#3f4347 cloth",
-					"Formad_Head/Red": "#2f2621 bone",
-					"Formad_Head/Brown": "#2f2621 bone",
-					"Red": "#2b2622 leather",
-					"Gold": "#5d533c metal",
-					"Skin": "#8f7967"
+				"skin": "woman_worn",
+				"eyes": "brown",
+				"hair": "#2f2621",
+				"parts": {
+					"Gown": "#3f4650",
+					"Shirt": "#565a5c",
+					"Boots": "#2b2622",
+					"Belt": "#4d3d2c",
+					"Cloak": {
+						"tint": "#4b4a45",
+						"hem": 0.55
+					},
+					"Long": "",
+					"Blindfold": "#8a8371"
 				},
 				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "blindfold",
-				"hat_colour": "#8a8371 cloth",
-				"wear": {
-					"robe": "#3f4347 cloth",
-					"halfcloak": "#4b4a45 cloth"
-				},
 				"left": "staff"
 			},
 			"idle": [
@@ -370,23 +354,27 @@
 		"prophet": {
 			"name": "The Sun-Mad Prophet",
 			"look": {
-				"model": "characters/man_barechest.glb",
+				"model": "characters/folk_elder.glb",
 				"scale": 1.02,
-				"paint": {
-					"LightBrown": "#6b5a3c cloth",
-					"Red_Dark": "#4d3a29 leather",
-					"Beach_Legs/White": "#6b5a3c cloth",
-					"Beach_Legs/Skin": "#5d4f37 cloth",
-					"Skin": "#7d5740 skin",
-					"Hair": "#8d8778 bone"
+				"skin": "man_burnt",
+				"hair": "#7d7668",
+				"parts": {
+					"Rags": {
+						"tint": "#6b5a3c",
+						"holes": 0.25,
+						"fray": 0.12
+					},
+					"Shirt": "#7a6a4c",
+					"Cape": {
+						"tint": "#7a6234",
+						"fray": 0.1
+					},
+					"Trousers": "#5d4f37",
+					"Boots": "#3d3126",
+					"Long": "",
+					"Greatbeard": ""
 				},
 				"grime": 0.6,
-				"rim": 0.4,
-				"hat": "kerchief",
-				"hat_colour": "#7a6234 cloth",
-				"wear": {
-					"skirt": "#6b5a3c cloth"
-				},
 				"right": "staff"
 			},
 			"idle": [
@@ -407,23 +395,22 @@
 		"tam": {
 			"name": "Tam",
 			"look": {
-				"model": "characters/man_tunic.glb",
+				"model": "characters/folk_lad.glb",
 				"scale": 1.05,
-				"paint": {
-					"LightBrown": "#414a4a cloth",
-					"LightBlue": "#34332f cloth",
-					"Casual2_Feet/White": "#33291f leather",
-					"Red_Dark": "#2a221b leather",
-					"Hair": "#4d3a28 bone"
+				"skin": "lad",
+				"eyes": "brown",
+				"hair": "#4d3a28",
+				"parts": {
+					"Tunic": "#414e54",
+					"Shirt": "#6a6658",
+					"Trousers": "#3a3833",
+					"Boots": "#33291f",
+					"Belt": "#3b2d22",
+					"Cap": "#2f3433",
+					"Swept_low": "",
+					"Stubble": ""
 				},
-				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "cap",
-				"hat_colour": "#2f3433 leather",
-				"wear": {
-					"halfcloak": "#343b3b cloth",
-					"skirt": "#414a4a cloth"
-				}
+				"grime": 0.4
 			},
 			"idle": [
 				"Fold_Arms",
@@ -441,15 +428,23 @@
 		"pilgrim": {
 			"name": "The Pilgrim",
 			"look": {
-				"model": "characters/wick.glb",
+				"model": "characters/folk_man.glb",
 				"scale": 1.0,
-				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "hood",
-				"hat_colour": "#5a564c cloth",
-				"wear": {
-					"cloak": "#5a564c cloth"
+				"skin": "man_worn",
+				"eyes": "brown",
+				"hair": "#43352a",
+				"parts": {
+					"Coat": "#6a6352",
+					"Shirt": "#5e584a",
+					"Cape": "#5a564c",
+					"Hood": "#5a564c",
+					"Trousers": "#45413a",
+					"Boots": "#33291f",
+					"Belt": "#4a3828",
+					"Bag": "#5a4028",
+					"Beard": ""
 				},
+				"grime": 0.4,
 				"right": "staff"
 			},
 			"idle": [
@@ -468,21 +463,18 @@
 		"sweeper": {
 			"name": "A Sweeper",
 			"look": {
-				"model": "characters/woman_tunic.glb",
+				"model": "characters/folk_woman.glb",
 				"scale": 0.94,
-				"paint": {
-					"Casual_Body/White": "#6b6455 cloth",
-					"Orange": "#4c4438 cloth",
-					"Grey": "#2f281f leather",
-					"Hair_Blond": "#58493a bone"
+				"skin": "woman_worn",
+				"hair": "#58493a",
+				"parts": {
+					"Smock": "#5e5546",
+					"Skirt": "#4c4438",
+					"Pinny": "#7d725a",
+					"Scarf": "#75694f",
+					"Boots": "#2f281f"
 				},
-				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "kerchief",
-				"hat_colour": "#75694f cloth",
-				"wear": {
-					"skirt": "#4c4438 cloth"
-				}
+				"grime": 0.4
 			},
 			"idle": [
 				"Harvest"
@@ -514,17 +506,21 @@
 		"water_carrier": {
 			"name": "A Water Carrier",
 			"look": {
-				"model": "characters/farmer.glb",
+				"model": "characters/folk_lad.glb",
 				"scale": 0.97,
-				"paint": {
-					"Red": "#4d4538 cloth",
-					"Beige": "#5f5745 cloth",
-					"Brown": "#3b3023 leather",
-					"LightBlue": "#45443d cloth"
+				"skin": "lad",
+				"eyes": "brown",
+				"hair": "#3a2c20",
+				"parts": {
+					"Tunic": "#5a4a38",
+					"Shirt": "#6f6650",
+					"Trousers": "#45443d",
+					"Boots": "#33291f",
+					"Belt": "#3b2d22",
+					"Crop": "",
+					"Stubble": ""
 				},
-				"grime": 0.4,
-				"rim": 0.4,
-				"wear": {}
+				"grime": 0.4
 			},
 			"idle": [
 				"Stand"
@@ -557,22 +553,23 @@
 		"old_talker": {
 			"name": "An Old Man",
 			"look": {
-				"model": "characters/man_tunic.glb",
+				"model": "characters/folk_elder.glb",
 				"scale": 0.95,
-				"paint": {
-					"LightBrown": "#5b564a cloth",
-					"LightBlue": "#403d36 cloth",
-					"Casual2_Feet/White": "#33291f leather",
-					"Red_Dark": "#2a221b leather",
-					"Hair": "#8d8778 bone"
+				"skin": "man_old",
+				"eyes": "brown",
+				"hair": "#7a756a",
+				"parts": {
+					"Tunic": "#5b564a",
+					"Shirt": "#4f4a40",
+					"Trousers": "#403d36",
+					"Boots": "#33291f",
+					"Belt": "#3b2d22",
+					"Cape": "#4b463b",
+					"Wide": "#4a4233",
+					"Greatbeard": "",
+					"Short_low": ""
 				},
-				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "wide",
-				"hat_colour": "#4a4233 leather",
-				"wear": {
-					"mantle": "#4b463b cloth"
-				}
+				"grime": 0.4
 			},
 			"idle": [
 				"Sit_Talk",
@@ -583,28 +580,28 @@
 				"I was telling them about the bell. They have heard it. Sit down, you have not."
 			],
 			"still": true,
-			"seat": "res://assets/models/props/wooden_stool_01.glb",
+			"seat": "res://assets/models/props/wooden_stool_01/wooden_stool_01_1k.gltf",
 			"talk": "Sit_Talk"
 		},
 		"old_listener": {
 			"name": "An Old Woman",
 			"look": {
-				"model": "characters/woman_dress.glb",
+				"model": "characters/folk_crone.glb",
 				"scale": 0.9,
-				"paint": {
-					"LimeGreen": "#453f3d cloth",
-					"Formad_Head/Red": "#807b71 bone",
-					"Formad_Head/Brown": "#807b71 bone",
-					"Red": "#2b241f leather",
-					"Gold": "#4a4132 leather"
+				"skin": "woman_old",
+				"eyes": "brown",
+				"hair": "#8f8a80",
+				"parts": {
+					"Smock": "#5a4a48",
+					"Cape": {
+						"tint": "#55504a",
+						"fray": 0.05
+					},
+					"Skirt": "#453f3d",
+					"Scarf": "#6d655c",
+					"Boots": "#2b241f"
 				},
-				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "kerchief",
-				"hat_colour": "#5d5650 cloth",
-				"wear": {
-					"skirt": "#453f3d cloth"
-				}
+				"grime": 0.4
 			},
 			"idle": [
 				"Sit"
@@ -613,25 +610,28 @@
 				"He tells it better each year. It was a much smaller bell."
 			],
 			"still": true,
-			"seat": "res://assets/models/props/wooden_stool_01.glb",
+			"seat": "res://assets/models/props/wooden_stool_01/wooden_stool_01_1k.gltf",
 			"talk": "Sit"
 		},
 		"smith_hand": {
 			"name": "The Smith's Hand",
 			"look": {
-				"model": "characters/man_barechest.glb",
+				"model": "characters/folk_broad.glb",
 				"scale": 1.0,
-				"paint": {
-					"LightBrown": "#4a3a2a leather",
-					"Red_Dark": "#3a2c20 leather",
-					"Beach_Legs/White": "#3f382d cloth",
-					"Beach_Legs/Skin": "#3f382d cloth"
+				"skin": "man_burnt",
+				"eyes": "brown",
+				"hair": "#241a14",
+				"parts": {
+					"Tunic": "#4a4036",
+					"Shirt": "#6a5c48",
+					"Bib": "#3f2d1f",
+					"Trousers": "#3f382d",
+					"Boots": "#2a221b",
+					"Bracers": "#3f2d1f",
+					"Beard": "",
+					"Crop": ""
 				},
 				"grime": 0.75,
-				"rim": 0.4,
-				"wear": {
-					"skirt": "#3b2d20 leather"
-				},
 				"right": "axe"
 			},
 			"idle": [
@@ -646,21 +646,21 @@
 		"gate_watch": {
 			"name": "A Gate Watch",
 			"look": {
-				"model": "characters/man_tunic.glb",
+				"model": "characters/folk_man.glb",
 				"scale": 1.02,
-				"paint": {
-					"LightBrown": "#55524a leather",
-					"LightBlue": "#38352f cloth",
-					"Casual2_Feet/White": "#33291f leather",
-					"Red_Dark": "#2a221b leather"
+				"skin": "man_worn",
+				"eyes": "brown",
+				"hair": "#43352a",
+				"parts": {
+					"Mail": "#5a584f",
+					"Cape": "#46423a",
+					"Trousers": "#38352f",
+					"Boots": "#33291f",
+					"Kettle": "#55585a",
+					"Scarf": "#4d473c",
+					"Stubble": ""
 				},
 				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "kettle",
-				"hat_colour": "#55585a metal",
-				"wear": {
-					"skirt": "#46423a cloth"
-				},
 				"right": "spear"
 			},
 			"idle": [
@@ -675,16 +675,22 @@
 		"reaper": {
 			"name": "A Reaper",
 			"look": {
-				"model": "characters/farmer.glb",
+				"model": "characters/folk_man.glb",
 				"scale": 1.0,
-				"paint": {
-					"Red": "#51492f cloth",
-					"Beige": "#6a5f45 cloth",
-					"Brown": "#453523 leather",
-					"LightBlue": "#3d3b34 cloth"
+				"skin": "man_burnt",
+				"eyes": "brown",
+				"hair": "#6a5236",
+				"parts": {
+					"Tunic": "#5f5434",
+					"Shirt": "#7a6e52",
+					"Trousers": "#3d3b34",
+					"Boots": "#33291f",
+					"Belt": "#3b2d22",
+					"Straw": "#8a7446",
+					"Short_low": "",
+					"Stubble": ""
 				},
-				"grime": 0.4,
-				"rim": 0.4
+				"grime": 0.4
 			},
 			"idle": [
 				"Harvest"
@@ -716,22 +722,21 @@
 		"planter": {
 			"name": "A Planter",
 			"look": {
-				"model": "characters/woman_ranger.glb",
+				"model": "characters/folk_woman.glb",
 				"scale": 0.95,
-				"paint": {
-					"LightGreen": "#565039 cloth",
-					"Green": "#453d2c cloth",
-					"Adventurer_Body/White": "#6f6750 cloth",
-					"Adventurer_Legs/White": "#4f4634 cloth",
-					"Adventurer_Legs/Skin": "#4f4634 cloth"
+				"skin": "woman_worn",
+				"eyes": "brown",
+				"hair": "#4a3526",
+				"parts": {
+					"Gown": "#5f573c",
+					"Shirt": "#7a7058",
+					"Apron": "#6a5f48",
+					"Straw": "#8a7446",
+					"Long_low": "",
+					"Boots": "#33291f",
+					"Belt": "#3b2d22"
 				},
-				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "wide",
-				"hat_colour": "#6a5a3c leather",
-				"wear": {
-					"skirt": "#4f4634 cloth"
-				}
+				"grime": 0.4
 			},
 			"idle": [
 				"Plant"
@@ -757,22 +762,21 @@
 		"fold_boy": {
 			"name": "A Fold Boy",
 			"look": {
-				"model": "characters/youth_hood.glb",
+				"model": "characters/folk_youth.glb",
 				"scale": 0.78,
-				"paint": {
-					"Purple": "#4f4a3b cloth",
-					"LightBlue": "#443c2f cloth",
-					"Casual_Legs/Skin": "#443c2f cloth",
-					"Casual_Feet/White": "#33291f leather",
-					"Casual_Feet/Purple": "#33291f leather"
+				"skin": "youth",
+				"eyes": "brown",
+				"hair": "#7a6444",
+				"parts": {
+					"Tunic": "#4f4a3b",
+					"Shirt": "#6a624e",
+					"Trousers": "#443c2f",
+					"Boots": "#33291f",
+					"Belt": "#3b2d22",
+					"Cap": "#5a4a33",
+					"Swept_low": ""
 				},
-				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "cap",
-				"hat_colour": "#5a4a33 leather",
-				"wear": {
-					"skirt": "#4f4a3b cloth"
-				}
+				"grime": 0.4
 			},
 			"idle": [
 				"Lean_Rail",
@@ -785,18 +789,21 @@
 		"wood_carrier": {
 			"name": "A Wood Carrier",
 			"look": {
-				"model": "characters/traveller_pack.glb",
+				"model": "characters/folk_lad.glb",
 				"scale": 0.98,
-				"paint": {
-					"Green": "#46402f cloth",
-					"LightGreen": "#504a38 cloth",
-					"Brown": "#443524 leather",
-					"Brown2": "#382b1f leather"
+				"skin": "lad",
+				"eyes": "brown",
+				"hair": "#3a2c20",
+				"parts": {
+					"Coat": "#4a4430",
+					"Shirt": "#5f5a48",
+					"Trousers": "#443524",
+					"Boots": "#382b1f",
+					"Belt": "#3b2d22",
+					"Hood": "#4a4232",
+					"Bundle": "#5a4734"
 				},
-				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "hood",
-				"hat_colour": "#4a4232 cloth"
+				"grime": 0.4
 			},
 			"idle": [
 				"Stand"
@@ -829,22 +836,21 @@
 		"pyre_keeper": {
 			"name": "A Pyre Keeper",
 			"look": {
-				"model": "characters/man_tunic.glb",
+				"model": "characters/folk_elder.glb",
 				"scale": 1.0,
-				"paint": {
-					"LightBrown": "#48423a cloth",
-					"LightBlue": "#403d36 cloth",
-					"Casual2_Feet/White": "#33291f leather",
-					"Red_Dark": "#2a221b leather"
+				"skin": "man_old",
+				"eyes": "brown",
+				"hair": "#6a655c",
+				"parts": {
+					"Habit": "#48423a",
+					"Cape": "#3a352e",
+					"Hood": "#332f2a",
+					"Boots": "#2a221b",
+					"Belt": "#33271d",
+					"Beard": ""
 				},
 				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "hood",
-				"hat_colour": "#332f2a cloth",
-				"wear": {
-					"robe": "#3a352e cloth"
-				},
-				"left": "lantern"
+				"right": "lantern"
 			},
 			"idle": [
 				"Idle_Lantern",
@@ -857,22 +863,19 @@
 		"ferry_wife": {
 			"name": "A Riverend Wife",
 			"look": {
-				"model": "characters/woman_tunic.glb",
+				"model": "characters/folk_woman.glb",
 				"scale": 0.96,
-				"paint": {
-					"Casual_Body/White": "#565b5a cloth",
-					"Orange": "#3e4142 cloth",
-					"Grey": "#2f281f leather",
-					"Hair_Blond": "#4c3f31 bone"
+				"skin": "woman_worn",
+				"eyes": "brown",
+				"hair": "#4c3f31",
+				"parts": {
+					"Smock": "#5a6668",
+					"Skirt": "#3e4142",
+					"Cape": "#585346",
+					"Scarf": "#4f5a5c",
+					"Boots": "#2f281f"
 				},
-				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "kerchief",
-				"hat_colour": "#4f5a5c cloth",
-				"wear": {
-					"skirt": "#3e4142 cloth",
-					"mantle": "#585346 cloth"
-				}
+				"grime": 0.4
 			},
 			"idle": [
 				"Stand",
@@ -885,16 +888,21 @@
 		"net_mender": {
 			"name": "A Net Mender",
 			"look": {
-				"model": "characters/farmer.glb",
+				"model": "characters/folk_man.glb",
 				"scale": 0.98,
-				"paint": {
-					"Red": "#3f4442 cloth",
-					"Beige": "#54564c cloth",
-					"Brown": "#3b3429 leather",
-					"LightBlue": "#3a3f40 cloth"
+				"skin": "man_burnt",
+				"eyes": "brown",
+				"hair": "#6f685c",
+				"parts": {
+					"Jersey": "#46525a",
+					"Bib": "#4a3a2a",
+					"Trousers": "#3a3f40",
+					"Boots": "#2f281f",
+					"Cap": "#3b3429",
+					"Beard": "",
+					"Crop_low": ""
 				},
 				"grime": 0.4,
-				"rim": 0.4,
 				"damp": 0.3
 			},
 			"idle": [
@@ -909,21 +917,20 @@
 		"market_wife": {
 			"name": "A Stallholder",
 			"look": {
-				"model": "characters/woman_dress.glb",
+				"model": "characters/folk_crone.glb",
 				"scale": 0.96,
-				"paint": {
-					"LimeGreen": "#4b3f38 cloth",
-					"Formad_Head/Red": "#3a2c22 bone",
-					"Formad_Head/Brown": "#3a2c22 bone",
-					"Red": "#2b241f leather"
+				"skin": "woman_worn",
+				"eyes": "brown",
+				"hair": "#3a2c22",
+				"parts": {
+					"Gown": "#5f3d30",
+					"Shirt": "#857a62",
+					"Apron": "#8a8068",
+					"Scarf": "#7b7059",
+					"Boots": "#2b241f",
+					"Belt": "#3b2d22"
 				},
-				"grime": 0.4,
-				"rim": 0.4,
-				"hat": "kerchief",
-				"hat_colour": "#7b7059 cloth",
-				"wear": {
-					"skirt": "#6b6352 cloth"
-				}
+				"grime": 0.4
 			},
 			"idle": [
 				"Talk",
@@ -937,19 +944,21 @@
 		"drunk": {
 			"name": "A Man Off His Feet",
 			"look": {
-				"model": "characters/man_tunic.glb",
+				"model": "characters/folk_broad.glb",
 				"scale": 1.0,
-				"paint": {
-					"LightBrown": "#574839 cloth",
-					"LightBlue": "#403d36 cloth",
-					"Casual2_Feet/White": "#33291f leather",
-					"Red_Dark": "#2a221b leather"
+				"skin": "man_burnt",
+				"eyes": "brown",
+				"hair": "#4d3a28",
+				"parts": {
+					"Tunic": "#574839",
+					"Shirt": "#6a5f4a",
+					"Trousers": "#403d36",
+					"Boots": "#33291f",
+					"Belt": "#3b2d22",
+					"Crop": "",
+					"Beard": ""
 				},
-				"grime": 0.7,
-				"rim": 0.4,
-				"wear": {
-					"skirt": "#574839 cloth"
-				}
+				"grime": 0.7
 			},
 			"idle": [
 				"Drink",

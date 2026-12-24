@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/arms_prop.gd" id="1"]
+
+[node name="HeadstoneGreatsword" type="Node3D"]
+script = ExtResource("1")
+arm = &"headstone_greatsword"
+plain = {"shape": "sword", "blade": 1.28, "width": 0.096, "grip": 0.34}

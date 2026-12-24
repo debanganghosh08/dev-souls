@@ -111,13 +111,17 @@ winget install GodotEngine.GodotEngine
 # 2. Restore the CC0 art from the tracked manifest (~267 MB, licence-checked as it downloads)
 node tools/fetch-assets.mjs
 
-# 3. Build the player's figure from MakeHuman's CC0 data (~500 MB download; needs Python with numpy and Pillow)
+# 3. Build the player's figure and the people from MakeHuman's CC0 data (~600 MB download; needs Python with numpy and Pillow)
 python -I tools/fetch_humans.py
 python -I tools/build_humans.py
+python -I tools/build_folk.py
 
-# 4. Import, compress the figure's textures, import again, then play
+#    and the weapons, painted with ambientCG's CC0 scans (~71 MB; needs SciPy too)
+python -I tools/fetch_arms.py && python -I tools/build_arms.py
+
+# 4. Import, compress the figures' and the weapons' textures, import again, then play
 godot --headless --import
-python -I tools/build_humans.py --pack
+python -I tools/build_humans.py --pack && python -I tools/build_folk.py --pack && python -I tools/build_arms.py --pack
 godot --headless --import
 play.bat
 ```

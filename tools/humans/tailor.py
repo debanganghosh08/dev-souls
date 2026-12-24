@@ -81,16 +81,43 @@ def pieces(count, tris):
     return connected_components(coo_matrix((np.ones(len(i)), (i, j)), (count, count)), directed=False)[1]
 
 
+KNOWN = {"from", "kind", "tris", "drop", "least", "unrope", "hollow", "hang", "uncape", "cape", "sleeveless", "hug", "sleeve", "droop", "below", "above", "bald", "skirt", "follow"}
+PAINT = {"size", "albedo", "normal", "empty", "share", "gain", "colour", "tint", "bump", "light", "rough", "cut", "texture", "border", "thick", "floor", "flip", "gamma", "rough_var"}
+
+
 def alter(cloth, spec, joints, bones):
+    odd = set(spec) - KNOWN - PAINT
+    if odd:
+        raise KeyError(f"a garment is to be altered in a way nobody knows: {sorted(odd)}")
     ix = {n: k for k, n in enumerate(bones)}
+    if "uncape" in spec or "cape" in spec:  # the robe's shoulder piece, off or alone
+        size = np.bincount(cloth.piece[cloth.tris[:, 0]], minlength=cloth.piece.max() + 1)
+        low = np.array([cloth.verts[cloth.piece == p][:, 1].min() if size[p] else 9 for p in range(len(size))])
+        is_cape = (size > 2000) & (low > 1.25)
+        cloth.drop(is_cape[cloth.piece] if "uncape" in spec else ~is_cape[cloth.piece])
     for box in spec.get("drop", []):  # whole pieces that fit inside a box, e.g. the rope
         lo, hi = np.array(box[0]), np.array(box[1])
         for p in np.unique(cloth.piece):
             mine = cloth.piece == p
             if (cloth.verts[mine] >= lo).all() and (cloth.verts[mine] <= hi).all():
                 cloth.drop(mine)
+    if "least" in spec:  # laces and buckles that a figure of the crowd has no triangles for
+        size = np.bincount(cloth.piece[cloth.tris[:, 0]], minlength=cloth.piece.max() + 1)
+        cloth.drop(size[cloth.piece] < spec["least"])
+    if "unrope" in spec:  # whatever small thing is tied round the waist
+        for p in np.unique(cloth.piece):
+            v = cloth.verts[cloth.piece == p]
+            if abs(v[:, 0].mean()) < 0.15 and np.ptp(v[:, 1]) < 0.35 and 0.8 < v[:, 1].mean() < 1.25:
+                cloth.drop(cloth.piece == p)
+    if "sleeveless" in spec:
+        mid = np.array([abs(cloth.verts[cloth.piece == p][:, 0].mean()) for p in range(cloth.piece.max() + 1)])
+        cloth.drop(mid[cloth.piece] > 0.15)
     if "hug" in spec:
         hug(cloth, *spec["hug"])
+    if "hang" in spec:
+        hang(cloth, spec["hang"], ix)
+    if "hollow" in spec:  # a shirt that is only seen at neck and arms is not there under the breast of the coat
+        cloth.drop((np.abs(cloth.verts[:, 0]) < spec["hollow"][0]) & (cloth.verts[:, 1] < spec["hollow"][1]))
     if "sleeve" in spec:
         sleeves(cloth, spec["sleeve"], joints)
     if "droop" in spec:
@@ -112,6 +139,30 @@ def hug(c, share, above):
     c.verts = c.skin + (c.verts - c.skin) * k[:, None]
 
 
+def hang(c, share, ix):
+    """Lets the body of a close garment fall from the breast and the shoulder blades instead of following the waist."""
+    v = c.verts
+    arm = c.weights[:, [k for n, k in ix.items() if n.startswith(("UpperArm", "LowerArm", "Wrist"))]].sum(1)
+    mid = v[(arm < 0.3) & (np.abs(v[:, 1] - 1.2) < 0.1), 2].mean()
+    th, r = np.arctan2(v[:, 0], v[:, 2] - mid), np.hypot(v[:, 0], v[:, 2] - mid)
+    ys, ts = np.linspace(1.42, 1.02, 21), np.linspace(-np.pi, np.pi, 37)
+    a = np.argmin(np.abs(v[:, 1][:, None] - ys), 1)
+    b = np.argmin(np.abs(th[:, None] - ts), 1) % 36
+    t = np.zeros((21, 36))
+    k = (arm < 0.3) & (v[:, 1] < 1.43) & (v[:, 1] > 1.01)
+    np.maximum.at(t, (a[k], b[k]), r[k])
+    for _ in range(3):
+        t = np.maximum(t, np.where(t == 0, np.maximum(np.roll(t, 1, 1), np.roll(t, -1, 1)), 0))
+    t = np.maximum.accumulate(t, 0)
+    for _ in range(4):
+        t = np.maximum(t, 0.4 * t + 0.3 * (np.roll(t, 1, 1) + np.roll(t, -1, 1)))
+    from scipy.ndimage import map_coordinates
+    want = map_coordinates(t, [np.interp(-v[:, 1], -ys, np.arange(21)), (th + np.pi) / (2 * np.pi) * 36], order=1, mode="grid-wrap")
+    use = share * (1 - ease(0.2, 0.6, arm)) * ease(1.40, 1.30, v[:, 1]) * ease(1.05, 1.13, v[:, 1])
+    grown = np.maximum(want, r) * use + r * (1 - use)
+    c.verts = np.stack([grown * np.sin(th), v[:, 1], mid + grown * np.cos(th)], 1)
+
+
 def sleeves(c, spec, joints):
     """Draws the forearm of a wide sleeve in, as if bound, and ends it short of the hand."""
     for s, sign in (("L", 1), ("R", -1)):
@@ -121,6 +172,10 @@ def sleeves(c, spec, joints):
         arm = (c.verts[:, 0] * sign > 0.2) & (c.verts[:, 1] > 1.0) & (c.piece != np.bincount(c.piece).argmax())
         k = np.where(arm, ease(-0.15, 0.45, along), 0) * (1 - spec["share"])
         c.verts = c.verts + (c.skin - c.verts) * k[:, None]
+        if "end" in spec:  # torn off there
+            left = np.where(arm, (spec["end"] - along) * np.linalg.norm(wr - el), 1.0)
+            c.drop(left < 0)
+            c.edge = np.minimum(c.edge, np.maximum(left, 0))
 
 
 def droop(c, spec, joints):
@@ -175,7 +230,7 @@ def skirt(c, spec, joints, ix):
     # weights: hips above, the thigh of its own side below, only a little of the shin
     y = v[:, 1]
     open_top = np.where(v[:, 2] > 0, spec["front"], spec["back"])
-    leg = ease(spec["top"], open_top - 0.02, y)
+    leg = ease(spec["top"], spec.get("rides", open_top - 0.02), y)
     # shut at its top, the slit opens downwards to a point, not to a box
     apart = ease(open_top, open_top - 0.24, y)
     width = 0.05 + 0.09 * ease(open_top - 0.10, spec["top"], y)

@@ -12,6 +12,8 @@ extends Node3D
 signal raised_changed(raised: bool)
 
 const ArmModifier := preload("res://scripts/systems/offhand_arm.gd")
+const Arms := preload("res://scripts/systems/arms_look.gd")
+const COAL_GLOW := 3.4
 const DATA_PATH := "res://data/hand_torch.json"
 const RAISED_FLAG := &"gear/torch"
 const HINT_FLAG := &"hint/torch"
@@ -50,6 +52,7 @@ var _light: OmniLight3D
 var _flame: GPUParticles3D
 var _embers: GPUParticles3D
 var _coal: StandardMaterial3D
+var _coals: ShaderMaterial = null
 
 
 func _ready() -> void:
@@ -198,6 +201,8 @@ func _apply(_delta: float) -> void:
 	_light.light_energy = float(_spec["energy"]) * share * glow * (1.0 + amount * f)
 	_light.omni_range = reach() * lerpf(0.6, 1.0, glow) * (1.0 + 0.25 * amount * f)
 	_coal.emission_energy_multiplier = 0.05 + 3.2 * glow * (1.0 + amount * f)
+	if _coals != null:
+		_coals.set_shader_parameter(&"glow", COAL_GLOW * glow * (1.0 + amount * f))
 	# The light leans with the flame, never with the stick: straight up from the head in the world.
 	_light.position = Vector3(0.0, HEAD_HEIGHT, 0.0) + basis.inverse() * Vector3(0.012 * f, LIGHT_LIFT, 0.0)
 
@@ -211,6 +216,12 @@ func _build() -> void:
 	_prop = build_prop()
 	add_child(_prop)
 	_coal = (_prop.get_node(^"Coal") as MeshInstance3D).material_override as StandardMaterial3D
+	var arm: MeshInstance3D = Arms.dress(_prop, &"torch")
+	if arm != null:
+		# this fist holds it point up, and the light sits on its head: its shadow would black out the ground at the feet
+		arm.transform = Transform3D.IDENTITY
+		arm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_coals = Arms.own_glow(arm)
 	var raw: Array = _spec["color"]
 	_light = OmniLight3D.new()
 	_light.name = "HandTorchLight"

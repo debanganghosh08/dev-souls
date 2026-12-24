@@ -249,9 +249,19 @@ static func _build(kind: String) -> StandardMaterial3D:
 		m.metallic_specular = 0.6
 		return m
 	if kind == "iron":
-		m.metallic = 0.7
-		m.roughness = 0.55
-		m.metallic_specular = 0.4
+		# Forged and left out in the rain: the scan's scale and pits under a dark skin, rust in what it leaves bare.
+		var plate: String = TEX_ROOT + "rusty_metal_04/rusty_metal_04"
+		m.albedo_texture = _tex(plate + "_diff" + SUFFIX)
+		m.albedo_color = Color(0.46, 0.48, 0.52) if m.albedo_texture != null else m.albedo_color
+		m.normal_texture = _tex(plate + "_nor_gl" + SUFFIX)
+		m.normal_enabled = m.normal_texture != null
+		m.normal_scale = 1.2
+		m.roughness_texture = _tex(plate + "_rough" + SUFFIX)
+		m.metallic = 0.45
+		m.roughness = 0.9 if m.roughness_texture != null else 0.55
+		m.metallic_specular = 0.45
+		m.uv1_triplanar = true
+		m.uv1_scale = Vector3.ONE * 1.1
 		return m
 	# Coals in a brazier, in a hearth, in a lantern cage. Emission over the glow threshold in
 	# scenes/environment/sky.tscn (1.2) so the bed of a fire blooms a little at night; it gives off no real

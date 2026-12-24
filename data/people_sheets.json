@@ -1,0 +1,274 @@
+{
+	"_comment": "Written by tools/build_folk.py: where each shared sheet of the people is, and its average colour in linear light.",
+	"sheets": {
+		"Mail": {
+			"albedo": "res://assets/textures/people/Mail_albedo.jpg",
+			"normal": "res://assets/textures/people/Mail_normal.png",
+			"orm": "res://assets/textures/people/Mail_orm.jpg",
+			"kind": "cloth",
+			"mean": [
+				0.0581,
+				0.0521,
+				0.0475
+			]
+		},
+		"Knit": {
+			"albedo": "res://assets/textures/people/Knit_albedo.jpg",
+			"normal": "res://assets/textures/people/Knit_normal.png",
+			"orm": "res://assets/textures/people/Knit_orm.jpg",
+			"kind": "cloth",
+			"mean": [
+				0.1934,
+				0.1934,
+				0.1934
+			]
+		},
+		"Hair_crop": {
+			"albedo": "res://assets/textures/people/Hair_crop_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.2241,
+				0.2241,
+				0.2241
+			]
+		},
+		"Hair_swept": {
+			"albedo": "res://assets/textures/people/Hair_swept_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.1866,
+				0.1866,
+				0.1866
+			]
+		},
+		"Hair_short": {
+			"albedo": "res://assets/textures/people/Hair_short_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.0744,
+				0.0744,
+				0.0744
+			]
+		},
+		"Hair_bob": {
+			"albedo": "res://assets/textures/people/Hair_bob_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.2605,
+				0.2605,
+				0.2605
+			]
+		},
+		"Hair_long": {
+			"albedo": "res://assets/textures/people/Hair_long_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.0693,
+				0.0693,
+				0.0693
+			]
+		},
+		"Hair_braid": {
+			"albedo": "res://assets/textures/people/Hair_braid_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.0446,
+				0.0446,
+				0.0446
+			]
+		},
+		"Brows": {
+			"albedo": "res://assets/textures/people/Brows_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.0164,
+				0.0164,
+				0.0164
+			]
+		},
+		"Brows_thin": {
+			"albedo": "res://assets/textures/people/Brows_thin_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.0012,
+				0.0012,
+				0.0012
+			]
+		},
+		"Brows_old": {
+			"albedo": "res://assets/textures/people/Brows_old_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.0014,
+				0.0014,
+				0.0014
+			]
+		},
+		"Beard": {
+			"albedo": "res://assets/textures/people/Beard_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.498,
+				0.498,
+				0.498
+			]
+		},
+		"Eyes_brown": {
+			"albedo": "res://assets/textures/people/Eyes_brown_albedo.jpg",
+			"kind": "eyes",
+			"mean": [
+				0.0785,
+				0.0748,
+				0.0695
+			]
+		},
+		"Eyes_dead": {
+			"albedo": "res://assets/textures/people/Eyes_dead_albedo.jpg",
+			"kind": "eyes",
+			"mean": [
+				0.1883,
+				0.1882,
+				0.1691
+			]
+		},
+		"Skin_man_worn": {
+			"albedo": "res://assets/textures/people/Skin_man_worn_albedo.jpg",
+			"normal": "res://assets/textures/people/Skin_man_worn_normal.png",
+			"orm": "res://assets/textures/people/Skin_man_worn_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_lad": {
+			"albedo": "res://assets/textures/people/Skin_lad_albedo.jpg",
+			"normal": "res://assets/textures/people/Skin_lad_normal.png",
+			"orm": "res://assets/textures/people/Skin_lad_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_man_burnt": {
+			"albedo": "res://assets/textures/people/Skin_man_burnt_albedo.jpg",
+			"normal": "res://assets/textures/people/Skin_man_burnt_normal.png",
+			"orm": "res://assets/textures/people/Skin_man_burnt_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_man_old": {
+			"albedo": "res://assets/textures/people/Skin_man_old_albedo.jpg",
+			"normal": "res://assets/textures/people/Skin_man_old_normal.png",
+			"orm": "res://assets/textures/people/Skin_man_old_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_woman_worn": {
+			"albedo": "res://assets/textures/people/Skin_woman_worn_albedo.jpg",
+			"normal": "res://assets/textures/people/Skin_woman_worn_normal.png",
+			"orm": "res://assets/textures/people/Skin_woman_worn_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_woman_old": {
+			"albedo": "res://assets/textures/people/Skin_woman_old_albedo.jpg",
+			"normal": "res://assets/textures/people/Skin_woman_old_normal.png",
+			"orm": "res://assets/textures/people/Skin_woman_old_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_woman_dark": {
+			"albedo": "res://assets/textures/people/Skin_woman_dark_albedo.jpg",
+			"normal": "res://assets/textures/people/Skin_woman_dark_normal.png",
+			"orm": "res://assets/textures/people/Skin_woman_dark_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_youth": {
+			"albedo": "res://assets/textures/people/Skin_youth_albedo.jpg",
+			"normal": "res://assets/textures/people/Skin_youth_normal.png",
+			"orm": "res://assets/textures/people/Skin_youth_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_corpse": {
+			"albedo": "res://assets/textures/people/Skin_corpse_albedo.jpg",
+			"normal": "res://assets/textures/people/Skin_corpse_normal.png",
+			"orm": "res://assets/textures/people/Skin_corpse_orm.jpg",
+			"kind": "skin"
+		},
+		"Robe": {
+			"albedo": "res://assets/models/characters/wanderer_Robe_albedo.jpg",
+			"normal": "res://assets/models/characters/wanderer_Robe_normal.png",
+			"orm": "res://assets/models/characters/wanderer_Robe_orm.jpg",
+			"kind": "cloth",
+			"mean": [
+				0.1297,
+				0.103,
+				0.0809
+			]
+		},
+		"Trousers": {
+			"albedo": "res://assets/models/characters/wanderer_Trousers_albedo.jpg",
+			"normal": "res://assets/models/characters/wanderer_Trousers_normal.png",
+			"orm": "res://assets/models/characters/wanderer_Trousers_orm.jpg",
+			"kind": "cloth",
+			"mean": [
+				0.0447,
+				0.0405,
+				0.0339
+			]
+		},
+		"Boots": {
+			"albedo": "res://assets/models/characters/wanderer_Boots_albedo.jpg",
+			"normal": "res://assets/models/characters/wanderer_Boots_normal.png",
+			"orm": "res://assets/models/characters/wanderer_Boots_orm.jpg",
+			"kind": "cloth",
+			"mean": [
+				0.0458,
+				0.0277,
+				0.018
+			]
+		},
+		"Straps": {
+			"albedo": "res://assets/models/characters/wanderer_Straps_albedo.jpg",
+			"normal": "res://assets/models/characters/wanderer_Straps_normal.png",
+			"orm": "res://assets/models/characters/wanderer_Straps_orm.jpg",
+			"kind": "cloth",
+			"mean": [
+				0.191,
+				0.1035,
+				0.0527
+			]
+		},
+		"Hide": {
+			"albedo": "res://assets/models/characters/wanderer_Hide_albedo.jpg",
+			"normal": "res://assets/models/characters/wanderer_Hide_normal.png",
+			"orm": "res://assets/models/characters/wanderer_Hide_orm.jpg",
+			"kind": "cloth",
+			"mean": [
+				0.3833,
+				0.3583,
+				0.3263
+			]
+		},
+		"Plate": {
+			"albedo": "res://assets/models/characters/wanderer_Plate_albedo.jpg",
+			"normal": "res://assets/models/characters/wanderer_Plate_normal.png",
+			"orm": "res://assets/models/characters/wanderer_Plate_orm.jpg",
+			"kind": "cloth",
+			"mean": [
+				0.3003,
+				0.2803,
+				0.2539
+			]
+		},
+		"Weave": {
+			"albedo": "res://assets/models/characters/wanderer_Weave_albedo.jpg",
+			"normal": "res://assets/models/characters/wanderer_Weave_normal.png",
+			"orm": "res://assets/models/characters/wanderer_Weave_orm.jpg",
+			"kind": "cloth",
+			"mean": [
+				0.2625,
+				0.2625,
+				0.2625
+			]
+		},
+		"Lashes": {
+			"albedo": "res://assets/models/characters/wanderer_Lashes_albedo.png",
+			"kind": "hair"
+		},
+		"Eyes": {
+			"albedo": "res://assets/models/characters/wanderer_Eyes_albedo.jpg",
+			"kind": "eyes"
+		}
+	}
+}

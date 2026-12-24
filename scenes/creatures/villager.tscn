@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://creaturvillg1"]
 
 [ext_resource type="Script" path="res://scripts/systems/creature.gd" id="1_creature"]
-[ext_resource type="PackedScene" path="res://assets/models/characters/wick.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/systems/villager_look.gd" id="2_look"]
 [ext_resource type="Script" path="res://scripts/systems/interactables/lore_stone.gd" id="3_talk"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_villager"]
@@ -32,9 +32,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
 shape = SubResource("Shape_villager")
 
 [node name="Body" type="Node3D" parent="."]
-transform = Transform3D(-0.932, 0, 0, 0, 0.932, 0, 0, 0, -0.932, 0, 0, 0)
-
-[node name="Model" parent="Body" instance=ExtResource("2_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+script = ExtResource("2_look")
 
 [node name="Talk" type="Area3D" parent="."]
 collision_layer = 4

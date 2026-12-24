@@ -47,26 +47,22 @@
 		"Gallop": {"mps": 5.2}
 	},
 	"gear": {
-		"sword": {"model": "items/sword_long.glb", "scale": [0.42, 0.56, 0.5]},
-		"greatsword": {"model": "items/sword_long.glb", "scale": [0.8, 1.1, 0.8]},
-		"axe": {"model": "items/axe_small.glb", "scale": 0.72, "at": [0, 0.24, 0]},
-		"great_axe": {"model": "items/axe_double.glb", "scale": 1.15, "at": [0, 0.42, 0]},
-		"hammer": {"model": "items/hammer_boss.glb", "scale": 0.68, "at": [0, 0.3, 0]},
-		"spear": {"model": "items/spear.glb", "scale": 0.28},
-		"bow": {"model": "items/bow.glb", "scale": 0.62},
-		"staff": {"model": "items/staff.glb", "scale": 0.66},
-		"lantern": {"model": "items/lantern.glb", "scale": 0.34, "grip": "hang", "at": [0, -0.42, 0.04]},
-		"shield": {"model": "items/shield_heater.glb", "scale": 0.4, "grip": "strap", "bone": "LowerArm.L", "turn": [0, 90, 0], "at": [-0.06, -0.13, 0.06]},
-		"round_shield": {"model": "items/shield_round.glb", "scale": 0.44, "grip": "strap", "bone": "LowerArm.L", "turn": [0, 90, 0], "at": [-0.06, -0.13, 0.06]}
+		"sword": {"model": "../../scenes/props/arms/sword.tscn", "scale": 1.05},
+		"greatsword": {"model": "../../scenes/props/arms/headstone_greatsword.tscn", "scale": 1.2},
+		"axe": {"model": "../../scenes/props/arms/bearded_axe.tscn", "scale": 1.12, "turn": [0, 180, 0]},
+		"great_axe": {"model": "../../scenes/props/arms/unlaid_axe.tscn", "scale": 1.7, "turn": [0, 180, 0]},
+		"hammer": {"model": "../../scenes/props/arms/keel_hammer.tscn", "scale": 1.25},
+		"spear": {"model": "../../scenes/props/arms/spear.tscn", "scale": 1.15},
+		"bow": {"model": "../../scenes/props/arms/bow.tscn", "turn": [0, 180, 0]},
+		"staff": {"model": "../../scenes/props/arms/staff.tscn"},
+		"lantern": {"model": "../../scenes/props/arms/lantern.tscn", "grip": "hang", "at": [0, -0.05, 0.02]},
+		"shield": {"model": "../../scenes/props/arms/shield.tscn", "scale": 1.15, "grip": "strap", "bone": "LowerArm.L", "turn": [-6.2, 67.2, 96.6], "at": [-0.29, 0.019, 0.022]},
+		"round_shield": {"model": "../../scenes/props/arms/round_shield.tscn", "scale": 1.05, "grip": "strap", "bone": "LowerArm.L", "turn": [-6.2, 67.2, 125.2], "at": [-0.246, 0.168, 0.03]}
 	},
 	"kinds": {
 		"castle_guard": {
 			"name": "Morrow Guard",
-			"look": {
-				"model": "characters/knight_crowned.glb", "scale": 1.0, "drop": ["King_Head/Gold"], "hat": "kettle+wrap", "hat_colour": "#585b5d metal+#3c3630 cloth",
-				"paint": {"Metal": "#5d6063 metal", "Metal_Dark": "#3e4042 metal", "Blue": "#40302b cloth", "Beige": "#5b5140 cloth"},
-				"wear": {"skirt": "#40302b cloth"}, "right": "sword", "left": "shield", "grime": 0.5, "rust": 0.5
-			},
+			"look": {"model": "characters/folk_man.glb", "scale": 1.0, "skin": "corpse", "eyes": "dead", "dirty_skin": 0.7, "hair": "#4a463e", "parts": {"Mail": {"tint": "#57554e", "fray": 0.05}, "Halfplate": "#5d6063", "Kettle": "#585b5d", "Scarf": {"tint": "#3c3630", "fray": 0.02}, "Trousers": "#3a3a35", "Boots": "#2f2620"}, "grime": 0.5, "right": "sword", "left": "shield", "rust": 0.5},
 			"radius": 0.42, "height": 1.85, "hp": 120, "poise": 46, "walk": 1.25, "chase": 3.1, "strafe": 1.0, "turn": 5.0,
 			"sight": 14, "hear": 5, "leash": 34, "prefer": 2.7, "aggression": 0.55,
 			"block": 0.75, "block_cut": 0.82, "dodge": 0.0,
@@ -81,11 +77,7 @@
 		},
 		"ruined_soldier": {
 			"name": "Ruined Soldier",
-			"look": {
-				"model": "characters/man_tunic.glb", "scale": 0.97, "hat": "cap+wrap", "hat_colour": "#4b3f33 leather+#45413a cloth",
-				"paint": {"Casual2_Body/LightBrown": "#54524c leather", "LightBlue": "#38352f cloth", "Casual2_Feet/White": "#33291f leather", "Red_Dark": "#2a221b leather", "Skin": "#7d7266"},
-				"wear": {"skirt": "#4a473f cloth", "mantle": "#3b3934 cloth"}, "right": "sword", "grime": 0.75, "rust": 0.7, "damp": 0.15
-			},
+			"look": {"model": "characters/folk_dead.glb", "scale": 0.97, "skin": "corpse", "eyes": "dead", "dirty_skin": 0.8, "hair": "#3a362e", "parts": {"Mail": {"tint": "#4c463d", "fray": 0.13}, "Cape": {"tint": "#3b3934", "fray": 0.14}, "Scarf": {"tint": "#3b362f", "fray": 0.03}, "Trousers": "#38352f", "Boots": "#2f261e", "Bracers": "#3a2c20"}, "grime": 0.75, "damp": 0.15, "right": "sword", "rust": 0.7},
 			"radius": 0.36, "height": 1.8, "hp": 78, "poise": 24, "walk": 1.0, "chase": 3.3, "strafe": 0.9, "turn": 5.5,
 			"sight": 13, "hear": 4.5, "leash": 30, "prefer": 2.4, "aggression": 0.6,
 			"block": 0.12, "block_cut": 0.45, "dodge": 0.08,
@@ -99,11 +91,7 @@
 		},
 		"hunter": {
 			"name": "Holt Hunter",
-			"look": {
-				"model": "characters/youth_hood.glb", "scale": 1.0, "hat": "hood", "hat_colour": "#3a3d30 cloth",
-				"paint": {"Purple": "#474637 cloth", "LightBlue": "#3a3228 leather", "Casual_Feet/White": "#2f261e leather", "Casual_Feet/Purple": "#3d3126 leather", "Casual_Legs/Skin": "#4a4134 cloth", "Skin": "#7f6a59"},
-				"wear": {"halfcloak": "#3a3d30 cloth", "skirt": "#43392c leather"}, "right": "axe", "grime": 0.55, "rust": 0.4
-			},
+			"look": {"model": "characters/folk_lad.glb", "scale": 1.0, "skin": "man_worn", "dirty_skin": 0.6, "hair": "#2e241c", "parts": {"Coat": {"tint": "#474637", "fray": 0.06}, "Shirt": "#5a5444", "Hood": {"tint": "#3a3d30", "fray": 0.05}, "Cloak": {"tint": "#3a3d30", "hem": 0.8, "fray": 0.08}, "Trousers": "#3a3228", "Boots": "#2f261e", "Belt": "#3b2d22", "Bracers": "#43301f"}, "grime": 0.55, "right": "axe", "rust": 0.4},
 			"radius": 0.34, "height": 1.8, "hp": 70, "poise": 20, "walk": 1.4, "chase": 4.9, "strafe": 1.9, "turn": 8.0,
 			"sight": 17, "hear": 6, "leash": 38, "prefer": 3.2, "aggression": 0.8,
 			"block": 0.0, "block_cut": 0.0, "dodge": 0.45,
@@ -117,11 +105,7 @@
 		},
 		"archer": {
 			"name": "Causeway Archer",
-			"look": {
-				"model": "characters/woman_ranger.glb", "scale": 0.98, "hat": "hood", "hat_colour": "#45443f cloth",
-				"paint": {"LightGreen": "#4a4b45 cloth", "Green": "#3b3c37 cloth", "Adventurer_Body/White": "#69655a cloth", "Adventurer_Legs/White": "#4a463c cloth", "Adventurer_Legs/Skin": "#4d483d cloth", "Skin": "#87735f"},
-				"wear": {"halfcloak": "#45443f cloth"}, "right": "bow", "grime": 0.45, "rust": 0.3
-			},
+			"look": {"model": "characters/folk_woman.glb", "scale": 0.98, "skin": "woman_worn", "dirty_skin": 0.6, "hair": "#33291f", "parts": {"Tunic": {"tint": "#4a4b45", "fray": 0.06}, "Shirt": "#69655a", "Hood": {"tint": "#45443f", "fray": 0.05}, "Cape": {"tint": "#45443f", "fray": 0.07}, "Trousers": "#4a463c", "Boots": "#2f281f", "Belt": "#3b2d22", "Bracers": "#4a3422", "Bag": "#4a3422"}, "grime": 0.45, "right": "bow", "rust": 0.3},
 			"radius": 0.34, "height": 1.75, "hp": 52, "poise": 14, "walk": 1.2, "chase": 3.6, "strafe": 1.3, "turn": 6.0,
 			"sight": 24, "hear": 6, "leash": 30, "prefer": 13, "keep_off": 6.5, "aggression": 0.7,
 			"block": 0.0, "block_cut": 0.0, "dodge": 0.3,
@@ -134,11 +118,7 @@
 		},
 		"drowned": {
 			"name": "Drowned One",
-			"look": {
-				"model": "characters/man_barechest.glb", "scale": 1.03, "drop": ["Earrings"],
-				"paint": {"Skin": "#5f6a62 skin", "LightBrown": "#3d423b cloth", "Red_Dark": "#33352f cloth", "Beach_Legs/White": "#3f433c cloth", "Hair": "#1c1f1b bone", "Eye": "#a5a898 bone"},
-				"wear": {"skirt": "#363a33 cloth"}, "grime": 0.6, "damp": 0.75, "grime_colour": "#23281f", "rim": 0.5
-			},
+			"look": {"model": "characters/folk_dead.glb", "scale": 1.03, "skin": "corpse", "eyes": "dead", "dirty_skin": 0.8, "hair": "#1c1f1b", "parts": {"Rags": {"tint": "#4a5044", "holes": 0.62, "fray": 0.17}, "Cape": {"tint": "#3f463c", "fray": 0.17}, "Hood": {"tint": "#3a4138", "fray": 0.09}, "Trousers": "#363a33", "Boots": "#23241e"}, "grime": 0.6, "damp": 0.75, "grime_colour": "#23281f"},
 			"radius": 0.38, "height": 1.85, "hp": 105, "poise": 52, "walk": 0.7, "chase": 1.45, "strafe": 0.5, "turn": 2.6,
 			"sight": 11, "hear": 6, "leash": 22, "prefer": 1.6, "aggression": 0.95, "wade": 1.5,
 			"block": 0.0, "block_cut": 0.0, "dodge": 0.0,
@@ -217,11 +197,7 @@
 		},
 		"boss_keel": {
 			"name": "Hadrec, Who Held the Keel",
-			"look": {
-				"model": "characters/knight_crowned.glb", "scale": 1.52, "drop": ["King_Head/Gold", "King_Head/Hair_White"], "hat": "bucket", "hat_colour": "#4b4d4f metal",
-				"paint": {"Metal": "#4f5254 metal", "Metal_Dark": "#343638 metal", "Blue": "#2f3a3d cloth", "Beige": "#4a4438 cloth"},
-				"wear": {"cloak": "#2c3335 cloth", "skirt": "#2f3a3d cloth"}, "right": "hammer", "right_scale": 0.92, "grime": 0.55, "rust": 0.75, "damp": 0.35, "rim": 0.5
-			},
+			"look": {"model": "characters/folk_broad.glb", "scale": 1.52, "skin": "corpse", "eyes": "dead", "dirty_skin": 0.8, "hair": "#3a362e", "parts": {"Mail": "#3f3e3a", "Tunic": {"tint": "#2f3a3d", "fray": 0.14}, "Harness": "#4f5254", "Helm": "#4b4d4f", "Mantle": {"tint": "#2c3335", "hem": 0.42, "fray": 0.14}, "Trousers": "#2d2c29", "Boots": "#26221d"}, "grime": 0.55, "damp": 0.35, "right": "hammer", "right_scale": 0.92, "rust": 0.75},
 			"radius": 0.62, "height": 2.8, "hp": 760, "poise": 150, "walk": 1.3, "chase": 3.5, "strafe": 1.0, "turn": 3.8,
 			"sight": 40, "hear": 30, "leash": 60, "prefer": 3.6, "aggression": 0.8,
 			"block": 0.0, "block_cut": 0.0, "dodge": 0.0,

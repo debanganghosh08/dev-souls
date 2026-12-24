@@ -63,7 +63,15 @@ static func material(name: String) -> Material:
 				m.albedo_color = Color(0.42, 0.36, 0.22)
 				m.cull_mode = BaseMaterial3D.CULL_DISABLED
 			"deadwood":
-				m.albedo_color = Color(0.19, 0.165, 0.14)
+				# Barked like the vale's pines, but weathered to grey; the flat brown stands in where the scan is absent.
+				var bark: Texture2D = StructureMaterials._tex(StructureMaterials.TEX_ROOT + "pine_bark/pine_bark_diff_1k.jpg")
+				m.albedo_color = Color(0.19, 0.165, 0.14) if bark == null else Color(0.40, 0.44, 0.47)
+				m.albedo_texture = bark
+				m.normal_texture = StructureMaterials._tex(StructureMaterials.TEX_ROOT + "pine_bark/pine_bark_nor_gl_1k.jpg")
+				m.normal_enabled = m.normal_texture != null
+				m.normal_scale = 1.4
+				m.uv1_triplanar = true
+				m.uv1_scale = Vector3.ONE * 1.4
 			"wax":
 				m.albedo_color = Color(0.80, 0.74, 0.60)
 				m.roughness = 0.6

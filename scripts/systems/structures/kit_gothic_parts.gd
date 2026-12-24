@@ -239,8 +239,8 @@ static func dead_tree(h: float, seed: int, name: String) -> Dictionary:
 	var r: float = h * 0.026
 	var lean := Transform3D(Basis(Vector3(1.0, 0.0, 0.3).normalized(), rng.randf_range(-0.14, 0.14)), Vector3(0.0, -0.4, 0.0))
 	Forms.Round.lathe(s, lean, PackedVector2Array([Vector2(r * 2.1, 0.0), Vector2(r * 1.25, 0.6), Vector2(r, h * 0.3),
-			Vector2(r * 0.8, h * 0.42)]), 7, KitSkin.MASONRY_UV, 1.6)
-	_limbs(s, lean * Forms.at(0.0, h * 0.4, 0.0), h * 0.27, r * 0.8, 4, rng)
+			Vector2(r * 0.8, h * 0.42)]), 9, KitSkin.MASONRY_UV, 1.6)
+	_limbs(s, lean * Forms.at(0.0, h * 0.4, 0.0), h * 0.24, r * 0.8, 5, rng)
 	var shape := CylinderShape3D.new()
 	shape.radius = r * 1.3
 	shape.height = h * 0.5
@@ -249,12 +249,16 @@ static func dead_tree(h: float, seed: int, name: String) -> Dictionary:
 
 
 static func _limbs(s: KitSkin, from: Transform3D, length: float, r: float, depth: int, rng: RandomNumberGenerator) -> void:
-	var count: int = 3 if depth == 4 else 2
+	var count: int = 3 if depth == 5 else 2
 	var spin: float = rng.randf() * TAU
+	var sides: int = 3 + ceili(float(depth) * 0.7)
 	for k: int in count:
 		var yaw: float = spin + TAU * float(k) / float(count) + rng.randf_range(-0.5, 0.5)
 		var x: Transform3D = from * Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, rng.randf_range(0.3, 0.85)), Vector3.ZERO)
 		var l: float = length * rng.randf_range(0.7, 1.15)
-		Forms.frustum(s, x, Vector2(r, r), Vector2(r * 0.6, r * 0.6), -0.05, l, KitSkin.MASONRY_UV, rng.randf_range(0.3, 0.5))
+		# Two lengths with an elbow between them: a limb that lost its leader grows on at another angle.
+		var bend: Transform3D = x * Forms.at(0.0, l * 0.5, 0.0) * Transform3D(Basis.from_euler(Vector3(rng.randf_range(-0.4, 0.2), 0.0, rng.randf_range(-0.35, 0.35))), Vector3.ZERO)
+		Forms.Round.lathe(s, x, PackedVector2Array([Vector2(r, -r), Vector2(r * 0.8, l * 0.5 + r * 0.2)]), sides, KitSkin.MASONRY_UV, 1.6)
+		Forms.Round.lathe(s, bend, PackedVector2Array([Vector2(r * 0.8, -r * 0.2), Vector2(r * (0.6 if depth > 1 else 0.12), l * 0.5)]), sides, KitSkin.MASONRY_UV, 1.6)
 		if depth > 1:
-			_limbs(s, x * Forms.at(0.0, l, 0.0), length * 0.72, r * 0.6, depth - 1, rng)
+			_limbs(s, bend * Forms.at(0.0, l * 0.5, 0.0), length * 0.72, r * 0.6, depth - 1, rng)

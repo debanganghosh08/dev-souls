@@ -5,7 +5,8 @@
   "excluded": [
     "Poly Pizza goat: T-006 found no CC0 goat (only CC-BY 3.0), so it is not listed.",
     "Freesound audio: downloads require a Freesound API key / OAuth2 token; see docs/reports/W3-01.md. Not listed.",
-    "MakeHuman data (base mesh, shape targets, weights, clothes packs): CC0 1.0, read by tools/build_humans.py from .cache/dl/mh-*; it builds figures, so nothing is copied as it is. Rows in assets-manifest.json. Items whose own .mhclo header says AGPL3 are refused by the tool, whatever pack they are in."
+    "MakeHuman data (base mesh, shape targets, weights, clothes packs): CC0 1.0, read by tools/build_humans.py from .cache/dl/mh-*; it builds figures, so nothing is copied as it is. Rows in assets-manifest.json. Items whose own .mhclo header says AGPL3 are refused by the tool, whatever pack they are in.",
+    "ambientCG scans (metal, rust, leather, wood): CC0 1.0, pinned in tools/fetch_arms.py, read by tools/build_arms.py from .cache/dl/acg-*; they are painted into the sheets of the weapons built there, so nothing is copied as it is. Rows in assets-manifest.json."
   ],
   "assets": [
     {

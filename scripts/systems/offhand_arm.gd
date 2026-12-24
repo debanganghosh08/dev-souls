@@ -10,12 +10,11 @@ extends SkeletonModifier3D
 
 const TORCH := &"torch"
 const GUARD := &"guard"
-## hand = offset from the shoulder; up = which way a stick in the fist points; fingers = where knuckles point.
+## hand = offset from the shoulder; elbow = where it bends to (behind a shield the forearm crosses the chest); up = which way a stick in the fist points; fingers = where knuckles point.
 const POSES := {
-	&"torch": {"hand": Vector3(-0.20, -0.02, -0.29), "up": Vector3(-0.30, 1.0, -0.24), "fingers": Vector3(0.25, 0.05, -1.0)},
-	&"guard": {"hand": Vector3(0.10, -0.10, -0.33), "up": Vector3(0.18, 1.0, 0.05), "fingers": Vector3(1.0, 0.0, -0.35)},
+	&"torch": {"hand": Vector3(-0.20, -0.02, -0.29), "elbow": Vector3(-0.75, -1.0, 0.15), "up": Vector3(-0.30, 1.0, -0.24), "fingers": Vector3(0.25, 0.05, -1.0)},
+	&"guard": {"hand": Vector3(0.15, -0.16, -0.28), "elbow": Vector3(-1.0, -0.55, -0.55), "up": Vector3(0.18, 1.0, 0.05), "fingers": Vector3(1.0, 0.0, -0.35)},
 }
-const ELBOW := Vector3(-0.75, -1.0, 0.15)
 const FINGERS: Array[String] = ["Index", "Middle", "Ring", "Pinky"]
 const CURL_DEG: Array[float] = [62.0, 78.0, 50.0]
 const BLEND_PER_SEC := 6.0
@@ -28,6 +27,9 @@ var weight: float = 0.0
 var wanted: float = 0.0
 ## The fist in the body's frame after the last solve: where a stick is held and which way it points.
 var grip: Transform3D = Transform3D.IDENTITY
+
+## The elbow after the same solve.
+var elbow: Vector3 = Vector3.ZERO
 
 var _now: Dictionary = {}
 var _upper: int = -1
@@ -93,13 +95,14 @@ func _process_modification_with_delta(delta: float) -> void:
 	var from_body: Transform3D = to_body.affine_inverse()
 	var spec: Dictionary = _ease_pose(POSES.get(pose_name, POSES[TORCH]), delta)
 	var shoulder: Vector3 = _at(skeleton, to_body, _upper)
-	var elbow: Vector3 = _at(skeleton, to_body, _lower)
+	elbow = _at(skeleton, to_body, _lower)
 	var wrist: Vector3 = _at(skeleton, to_body, _wrist)
 	var target: Vector3 = shoulder + (spec["hand"] as Vector3)
 	target = wrist.lerp(target, smoothstep(0.0, 1.0, weight))
-	var bend: Vector3 = solve_elbow(shoulder, target, shoulder.distance_to(elbow), elbow.distance_to(wrist), ELBOW)
+	var bend: Vector3 = solve_elbow(shoulder, target, shoulder.distance_to(elbow), elbow.distance_to(wrist), spec["elbow"])
 	_swing(skeleton, to_body, from_body, _upper, _lower, bend)
 	_swing(skeleton, to_body, from_body, _lower, _wrist, target)
+	elbow = _at(skeleton, to_body, _lower)
 	_turn_fist(skeleton, to_body, from_body, spec)
 
 

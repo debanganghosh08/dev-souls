@@ -170,43 +170,49 @@ def bracer(heap, el, wr, verts, span, thick):
 
 def make(body, robe, over, spec):
     """-> verts, tris, uvs (v up), weights. `robe` is the altered cloth, `over` more cloth a strap must go over."""
-    trunk = np.isin(robe.piece, np.argsort(-np.bincount(robe.piece[robe.tris[:, 0]]))[:2])
+    big = np.argsort(-np.bincount(robe.piece[robe.tris[:, 0]]))[:3]
+    big = [p for p in big if abs(robe.verts[robe.piece == p][:, 0].mean()) < 0.1][:2]  # a sleeve is not the trunk
+    trunk = np.isin(robe.piece, big)
     k = trunk[robe.tris].all(1)
     v, t = robe.verts, robe.tris[k]
     heap, j = Heap(), body.joints
-    y = spec["belt"]
-    belt = loop(heap, v, t, np.array([0, y, 0.0]), np.array([0.05, 1.0, 0.10]), 0.046, 0.0045)
-    front = np.argmax(belt[3][:, 2] - 3 * np.abs(belt[3][:, 0] - 0.02))
-    at, out = belt[3][front], belt[3][front] - belt[3].mean(0)
-    out = out * [1, 0, 1] / np.linalg.norm(out * [1, 0, 1])
-    frame_buckle(heap, at + out * 0.003, out, np.cross([0, 1, 0], out), np.array([0.0, 1, 0]), (0.046, 0.058))
-    ys = np.linspace(y - 0.01, y - 0.20, 9)  # the end of the belt hangs
-    front_z = [v[(np.abs(v[:, 0] + 0.045) < 0.02) & (np.abs(v[:, 1] - q) < 0.02) & trunk][:, 2].max(initial=at[2] - 0.01) for q in ys]
-    z = np.maximum.accumulate(np.array(front_z)) + 0.006
-    tail = np.stack([-0.045 + 0.012 * np.linspace(0, 1, 9) ** 2, ys, z], 1)
-    band(heap, tail - [0.018, 0, 0], tail + [0.018, 0, 0], np.tile([0.0, 0, 1.0], (9, 1)), np.linspace(0, 0.2, 9), 0.004)
-    a, b, c = (np.array(p) for p in spec["strap"])
-    n = np.cross(b - a, c - a)
-    k = len(heap.t)
-    loop(heap, np.vstack([v, over[0]]), np.vstack([t, over[1] + len(v)]), a, n if n[1] > 0 else -n, 0.036, 0.004)
-    low = heap.v[k][:, 1] < y - 0.01  # it ends under the belt, where the bag hangs
-    heap.t[k] = heap.t[k][~low[heap.t[k] - (heap.n - len(heap.v[k]))].all(1)]
-    side = np.array(spec["bag"]["out"], float)
-    side /= np.linalg.norm(side)
-    ring = slice_points(v, t, np.array([0, 1.0, 0]), spec["bag"]["y"] + 0.05)
-    deep = (ring @ side).max()
-    size = spec["bag"]["size"]
-    satchel(heap, side * (deep + size[2] / 2 + 0.002) + [0, spec["bag"]["y"], 0], side, size)
-    for s in "LR":
+    y = spec.get("belt", 1.105)
+    if "belt" in spec:
+        belt = loop(heap, v, t, np.array([0, y, 0.0]), np.array([0.05, 1.0, 0.10]), 0.046, 0.0045, spec.get("count", 72))
+        front = np.argmax(belt[3][:, 2] - 3 * np.abs(belt[3][:, 0] - 0.02))
+        at, out = belt[3][front], belt[3][front] - belt[3].mean(0)
+        out = out * [1, 0, 1] / np.linalg.norm(out * [1, 0, 1])
+        frame_buckle(heap, at + out * 0.003, out, np.cross([0, 1, 0], out), np.array([0.0, 1, 0]), (0.046, 0.058))
+        ys = np.linspace(y - 0.01, y - 0.20, 9)  # the end of the belt hangs
+        front_z = [v[(np.abs(v[:, 0] + 0.045) < 0.02) & (np.abs(v[:, 1] - q) < 0.02) & trunk][:, 2].max(initial=at[2] - 0.01) for q in ys]
+        z = np.maximum.accumulate(np.array(front_z)) + 0.006
+        tail = np.stack([-0.045 + 0.012 * np.linspace(0, 1, 9) ** 2, ys, z], 1)
+        band(heap, tail - [0.018, 0, 0], tail + [0.018, 0, 0], np.tile([0.0, 0, 1.0], (9, 1)), np.linspace(0, 0.2, 9), 0.004)
+    bag_at = None
+    if "strap" in spec:
+        a, b, c = (np.array(p) for p in spec["strap"])
+        n = np.cross(b - a, c - a)
+        k = len(heap.t)
+        loop(heap, np.vstack([v, over[0]]) if over else v, np.vstack([t, over[1] + len(v)]) if over else t, a, n if n[1] > 0 else -n, 0.036, 0.004, spec.get("count", 72))
+        low = heap.v[k][:, 1] < y - 0.01  # it ends under the belt, where the bag hangs
+        heap.t[k] = heap.t[k][~low[heap.t[k] - (heap.n - len(heap.v[k]))].all(1)]
+        side = np.array(spec["bag"]["out"], float)
+        side /= np.linalg.norm(side)
+        ring = slice_points(v, t, np.array([0, 1.0, 0]), spec["bag"]["y"] + 0.05)
+        deep = (ring @ side).max()
+        size = spec["bag"]["size"]
+        satchel(heap, side * (deep + size[2] / 2 + 0.002) + [0, spec["bag"]["y"], 0], side, size)
+        bag_at = side * (deep + size[2] / 2) + [0, spec["bag"]["y"], 0]
+    for s in "LR" if "bracer" in spec else "":
         arm = (robe.piece != robe.piece[t[0, 0]]) & (robe.verts[:, 0] * (1 if s == "L" else -1) > 0.25)
         bracer(heap, j[f"LowerArm.{s}"], j[f"Wrist.{s}"], robe.verts[arm & (robe.verts[:, 1] > 1.0)], spec["bracer"], 0.004)
     p, u, tri = np.concatenate(heap.v), np.concatenate(heap.u), np.concatenate(heap.t)
     used = np.unique(robe.tris)
     w = robe.weights[used[cKDTree(robe.verts[used]).query(p)[1]]]
-    # the bag is one stiff thing
-    bag = np.linalg.norm((p - (side * (deep + size[2] / 2) + [0, spec["bag"]["y"], 0])) @ np.stack([np.cross([0, 1, 0], side), [0, 1, 0], side], 1) / (np.array(size) * 0.62), axis=1, ord=np.inf) < 1
-    w[bag] = 0
-    w[bag, spec["bones"].index("Body")] = 1
+    if bag_at is not None:  # the bag is one stiff thing
+        bag = np.linalg.norm((p - bag_at) @ np.stack([np.cross([0, 1, 0], side), [0, 1, 0], side], 1) / (np.array(size) * 0.62), axis=1, ord=np.inf) < 1
+        w[bag] = 0
+        w[bag, spec["bones"].index("Body")] = 1
     u[:, 1] = 1 - u[:, 1]
     return p, tri, u, w
 

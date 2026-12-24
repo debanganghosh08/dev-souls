@@ -4,8 +4,12 @@ extends Node3D
 
 const MASK := 3
 const LIFE := 5.0
+const ARROW_MODEL := "items/arrow.glb"
 const STUCK_LIFE := 7.0
 const ARROW_SCALE := 0.7
+const Arms := preload("res://scripts/systems/arms_look.gd")
+## How deep a built arrow goes in: its point is this far ahead of the place that is tested for a hit.
+const BITE := 0.06
 
 var damage: float = 10.0
 var shooter: Node = null
@@ -36,6 +40,12 @@ static func velocity_for(from: Vector3, at: Vector3, speed: float, drop: float) 
 
 
 func _dress(model: String) -> void:
+	var shaft: MeshInstance3D = Arms.part(&"arrow") if model == ARROW_MODEL else null
+	if shaft != null:
+		shaft.rotation.x = -PI * 0.5
+		shaft.position.z = shaft.mesh.get_aabb().end.y - BITE
+		add_child(shaft)
+		return
 	if model != "" and ResourceLoader.exists(CastLook.MODELS + model):
 		var arrow: Node3D = (load(CastLook.MODELS + model) as PackedScene).instantiate() as Node3D
 		# the arrow model stands on its tail; lay it along -Z

@@ -341,3 +341,25 @@ func test_the_weather_is_never_saved() -> void:
 	assert_true(again.model.state == "clear" and again.wet == 0.0 and again.mods.is_identity(), "a new level begins clear and dry whatever the last one was")
 	var save_source: String = FileAccess.get_file_as_string("res://scripts/autoloads/save_game.gd")
 	assert_false(save_source.to_lower().contains("weather"), "and the save file has no word of it")
+
+
+func test_noon_does_not_reach_a_vault_under_the_ground() -> void:
+	var weather: Weather = _weather()
+	var ground := GDScript.new()
+	ground.source_code = "extends Node\nfunc height_at(_x: float, _z: float) -> float:\n\treturn 0.0\n"
+	ground.reload()
+	var terrain: Node = ground.new()
+	_nodes.append(terrain)
+	weather._terrain = terrain
+	weather._env = Environment.new()
+	weather.force("clear")
+	for energy: float in [1.15, 0.6, 0.2]:
+		weather._env.ambient_light_energy = energy
+		for i: int in 40:
+			weather.step(0.05, 12.0, Vector3(0.0, -8.0, 0.0))
+		assert_true(energy * weather.mods.ambient < 0.35, "fill underground is low whatever the hour gives (%.2f of %.2f)" % [weather.mods.ambient, energy])
+		assert_true(weather.mods.ambient <= 1.0 and weather.mods.ambient > 0.2, "and never more than the hour's, nor none")
+	weather._env.ambient_light_energy = 1.15
+	for i: int in 40:
+		weather.step(0.05, 12.0, Vector3(0.0, 1.7, 0.0))
+	assert_true(absf(weather.mods.ambient - weather.model.value("ambient")) < 0.001, "back in the open the day is whole again (%.3f)" % weather.mods.ambient)

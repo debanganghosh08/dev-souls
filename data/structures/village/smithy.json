@@ -222,9 +222,9 @@
 			"name": "hearth_fire",
 			"kind": "brazier",
 			"at": [
-				0,
+				-1.7,
 				0.14,
-				0.4
+				1.7
 			],
 			"yaw": 0,
 			"params": {

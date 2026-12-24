@@ -4,11 +4,16 @@ extends SceneTree
 ##   godot --headless --path . --script tools/build_anim.gd
 ## The .res files are git-ignored like every other asset; without them the cast plays the models' own clips.
 
-const MODELS: Dictionary = {"a": "wick", "b": "man_tunic", "c": "traveller_pack"}
+const MODELS: Dictionary = {"a": "wick", "b": "man_tunic", "c": "traveller_pack", "folk_man": "folk_man", "folk_lad": "folk_lad",
+		"folk_broad": "folk_broad", "folk_elder": "folk_elder", "folk_woman": "folk_woman", "folk_crone": "folk_crone",
+		"folk_youth": "folk_youth", "folk_dead": "folk_dead"}
 
 
 func _init() -> void:
+	var only: String = OS.get_environment("ONLY_GROUPS") # "folk_man,folk_lad"; empty builds them all
 	for group: String in MODELS:
+		if (only != "" and not only.split(",").has(group)) or not FileAccess.file_exists("res://.cache/ual/ual_%s.json" % group):
+			continue
 		var model: Node = (load("res://assets/models/characters/%s.glb" % MODELS[group]) as PackedScene).instantiate()
 		var player: AnimationPlayer = model.find_children("*", "AnimationPlayer", true, false)[0]
 		var skeleton: Skeleton3D = model.find_children("*", "Skeleton3D", true, false)[0]

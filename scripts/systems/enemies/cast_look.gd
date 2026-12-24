@@ -8,6 +8,7 @@ extends RefCounted
 ##   hat, hat_colour     one of the built hats and hoods in CastWear
 ##   wear                drapes of CastWear and their colours: {"cloak": "#3a3a33", "skirt": "#4a4030 leather"}
 ##   right, left, back   gear ids of data/enemies.json "gear", held in a fist or slung
+##   parts               only for the textured people (characters/folk_*.glb), see FolkLook, which dresses them
 ##   grime damp rust rim lift tint eye_glow   uniforms of cast.gdshader
 ##
 ## Every surface of a mesh is folded into one, with colour and material class in COLOR and the resting
@@ -73,6 +74,9 @@ static func build(look: Dictionary, key: String, gear: Dictionary = {}) -> Node3
 		return null
 	var model: Node3D = _scene(path).instantiate() as Node3D
 	model.name = "Model"
+	if FolkLook.is_folk(path):
+		FolkLook.dress(model, look, key, gear)
+		return model
 	var material: ShaderMaterial = material_for(look, key)
 	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
 		var part: MeshInstance3D = node as MeshInstance3D
@@ -143,7 +147,7 @@ static func _folded(part: MeshInstance3D, model: Node, look: Dictionary, key: St
 	if _meshes.has(cache):
 		return _meshes[cache]
 	var source: Mesh = part.mesh
-	var to_model: Transform3D = _chain(part, model)
+	var to_model: Transform3D = chain(part, model)
 	var drop: Array = look.get("drop", [])
 	var verts := PackedVector3Array()
 	var normals := PackedVector3Array()
@@ -233,7 +237,7 @@ static func pack(verts: PackedVector3Array, normals: PackedVector3Array, colours
 
 
 ## Transform of `node` in the space of `top`, by walking up, so it works before either is in a tree.
-static func _chain(node: Node, top: Node) -> Transform3D:
+static func chain(node: Node, top: Node) -> Transform3D:
 	var out := Transform3D.IDENTITY
 	var at: Node = node
 	while at != null and at != top:
@@ -258,7 +262,7 @@ static func ride(model: Node3D, bone: String) -> Node3D:
 	attach.bone_idx = index
 	var upright := Node3D.new()
 	upright.name = "Upright"
-	upright.transform = (_chain(skeleton, model) * skeleton.get_bone_global_rest(index)).affine_inverse()
+	upright.transform = (chain(skeleton, model) * skeleton.get_bone_global_rest(index)).affine_inverse()
 	attach.add_child(upright)
 	return upright
 
@@ -269,7 +273,7 @@ static func rest_of(model: Node3D, bone: String) -> Vector3:
 	var index: int = skeleton.find_bone(bone) if skeleton != null else -1
 	if index < 0:
 		return Vector3.ZERO
-	return (_chain(skeleton, model) * skeleton.get_bone_global_rest(index)).origin
+	return (chain(skeleton, model) * skeleton.get_bone_global_rest(index)).origin
 
 
 static func _add_wear(model: Node3D, look: Dictionary, key: String, gear: Dictionary, material: ShaderMaterial) -> void:
@@ -322,7 +326,8 @@ static func hold(model: Node3D, slot: String, id: String, spec: Dictionary, mate
 		var up := Vector3(GRIP_UP.x * side, GRIP_UP.y, GRIP_UP.z).normalized()
 		var x: Vector3 = (GRIP_SIDE - up * GRIP_SIDE.dot(up)).normalized()
 		basis = Basis(x, up, x.cross(up))
-		at += Vector3(GRIP_OFFSET.x * side, GRIP_OFFSET.y, GRIP_OFFSET.z)
+		var off: Vector3 = model.get_meta(&"grip", GRIP_OFFSET)
+		at += Vector3(off.x * side, off.y, off.z)
 	var turn: Array = spec.get("turn", [0, 0, 0])
 	basis = basis * Basis.from_euler(Vector3(deg_to_rad(float(turn[0])), deg_to_rad(float(turn[1])), deg_to_rad(float(turn[2]))))
 	# one number, or [across, along, through] to draw a cleaver out into a blade
@@ -332,6 +337,12 @@ static func hold(model: Node3D, slot: String, id: String, spec: Dictionary, mate
 	var shift: Array = spec.get("at", [0, 0, 0])
 	item.transform = Transform3D(basis.scaled_local(size), at + basis * Vector3(float(shift[0]), float(shift[1]), float(shift[2])))
 	item.name = "Held_" + slot
+	if str(spec.get("grip", "fist")) == "hang":
+		var plumb := Plumb.new()
+		plumb.pivot = at
+		plumb.drop = Vector3(float(shift[0]), float(shift[1]), float(shift[2]))
+		plumb.size = size
+		item.add_child(plumb)
 	seat.add_child(item)
 	return item
 

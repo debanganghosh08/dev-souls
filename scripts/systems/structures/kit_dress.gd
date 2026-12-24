@@ -15,6 +15,7 @@ const Tower := preload("res://scripts/systems/structures/kit_skin_tower.gd")
 const Roof := preload("res://scripts/systems/structures/kit_skin_roof.gd")
 const Wood := preload("res://scripts/systems/structures/kit_skin_wood.gd")
 const Round := preload("res://scripts/systems/structures/kit_skin_round.gd")
+const Furniture := preload("res://scripts/systems/structures/kit_furniture.gd")
 const MASONRY: Array[String] = ["castle_wall", "blocks", "stone"]
 
 ## Set by StructureBuilder around each piece it makes (see kit_context.gd); empty for a piece made on its own.
@@ -100,6 +101,9 @@ static func _make(d: Dictionary) -> ArrayMesh:
 	KitSkin.deep = ctx.get("deep", false)
 	var stone: bool = MASONRY.has(mat)
 	var wood: bool = mat == "planks" or mat == "timber"
+	var made: ArrayMesh = Furniture.mesh_of(d)
+	if made != null:
+		return made
 	var skin: KitSkin = null
 	var surface: String = mat
 	match str(d["kind"]):

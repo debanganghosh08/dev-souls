@@ -1,14 +1,17 @@
 """Textures, materials and baked shade for tools/build_humans.py."""
+import beard
 import gear
 import mh
 import numpy as np
 import plate
 from PIL import Image, ImageFilter
+from tailor import pieces
 
 # the islands of MakeHuman's skin sheet that a dressed figure shows: (u0, v0, u1, v1) with v up -> place in a
-# 1024 x 2048 sheet that keeps the skin at its native size
-ISLANDS = [((0.638, 0.146, 0.997, 0.821), (0, 0)), ((0.358, 0.008, 0.766, 0.200), (0, 1400)),
-           ((0.009, 0.544, 0.154, 0.636), (724, 1200))]
+# 1024 x 2048 sheet that keeps the skin at (nearly) its native size: head, hands, inside of the eyelids, neck, wrists
+ISLANDS = [((0.638, 0.146, 0.997, 0.821), (0, 0), 1.0), ((0.358, 0.008, 0.766, 0.200), (0, 1400), 1.0),
+           ((0.009, 0.544, 0.154, 0.636), (724, 1200), 1.0), ((0.244, 0.832, 0.518, 0.978), (0, 1796), 0.83),
+           ((0.002, 0.780, 0.050, 0.872), (480, 1796), 1.0), ((0.712, 0.780, 0.760, 0.872), (590, 1796), 1.0)]
 SHEET = (1024, 2048)
 SPARSE = ("Hair", "Beard", "Brows", "Lashes", "Eyes")  # cast no baked shade
 
@@ -112,25 +115,43 @@ class Painter:
 
     # ---- one method per kind of surface
 
+    @staticmethod
+    def tuck(k, s=2048):
+        """Moves the uvs of bare skin onto the smaller sheet, once."""
+        if getattr(k, "tucked", False):
+            return k
+        uv, part = k.uvs.copy(), pieces(len(k.uvs), k.tris)  # a seam splits its vertices, so a piece is an island
+        size = np.maximum(np.bincount(part), 1)
+        mid = np.stack([np.bincount(part, k.uvs[:, 0]), np.bincount(part, k.uvs[:, 1])], 1) / size[:, None]
+        for (u0, v0, u1, v1), (x, y), f in ISLANDS:
+            here = ((mid >= [u0, v0]) & (mid <= [u1, v1])).all(1)[part]
+            uv[here, 0] = ((k.uvs[here, 0] * s - int(u0 * s)) * f + x) / SHEET[0]
+            uv[here, 1] = 1 - (((1 - k.uvs[here, 1]) * s - int((1 - v1) * s)) * f + y) / SHEET[1]
+        k.uvs, k.tucked = uv, True
+        return k
+
     def _skin(self, name, spec, k):
         look = self.recipe["skin"]
         src = arr(mh.image(self.store, look["from"]).convert("RGB"))
-        s = src.shape[0]
+        s, k = src.shape[0], self.tuck(k)
+        if "old" in look:  # the lines of an older face over the same map
+            other = arr(mh.image(self.store, look["old"][0], s).convert("RGB"))
+            src = src * (1 - look["old"][1]) + other * look["old"][1]
         sheet = np.tile(src[int(0.45 * s), int(0.7 * s)], (SHEET[1], SHEET[0], 1))
-        uv = k.uvs.copy()
-        done = np.zeros(len(uv), bool)
-        for (u0, v0, u1, v1), (x, y) in ISLANDS:
+        for (u0, v0, u1, v1), (x, y), f in ISLANDS:
             x0, x1, y0, y1 = int(u0 * s), int(u1 * s), int((1 - v1) * s), int((1 - v0) * s)
-            sheet[y:y + y1 - y0, x:x + x1 - x0] = src[y0:y1, x0:x1]
-            here = ~done & (k.uvs[:, 0] >= u0) & (k.uvs[:, 0] <= u1) & (k.uvs[:, 1] >= v0) & (k.uvs[:, 1] <= v1)
-            uv[here, 0] = (k.uvs[here, 0] * s - x0 + x) / SHEET[0]
-            uv[here, 1] = 1 - ((1 - k.uvs[here, 1]) * s - y0 + y) / SHEET[1]
-            done |= here
-        k.uvs = uv
+            cut = src[y0:y1, x0:x1]
+            if f != 1.0:
+                cut = arr(img(cut).resize((round((x1 - x0) * f), round((y1 - y0) * f)), Image.LANCZOS))
+            sheet[y:y + len(cut), x:x + cut.shape[1]] = cut[:SHEET[1] - y]
+        if "even" in look:
+            sheet = self._even(sheet, k, look["even"])
         g = luma(sheet)
         fine, mid = g - blur(g, 3), blur(g, 3) - blur(g, 22)
         if "stubble" in look:
             sheet = sheet * (1 - look["stubble"] * self._beard(k)[..., None] * np.array([0.80, 0.86, 0.90]))
+        if "sockets" in look:
+            sheet = self._weather(sheet, k, look)
         col = sheet + (fine * 1.1 + mid * 0.75)[..., None]
         grey = luma(col)[..., None]
         col = grey + (col - grey) * look.get("colour", 0.8)
@@ -143,16 +164,46 @@ class Painter:
         return t.material(name, t.image(img(col), name + "_albedo", 93), t.image(img(nor), name + "_normal"),
                           t.image(img(orm).resize(half, Image.LANCZOS), name + "_orm", 92))
 
+    def spots(self, k):
+        if getattr(self, "_spots", (None,))[0] is not k:
+            self._spots = (k, where(k, SHEET))
+        return self._spots[1]
+
+    def _even(self, sheet, k, share):
+        """A neck as pale as the face over it, and less furrowed."""
+        at, there = self.spots(k)
+        chin = self.body.joints["Head"][1] - 0.02
+        low = blur(sheet, 30)
+        cheek = there & (np.abs(at[..., 1] - chin - 0.06) < 0.03) & (at[..., 2] > self.body.joints["Head"][2] + 0.05)
+        neck = blur((there & (at[..., 1] < chin) & (at[..., 1] > 1.3) & (np.abs(at[..., 0]) < 0.2)).astype(float), 14)[..., None] * share
+        return sheet * (1 - neck) + (low[cheek].mean(0) * 0.86 + (sheet - low) * 0.5) * neck
+
+    def _weather(self, sheet, k, look):
+        """A life out of doors: sunk eyes, wind-burnt cheekbones and nose, dirt in the skin of face and hands."""
+        at, there = self.spots(k)
+        eyes = self.chunks["Eyes"].verts
+        face = there & (at[..., 1] > self.body.joints["Head"][1] - 0.03)
+        near = np.zeros(face.shape)
+        for s in (1, -1):
+            c = eyes[eyes[:, 0] * s > 0].mean(0)
+            r = np.hypot((at[..., 0] - c[0] + s * 0.004) / 0.023, (at[..., 1] - c[1] + 0.003) / 0.0165)
+            near = np.maximum(near, np.exp(-r ** 2.4 * 0.8) * (at[..., 2] > c[2] - 0.02))
+        near = blur(near * face, 4)[..., None] * look.get("sockets", 0.5)
+        sheet = sheet * (1 - near * np.array([0.52, 0.62, 0.58]))
+        c = eyes.mean(0)
+        x, y = np.abs(at[..., 0]), at[..., 1] - c[1]
+        burnt = np.exp(-((x - 0.036) / 0.02) ** 2 - ((y + 0.032) / 0.02) ** 2) + np.exp(-(x / 0.013) ** 2 - ((y + 0.038) / 0.022) ** 2) + 0.5 * np.exp(-((y - 0.045) / 0.02) ** 2 - (x / 0.05) ** 2)
+        burnt = blur(np.clip(burnt, 0, 1) * face, 6)[..., None] * look.get("burnt", 0.4)
+        sheet = sheet * (1 - burnt * np.array([0.10, 0.36, 0.40]))
+        n = np.tile(gear.noise(1024, 9, 51) * 0.6 + gear.noise(1024, 40, 52) * 0.35 + gear.noise(1024, 170, 53) * 0.3, (2, 1))
+        patchy = look.get("patchy", 0.8)
+        soil = np.clip(n * patchy + 0.15 + (0.8 - patchy) * 0.5, 0, 1)[..., None] * look.get("dirt", 0.4)
+        return sheet * (1 - soil * np.array([0.42, 0.50, 0.58]))
+
     def _beard(self, k):
         """Where a beard would grow, with the pores in it: worked out on the face itself, not on the picture."""
-        at, there = where(k, SHEET)
-        m = self.base.joint(self.body.verts, "joint-mouth")
-        lips = [m[1], k.verts[(np.abs(k.verts[:, 0]) < 0.01) & (np.abs(k.verts[:, 1] - m[1]) < 0.01), 2].max()]
-        x, y, z = np.abs(at[..., 0]), at[..., 1] - lips[0], lips[1] - at[..., 2]
-        line = np.interp(z, [0.0, 0.015, 0.045, 0.075, 0.10, 0.12], [0.020, 0.018, -0.004, 0.016, 0.06, 0.085])
-        soft = lambda v, w: np.clip(v / w + 0.5, 0, 1)
-        mask = soft(line - y, 0.014) * soft(y + 0.085, 0.05) * soft(0.135 - z, 0.02) * there
-        mask *= 1 - soft(1 - np.hypot(x / 0.029, (y + 0.001) / 0.0105), 0.35)
+        at, there = self.spots(k)
+        mask = beard.grows(at, beard.mouth(self.base, self.body.verts, k.verts)) * there
         dots = np.random.default_rng(5).random(mask.shape)
         dots = blur((dots > 0.86).astype(float), 0.8)
         return np.clip(blur(mask, 5) * (0.45 + 1.7 * dots), 0, 1)
@@ -208,10 +259,25 @@ class Painter:
         return t.material(name, t.image(img(a), name + "_albedo", 92), t.image(img(bumps(h, 1.1)), name + "_normal"),
                           t.image(img(orm).resize((512, 512), Image.LANCZOS), name + "_orm", 92), double=True)
 
+    def _beards(self, name, spec, k):
+        t, a = self.w, beard.strands()
+        a[..., :3] *= np.array(spec.get("tint", [0.5, 0.4, 0.3]))
+        return t.material(name, t.image(img(a), name + "_albedo"), rough=0.7, cut=0.4, double=True)
+
     def _hair(self, name, spec, k):
         g, size = self.body.clothes[name], spec.get("size", 1024)
         a = arr(mh.image(self.store, g.images[spec["albedo"]], size).convert("RGBA"))
         rgb = flood(a[..., :3], a[..., 3] > 0.5)
+        rim = spec.get("border", 0)  # what touches the edge of the sheet comes back at the other side
+        if rim:
+            a[:rim, :, 3] = a[-rim:, :, 3] = a[:, :rim, 3] = a[:, -rim:, 3] = 0
+        a[..., 3] **= spec.get("thick", 1.0)
+        if "flat" in spec:
+            mean = rgb[a[..., 3] > 0.5].mean(0)
+            rgb = mean + (rgb - mean) * spec["flat"]
+        if "crisp" in spec:  # the strands themselves
+            grey = luma(rgb)
+            rgb = np.clip(rgb + (grey - blur(grey, 5))[..., None] * spec["crisp"], 0, 1)
         rgb = np.clip(luma(rgb)[..., None] * np.array(spec.get("tint", [1, 1, 1])) * spec.get("gain", 1.0) + np.array(spec.get("floor", [0, 0, 0])), 0, 1)
         t = self.w
         return t.material(name, t.image(img(np.dstack([rgb, a[..., 3]])), name + "_albedo"), rough=0.6, cut=spec.get("cut", 0.4), double=True)

@@ -17,6 +17,9 @@ const REPAINT_SEC := 0.1
 const PLACE_SEC := 0.25
 const GLOBAL_STEP := 0.004
 const WIND_STEP := 0.02
+## Under the ground: the fill there is at the hour, and the seconds the eye takes to get used to it.
+const DEEP_FILL := 0.34
+const DEEP_SEC := 1.2
 
 @export var area: String = "vale"
 @export var sky_path: NodePath = ^"../Sky"
@@ -61,6 +64,8 @@ var _snow_base: float = 0.0
 var _snow_rain: float = 0.0
 var _ash: float = 0.0
 var _rain_share: float = 1.0
+## 0 in the open, 1 under the ground: a vault is lit by its own fires, not by the noon above it.
+var _deep: float = 0.0
 var _grass_wind: float = -1.0
 var _sent_wet: float = 0.0
 var _sent_wind: float = 1.0
@@ -123,6 +128,7 @@ func step(delta: float, hour: float, at: Vector3) -> void:
 	if _since_place >= PLACE_SEC:
 		_since_place = 0.0
 		_lean_by_place(at)
+	_deep = move_toward(_deep, 1.0 if _under(at) else 0.0, delta / DEEP_SEC)
 	_blend()
 	_since_paint += delta
 	if _sky != null and _since_paint >= REPAINT_SEC and mods.distance_to(_painted) > REPAINT_STEP:
@@ -209,6 +215,10 @@ func _blend() -> void:
 	mods.sun = model.value("sun")
 	mods.moon = model.value("moon")
 	mods.ambient = model.value("ambient")
+	if _deep > 0.0 and _env != null:
+		# What the hour gives before any weather, so that a vault is as dark at noon as at midnight.
+		var open_fill: float = _env.ambient_light_energy / maxf(_painted.ambient if _handed else 1.0, 0.01)
+		mods.ambient = lerpf(mods.ambient, minf(1.0, DEEP_FILL / maxf(open_fill, 0.01)), _deep)
 	mods.fog = model.value("fog") * _fog_lean
 	mods.grey = maxf(model.value("grey"), _grey_lean)
 	mods.dim = model.value("dim") * _dim_lean
@@ -241,6 +251,10 @@ func _blow() -> void:
 	_grass.call(&"apply_wind")
 
 
+func _under(at: Vector3) -> bool:
+	return _terrain != null and at.y < float(_terrain.call(&"height_at", at.x, at.z)) - 2.5
+
+
 func _fall(delta: float, at: Vector3) -> void:
 	var flash: float = model.flash
 	if fx == null:
@@ -250,7 +264,7 @@ func _fall(delta: float, at: Vector3) -> void:
 		fx.name = "Fx"
 		fx.build(_data.get("lightning", {}))
 		add_child(fx)
-	var under: bool = _terrain != null and at.y < float(_terrain.call(&"height_at", at.x, at.z)) - 2.5
+	var under: bool = _under(at)
 	fx.blow(delta, at, 0.0 if under else rain, 0.0 if under else snow, 0.0 if under else ash, wind, light_now(), flash)
 	if absf(flash - _sent_flash) > 0.001 and _env != null and _env.sky != null:
 		_sent_flash = flash

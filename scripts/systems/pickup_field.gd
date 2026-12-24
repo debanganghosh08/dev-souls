@@ -268,6 +268,9 @@ static func _glint() -> MeshInstance3D:
 		_glint_material.albedo_texture = texture
 		_glint_material.albedo_color = Color(1, 1, 1, 0.8)
 		_glint_material.disable_receive_shadows = true
+		# a blade standing in the earth would cut the glow in two
+		_glint_material.proximity_fade_enabled = true
+		_glint_material.proximity_fade_distance = 0.12
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE * GLINT_SIZE
 	quad.material = _glint_material

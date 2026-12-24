@@ -11,6 +11,7 @@ const EASE_PER_SEC := 9.0
 const SLACK := 0.34
 
 var holding: bool = false
+var left_holding: bool = false
 var _grip: float = 0.0
 ## bone index -> its rotation in the fist, one table a hand
 var _right: Dictionary = {}
@@ -70,7 +71,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	for other: Node in skeleton.get_children():
 		if other != self and other is SkeletonModifier3D and &"wanted" in other:
 			lifted = maxf(lifted, float(other.get(&"weight")))
-	_close(skeleton, _left, SLACK * (1.0 - lifted))
+	_close(skeleton, _left, 1.0 if left_holding else SLACK * (1.0 - lifted))
 
 
 static func _close(skeleton: Skeleton3D, fist: Dictionary, amount: float) -> void:

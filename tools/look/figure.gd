@@ -96,7 +96,9 @@ func _dress(v: Dictionary) -> void:
 	_player.get_node(^"Melee").equip(weapon if weapon != &"" else &"unarmed")
 	_player.get_node(^"Weapons").refresh()
 	_player.get_node(^"OffhandTorch").set_raised(bool(v.get("torch", false)))
-	gear.force_guard = bool(v.get("guard", false))
+	# the stage is not a game being played, and only a player at play guards
+	gear.set_physics_process(false)
+	gear.set(&"_guarding", bool(v.get("guard", false)))
 
 
 func _dump() -> void:

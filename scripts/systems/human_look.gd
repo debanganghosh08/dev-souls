@@ -10,7 +10,7 @@ const HAIR := preload("res://scripts/systems/human_hair.gdshader")
 const HAIRY: Array[String] = ["Hair", "Beard", "Brows", "Lashes"]
 ## Surfaces that keep the glb's own material: a wet eye needs nothing more, the sword is the scene's business.
 const PLAIN: Array[String] = ["Eyes", "Metal", "Metal_Dark", "Brown2"]
-const NUMBERS: Array[String] = ["lift", "bump", "grime", "mud_line", "damp", "shade", "rim", "fuzz", "scatter", "cut", "fray", "hem", "sway"]
+const NUMBERS: Array[String] = ["lift", "bump", "grime", "mud_line", "damp", "shade", "bounce", "wrap", "fuzz", "scatter", "cut", "fray", "hem", "sway", "holes", "hooded"]
 ## Armour shaped for the figure waits hidden in its file (tools/humans/plate.py); ArmourKit takes it from there.
 const FIT := "Fit_"
 ## The sheet an item's `cloth` is made of, and the node of the file that carries it.
@@ -27,10 +27,10 @@ const COLOURS: Array[String] = ["tint", "grime_colour"]
 static var _made: Dictionary = {}
 
 
-## Whether this model came from tools/build_humans.py.
+## Whether this model came from tools/build_humans.py or tools/build_folk.py.
 static func is_human(model: Node) -> bool:
 	return model != null and not model.find_children("Skin", "MeshInstance3D", true, false).is_empty() \
-			and not model.find_children("Eyes", "MeshInstance3D", true, false).is_empty()
+			and not (model.find_children("Eyes", "MeshInstance3D", true, false) + model.find_children("Face", "MeshInstance3D", true, false)).is_empty()
 
 
 ## `look` may name a surface: {"grime": 0.5, "Robe": {"tint": "#8a8478"}}. `key` tells one look from another.

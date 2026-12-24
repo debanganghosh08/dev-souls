@@ -33,6 +33,9 @@ func _init() -> void:
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color(0.55, 0.6, 0.7)
 	environment.ambient_light_energy = 0.55
+	# steel is nothing without something to see in it: a sky that only reflections know of
+	environment.sky = _room()
+	environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	camera.environment = environment
 	_viewport.add_child(camera)
@@ -67,6 +70,19 @@ static func lean_for(definition: Dictionary) -> float:
 func _process(delta: float) -> void:
 	if _item != null and is_visible_in_tree():
 		_stand.rotation.y += TURN_PER_SEC * delta
+
+
+static func _room() -> Sky:
+	var paint := ProceduralSkyMaterial.new()
+	paint.sky_top_color = Color(0.62, 0.66, 0.74)
+	paint.sky_horizon_color = Color(0.34, 0.32, 0.30)
+	paint.ground_horizon_color = Color(0.20, 0.17, 0.14)
+	paint.ground_bottom_color = Color(0.05, 0.045, 0.04)
+	paint.sun_angle_max = 0.0
+	var sky := Sky.new()
+	sky.sky_material = paint
+	sky.radiance_size = Sky.RADIANCE_SIZE_64
+	return sky
 
 
 func _lamp(at: Vector3, colour: Color, energy: float) -> void:

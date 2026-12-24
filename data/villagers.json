@@ -1,0 +1,322 @@
+{
+	"_comment": "C-BODY. What the villagers of scenes/creatures/villager.tscn look like: `people` by the line they speak (Talk/lore_key), a look as FolkLook reads it, and the clip they stand in. Whoever speaks a line not named here looks like one of `anyone`.",
+	"people": {
+		"villager_smith": {
+			"look": {
+				"model": "characters/folk_broad.glb",
+				"scale": 1.0,
+				"skin": "man_burnt",
+				"hair": "#241a14",
+				"grime": 0.45,
+				"parts": {
+					"Tunic": "#46403a",
+					"Shirt": "#6a5c48",
+					"Bib": "#3f2d1f",
+					"Trousers": "#3a342b",
+					"Boots": "#2a221b",
+					"Bracers": "#3f2d1f",
+					"Greatbeard": "",
+					"Short": ""
+				},
+				"eyes": "brown"
+			},
+			"idle": "Fold_Arms"
+		},
+		"villager_miller": {
+			"look": {
+				"model": "characters/folk_man.glb",
+				"scale": 1.0,
+				"skin": "man_worn",
+				"hair": "#6a5a48",
+				"grime": 0.45,
+				"parts": {
+					"Tunic": "#7a7260",
+					"Shirt": "#857d6a",
+					"Bib": {
+						"tint": "#6a6252",
+						"sheet": "Weave"
+					},
+					"Trousers": "#55503f",
+					"Boots": "#3a3027",
+					"Cap": {
+						"tint": "#7a725c",
+						"sheet": "Weave"
+					},
+					"Crop_low": "",
+					"Beard": ""
+				}
+			},
+			"idle": "Stand"
+		},
+		"villager_herder": {
+			"look": {
+				"model": "characters/folk_elder.glb",
+				"scale": 1.0,
+				"skin": "man_old",
+				"hair": "#726b5f",
+				"grime": 0.45,
+				"parts": {
+					"Coat": "#5a5038",
+					"Shirt": "#6a624e",
+					"Trousers": "#443c2f",
+					"Boots": "#33291f",
+					"Belt": "#3b2d22",
+					"Cape": {
+						"tint": "#6a5a40",
+						"fray": 0.08
+					},
+					"Wide": "#4a4030",
+					"Beard": ""
+				},
+				"right": "staff"
+			},
+			"idle": "Stand"
+		},
+		"villager_widow": {
+			"look": {
+				"model": "characters/folk_crone.glb",
+				"scale": 0.96,
+				"skin": "woman_old",
+				"hair": "#8f8a80",
+				"grime": 0.45,
+				"parts": {
+					"Gown": "#2c2a2a",
+					"Shirt": "#2f2d2d",
+					"Cape": "#2a2828",
+					"Scarf": "#343232",
+					"Boots": "#241f1b"
+				}
+			},
+			"idle": "Stand"
+		},
+		"villager_boy": {
+			"look": {
+				"model": "characters/folk_youth.glb",
+				"scale": 0.8,
+				"skin": "youth",
+				"hair": "#4a3826",
+				"grime": 0.45,
+				"parts": {
+					"Tunic": "#5f4a34",
+					"Shirt": "#70664e",
+					"Trousers": "#443c2f",
+					"Boots": "#33291f",
+					"Belt": "#3b2d22",
+					"Cape": "#4a4638",
+					"Crop": ""
+				},
+				"right": "lantern",
+				"eyes": "brown"
+			},
+			"idle": "Idle_Lantern"
+		},
+		"villager_carter": {
+			"look": {
+				"model": "characters/folk_broad.glb",
+				"scale": 1.02,
+				"skin": "man_worn",
+				"hair": "#5a4630",
+				"grime": 0.45,
+				"parts": {
+					"Coat": "#54452f",
+					"Shirt": "#6f6653",
+					"Trousers": "#3f3a32",
+					"Boots": "#33291f",
+					"Belt": "#4a3828",
+					"Bracers": "#4a3422",
+					"Wide": "#4a3a28",
+					"Stubble": "",
+					"Short_low": ""
+				}
+			},
+			"idle": "Fold_Arms"
+		},
+		"villager_digger": {
+			"look": {
+				"model": "characters/folk_lad.glb",
+				"scale": 0.99,
+				"skin": "man_worn",
+				"hair": "#2a211a",
+				"grime": 0.75,
+				"parts": {
+					"Jersey": "#4a4a40",
+					"Trousers": "#3a362e",
+					"Boots": "#2a241c",
+					"Bib": "#3a3024",
+					"Cap": "#33302a",
+					"Crop_low": "",
+					"Stubble": ""
+				},
+				"damp": 0.2
+			},
+			"idle": "Stand"
+		},
+		"villager_wife": {
+			"look": {
+				"model": "characters/folk_woman.glb",
+				"scale": 0.97,
+				"skin": "woman_worn",
+				"hair": "#6a4a30",
+				"grime": 0.45,
+				"parts": {
+					"Gown": "#4f5a48",
+					"Shirt": "#7a7260",
+					"Apron": "#857c66",
+					"Boots": "#2f281f",
+					"Belt": "#3b2d22",
+					"Braid": ""
+				}
+			},
+			"idle": "Stand"
+		},
+		"villager_elder": {
+			"look": {
+				"model": "characters/folk_elder.glb",
+				"scale": 0.97,
+				"skin": "man_old",
+				"hair": "#7d776a",
+				"grime": 0.45,
+				"parts": {
+					"Habit": "#4a3a36",
+					"Cape": "#5a4a40",
+					"Boots": "#2f281f",
+					"Belt": "#3b2d22",
+					"Greatbeard": "",
+					"Short": ""
+				},
+				"right": "staff"
+			},
+			"idle": "Nod"
+		},
+		"villager_watch": {
+			"look": {
+				"model": "characters/folk_man.glb",
+				"scale": 1.02,
+				"skin": "man_worn",
+				"hair": "#43352a",
+				"grime": 0.45,
+				"parts": {
+					"Mail": "#57554c",
+					"Cape": "#4a4034",
+					"Trousers": "#38352f",
+					"Boots": "#33291f",
+					"Kettle": "#505356",
+					"Scarf": "#4d473c",
+					"Beard": ""
+				},
+				"right": "spear"
+			},
+			"idle": "Stand"
+		},
+		"thorn_warden": {
+			"look": {
+				"model": "characters/folk_man.glb",
+				"scale": 1.02,
+				"skin": "man_burnt",
+				"hair": "#2e2219",
+				"grime": 0.45,
+				"parts": {
+					"Coat": "#3f4a36",
+					"Shirt": "#5a5642",
+					"Hood": "#39422f",
+					"Cape": "#39422f",
+					"Trousers": "#3d372b",
+					"Boots": "#2f261d",
+					"Belt": "#3b2d22",
+					"Bracers": "#43301f",
+					"Beard": ""
+				},
+				"right": "spear",
+				"eyes": "brown"
+			},
+			"idle": "Stand"
+		},
+		"thorn_child": {
+			"look": {
+				"model": "characters/folk_youth.glb",
+				"scale": 0.72,
+				"skin": "youth",
+				"hair": "#7a6444",
+				"grime": 0.45,
+				"parts": {
+					"Tunic": "#6a5a40",
+					"Shirt": "#70664e",
+					"Trousers": "#4a4232",
+					"Boots": "#33291f",
+					"Belt": "#3b2d22",
+					"Swept": ""
+				}
+			},
+			"idle": "Stand"
+		},
+		"thorn_widow": {
+			"look": {
+				"model": "characters/folk_woman.glb",
+				"scale": 0.95,
+				"skin": "woman_worn",
+				"hair": "#3a2c22",
+				"grime": 0.45,
+				"parts": {
+					"Smock": "#3f3c3a",
+					"Skirt": "#302e2d",
+					"Cape": "#3a3632",
+					"Scarf": "#2f2d2c",
+					"Boots": "#241f1b"
+				},
+				"eyes": "brown"
+			},
+			"idle": "Stand"
+		},
+		"thorn_herder": {
+			"look": {
+				"model": "characters/folk_lad.glb",
+				"scale": 0.99,
+				"skin": "lad",
+				"hair": "#6a4f34",
+				"grime": 0.45,
+				"parts": {
+					"Coat": "#5a4c38",
+					"Shirt": "#6f664f",
+					"Trousers": "#443c2f",
+					"Boots": "#33291f",
+					"Belt": "#3b2d22",
+					"Cloak": {
+						"tint": "#6a5a44",
+						"sheet": "Hide",
+						"hem": 0.8
+					},
+					"Swept": ""
+				},
+				"right": "staff"
+			},
+			"idle": "Stand"
+		},
+		"thorn_fletcher": {
+			"look": {
+				"model": "characters/folk_woman.glb",
+				"scale": 0.97,
+				"skin": "woman_dark",
+				"hair": "#1f1c19",
+				"grime": 0.45,
+				"parts": {
+					"Tunic": "#5f4632",
+					"Shirt": "#7a705a",
+					"Bib": "#4a3422",
+					"Trousers": "#45403a",
+					"Boots": "#33291f",
+					"Bracers": "#43301f",
+					"Scarf": "#6a4a36"
+				},
+				"eyes": "brown"
+			},
+			"idle": "Stand"
+		}
+	},
+	"anyone": [
+		"villager_carter",
+		"villager_wife",
+		"villager_miller",
+		"thorn_herder",
+		"thorn_widow"
+	]
+}

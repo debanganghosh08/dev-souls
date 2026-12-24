@@ -1,8 +1,10 @@
 shader_type spatial;
-render_mode cull_disabled, diffuse_burley, specular_schlick_ggx, alpha_to_coverage;
+render_mode cull_disabled, alpha_to_coverage;
 #include "res://scripts/systems/human.gdshaderinc"
 // Strands are cut out, never blended: they keep their place in the depth buffer and take shadows.
 uniform float cut : hint_range(0.0, 1.0) = 0.4;
+// how far the light strands of the sheet stand out, in metres, so that a head of hair does not shine like a helmet
+uniform float strands : hint_range(0.0, 0.01) = 0.003;
 
 void vertex() {
 	rest = CUSTOM0;
@@ -12,7 +14,8 @@ void fragment() {
 	vec4 tex = texture(albedo_map, UV);
 	float light = mix(1.0, rest.w, shade);
 	ALBEDO = tex.rgb * tint * lift * mix(1.0, light, 0.6);
-	ALPHA = tex.a;
+	// a beard is a few skins one over the other; UV2.x says how thin this one has got
+	ALPHA = tex.a * UV2.x;
 	ALPHA_SCISSOR_THRESHOLD = cut;
 	ALPHA_ANTIALIASING_EDGE = 0.3;
 	ALPHA_TEXTURE_COORDINATE = UV * vec2(textureSize(albedo_map, 0));
@@ -21,9 +24,17 @@ void fragment() {
 	}
 	AO = light;
 	AO_LIGHT_AFFECT = 0.4;
-	ROUGHNESS = 0.55;
-	SPECULAR = 0.35;
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}
+	float high = dot(tex.rgb, vec3(0.33)) * strands;
+	vec3 across = dFdx(VERTEX);
+	vec3 up = dFdy(VERTEX);
+	vec3 a = cross(up, NORMAL);
+	vec3 b = cross(NORMAL, across);
+	float area = dot(across, a);
+	vec3 slope = sign(area) * (dFdx(high) * a + dFdy(high) * b);
+	NORMAL = normalize(max(abs(area), 1e-9) * NORMAL - slope);
+	ROUGHNESS = 0.72;
+	SPECULAR = 0.25;
 }

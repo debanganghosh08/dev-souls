@@ -30,10 +30,45 @@ The file is 24.4 MB. Height 1.886 m.
 standing and moving), `c_body_level.jpg` (the real level). Woven cloth, worn hems, a face under the hood, a closed
 grip; no holes and no bare skin in the poses shot.
 
-**Weak points.** Against the light the player goes near black, face too (`c_body_level/b_spawn_close.jpg`; the figure
-behind is as dark, so partly the scene's light). The face is young and clean. The hood peaks in the run. The leather
-coat is a cape, open in front; both helms share one shape; the quilted jack shows no quilting. The starting sword is
-still a flat low-poly prop. A slung round shield hangs a little off the arm. The cloak is skinned, not simulated.
+**Weak points.** The hood peaks in the run. The leather coat is a cape, open in front; both helms share one shape; the
+quilted jack shows no quilting. A slung round shield hangs a little off the arm. The cloak is skinned, not simulated.
 
-**Unverified.** Motion was judged from still frames, never in live play. Climbing and swimming have no clips of their
-own, as before. The player has no LODs. Its own GPU cost was not measured apart from the scene's.
+**Corrected in part 2.** The player does have LODs (Godot makes them at import: half, quarter, eighth). The black figure
+against the light, the clean young face and a red, scaly patch at the neck (a uv island the painter had missed) are mended.
+
+**Unverified.** Motion was judged from still frames, never in live play. Climbing and swimming have no clips of their own.
+
+# Part 2: villagers and the human enemies
+
+**What.** Eight bodies (man, lad, broad, elder, woman, crone, youth, dead) in `characters/folk_*.glb`, each holding a chest
+of about 45 pieces cut to fit it; a `look` names the pieces worn and a colour, which is the average the cloth then has.
+All 28 people of `data/npcs.json`, 15 villagers (`data/villagers.json`, by the line they speak) and six kinds
+(castle_guard, ruined_soldier, hunter, archer, drowned, boss_keel) wear them. Ids, scales, stats, reach and timings are
+untouched. No human figure uses an old flat model any more; animals, `skeleton` and `boss_unlaid` do.
+- Light: a little sun comes back off the ground into a figure's shadow side, in the shaders only.
+- What a garment covers is not drawn (`tucked`), so shirts and boots do not come through. Dirt on plate is matt.
+- The two old people sat on air: the stool's path in `npcs.json` was wrong. Lanterns are in the raised hand and hang
+  plumb (`plumb.gd`; the lantern's `at` in `enemies.json` moved 4 cm up).
+
+**Rebuild.** After part 1: `build_folk.py`, `--import`, `build_folk.py --pack`, `--import`, then `retarget_ual.py --only
+folk_...` and `build_anim.gd` for `assets/anim/ual_folk_*.res` (needs the UAL sources in `.cache/ual`), credits.
+
+**Files.** New: `tools/build_folk.py`, `tools/humans/folk.{py,json}`, `tools/look/crowd.gd`, `scripts/systems/folk_look.gd`,
+`villager_look.gd`, `plumb.gd`, `data/villagers.json`, `data/people_sheets.json` (generated), `tests/test_c_folk.gd`.
+Edited: `villager.tscn`, `cast_look.gd`, `cast_anim.gd`, `cast_npc.gd`, `enemy.gd`, `npcs.json`, `enemies.json`,
+`retarget_ual.py`, `build_anim.gd`, `human*.gdshader*`, `tools/humans/*`, `fetch_humans.py`, README, manifest, credits.
+
+**Tests.** Full suite 813 passed, 0 failed, 0 script errors. No existing test changed, no pin moved.
+
+**Numbers.** Most have 10,700 to 14,000 triangles, with what they hold, and 7 to 12 draws. **Over the 14k limit: castle_guard 19,600,
+boss_keel 19,500, aldous 17,700, pilgrim 16,100, archer 15,500, hunter 15,200, bram 15,100, ruined_soldier 14,500**; about 7k of the guard is
+sword and shield. LODs measured on one body: half, quarter, eighth; hair falls in fewer steps. New sheets: 28 MB compressed.
+Village square, 15 people within 40 m: 15 ms GPU by day, 17 ms at dusk, the whole scene; no before to compare.
+
+**Pictures** in `.cache/look/shots/`: `c_folk_*.jpg`.
+
+**Weak points.** Skirts and tunics are skinned: in a long stride the front of a gown shows through the back as a dark patch,
+and seated the lap bunches stiffly. `Stand` has the legs too wide. Eight faces for 49 figures, so some repeat. Plate is
+still mottled close up. The hollow have sound boots and hands, little decay. Triangles, see above.
+**Not done:** `skeleton.glb` (24 of them and The Unlaid): 17 loose pieces, each stiff on one bone, so it parts whatever the
+clip; it needs a new model. **Unverified:** live play, and the burn-away at death on the new figures by eye.

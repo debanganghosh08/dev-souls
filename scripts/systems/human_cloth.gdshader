@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
+render_mode cull_disabled;
 #include "res://scripts/systems/human.gdshaderinc"
 // Cloth and leather. The inside of a sleeve or a hood is the same cloth, darker.
 uniform float fuzz : hint_range(0.0, 1.0) = 0.35;
@@ -8,6 +8,8 @@ uniform float fray : hint_range(0.0, 0.2) = 0.05;
 // a cloak: nothing hangs below this height, and its lower part stirs
 uniform float hem : hint_range(0.0, 2.0) = 0.0;
 uniform float sway : hint_range(0.0, 0.1) = 0.0;
+// rags: how much of the cloth below the belt is worn through
+uniform float holes : hint_range(0.0, 1.0) = 0.0;
 
 void vertex() {
 	rest = CUSTOM0;
@@ -20,6 +22,9 @@ void vertex() {
 }
 
 void fragment() {
+	if (abs(rest.x) < tucked.x && rest.y > tucked.y && rest.y < tucked.z) {
+		discard;
+	}
 	vec2 n = dirt_noise(rest.xyz);
 	if (fade > 0.001 && gone(n) < fade * 1.05) {
 		discard;
@@ -31,6 +36,14 @@ void fragment() {
 		if (torn < bite * bite * fray * 1.7) {
 			discard;
 		}
+	}
+	if (holes > 0.0 && rest.y < 0.96) {
+		float worn = noise3(rest.xyz * vec3(13.0, 6.5, 13.0) + 4.0) + noise3(rest.xyz * vec3(90.0, 22.0, 90.0)) * 0.16;
+		float gap = 1.02 - holes * 0.42 * smoothstep(0.96, 0.70, rest.y) - worn;
+		if (gap < 0.0) {
+			discard;
+		}
+		torn = min(torn, gap * 0.35);
 	}
 	vec3 orm = texture(orm_map, UV).rgb;
 	vec3 col = texture(albedo_map, UV).rgb * tint * lift;
@@ -50,11 +63,10 @@ void fragment() {
 	AO_LIGHT_AFFECT = 0.35;
 	ROUGHNESS = mix(mix(orm.g, 0.97, dirt * 0.7), 0.3, wet * 0.8);
 	SPECULAR = 0.3;
-	METALLIC = orm.b;
+	// mud on a breastplate does not shine
+	METALLIC = orm.b * (1.0 - dirt * 0.85);
 	// loose fibres catch the light along the edge of wool
 	float edge = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
 	ALBEDO *= 1.0 + edge * fuzz * 1.6;
-	RIM = rim;
-	RIM_TINT = 0.6;
 	EMISSION = burning(n);
 }

@@ -1,7 +1,8 @@
 extends Node3D
 class_name PlayerWeapons
-## What the player's hand shows: the Wick's own Sword mesh, a procedural hammer or a procedural torch (with its
-## light), one at a time, or nothing when unarmed. Visual only: damage, stamina and reach stay in WeaponTable
+## What the player's hand shows: the sword, the hammer, the torch (with its light) or another weapon, one at a time,
+## or nothing when unarmed. The looks are ArmsLook's; the Wick's own Sword mesh and the plain props built here stay
+## underneath for a machine without them. Visual only: damage, stamina and reach stay in WeaponTable
 ## and Melee. Follows Melee.equipped() (what actually hits) and re-checks on every inventory change.
 ## The torch's light, its burn-out and its relighting are TorchFlame, read from the item's `light` block in
 ## data/items.json; the `torch` input action (T) swaps the torch in and out of the hand.
@@ -24,6 +25,10 @@ const DEFAULT_GRIP := Transform3D(
 )
 const EMBER_NAME := &"Ember"
 const Models := preload("res://scripts/systems/item_models.gd")
+const Arms := preload("res://scripts/systems/arms_look.gd")
+## Up the built torch from the fist to the middle of its burning head, and how hot its coals are.
+const TORCH_HEAD := 0.47
+const COAL_GLOW := 3.4
 const TORCH_ACTION := &"torch"
 
 @export var hand_path: NodePath = ^"../Body/Model/RootNode/CharacterArmature/Skeleton3D/Middle1_R"
@@ -53,6 +58,7 @@ var _hammer: Node3D
 var _torch: Node3D
 var _spear: Node3D
 var _ember: Node3D
+var _coals: ShaderMaterial = null
 var _light: OmniLight3D
 var _flame: TorchFlame
 var _flame_quad: MeshInstance3D
@@ -111,6 +117,8 @@ func _paint_light(f: float) -> void:
 	_light.omni_range = _flame.reach * light_factor * (1.0 + 0.5 * _flame.flicker * f)
 	if _flame_quad != null:
 		_flame.shape_flame(_flame_quad, f)
+	if _coals != null:
+		_coals.set_shader_parameter(&"glow", COAL_GLOW * glow * (1.0 + 0.2 * f))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -273,6 +281,13 @@ func _build_props() -> void:
 		prop.transform = grip.scaled_local(Vector3.ONE * HAND_METRE)
 		prop.visible = false
 		_hand.add_child(prop)
+	Arms.dress(_sword, SWORD, HAND_METRE)
+	Arms.dress(_hammer, HAMMER)
+	Arms.dress(_spear, SPEAR)
+	var torch_arm: MeshInstance3D = Arms.dress(_torch, TORCH)
+	if torch_arm != null:
+		_coals = Arms.own_glow(torch_arm)
+		_ember.position.y = -TORCH_HEAD
 	# TorchFlame's own defaults are the fallback (the crypt-tuned 9 m) when the item names no light.
 	_flame = TorchFlame.from_spec(TorchFlame.spec_of(_inventory, TORCH))
 	_light = OmniLight3D.new()

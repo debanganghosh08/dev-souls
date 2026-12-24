@@ -9,7 +9,7 @@ import plate
 from plate import ease
 
 
-def make(body, robe, straps, hood, bones):
+def make(body, robe, straps, hood, bones, lift=0.0):
     heap = gear.Heap()
     used = np.unique(robe.tris)
     main = np.argsort(-np.bincount(robe.piece[robe.tris[:, 0]]))[:2]
@@ -26,7 +26,7 @@ def make(body, robe, straps, hood, bones):
     for y in ys:
         k = np.abs(pts[:, 1] - y) < 0.022
         r.append(plate.reach(flat[k], mid, th) if k.sum() > 8 else r[-1])
-    r = np.maximum.accumulate(np.array(r), 0) + 0.014  # cloth hangs: it never comes back in under a bulge
+    r = np.maximum.accumulate(np.array(r), 0) + 0.014 + lift  # cloth hangs: it never comes back in under a bulge
     r = plate.calm(r, 7)
     r += 0.10 * ease(1.35, 0.45, ys)[:, None] ** 1.3
     deep = ease(1.48, 0.75, ys)[:, None]
@@ -69,7 +69,7 @@ def make(body, robe, straps, hood, bones):
     for _ in range(5):
         side_y = (np.pad(y, ((0, 0), (1, 0)), "edge")[:, :-1] + np.pad(y, ((0, 0), (0, 1)), "edge")[:, 1:]) / 2
         y = np.maximum(y, 0.5 * y + 0.5 * side_y)
-    slope[..., 1] = y + 0.013
+    slope[..., 1] = y + 0.013 + lift
     lip = slope[0].copy()
     away = np.stack([np.sin(cols * half[0]), np.zeros(61), -np.cos(cols * half[0])], 1)
     up = np.array([0.0, 1.0, 0.0])
@@ -98,7 +98,7 @@ def make(body, robe, straps, hood, bones):
     for _ in range(3):
         z[1:-1] = np.maximum(z[1:-1], (z[:-2] + z[2:]) / 2)
     n = heap.n
-    gear.tube(heap, np.stack([x, y, z + 0.006], 1), 0.005, np.array([0.0, 0.0, 1.0]))
+    gear.tube(heap, np.stack([x, y, z + 0.006 + lift * 1.5], 1), 0.005, np.array([0.0, 0.0, 1.0]))
     v = np.concatenate(heap.v)
     edge = np.concatenate([edge, np.ones(len(v) - n)])
     # hung from the chest, then the hips, with a little of each thigh so a stride does not walk through it

@@ -50,14 +50,18 @@ static func brazier(h: float, r: float, mat: String, sink: float, p: Dictionary,
 		var head := Vector3(cos(a) * r * 0.3, h, sin(a) * r * 0.3)
 		_strut(b, foot, head, 0.07)
 	b.add_lathe(Transform3D(Basis.IDENTITY, Vector3(0.0, h, 0.0)), PackedVector2Array([
-			Vector2(r * 0.35, 0.0), Vector2(r, 0.26), Vector2(r * 0.94, 0.3)]), 10, null)
+			Vector2(r * 0.32, 0.0), Vector2(r * 0.74, 0.09), Vector2(r * 0.97, 0.24), Vector2(r * 1.05, 0.29),
+			Vector2(r * 1.02, 0.315), Vector2(r * 0.9, 0.3), Vector2(r * 0.7, 0.17), Vector2(0.002, 0.13)]), 16, null)
 	var e := StructureKit.builder(EMBER, name)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(p.get("seed", 1))
-	for i: int in range(5):
-		var a: float = TAU * float(i) / 5.0 + rng.randf_range(-0.3, 0.3)
-		StructureKitProps.box(e, Vector3(cos(a) * r * 0.45, h + 0.16, sin(a) * r * 0.45),
-				Vector3(r * 0.5, 0.12, r * 0.5), false)
+	# Coals heaped in the open bowl, highest under the flame; none may reach the iron.
+	for i: int in range(13):
+		var out: float = sqrt(float(i) / 13.0)
+		var size: float = r * rng.randf_range(0.24, 0.36)
+		e.add_box(Transform3D(Basis.from_euler(Vector3(rng.randf() * TAU, rng.randf() * TAU, rng.randf() * TAU)),
+				Vector3(cos(float(i) * 2.4) * r * 0.62 * out, h + 0.255 - 0.05 * out, sin(float(i) * 2.4) * r * 0.62 * out)),
+				Vector3(size, size * 0.7, size * 0.85), false)
 	var shape := CylinderShape3D.new()
 	shape.radius = r * 0.95
 	shape.height = h + sink

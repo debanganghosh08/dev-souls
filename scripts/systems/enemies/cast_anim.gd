@@ -35,7 +35,9 @@ static func of(model: Node3D, model_path: String) -> CastAnim:
 	var out := CastAnim.new()
 	out.player = found
 	found.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-	var group: String = str(GROUPS.get(model_path.get_file().get_basename(), ""))
+	var base: String = model_path.get_file().get_basename()
+	# the textured people have a library each: their legs are of different lengths
+	var group: String = str(GROUPS.get(base, base if FolkLook.is_folk(model_path) else ""))
 	var library: String = LIBRARY % group
 	if group != "" and ResourceLoader.exists(library) and not found.has_animation_library(&"ual"):
 		if not _libraries.has(library):

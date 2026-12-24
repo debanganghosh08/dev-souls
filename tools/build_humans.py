@@ -32,6 +32,7 @@ sys.path.append(site.getusersitepackages())
 
 import numpy as np  # noqa: E402
 
+import beard  # noqa: E402
 import gear  # noqa: E402
 import geom  # noqa: E402
 import glb  # noqa: E402
@@ -62,6 +63,11 @@ class Chunk:
         if target and len(self.tris) > target:
             t = geom.decimate(self.verts, self.normals, self.tris, target, self.place, None if guard is None else guard[self.place])
             self.pick(t)
+        return self
+
+    def thin_out(self, target, guard=None):
+        if target and len(self.tris) > target:
+            self.pick(geom.thin_out(self.verts, self.normals, self.uvs, self.tris, target, self.place, None if guard is None else guard[self.place]))
         return self
 
     def pick(self, tris):
@@ -131,6 +137,9 @@ def build(store, base, name, recipe):
         if "from" in spec:
             c = cloth[part]
             chunks[part] = Chunk(c.verts, c.tris, c.uvs, c.tri_uvs, c.weights, edge=c.edge).thin(spec.get("tris"))
+        elif spec["kind"] == "beards":
+            v, n, t, u, w, thin = beard.make(base, body, chunks["Skin"], spec)
+            chunks[part] = Chunk(v, t, u, t, w, n, thin)
         else:
             under = cloth[spec["over"][0]]
             above = [cloth[n] for n in spec["over"][1:]]
@@ -172,7 +181,7 @@ def seat_sword(rig, nodes, clip="CharacterArmature|Sword_Slash"):
     print("  sword moved in the hand by", np.round((new - old) * 100, 3), "m")
 
 
-def save(w, rig, path):
+def save(w, rig, path, drop=("Gun", "Shoot")):
     g = rig.g
     nodes = json.loads(json.dumps(g.j["nodes"]))
     old = [i for i, n in enumerate(nodes) if "skin" in n]
@@ -211,7 +220,7 @@ def save(w, rig, path):
     # drop the holes the old meshes left, so no empty node is imported
     live = [i for i in range(len(nodes)) if not nodes[i].get("name", "").startswith("_gone")]
     to = {o: k for k, o in enumerate(live)}
-    clips, lost = glb.carry_clips(w, rig)
+    clips, lost = glb.carry_clips(w, rig, drop=drop)
     if lost:
         print("  tracks left behind:", lost)
     for c in clips:

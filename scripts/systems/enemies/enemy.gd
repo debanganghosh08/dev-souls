@@ -174,7 +174,8 @@ func _dress() -> void:
 	anim = CastAnim.of(model, str(look.get("model", "")))
 	CastLook.parts_of(model, _parts)
 	for part: GeometryInstance3D in _parts:
-		part.visibility_range_end = 130.0
+		if part.visibility_range_end <= 0.0: # a face or a buckle knows its own
+			part.visibility_range_end = 130.0
 	if anim != null:
 		anim.play(str(_clips.get("idle", "")), 1.0, 0.0)
 		anim.advance(randf() * 2.0)

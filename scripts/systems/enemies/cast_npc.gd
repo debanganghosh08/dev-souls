@@ -70,7 +70,8 @@ func _ready() -> void:
 		var parts: Array[GeometryInstance3D] = []
 		CastLook.parts_of(_model, parts)
 		for part: GeometryInstance3D in parts:
-			part.visibility_range_end = 110.0
+			if part.visibility_range_end <= 0.0: # a face or a buckle knows its own
+				part.visibility_range_end = 110.0
 	var seat: String = str(person.get("seat", ""))
 	if seat != "" and ResourceLoader.exists(seat):
 		var stool: Node3D = (load(seat) as PackedScene).instantiate() as Node3D
