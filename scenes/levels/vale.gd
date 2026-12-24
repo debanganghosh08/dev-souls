@@ -315,10 +315,27 @@ func _tree_allowed(x: float, z: float) -> bool:
 		return false
 	if _keep_out != null and _keep_out.blocks_near(x, z, TREE_SITE_CLEARANCE):
 		return false
+	if _in_clearing(hf, Vector2(x, z)):
+		return false
 	for site: Dictionary in hf.plateaus():
 		if Vector2(x, z).distance_to(site["centre"]) < float(site["radius"]) + float(site["blend"]) * 0.5:
 			return false
 	return true
+
+
+## The area's `clearings`: {points, radius} lines no tree may stand on, so a gate or a view stays open.
+static func _in_clearing(hf: Heightfield, p: Vector2) -> bool:
+	for raw: Variant in hf.config().get("clearings", []):
+		var row: Dictionary = raw
+		var line: Array = row["points"]
+		var radius: float = row["radius"]
+		for i: int in line.size():
+			var a := Vector2(float(line[i][0]), float(line[i][1]))
+			var next: Array = line[mini(i + 1, line.size() - 1)]
+			var b := Vector2(float(next[0]), float(next[1]))
+			if p.distance_to(Geometry2D.get_closest_point_to_segment(p, a, b)) < radius:
+				return true
+	return false
 
 
 ## Marks every WET_CELL square a river reaches into. A square counts as wet if any of its corners is,

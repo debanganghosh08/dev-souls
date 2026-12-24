@@ -33,11 +33,17 @@ const ISLAND_SHELF_FROM := 0.6
 const DEFAULT_COAST_WIDTH := 90.0
 const DEFAULT_SEABED_BELOW := 10.0
 const DEFAULT_SEABED_RELIEF := 0.35
+## Ragged crests: how far the edge of a `smooth` lane takes to become ragged, and how much of the height
+## stands on each of the two edges. Two edges that wander apart are what make a ledge.
+const RAGGED_FADE := 10.0
+const RAGGED_LOWER := 0.55
+const RAGGED_LUMPS := 0.3
 
 var _config: Dictionary = {}
 var _half: float = DEFAULT_SIZE * 0.5
 var _noise: FastNoiseLite
 var _wobble: FastNoiseLite
+var _rag: FastNoiseLite
 var _amplitude: float = 0.0
 var _water: float = 0.0
 var _pond_centre := Vector2.ZERO
@@ -142,10 +148,17 @@ static func from_dict(data: Dictionary) -> Heightfield:
 		for q: Vector2 in hf._valley:
 			hf._valley_box = hf._valley_box.expand(q)
 		hf._valley_box = hf._valley_box.grow(hf._valley_width + hf._valley_blend + 1.0)
+	hf._rag = FastNoiseLite.new()
+	hf._rag.seed = seed_v + 2
+	hf._rag.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	hf._rag.fractal_type = FastNoiseLite.FRACTAL_FBM
+	hf._rag.fractal_octaves = 3
+	hf._rag.frequency = 0.045
 	for raw: Variant in data.get("crests", []):
 		if not raw is Dictionary:
 			continue
 		var crest: Dictionary = raw
+		var ragged: float = maxf(0.0, float(crest.get("ragged", 0.0)))
 		var pts := PackedVector2Array()
 		for point: Variant in crest.get("points", []):
 			pts.append(_vec2(point))
@@ -153,7 +166,7 @@ static func from_dict(data: Dictionary) -> Heightfield:
 			# A box round each crest, for the same reason the cuts have one: _crest runs on every height
 			# sample in the game and the hidden valley's wall is thirteen segments long, so without this
 			# every sample anywhere in the Vale walked all thirteen of them.
-			var span: float = maxf(0.5, float(crest.get("half_width", 8.0))) + maxf(1.0, float(crest.get("blend", 30.0)))
+			var span: float = maxf(0.5, float(crest.get("half_width", 8.0))) + maxf(1.0, float(crest.get("blend", 30.0))) + ragged
 			var crest_box := Rect2(pts[0], Vector2.ZERO)
 			for q: Vector2 in pts:
 				crest_box = crest_box.expand(q)
@@ -161,6 +174,7 @@ static func from_dict(data: Dictionary) -> Heightfield:
 				"height": float(crest.get("height", 0.0)),
 				"half_width": maxf(0.5, float(crest.get("half_width", 8.0))),
 				"blend": maxf(1.0, float(crest.get("blend", 30.0))),
+				"ragged": ragged, "smooth": crest.get("smooth", []),
 				"box": crest_box.grow(span + 1.0)})
 	for raw: Variant in data.get("cuts", []):
 		if not raw is Dictionary:
@@ -427,6 +441,32 @@ func _island_lift(p: Vector2, floor_h: float, n: float) -> float:
 	return best
 
 
+## A crest's share of its height at distance d when it is `ragged` (metres). The plain crest is one smooth
+## ramp and reads as a drum or a dyke; here the foot and the brow each wander outward by their own noise, so
+## the face breaks into buttresses, gullies and ledges. Only ever outward: within half_width the share is
+## still exactly 1, so whatever is built on the top stands on the ground it was laid out for. `smooth` lanes
+## [x0, z0, x1, z1, half] keep the plain ramp, for a stair or a gate set against the face.
+func _ragged(crest: Dictionary, p: Vector2, d: float, half: float, ragged: float) -> float:
+	var blend: float = crest["blend"]
+	if d <= half or d >= half + blend + ragged:
+		return 1.0 if d <= half else 0.0
+	var rough: float = 1.0
+	for lane: Variant in crest["smooth"]:
+		var a := Vector2(float(lane[0]), float(lane[1]))
+		var b := Vector2(float(lane[2]), float(lane[3]))
+		var off: float = p.distance_to(Geometry2D.get_closest_point_to_segment(p, a, b))
+		rough = minf(rough, _smooth(float(lane[4]), float(lane[4]) + RAGGED_FADE, off))
+	var foot: float = clampf(_rag.get_noise_2d(p.x, p.y) * 1.3 + 0.5, 0.0, 1.0) * rough
+	var brow: float = clampf(_rag.get_noise_2d(p.x + 517.0, p.y - 293.0) * 1.5 + 0.35, 0.0, 1.0) * rough
+	var low: float = 1.0 - _smooth(half, half + blend, d - ragged * foot)
+	var high: float = 1.0 - _smooth(half, half + blend * 0.8, d - ragged * minf(brow, foot))
+	var t: float = RAGGED_LOWER * low + (1.0 - RAGGED_LOWER) * high
+	var lump: float = _rag.get_noise_2d(p.x * 3.1, p.y * 3.1) * RAGGED_LUMPS * rough
+	# Never under the plain ramp: a rim that closes a gate against a wall must still close it.
+	var plain: float = 1.0 - _smooth(half, half + blend, d)
+	return clampf(t + lump * 2.0 * t * (1.0 - t), plain, 1.0)
+
+
 func sea_crests() -> Array[Dictionary]:
 	return _sea_crests
 
@@ -445,7 +485,12 @@ func _crest(list: Array[Dictionary], p: Vector2, h: float) -> float:
 		for i: int in line.size() - 1:
 			d = minf(d, p.distance_to(Geometry2D.get_closest_point_to_segment(p, line[i], line[i + 1])))
 		var half: float = crest["half_width"]
-		var t: float = 1.0 - _smooth(half, half + float(crest["blend"]), d)
+		var ragged: float = crest["ragged"]
+		var t: float = 0.0
+		if ragged > 0.0:
+			t = _ragged(crest, p, d, half, ragged)
+		else:
+			t = 1.0 - _smooth(half, half + float(crest["blend"]), d)
 		# A negative height cuts a channel instead of raising a ridge, which is what a river runs in.
 		# The deepest cut and the tallest rise are taken separately, so a ridge beside a channel does not
 		# cancel it out.
