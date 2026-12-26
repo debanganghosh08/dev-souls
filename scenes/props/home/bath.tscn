@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/interactables/bath.gd" id="1"]
+[ext_resource type="Shader" path="res://scripts/systems/interactables/bath_steam.gdshader" id="2"]
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(1.4, 0.8, 0.9)
+
+[sub_resource type="ShaderMaterial" id="Mist"]
+render_priority = 0
+shader = ExtResource("2")
+
+[sub_resource type="QuadMesh" id="Card"]
+material = SubResource("Mist")
+size = Vector2(1.5, 1.1)
+
+[node name="Bath" type="Area3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1")
+prompt = "Take a bath"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Shape")
+
+[node name="Steam" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+cast_shadow = 0
+gi_mode = 0
+visibility_range_end = 16.0
+mesh = SubResource("Card")

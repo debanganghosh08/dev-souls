@@ -8,6 +8,10 @@ class_name Hud
 const PLAYER_GROUP := &"player"
 const HudQuick := preload("res://scripts/ui/hud_quick.gd")
 const FoeBars := preload("res://scripts/ui/foe_bars.gd")
+const TalkPanel := preload("res://scripts/ui/talk_panel.gd")
+const DARK_IN := 0.9
+const DARK_HOLD := 0.8
+const DARK_OUT := 1.3
 const VIGNETTE_PARAM := HudGauges.VIGNETTE_PARAM
 
 ## Whoever comes into the world later finds the HUD by this: searching the whole tree for it took 60 ms a villager.
@@ -25,6 +29,8 @@ var _detector: InteractionDetector
 var _quick: HudQuick
 var _foes: FoeBars
 var _gear: Node
+var _talk: TalkPanel
+var _dark: ColorRect
 
 
 func _ready() -> void:
@@ -36,6 +42,10 @@ func _ready() -> void:
 	_foes = FoeBars.new()
 	_overlay.add_child(_foes)
 	_overlay.move_child(_foes, 0)
+	# not under the overlay: that is hidden whenever the game is not being played, and a talk holds the game
+	_talk = TalkPanel.new()
+	_talk.name = "TalkPanel"
+	add_child(_talk)
 	if _game != null:
 		_game.state_changed.connect(_on_state_changed)
 		_game.respawned.connect(_sync_from_player)
@@ -69,10 +79,46 @@ func bind_level(root: Node) -> void:
 	for stone: LoreStone in _collect_stones(root, []):
 		if not stone.reading_requested.is_connected(_on_reading_requested):
 			stone.reading_requested.connect(_on_reading_requested)
+		var talk: NpcTalk = stone as NpcTalk
+		if talk != null and _talk != null and not talk.talk_requested.is_connected(_talk.open):
+			talk.talk_requested.connect(_talk.open)
+			talk.panel = true
 
 
 func lore_card() -> LoreCard:
 	return _lore_card
+
+
+func talk_panel() -> TalkPanel:
+	return _talk
+
+
+## A line somebody says in passing (a companion on the road, a host in the morning): shown, not stopped for.
+func say(speaker: String, line: String) -> void:
+	_prompt.say(UiText.text("said_format") % [speaker, line] if speaker != "" else line)
+
+
+## The screen goes dark, `then` happens unseen, and the light comes back: a night's sleep. The game is held meanwhile.
+func through_dark(then: Callable) -> void:
+	if _dark == null:
+		_dark = ColorRect.new()
+		_dark.color = Color.BLACK
+		_dark.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_dark.modulate.a = 0.0
+		_dark.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(_dark)
+	var held: bool = _game != null and _game.state == _game.State.PLAYING
+	if held:
+		_game.state = _game.State.PAUSED
+	var tween: Tween = _dark.create_tween()
+	tween.tween_property(_dark, ^"modulate:a", 1.0, DARK_IN)
+	tween.tween_callback(then)
+	tween.tween_interval(DARK_HOLD)
+	tween.tween_callback(func() -> void:
+		if held and _game.state == _game.State.PAUSED:
+			_game.state = _game.State.PLAYING)
+	tween.tween_property(_dark, ^"modulate:a", 0.0, DARK_OUT)
 
 
 func is_lore_open() -> bool:

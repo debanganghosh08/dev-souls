@@ -1,0 +1,201 @@
+# Singles in striking places, and the small posts on the roads. Nineteen women.
+== quiet_bell | The Quiet Bell | roads
+@ square=84,114 fire=84,114 post=82,117
+maud | Sister Maud Harrowgate | Last Sister of the Lamp | learned | elder | w | priestess | sisters_hall | bed night
+f: Come in out of the grey. Oh. You are of the grey. Come in anyway, it is a chapel, we take all materials.
+a: The wax pilgrim. I kept a candle for you. Do not look at it like that, it is not a relative.
+s: I was the tenth of nine. A novice. I carried oil and was told I would have a lamp when one of them died. Then they all did, in a week, and nobody was left to say which.
+n: I sit up with the altar light. It is not a lamp. It is only a candle that I am stubborn about.
+b unlaid: I felt it. In the knees, as one does at my age. Something that had been standing a long time, sitting down. God rest her. I shall say the name aloud tonight.
+m: I prayed over you a little in the night. It did no harm. You glowed slightly. Have some broth.
+1: The rule of the Sisterhood was three lines. Keep the glass clean. Never light one lamp from another. Ask nobody's name on the road. I have broken the third one for you. {trust=1}
+2: Never light one lamp from another. Each was lit from the Hearth under the pond and from nothing else, so that if one failed it failed alone. They failed together anyway. So much for rules. {trust=2}
+3: The bell above us is the ninth. When it rings again, the rule says, "the wick has come". It does not say what the wick is to do. I think they ran out of slate. {trust=3} {mark=The Quiet Bell}
+4: She came to me the night she left the keep. The Queen. She asked to be sworn as a Sister. I said, I am a novice, I cannot. She said, "then we are two of nothing", and laughed, and went south. {trust=4}
+5: Here is my oil flask. A novice's. I never earned the lamp to pour it in. You are the lamp, child. Pour it wherever you are going. {trust=5} {gives=hearth_draught}
+
+== overlook | The Overlook | roads
+@ square=-236,12 fire=-236,12 post=-234,10
+lin | Lin Shu | Map-maker | learned | slim | a | scholar | -235,12 |
+f: Stand there. A little left. Good. You are now the only thing on my map that moves, and I should like you to stop.
+a: You have been to places I have not drawn. Do not describe them. I shall only have to go and check.
+s: Twenty-two metres up, and the whole Vale from one place. I have drawn it forty times. It will not hold still. I blame the mist. The mist blames me.
+r: The ink runs. Good. The rivers come out truer when I am not the one drawing them.
+b keel: The Keel is passable? Then my southern sheet is wrong. Wonderful. I have been right about it for far too long.
+1: Old maps of the Vale show nine small flames. Lamps. I thought they were decoration until I measured. Each stands exactly one night's oil from the next. {trust=1}
+2: Draw a line from each lamp to the Mirror Pond and they are the same length, to a pace. Nobody builds like that by accident. Somebody walked it nine times with a rope. {trust=2} {mark=Mirror Pond}
+3: The oldest sheet I own is signed in the corner. Not by a map-maker. A crowned A, and "walked this herself". A queen surveying roads. I should have liked her. {trust=3}
+4: I have put the nine back on my fair copy, in red. And a tenth mark, at the pond, in wax. It is the only place the wax would take. Here, a keepsake of a morning's work. {trust=4} {gives=thistledown}
+
+== cold_watch | The Cold Watch | roads
+@ square=-150,-99 fire=-150,-99 post=-152,-97
+ingrith | Ingrith Stane | Shieldmaiden of the Cold Watch | watch | smith | w | mail_surcoat | -151,-98 | comp=fighter:axe+round_shield night
+f: Shield side to me, stranger. That is manners, here. Good. Now you may speak.
+a: Wick. Shield side. Good. You learn faster than my brothers did.
+s: Stane women have held this tower since it had a roof. I am told the roof was fine. I prefer to see what is coming.
+n: This is the watch that gave the tower its name. Stamp your feet. No. You have no need. I envy that.
+b keel: Hadrec fell with his shield up or down? Up. Good. Then he fell as he taught. I shall drink to that and to you.
+c The Keel: My grandmother's ship is under that rock somewhere. Walk softly. She was a light sleeper.
+c The Hoar: Cold. Real cold. I feel at home, and I want to leave.
+c The Overlook: Look at it all. I have fought for most of that, a field at a time. It looks smaller from up here.
+1: The Stanes were sworn to the Keel, once, and the Keel to the Queen. Hadrec held it for her. That is the song. It is a good song. {trust=1}
+2: The truth is shorter. When the King filed her name off the stones, Hadrec was ordered to put out the Keel lamp. He did. Then he held the rock so that no one could come and see he had. {trust=2} {mark=The Keel}
+3: My grandmother sailed to relight it. Three ships of shieldmaidens. He broke them on his own harbour. He wept, they say, and did not stop swinging. {trust=3}
+4: I do not want him dead for her. I want the lamp lit. If you go, I go. A Stane should be on the rock when it happens. {trust=3} {gives=throwing_knife}
+
+== greenwatch | Greenwatch Holt | roads
+@ square=176,18 fire=176,18 post=180,14 field=184,20
+wren | Wren Hallowell | Huntress of the Holt | watch | hunter | b | huntress | 178,16 | comp=scout:axe
+f: You walk like someone who has never been hunted. Enjoy it. It does not last in the Holt.
+a: Louder than last time. You are getting comfortable. Do not.
+s: I hunt for three villages and a camp of knights. Deer, when the wood allows. The wood has been in a mood for years.
+r: Rain kills scent and sound. It is the one time the Holt and I are evenly matched.
+n: Everything that hunts me is awake now. Stay by the fire. I mean that kindly, and I mean it.
+c Greenwatch Holt: My wood. Keep off the moss, it holds a print for a week.
+c The Sunken Wheel: I do not hunt near the Wheel. Nothing I shot there ever fell the right way.
+c Wyrm's Rest: Whatever fell here, the crows will not land on it. I trust crows.
+1: There are hunters in the Holt who are not hunting deer. Men, once. They forgot the way home and kept the axe. I knew two of them by name. {trust=1}
+2: The Sisters' lamp on the forest road kept them off. Not the light. Something in the light. The night it went out, the Holt took eleven people before morning. {trust=2} {mark=Greenwatch Holt}
+3: I found the lamp. The glass is whole. I carry it wrapped in my bedroll, and I cannot light it. It will not take from flint, nor from my fire. It is waiting for its own. {trust=3}
+4: When you have been under the pond, come and find me. If you come back carrying what I think, I will hold the glass and you will be the rest. {trust=4} {gives=pine_resin}
+
+blanche | Blanche Odell | Road-warden | watch | middle | w | riding_habit | 173,20 |
+f: Keep to the crown of the road. The verges belong to the wood, and the wood collects.
+a: On the crown. Good. I had a wager with Wren about you. I shall not say which way.
+s: I walk from the castle foot to the shrine and back each day. Nine miles. I have never met myself coming the other way, but the wood would like me to.
+r: Mud to the ankle, and I still walk it. A road nobody walks is only a long field.
+
+== orchard_shack | The Orchard Shack | roads
+@ square=-47,-193 fire=-47,-193 field=-44,-190
+tamsin | Tamsin Rook | Beekeeper | herb | round | w | herb_smock | -48,-194 | bed
+f: Slowly. They do not know you. Neither do I, but I shall not sting.
+a: They did not rise. They have you down as furniture. From bees that is very nearly love.
+s: The last hive in the Vale. Eleven hundred bees, on a good day. I count by the weight of the sound.
+r: They stay in when it rains and tell each other about the sun. I listen at the skep. They get it nearly right.
+b unlaid: They swarmed this morning. In this cold. Went up, went round the orchard once, came home. I have no idea what they were celebrating.
+m: You slept with a hive at your head and they sang to you all night. You would not have heard. I did.
+1: Bees do not fly from a cold hive. Mine fly. So something under this orchard is warm, and it is not me. {trust=1}
+2: They all go the same way. South and a little east. Straight to the Mirror Pond, and they come back with nothing on their legs. There are no flowers at the pond. {trust=2} {mark=Mirror Pond}
+3: I followed them. They hang over the water in a ring and hum, as they do round a queen. Then home. I think they are keeping something company. {trust=3}
+4: This is this year's honey. It tastes of nothing that grows here. It tastes warm. I do not sell it. I give it to people who are going toward the pond. {trust=3} {gives=heather_honey}
+
+== ashfarm | Ashfarm | roads
+@ square=-211,-113 fire=-211,-113 field=-206,-110 post=-214,-110
+yrsa | Yrsa Holm | Horse-breeder | field | tall | w | riding_habit | -212,-114 | comp=fighter:spear bed
+f: Do not walk behind her. Nor in front. Stand at her shoulder and let her decide.
+a: She remembers you. Ears forward. You have been voted for.
+s: Holm horses carried the Queen's riders. Grey, sixteen hands, no white on them. I have one mare left and she is the best of the line.
+n: I sleep in the loose-box. She frets otherwise. So do I, to be honest.
+m: Up. She wants her oats and she will not eat while a stranger sleeps in the straw. You are holding up a queen's horse.
+c Ashfarm: Home. Mind the third board on the bridge.
+c The Long Hedge: I rode this hedge every morning as a girl. I could jump it then. The mare still thinks she can.
+c Mirror Pond: The lame grey by the water is hers. The mare's colt. He will not come home and I will not make him.
+1: The Sisterhood walked. The Wardens rode, and what they rode came from this yard. Twelve greys a generation. We were paid in lamp-oil and thought it a fine joke. {trust=1}
+2: The night the keep fell, a woman came for a horse. No escort. She had a crown in a saddlebag as if it were a loaf. I gave her the mare's dam and did not ask. {trust=2}
+3: The horse came home alone, nine days on, from the south. Marsh to the hocks. There is only one marsh. {trust=3} {mark=The Sallow}
+4: The saddlebag was still on. Empty but for this. I think it was meant as the fee. I have never been able to spend it. {trust=4} {gives=hearth_draught}
+
+== castle_foot | The Castle Foot | roads
+@ square=134,-6 fire=134,-6 post=136,-4
+rosalind | Dame Rosalind Ferrar | Knight-errant | watch | hourglass | b | lady_knight | 135,-5 | comp=fighter:sword
+f: I am not of the Wardens. I am of nobody. It gives one a great deal of freedom and very poor lodgings.
+a: The pilgrim. Still errant. So am I. We should compare blisters.
+s: I came to Morrow to swear to its Queen. I was eleven years late. I have been deciding ever since whom the oath falls to.
+n: I keep my own watch. It is short. I trust my horse for the rest, and I have no horse.
+c Castle Morrow: So that is it. I rode two hundred leagues for a staircase with a view.
+c Hollowmere: A whole village and not one of them asked my name. I could live here.
+
+== still_watch | The Still Watch | roads
+@ square=40,243 fire=40,243 post=41,241
+ragnild | Ragnild Sorrel | Watch-woman | watch | matron | w | winter_fur | 39,243 | night
+f: Nothing happens here. That is not a complaint. I am paid by the nothing.
+a: You again. That is the most that has occurred since you left.
+s: Three graves and a ring of stones, and me. I have watched them for nineteen years. The stones have not moved. I check.
+n: At night I count the meadow. One tower, three graves, nine stones. If I ever get ten, I shall come and find you.
+b unlaid: I got ten. Three nights ago. I counted again, and it was nine. I have not slept well.
+
+== green_watch | The Green Watch | roads
+@ square=249,82 fire=249,82 post=250,80
+imani | Imani Thrale | Beacon-keeper | lamp | tall | k | travel_hood | 249,81 | night
+f: The beacon is laid. It has been laid for nine years. I am waiting for a reason.
+a: Are you the reason? No. Not yet. I can wait.
+s: One fire, to be lit once, if the Holt ever comes out of the wood. I have the driest kindling in the Vale and I am not allowed to enjoy it.
+n: I do not light so much as a pipe up here. If this hill shows a spark, three villages bar their doors.
+
+== road_shrine | The Forest Road Shrine | roads
+@ square=235,8 fire=235,8 post=236,6
+clemence | Sister Clemence | Shrine-tender | sweep | middle | b | widow | 235,7 |
+f: Leave something or take something. Everybody does one. The shrine does not mind which, and I only keep the count.
+a: You left nothing and took nothing. That is a third thing. I have had to start a new column.
+s: I am not of the Lamp. A plainer order. We sweep. But I swept for the Lamp-sister of this road, and I know where she hid her spare glass.
+r: The offerings get wet. I dry the ones that mattered to somebody. You can tell which.
+
+== east_shore | The Pond Shore | roads
+@ square=114,47 fire=118,44 water=110,46 post=116,48
+niamh | Niamh Corr | Keeper of the Drowned Light | lamp | petite | w | silk_bell | 115,47 | night bed
+f: You are looking at the light on the islet. Do not ask how I get out to it. I have been asked by better swimmers.
+a: Wick. It burned all night again. I was only a little surprised.
+s: The Drowned Light is the first lamp. The one the other nine were copied from. It was never lit from the Hearth. It sits on top of it.
+n: Watch the top of the tower. There. Did it dip? It dips when something under the water turns over.
+b unlaid: It burned blue for an hour. I have the tending-book back to my great-grandmother. Blue is in it once. The day a queen was crowned.
+m: You slept the way the pond does. Flat, and listening. There is fish. Do not ask where from.
+1: I do not light it. Understand that first. I row out, I trim it, I wipe the glass. The flame was there before my family and it has never once gone out. {trust=1} {mark=The Drowned Light}
+2: When the Hearth was well the flame stood a hand high and white. Now it is a thumbnail, and grey. I measure it against my thumb. I have had to start using the smaller nail. {trust=2}
+3: The nine Sisters came here to die. Did they tell you? Not to the graves. Here. They sat on this shore in a row and watched the light, and one by one they did not get up. {trust=3}
+4: There is a stair inside the islet. It goes down. I have never taken it. My family keeps the top. Whoever keeps the bottom has not called for us. Yet. {trust=4} {gives=lamp_oil}
+
+== edge_shrine | The Edge Shrine | roads
+@ square=-247,-228 fire=-247,-228 post=-246,-230
+beatrix | Beatrix Lorn | Leave-taker | learned | elder | w | noble_trailing | -247,-229 |
+f: Are you leaving? This is where it is done. I say a few words. They are not good words, but they are the usual ones.
+a: Not leaving yet. Good. I have run out of people to say them to.
+s: Everyone who quit the Vale came past this stone and left something. I have four hundred and six keys. None of them are to anything now.
+b keel: A way out by the south, is there? Nobody will take it. People only ever leave by the way they have seen others go.
+
+== shepherd_shack | The Shepherd's Shack | roads
+@ square=-106,-230 fire=-106,-230 field=-102,-227
+hild | Hild Garrow | Shepherd | field | smith | w | shepherdess | -107,-231 |
+f: If you have come about the wolves, I know. If you have come about the sheep, so do the wolves.
+a: Still walking about with all your limbs. The wolves must find you dry eating.
+s: I lamb alone, shear alone and bury alone. I talk to the dog. The dog died in spring. I have not got out of the habit.
+n: I sit in the door with the crook across my knees. It is not much. The wolves do not know that.
+
+== sunken_wheel | The Sunken Wheel | roads
+@ square=298,-30 fire=298,-30 post=299,-32
+zofia | Zofia Wend | Wheel-watcher | learned | hourglass | a | dancer | 298,-31 |
+f: It turns. Do not look at me so. A finger's width a year. I have a mark on it, and a mark on the ground.
+a: You are back. It has not moved since. I asked it to wait for you.
+s: I danced for my living, in a town that is under water now. Then I found a wheel that keeps better time than any drum, and I stayed to learn the step.
+r: When it rains the Wheel hums. Low. You feel it in the heel. Take off a boot. No? Your loss.
+
+== wide_water | The Wide Water Camp | roads
+@ square=93,-254 fire=96,-258 water=92,-262
+marit | Marit Dace | Ford-guide | water_edge | hunter | w | fur_coat | 92,-255 |
+f: You want to cross. Everyone wants to cross. Sit down and want it for an hour, then ask me again.
+a: You crossed somewhere, I can smell the river on you. Not at my ford. I should have felt it.
+s: I take people over on a rope, one at a time, and I bring the rope back. Some days that is the only part that comes back.
+r: Not today. Not tomorrow either, by the colour of it. Ask the ferrywoman at Riverend. She is braver, and she has a boat.
+
+== pond_shrine | The Pond Shrine | roads
+@ square=-83,115 fire=-83,115 post=-84,113
+solveig | Solveig Ash | Shrine-keeper | sweep | slim | w | noble_trailing | -84,115 |
+f: Shoes off. No. You have none worth the name. Come as you are.
+a: Barefoot in spirit. Come.
+s: This shrine faces the pond, not the east. Every other shrine faces east. The woman who built it said she knew where the warmth was, thank you.
+b unlaid: I found the altar cloth folded this morning. I do not fold it. I have never once folded it.
+
+== the_cutting | The Cutting | roads
+@ square=-142,-18 fire=-142,-18 post=-143,-20
+ottoline | Ottoline Pike | Road-mender | craft | round | w | field_tunic | -142,-19 |
+f: Do not kick that stone. It took me a morning to decide where it goes.
+a: You walked round it. You have no idea how rarely that happens.
+s: One woman, one barrow, eleven miles of road. I shall never finish. That is the comfort of it.
+r: Now you can see where the road is wrong. Water finds every mistake I ever made, and stands in it.
+
+== far_bank | The Far Bank Hearth | roads
+@ square=11,-374 fire=14,-378 post=10,-372
+una | Una Farside | Hearth-watcher | lamp | middle | w | plaid_shawl | 11,-375 | night
+f: You came over the river. Then you are either dead or stubborn. Sit down. I welcome both.
+a: Over again. Stubborn, then. I had wondered.
+s: This hearth is for those who make the crossing. I keep it in. In eleven years I have had four guests, and two of them were the same man.
+n: A fire on the far bank at night. Do you know what that is to somebody in the water? I do. I was in the water.

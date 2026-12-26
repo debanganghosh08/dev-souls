@@ -3,11 +3,21 @@ extends Node3D
 ## Who stands where. Reads data/spawns/<area>.json (enemies, bosses, people) and keeps only those near the
 ## player alive: one body at most is made per frame, no more than MAX_ENEMIES at once, the nearest first.
 ## The fallen stay down until the player rests or dies; a boss stays down for good (a flag in the save).
+## The women of data/women are posts too (W23-B): each stands where her day has her at this hour, nobody is made
+## while she sleeps or walks with the player, and of all the people only the MAX_PEOPLE nearest have a body.
 
 const Turn := preload("res://scripts/systems/frame_turn.gd")
 const PEOPLE := "res://data/npcs.json"
 const MAX_ENEMIES := 25
-const MAX_PEOPLE := 16
+## Women of data/women built at once (W23-B). The cast that was there before keeps its own count, as it had:
+## a village full of new faces must not crowd out the trader the player came to see.
+const MAX_PEOPLE := 14
+const MAX_OLD_CAST := 16
+const People := preload("res://scripts/systems/people/people.gd")
+const Women := preload("res://scripts/systems/people/women.gd")
+## People are small and many: they come and go nearer than an enemy does.
+const PEOPLE_NEAR := 56.0
+const PEOPLE_FAR := 72.0
 const SPAWN := 80.0
 const DESPAWN := 105.0
 const SCAN_SEC := 0.25
@@ -29,6 +39,9 @@ class Post:
 	var boss: StringName = &""
 	var node: Node3D = null
 	var down: bool = false
+	## One of the women: her place moves with the hour, and `away` is asleep or on the road with the player.
+	var woman: bool = false
+	var away: bool = false
 
 @export var area: String = "vale"
 
@@ -43,6 +56,7 @@ var _scan: float = 0.0
 var _hours: float = -1.0
 var _queue: Array[Post] = []
 var _adds: Array[Enemy] = []
+var _life: People
 
 
 static func spawns_path(area_name: String) -> String:
@@ -96,6 +110,18 @@ func _ready() -> void:
 	_save = get_node_or_null(^"/root/SaveGame")
 	_people = EnemyTable.read(PEOPLE).get("people", {})
 	_posts = read_posts(EnemyTable.read(spawns_path(area)), _people)
+	if area == "vale":
+		for id: String in Women.all():
+			var post := Post.new()
+			post.id = id
+			post.kind = id
+			post.person = true
+			post.woman = true
+			_posts.append(post)
+		_people.merge(Women.all())
+	_life = People.new()
+	_life.name = "People"
+	add_child(_life)
 	_warm()
 	_bar = BossBar.new()
 	_bar.name = "BossBar"
@@ -129,6 +155,7 @@ func _on_site_built(site: Node) -> void:
 		return
 	for hud: Node in get_tree().get_nodes_in_group(Hud.GROUP):
 		hud.call(&"bind_level", site)
+	_life.site_built(site)
 
 
 func posts() -> Array[Post]:
@@ -142,6 +169,14 @@ func look_of(post: Post) -> Dictionary:
 
 func boss_bar() -> BossBar:
 	return _bar
+
+
+func life() -> People:
+	return _life
+
+
+func person(id: String) -> Dictionary:
+	return _people.get(id, {})
 
 
 func alive_count() -> int:
@@ -178,14 +213,25 @@ func _look_round(centre: Vector3) -> void:
 	_queue.clear()
 	var enemies: int = 0
 	var folk: int = 0
+	var old_cast: int = 0
+	var hour: float = float(_game.time_of_day) if _game != null else 12.0
+	var farthest: Post = null
 	for post: Post in _posts:
 		if post.node != null and not is_instance_valid(post.node):
 			post.node = null
+		if post.woman and post.node == null:
+			_life.place(post, _people[post.kind], hour)
 		var away: float = _away(post, centre)
 		if post.node != null:
 			var enemy: Enemy = post.node as Enemy
 			if enemy != null and enemy.is_dead():
 				continue
+			if post.person and (away > PEOPLE_FAR or post.away or (post.node as CastNpc).gone):
+				post.node.queue_free()
+				post.node = null
+				continue
+			if post.woman and (farthest == null or away > _away(farthest, centre)):
+				farthest = post
 			if away > DESPAWN and (enemy == null or not enemy.is_engaged() or away > DESPAWN * 1.3):
 				# a waygate can carry the player off in the middle of a fight: end it, or the bar stays up
 				if enemy != null:
@@ -193,21 +239,36 @@ func _look_round(centre: Vector3) -> void:
 				post.node.queue_free()
 				post.node = null
 				continue
-			if post.person:
+			if post.woman:
 				folk += 1
+			elif post.person:
+				old_cast += 1
 			else:
 				enemies += 1
-		elif away < SPAWN and not post.down and not _is_gone(post):
+		elif away < (PEOPLE_NEAR if post.person else SPAWN) and not post.down and not post.away and not _is_gone(post):
 			_queue.append(post)
 	if _queue.is_empty():
 		return
 	_queue.sort_custom(func(a: Post, b: Post) -> bool: return _away(a, centre) < _away(b, centre))
+	# the village is full and somebody nearer is waiting: the one furthest off goes in
+	if folk >= MAX_PEOPLE and farthest != null:
+		for post: Post in _queue:
+			if post.woman and _away(post, centre) + 8.0 < _away(farthest, centre):
+				farthest.node.queue_free()
+				farthest.node = null
+				folk -= 1
+				break
 	var kept: Array[Post] = []
 	for post: Post in _queue:
-		if post.person and folk < MAX_PEOPLE:
-			folk += 1
-			kept.append(post)
-		elif not post.person and enemies < MAX_ENEMIES:
+		if post.woman:
+			if folk < MAX_PEOPLE:
+				folk += 1
+				kept.append(post)
+		elif post.person:
+			if old_cast < MAX_OLD_CAST:
+				old_cast += 1
+				kept.append(post)
+		elif enemies < MAX_ENEMIES:
 			enemies += 1
 			kept.append(post)
 	_queue = kept

@@ -8,6 +8,8 @@ class_name InventoryPanel
 ## Rows are built by the pure InventoryRows statics; this file is only the scene glue.
 
 const ItemPreview := preload("res://scripts/ui/item_preview.gd")
+const FigurePreview := preload("res://scripts/ui/figure_preview.gd")
+const Pad := preload("res://scripts/ui/pad.gd")
 
 signal opened()
 signal closed()
@@ -26,6 +28,7 @@ var _rows_box: VBoxContainer
 var _card: ItemCard
 var _equip: Button
 var _preview: ItemPreview
+var _figure: FigurePreview
 var _hint: Label
 var _game: Node
 var _inventory: Node
@@ -43,13 +46,7 @@ func _ready() -> void:
 	if _game == null:
 		_inject(get_node_or_null(^"/root/Game"), get_node_or_null(^"/root/Inventory"))
 	_title.text = UiText.text("inventory_title")
-	_hint.text = "%s    %s" % [UiText.text("inventory_hint") % [
-		UiUtil.action_key_label(&"inventory", "Tab"), UiUtil.action_key_label(&"ui_accept", "Enter"),
-	], UiText.text("controls_hint") % [
-		UiUtil.action_key_label(&"torch", "T"), UiUtil.action_key_label(&"use_quick", "Q"),
-		UiUtil.action_key_label(&"next_quick", "R"), UiUtil.action_key_label(&"guard", "Ctrl"),
-		UiUtil.action_key_label(&"lock_on", "X"),
-	]]
+	_hint.text = Pad.controls()
 	_equip.pressed.connect(_on_equip_pressed)
 	_root.visible = false
 	_root.modulate.a = 0.0
@@ -85,6 +82,7 @@ func open() -> void:
 	UiUtil.set_mouse_captured(false)
 	_rebuild()
 	_root.visible = true
+	_figure.show_figure(_player as Node3D if is_instance_valid(_player) else null)
 	_fade_to(1.0, fade_in_sec)
 	if not _buttons.is_empty():
 		_focus(0)
@@ -102,6 +100,7 @@ func close() -> void:
 	if restored:
 		_game.state = _game.State.PLAYING
 	UiUtil.set_mouse_captured(restored)
+	_figure.show_figure(null)
 	_fade_to(0.0, fade_out_sec)
 	closed.emit()
 
@@ -294,3 +293,5 @@ func _resolve_nodes() -> void:
 	_preview = ItemPreview.new()
 	_card.get_parent().add_child(_preview)
 	_card.get_parent().move_child(_preview, 0)
+	_figure = FigurePreview.new()
+	_card.get_parent().get_parent().add_child(_figure)

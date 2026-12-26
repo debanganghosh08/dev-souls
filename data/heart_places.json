@@ -1,0 +1,830 @@
+{
+	"_comment": "W27-A. Places of the heart, read by scripts/systems/romance/heart_places.gd. `at` [x, z], `face` what the two look at, `r` how near counts, `hours` of HOURS in that file, `weather` dry or rain when it matters, `lines` said there and nowhere else, `walk` false where a walk must not end. `public`: [name, x, z, radius] where people are about. Every spot lies 30 m or more from the nearest enemy's post (tests/test_w27_open.gd); the Cinder has none that does, so it has no spot.",
+	"notes": {
+		"ours": "A place of ours: %s, with %s.",
+		"again": "%s. A place of yours."
+	},
+	"public": [
+		[
+			"Hollowmere",
+			-120,
+			250,
+			75
+		],
+		[
+			"the orchards",
+			-61,
+			214,
+			30
+		],
+		[
+			"the Quiet Bell",
+			85,
+			140,
+			28
+		],
+		[
+			"Castle Foot",
+			135,
+			-8,
+			24
+		],
+		[
+			"Wyrdhollow",
+			228,
+			176,
+			42
+		],
+		[
+			"Thornhollow",
+			-206,
+			-204,
+			34
+		],
+		[
+			"Riverend",
+			-72,
+			-276,
+			42
+		],
+		[
+			"Greenwatch Holt",
+			180,
+			11,
+			20
+		],
+		[
+			"the Farrow",
+			-690,
+			-684,
+			60
+		],
+		[
+			"the Keel",
+			-420,
+			760,
+			60
+		],
+		[
+			"the Hoar",
+			-836,
+			243,
+			24
+		],
+		[
+			"the Sallow",
+			415,
+			760,
+			22
+		],
+		[
+			"the Cinder",
+			787,
+			-514,
+			22
+		],
+		[
+			"Castle Morrow camp",
+			152,
+			-102,
+			26
+		]
+	],
+	"spots": {
+		"square": {
+			"name": "the square at Hollowmere",
+			"at": [
+				-117.5,
+				250.5
+			],
+			"face": [
+				-120,
+				238
+			],
+			"r": 10,
+			"hours": [
+				"noon",
+				"lantern"
+			],
+			"lines": [
+				"Every soul in Hollowmere crosses this square twice a day. I counted once. Today I only counted you.",
+				"They swept here this morning. It seems a pity to stand on it alone.",
+				"If we stand still long enough somebody will ask us to hold something. Quick, look busy."
+			]
+		},
+		"market": {
+			"name": "the market row",
+			"at": [
+				-108,
+				247.5
+			],
+			"face": [
+				-106,
+				240
+			],
+			"r": 9,
+			"hours": [
+				"day"
+			],
+			"lines": [
+				"Smell that. Pepper, wool, and somebody's burnt loaf. I would know this row in the dark.",
+				"I came for thread. I have been round the stalls three times and I have no thread, and here you are.",
+				"The stallholders are pretending to count apples. They have been on the same apple since you came."
+			]
+		},
+		"well": {
+			"name": "the lamp by the well",
+			"at": [
+				-119,
+				243
+			],
+			"face": [
+				-114,
+				251
+			],
+			"r": 8,
+			"hours": [
+				"lantern"
+			],
+			"lines": [
+				"She lights this one first, every night, so that whoever is late has something to walk toward.",
+				"Put your hand near the glass. There. That is all the summer we get until June.",
+				"Listen to the bucket chain. It knocks when the wind is from the mere. I used to think it was somebody asking to come up."
+			]
+		},
+		"orchard": {
+			"name": "the outer orchard",
+			"at": [
+				-61,
+				214
+			],
+			"face": [
+				-70,
+				205
+			],
+			"r": 12,
+			"hours": [
+				"dawn",
+				"day"
+			],
+			"lines": [
+				"Half these trees have not borne since the ash came. The other half do not seem to have been told.",
+				"Mind the grass, it is all windfalls. If you slip I shall laugh first and help you after.",
+				"There is one apple left at the top. There is always one. I like to think it is stubborn, not forgotten."
+			],
+			"weather": "dry"
+		},
+		"mill": {
+			"name": "the mill yard",
+			"at": [
+				-147,
+				287
+			],
+			"face": [
+				-150,
+				278
+			],
+			"r": 10,
+			"hours": [
+				"dusk",
+				"noon"
+			],
+			"lines": [
+				"Stand here and you can feel the stones turn through your boots. It is like standing on something asleep.",
+				"You have flour on your collar. You had none when we came. I cannot think how that happened.",
+				"The wheel stops at dusk and for a moment the whole Downs goes quiet. Wait for it. There."
+			]
+		},
+		"field": {
+			"name": "the last furrow above Hollowmere",
+			"at": [
+				-162,
+				301
+			],
+			"face": [
+				-120,
+				250
+			],
+			"r": 14,
+			"hours": [
+				"dusk"
+			],
+			"lines": [
+				"From here the whole village would fit in my two hands. I used to do that. Hold it, and count the chimneys.",
+				"The rows run straight at the sun this time of year. Somebody ploughed them so on purpose, I am sure of it.",
+				"My feet ache, the wind is cold, and I would not be anywhere else. Do not let it go to your head."
+			],
+			"weather": "dry"
+		},
+		"northgate": {
+			"name": "the north gate",
+			"at": [
+				-119,
+				209
+			],
+			"face": [
+				-119,
+				190
+			],
+			"r": 9,
+			"hours": [
+				"dawn",
+				"lantern"
+			],
+			"lines": [
+				"This is where people say goodbye. I thought we might use it for something better.",
+				"The watch are looking the other way. Very hard. You can hear them doing it.",
+				"Every time you go out under this I count the bars. Eleven. It takes exactly as long as you take to reach the bend."
+			]
+		},
+		"fletcher": {
+			"name": "the eastern lane by the fletcher's",
+			"at": [
+				-88,
+				220
+			],
+			"face": [
+				-62,
+				214
+			],
+			"r": 9,
+			"hours": [
+				"dawn",
+				"dusk"
+			],
+			"lines": [
+				"The cut ends blow about here like feathers off a goose. There is one in your hair. Hold still.",
+				"She strings the bows at this hour. Each one sings when it is done. That was yew. That was a cheaper one.",
+				"Nobody comes down this lane but the wind and the hens, and the hens can keep a secret."
+			]
+		},
+		"quiet_bell": {
+			"name": "the yard of the Quiet Bell",
+			"at": [
+				83,
+				137
+			],
+			"face": [
+				87,
+				122
+			],
+			"r": 11,
+			"hours": [
+				"dusk",
+				"dawn"
+			],
+			"lines": [
+				"They say it has not rung since the Sisters were nine. I always lower my voice here, and I could not tell you why.",
+				"Put your palm on the wall. Cold. Now leave it there. Now it is not.",
+				"Somebody still leaves a lamp in that window every night. One old woman and a good deal of oil. That is what hope looks like, I think."
+			]
+		},
+		"bell_steps": {
+			"name": "the grass below the Quiet Bell",
+			"at": [
+				85,
+				150
+			],
+			"face": [
+				60,
+				185
+			],
+			"r": 12,
+			"hours": [
+				"noon"
+			],
+			"lines": [
+				"You can see all the way down to the meadow hearth. On a good day there is smoke. Look. A good day.",
+				"I brought bread and forgot the knife. We shall have to tear it like wolves.",
+				"The Sisters used to dry their linen along here, nine white squares. I like to put them back when I look."
+			],
+			"weather": "dry"
+		},
+		"croft": {
+			"name": "the path by Maren's Croft",
+			"at": [
+				70,
+				104
+			],
+			"face": [
+				60,
+				92
+			],
+			"r": 9,
+			"hours": [
+				"dusk"
+			],
+			"lines": [
+				"She plants marigolds for the ones with no name on the stone. She says it saves arguing over the spelling.",
+				"People hurry past here. I never saw the reason. They are the quietest neighbours in the Vale.",
+				"If I am ever cross with you, walk me along this path. It is hard to stay cross among so much patience."
+			]
+		},
+		"meadow_hearth": {
+			"name": "the hearth in the south meadow",
+			"at": [
+				62,
+				187
+			],
+			"face": [
+				60,
+				185
+			],
+			"r": 9,
+			"hours": [
+				"dusk",
+				"lantern"
+			],
+			"lines": [
+				"Two seats by the old stones, do you see? They never built one with a single seat. Not one, in the whole Vale.",
+				"Sit on that side. The smoke goes to whoever has something on their mind. Ah. So it is you today.",
+				"Whoever laid these stones carried them from the river, two days off. You do not do that for a fire. You do it for who sits there."
+			]
+		},
+		"still_watch": {
+			"name": "the slope under the Still Watch",
+			"at": [
+				37,
+				246
+			],
+			"face": [
+				20,
+				300
+			],
+			"r": 11,
+			"hours": [
+				"dawn",
+				"lantern"
+			],
+			"lines": [
+				"The tower was built to look for armies. Now it looks at us. I think that is a step up for it.",
+				"Count the lights with me. Hollowmere. The bell. That low one is the meadow. And the one that moves is a very late cow.",
+				"When the mist lies in the meadow you would swear it was the sea come back for a look."
+			]
+		},
+		"low_meadow": {
+			"name": "the still meadow",
+			"at": [
+				4,
+				231
+			],
+			"face": [
+				20,
+				300
+			],
+			"r": 14,
+			"hours": [
+				"dawn",
+				"noon"
+			],
+			"lines": [
+				"Deer lie here at night. Feel. The grass is still warm where one got up.",
+				"It is so quiet I can hear you thinking. No, do not stop. It is a nice sound, like somebody walking about upstairs.",
+				"If I lay down here I should wake up in a week with a bird on me. Give me your hand before I try it."
+			],
+			"weather": "dry"
+		},
+		"drowned_light": {
+			"name": "the islet of the Drowned Light",
+			"at": [
+				27,
+				31
+			],
+			"face": [
+				21,
+				27
+			],
+			"r": 9,
+			"hours": [
+				"lantern",
+				"dusk"
+			],
+			"lines": [
+				"Look at it, burning away under there as if water were a thing that happens to other people.",
+				"They say it has never gone out. I asked it once how it does that. It did not say. You might ask. You have the face for it.",
+				"Lean over. There are two of us down there as well, and they look very pleased with themselves."
+			],
+			"walk": false
+		},
+		"pond_fire": {
+			"name": "the east shore of the Mirror Pond",
+			"at": [
+				102,
+				14.5
+			],
+			"face": [
+				60,
+				8
+			],
+			"r": 10,
+			"hours": [
+				"dusk",
+				"lantern"
+			],
+			"lines": [
+				"Throw a stone. Go on. All the stars will jump and then come back exactly where they were. I find that a comfort.",
+				"The water holds the light a good while after the sky has let it go.",
+				"I told you the fire was for the cold. It is not very cold. I am telling you now."
+			],
+			"weather": "dry"
+		},
+		"pond_shrine": {
+			"name": "the pond shrine",
+			"at": [
+				-85,
+				113
+			],
+			"face": [
+				-60,
+				80
+			],
+			"r": 9,
+			"hours": [
+				"dawn"
+			],
+			"lines": [
+				"You leave a pebble and ask for nothing. That is the whole rite. It is harder than it sounds.",
+				"I put a pebble down for you before I knew your name. For whoever was coming, I said. You took your time.",
+				"The morning comes over the water here in one long piece, like cloth off a bolt."
+			]
+		},
+		"castle_foot": {
+			"name": "the lane under Castle Foot",
+			"at": [
+				133,
+				-15
+			],
+			"face": [
+				200,
+				-160
+			],
+			"r": 9,
+			"hours": [
+				"dusk",
+				"noon"
+			],
+			"lines": [
+				"All my life that castle has looked down at us with its lamps out. It looks smaller from here with you.",
+				"There are three bells up there. One for water, one for the gate, one for the keep. I never heard anybody ring one for supper.",
+				"They used to dance along here when the harvest carts came through. Listen to the cobbles. They remember it better than we do."
+			]
+		},
+		"holt": {
+			"name": "the edge of the Greenwatch Holt",
+			"at": [
+				173,
+				14
+			],
+			"face": [
+				235,
+				10
+			],
+			"r": 11,
+			"hours": [
+				"day"
+			],
+			"lines": [
+				"Put your back against that oak and look straight up. See? The sky has roots too.",
+				"I know eleven birds by their voices and I have made up the names of four. That one is Clerk.",
+				"The wardens tie a green thread where the path is safe. Somebody has tied two here. We must look as if we need it."
+			]
+		},
+		"road_shrine": {
+			"name": "the shrine on the forest road",
+			"at": [
+				232,
+				9
+			],
+			"face": [
+				245,
+				4
+			],
+			"r": 8,
+			"hours": [
+				"dawn",
+				"dusk"
+			],
+			"lines": [
+				"Travellers leave a crumb for the one behind them. I left you half a cake last week. Something with whiskers got there first.",
+				"It is a small roof for a small god. In rain it covers two people, if they are on good terms.",
+				"Light the stub, not the new candle. The new one is for somebody who will need it more. We are doing very well."
+			]
+		},
+		"orchard_shack": {
+			"name": "the shack in the drowned orchard",
+			"at": [
+				-46,
+				-188
+			],
+			"face": [
+				-14,
+				-192
+			],
+			"r": 9,
+			"hours": [
+				"noon"
+			],
+			"lines": [
+				"Trees up to their knees in water and still they flower. I have known people like that. I am looking at one.",
+				"Do not eat the pears. Do not even look at the pears. They are for looking at the moon, those pears.",
+				"It creaks because it is lonely. Stand near the wall and it stops. There, do you hear it not creaking?"
+			]
+		},
+		"shepherd": {
+			"name": "the fold above the marches",
+			"at": [
+				-108,
+				-228
+			],
+			"face": [
+				-140,
+				-200
+			],
+			"r": 11,
+			"hours": [
+				"dawn",
+				"dusk"
+			],
+			"lines": [
+				"Sheep always look as if you had interrupted something. We might as well give them something to be shocked at.",
+				"The wind up here takes your words before you finish them. So I shall say it twice, or else I shall just come closer.",
+				"When the light goes long like this every one of them has a gold edge. Even the bad-tempered one. Even you."
+			],
+			"weather": "dry"
+		},
+		"quay": {
+			"name": "the quay at Riverend",
+			"at": [
+				-71,
+				-285
+			],
+			"face": [
+				-73,
+				-320
+			],
+			"r": 10,
+			"hours": [
+				"dawn",
+				"dusk",
+				"lantern"
+			],
+			"lines": [
+				"Hear the ropes? That is the river asking every boat whether it is sure. I am. Ask me.",
+				"It smells of tar and eels and it is the finest place in the world at this hour. I will fight anybody who says so in another tone.",
+				"My sleeve is wet, my hem is wet, and I have never minded a thing less."
+			]
+		},
+		"river_bend": {
+			"name": "the bend under the duck houses",
+			"at": [
+				-86,
+				-267
+			],
+			"face": [
+				-110,
+				-300
+			],
+			"r": 10,
+			"hours": [
+				"noon"
+			],
+			"lines": [
+				"The ducks have an opinion of us. It was a poor one until you brought crusts.",
+				"The river slows down here to look at the village. I always think it is making up its mind to stay.",
+				"Take off your boots. The mud is warm on top and cold underneath, like most people I know. You are the other way about."
+			],
+			"weather": "dry"
+		},
+		"ford": {
+			"name": "the washing stones by the ford",
+			"at": [
+				-21,
+				-264
+			],
+			"face": [
+				0,
+				-290
+			],
+			"r": 10,
+			"hours": [
+				"day"
+			],
+			"lines": [
+				"Six hundred years of women beating shirts on this one, and look. It is worn into a chair. Sit. It fits everybody.",
+				"What is said at the ford goes down the river. So say it here, whatever it is, and it is at sea by Thursday.",
+				"I splashed you by accident. That one was by accident. This one is not."
+			]
+		},
+		"far_bank": {
+			"name": "the hearth on the far bank",
+			"at": [
+				17,
+				-377
+			],
+			"face": [
+				40,
+				-300
+			],
+			"r": 11,
+			"hours": [
+				"lantern",
+				"dusk"
+			],
+			"lines": [
+				"This is as far from everybody as a person can be and still have a fire. I like it more than I should.",
+				"The whole river lies between us and anything that needs doing. I counted the things. Nine. They can swim.",
+				"The watcher keeps this one going for whoever comes over after dark. Nobody asked us to be grateful. I am, though."
+			]
+		},
+		"bridge_head": {
+			"name": "the head of the castle road bridge",
+			"at": [
+				253,
+				-307
+			],
+			"face": [
+				236,
+				-276
+			],
+			"r": 10,
+			"hours": [
+				"noon",
+				"dusk"
+			],
+			"lines": [
+				"Two carts cannot pass on it, so by custom whoever is in love goes first. I have just made that up. Walk on.",
+				"Lean here. The stone is worn just where elbows go. Four hundred years of people stopping when they had said they would not.",
+				"I drop a leaf on this side and run to see it come out on the other. I am a grown woman. I win nearly every time."
+			]
+		},
+		"wyrd_green": {
+			"name": "the green at Wyrdhollow",
+			"at": [
+				224,
+				176
+			],
+			"face": [
+				221,
+				166
+			],
+			"r": 11,
+			"hours": [
+				"noon",
+				"dusk"
+			],
+			"lines": [
+				"Do not count the stones. If you get the same number twice they expect you to stay.",
+				"Smell the clay? The kilns are open. For an hour the whole Reach is as warm as a kitchen.",
+				"They dance here at the turn of the year, round and round and never once toward the stones. I will show you. Left foot. The other left."
+			]
+		},
+		"wyrd_wall": {
+			"name": "the potter's wall at Wyrdhollow",
+			"at": [
+				227,
+				202
+			],
+			"face": [
+				236,
+				190
+			],
+			"r": 9,
+			"hours": [
+				"dusk"
+			],
+			"lines": [
+				"She sets the cracked ones out along the wall. They hold flowers better than the good ones hold milk.",
+				"Everything in this village has been mended once. They leave the seam showing. I have come round to it.",
+				"Careful, that one is still warm. So is this one. So are you."
+			],
+			"weather": "dry"
+		},
+		"thorn_well": {
+			"name": "the well-house at Thornhollow",
+			"at": [
+				-200,
+				-200
+			],
+			"face": [
+				-208,
+				-202
+			],
+			"r": 9,
+			"hours": [
+				"dawn",
+				"dusk"
+			],
+			"lines": [
+				"They hang thorn over every door here to keep the night out. Nobody ever hung one over a well. Even the night gets thirsty.",
+				"This village has had its share of sorrow and still it puts out a cup for strangers. Drink. It is rude not to.",
+				"I think better of the whole marches when you are standing in the middle of them."
+			]
+		},
+		"edge_shrine": {
+			"name": "the shrine at the edge",
+			"at": [
+				-246,
+				-229
+			],
+			"face": [
+				-300,
+				-260
+			],
+			"r": 10,
+			"hours": [
+				"dusk",
+				"dawn"
+			],
+			"lines": [
+				"Past here there is nothing on anybody's map but good wishes. Look at it. All that nothing, and such colours.",
+				"I came here once to shout. It is a very good place for it. Today I find I have nothing to shout about. How odd.",
+				"They say the last light in the Vale falls on this step. We are standing in it. Do not move, you will spill it."
+			]
+		},
+		"farrow_gate": {
+			"name": "the gate of the Farrow",
+			"at": [
+				-658,
+				-657
+			],
+			"face": [
+				-640,
+				-640
+			],
+			"r": 10,
+			"hours": [
+				"day",
+				"lantern"
+			],
+			"lines": [
+				"An island is only a hill that wanted to be left alone. I have some sympathy. Not today, though.",
+				"You crossed all that water. I watched your sail from here until it was the size of a thumbnail, and then the size of you.",
+				"The salt gets into everything. The bread, the doors, the songs. Come here, let me see. Yes. You as well."
+			]
+		},
+		"keel_gate": {
+			"name": "the high gate of the Keel",
+			"at": [
+				-352,
+				884
+			],
+			"face": [
+				-330,
+				840
+			],
+			"r": 10,
+			"hours": [
+				"noon",
+				"dusk"
+			],
+			"lines": [
+				"From up here the ships look like something dropped by a careless hand. Down there they feel like the whole world.",
+				"Hold on to me. That is not a trick. Well. It is windy as well.",
+				"Every sailor's wife on the Keel has a stone up here she stands on. I have been trying them. This one looks toward you."
+			],
+			"weather": "dry"
+		},
+		"hoar_stair": {
+			"name": "the terrace on the Hoar",
+			"at": [
+				-840,
+				250
+			],
+			"face": [
+				-790,
+				220
+			],
+			"r": 10,
+			"hours": [
+				"dawn",
+				"noon"
+			],
+			"lines": [
+				"Breathe out. See? For a moment there is one cloud, and nobody could say which of us it belongs to.",
+				"The snow squeaks when it is truly cold. Hear it? Now stand on my side, where it is quieter.",
+				"They keep a stair swept here that goes nowhere since the slide. I asked why. They said, in case. I have thought about it ever since."
+			]
+		},
+		"sallow_chapel": {
+			"name": "the reeds by the Sallow chapel",
+			"at": [
+				414,
+				762
+			],
+			"face": [
+				440,
+				790
+			],
+			"r": 10,
+			"hours": [
+				"dusk",
+				"lantern"
+			],
+			"lines": [
+				"Everything here grows leaning, and nothing here falls. I should like to be old like that.",
+				"Hear the reeds? It sounds like a great many people about to say something and thinking better of it.",
+				"The chapel lamp makes a road on the water straight to your feet. It does that for everybody. It is still kind of it."
+			]
+		}
+	}
+}

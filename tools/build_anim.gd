@@ -6,11 +6,18 @@ extends SceneTree
 
 const MODELS: Dictionary = {"a": "wick", "b": "man_tunic", "c": "traveller_pack", "folk_man": "folk_man", "folk_lad": "folk_lad",
 		"folk_broad": "folk_broad", "folk_elder": "folk_elder", "folk_woman": "folk_woman", "folk_crone": "folk_crone",
-		"folk_youth": "folk_youth", "folk_dead": "folk_dead", "folk_bones": "folk_bones", "folk_unlaid": "folk_unlaid", "wanderer": "wanderer"}
+		"folk_youth": "folk_youth", "folk_dead": "folk_dead", "folk_bones": "folk_bones", "folk_unlaid": "folk_unlaid", "wanderer": "wanderer",
+		"folk_w_slim": "folk_w_slim", "folk_w_round": "folk_w_round", "folk_w_hourglass": "folk_w_hourglass", "folk_w_tall": "folk_w_tall",
+		"folk_w_smith": "folk_w_smith", "folk_w_petite": "folk_w_petite", "folk_w_matron": "folk_w_matron", "folk_w_middle": "folk_w_middle",
+		"folk_w_elder": "folk_w_elder", "folk_w_hunter": "folk_w_hunter"}
+## The walks of the women (tools/ual_walk.py). The rigs count in hundredths, and optimize() as it comes takes movements of
+## centimetres for nothing: the hips stood still and the ankles left the shins (W35). These are thinned with finer limits.
+const WALKS: Array[String] = ["Walk_Slow", "Walk_Formal", "Carry_Walk"]
 
 
 func _init() -> void:
 	var only: String = OS.get_environment("ONLY_GROUPS") # "folk_man,folk_lad"; empty builds them all
+	var some: String = OS.get_environment("ONLY_CLIPS") # "Walk_Slow,Walk_Formal"; the others stay in the .res as they are
 	for group: String in MODELS:
 		if (only != "" and not only.split(",").has(group)) or not FileAccess.file_exists("res://.cache/ual/ual_%s.json" % group):
 			continue
@@ -19,9 +26,12 @@ func _init() -> void:
 		var skeleton: Skeleton3D = model.find_children("*", "Skeleton3D", true, false)[0]
 		var base: String = String(player.get_node(player.root_node).get_path_to(skeleton))
 		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://.cache/ual/ual_%s.json" % group))
-		var library := AnimationLibrary.new()
+		var path: String = "res://assets/anim/ual_%s.res" % group
+		var library: AnimationLibrary = AnimationLibrary.new() if some == "" else ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE)
 		var missing: Dictionary = {}
 		for clip_name: String in data:
+			if some != "" and not some.split(",").has(clip_name):
+				continue
 			var clip: Dictionary = data[clip_name]
 			var step: float = 1.0 / float(clip["fps"])
 			var out := Animation.new()
@@ -44,9 +54,14 @@ func _init() -> void:
 				var keys: Array = clip["pos"][bone]
 				for k: int in keys.size():
 					out.position_track_insert_key(track, float(k) * step, Vector3(keys[k][0], keys[k][1], keys[k][2]))
-			out.optimize()
+			if group.begins_with("folk_w_") and WALKS.has(clip_name):
+				out.optimize(0.0001, 0.01, 5)
+				out.set_meta(&"mps", float(clip["mps"])) # CastAnim.stride_rate() asks for it
+			else:
+				out.optimize()
+			if library.has_animation(StringName(clip_name)):
+				library.remove_animation(StringName(clip_name))
 			library.add_animation(StringName(clip_name), out)
-		var path: String = "res://assets/anim/ual_%s.res" % group
 		var err: Error = ResourceSaver.save(library, path, ResourceSaver.FLAG_COMPRESS)
 		print("ANIM %s clips=%d save=%s base=%s missing=%s bytes=%d" % [path, library.get_animation_list().size(), error_string(err), base,
 				missing.keys(), FileAccess.get_file_as_bytes(path).size()])

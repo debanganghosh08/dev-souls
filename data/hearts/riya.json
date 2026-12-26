@@ -1,0 +1,1168 @@
+{
+	"_comment": "W27-B, DRAFT lore for the owner. A long love story, read by scripts/systems/romance/tale_book.gd and told by heart_story.gd; the woman herself is in tools/people/09_hearts.txt. A scene: `level` how fond she must be, `hours`, `goal` a place to have been, `hail` how she begins, `ask` the player's way in, `wait` what she says while it is not time; `steps` from `start`, each with `say` and `choices` (`to` the next, `sets` what is remembered) or, without choices, the end of the scene (`gives`, `mark`, `embrace`, `end`). `or`: [a remembered thing or a flag, the step told instead]. Forty-one of the Morrow Guard, Idris Sarhane and the postern are new here. W29: scene 2 may be fought: `bout` is the ring (`at`, `ring` metres, `seconds`), her kind as a duellist (`foe`, as in data/enemies.json) and what she says in it; an answer with `bout` begins it and `to` is where the talk goes on, by the choice bout_won, bout_lost or bout_drawn (scripts/systems/romance/bout_life.gd).",
+	"menu": {
+		"later": "Another time."
+	},
+	"greet": {
+		"": [
+			"You again. The bridge is still shut. I notice that it does not seem to discourage you.",
+			"Halt. There. I have done my duty, now sit down.",
+			"Nothing to report. I have been wanting to report it to somebody."
+		],
+		"together": [
+			"There you are, fox. I had you at the second bend and I have been pretending to look at the river ever since.",
+			"The roll is called and the bridge is swept. I am, as they say, at liberty. It is a very odd sensation. Come and stand in it with me.",
+			"You are late. That is to say, you did not tell me a time, and I have been ready since noon."
+		],
+		"parted": [
+			"Pass, friend. I mean the word exactly, and I have taken some trouble over it.",
+			"Thirty-nine, now. Two of them lay down on their own last night, when I said their names. I thought that you should be told."
+		]
+	},
+	"says": {
+		"later": [
+			"As you like. I am not going anywhere. It is rather the point of me.",
+			"Dismissed. That was a joke. I am told one has to say so."
+		],
+		"parted": [
+			"No. I should not get up from it a second time. Stand here and look at the water with me instead.",
+			"That is behind us, and I salute it. Now, how is your guard?"
+		]
+	},
+	"scenes": [
+		{
+			"n": 1,
+			"title": "The Bridge Is Shut",
+			"level": 0,
+			"hail": "That is near enough. I have a sword, a bad pier and eleven years of unused patience. Which would you like to try first?",
+			"ask": "The patience.",
+			"wait": "The bridge is shut. Come back when it is dark and it will be shut then too.",
+			"steps": {
+				"start": {
+					"say": "A wit. The last one was a pedlar, in the spring. He is well, before you ask; he went round. State your name, your business, and why you have come up a road that has nothing at the end of it.",
+					"choices": [
+						{
+							"text": "I carry the last light. They call me the Wick.",
+							"to": "wick"
+						},
+						{
+							"text": "I came to see who guards a road to nowhere.",
+							"to": "who",
+							"sets": [
+								"curious"
+							]
+						},
+						{
+							"text": "I mean to cross.",
+							"to": "cross"
+						}
+					]
+				},
+				"wick": {
+					"say": "Do they. I have standing orders about lights. They were read to us by torch, which I thought careless. You are the enemy, then. How do you do. I had expected somebody larger.",
+					"choices": [
+						{
+							"text": "Will you arrest me?",
+							"to": "arrest"
+						},
+						{
+							"text": "You do not seem surprised.",
+							"to": "arrest"
+						}
+					]
+				},
+				"who": {
+					"say": "Dame Riya Sarhane, of the Morrow Guard. I should say \"the last of\", but they are all still in there. They have only gone grey, and stopped answering. I take it you have met some of them. I take it that it did not go well for them.",
+					"choices": [
+						{
+							"text": "I am sorry.",
+							"to": "sorry"
+						},
+						{
+							"text": "They did not leave me a choice.",
+							"to": "sorry"
+						}
+					]
+				},
+				"sorry": {
+					"say": "Do not be. It would oblige me to be civil.",
+					"choices": [
+						{
+							"text": "Will you arrest me?",
+							"to": "arrest"
+						}
+					]
+				},
+				"cross": {
+					"say": "Of course you do. Everybody means to cross. That is what a bridge does to people. I mean that you should not. You will notice that we have both been perfectly clear, and nobody has moved.",
+					"choices": [
+						{
+							"text": "Will you arrest me?",
+							"to": "arrest"
+						}
+					]
+				},
+				"arrest": {
+					"say": "Where would I put you? No. You may stand on your side and I shall stand on mine, and we shall disapprove of one another. Hm. You put your weight on the left foot. Just so. No. It is nothing. Move along.",
+					"choices": [
+						{
+							"text": "Have we met?",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "I meet a great many people. I turn them all back. Good evening."
+				}
+			}
+		},
+		{
+			"n": 2,
+			"title": "Terms",
+			"level": 0,
+			"hail": "You have come back. Then we had better do it properly. Single combat, for the bridge, first to be at a disadvantage. I have not had a decent bout in years and I am tired of beating the post.",
+			"ask": "Draw.",
+			"wait": "I am considering terms. It is not a word one hurries.",
+			"steps": {
+				"start": {
+					"say": "Salute. Good, somebody taught you manners. She comes in high and fast, off the wet planks, and she is far better than the grey ones ever were.",
+					"choices": [
+						{
+							"text": "Give ground. Let her come.",
+							"to": "ground"
+						},
+						{
+							"text": "Step inside the blow.",
+							"to": "inside"
+						},
+						{
+							"text": "Wait for the third pier. It is the bad one.",
+							"to": "pier",
+							"sets": [
+								"used_pier"
+							]
+						},
+						{
+							"text": "Draw in earnest. (A bout, until one of you yields.)",
+							"to": "fought",
+							"bout": true
+						}
+					]
+				},
+				"ground": {
+					"say": "\"Oh, very pretty,\" she says, not out of breath. \"You retreat like a person with somewhere to go.\" Her blade turns over, slow, in a way that is meant to be looked at.",
+					"choices": [
+						{
+							"text": "Look at her eyes instead.",
+							"to": "eyes"
+						},
+						{
+							"text": "Strike at the turn.",
+							"to": "strike"
+						}
+					]
+				},
+				"inside": {
+					"say": "Steel rings, and you are close enough to count the dents in her gorget. \"That was rude,\" she says. \"Do it again.\" She is very nearly smiling, and it has clearly been a while.",
+					"choices": [
+						{
+							"text": "Do it again.",
+							"to": "strike"
+						},
+						{
+							"text": "Look at her eyes.",
+							"to": "eyes"
+						}
+					]
+				},
+				"pier": {
+					"say": "The plank goes under her heel exactly as you hoped. She rides it like a deck. \"I have lived on this bridge for eleven years,\" she says. \"Did you suppose I had not met the plank?\"",
+					"choices": [
+						{
+							"text": "Laugh.",
+							"to": "eyes"
+						},
+						{
+							"text": "Strike while she is talking.",
+							"to": "strike"
+						}
+					]
+				},
+				"eyes": {
+					"say": "For one breath neither of you moves. Your edge is a hand from her collar, and hers is a hand from yours. The river goes on saying its one thing.",
+					"choices": [
+						{
+							"text": "Lower your sword first.",
+							"to": "lower",
+							"sets": [
+								"lowered_first"
+							]
+						},
+						{
+							"text": "Hold, and wait for her.",
+							"to": "hold"
+						}
+					]
+				},
+				"strike": {
+					"say": "It is a good blow. It meets nothing. When you have found your feet, her point is resting under your chin, quite gently, as one might lift somebody's face to the light.",
+					"choices": [
+						{
+							"text": "I yield.",
+							"to": "yield",
+							"sets": [
+								"yielded"
+							]
+						},
+						{
+							"text": "You have done this before.",
+							"to": "yield"
+						}
+					]
+				},
+				"lower": {
+					"say": "You had me. Or I had you. We shall never know, and it will annoy me all night. Nobody lowers it first. It is not taught.",
+					"choices": [
+						{
+							"text": "Who taught you to spare people?",
+							"to": "fox"
+						}
+					]
+				},
+				"hold": {
+					"say": "She lets out a breath, and both points go down together, as though it had been drilled. \"A draw,\" says Dame Riya, tasting the word. \"How irritating. I shall have to see you again.\"",
+					"choices": [
+						{
+							"text": "You could have finished it.",
+							"to": "fox"
+						}
+					]
+				},
+				"yield": {
+					"say": "I know. I have seen you on your knees before, and I did not take it then either.",
+					"choices": [
+						{
+							"text": "When?",
+							"to": "fox"
+						}
+					]
+				},
+				"fox": {
+					"say": "There was a night below the gate. Rain. Somebody down on one knee in the ditch, with a light in the chest no bigger than a seed. I had my orders and my sword. I told my captain it was a fox. Good night. The bridge is shut."
+				},
+				"fought": {
+					"or": [
+						[
+							"bout_won",
+							"won"
+						],
+						[
+							"bout_lost",
+							"lost"
+						],
+						[
+							"bout_drawn",
+							"drawn"
+						]
+					],
+					"say": "She has her hand on the hilt still. \"We have not settled that,\" says Dame Riya.",
+					"choices": [
+						{
+							"text": "Then let us settle it.",
+							"to": "start"
+						}
+					]
+				},
+				"won": {
+					"say": "Nobody has done that. I should like you to know that nobody has done that. I am not in the least put out. I shall be going over it, step by step, until about four in the morning.",
+					"choices": [
+						{
+							"text": "You were holding back.",
+							"to": "held"
+						},
+						{
+							"text": "It was the plank, not me.",
+							"to": "plank"
+						}
+					]
+				},
+				"lost": {
+					"say": "You fight like somebody who has never been shown, and who has lived all the same. It is dreadful to watch, and I had to work for it. I have seen you on your knees before, and I did not take it then either.",
+					"choices": [
+						{
+							"text": "When?",
+							"to": "fox"
+						},
+						{
+							"text": "Again. Tomorrow.",
+							"to": "again"
+						}
+					]
+				},
+				"drawn": {
+					"say": "\"A draw,\" says Dame Riya, tasting the word. She has sat down on the rail, and she has not asked it for permission. \"How irritating. I shall have to see you again.\"",
+					"choices": [
+						{
+							"text": "You could have finished it.",
+							"to": "fox"
+						},
+						{
+							"text": "So could I.",
+							"to": "held"
+						}
+					]
+				},
+				"held": {
+					"say": "I was not. I beg you will not be gallant. I had one chance, at the end, and I looked at your guard, and I knew it. I had seen that guard before, from above. It put me off my stroke.",
+					"choices": [
+						{
+							"text": "Seen it where?",
+							"to": "fox"
+						}
+					]
+				},
+				"plank": {
+					"say": "I have lived on that plank for eleven years. You are being kind to me, and I have not got a regulation for it. Kindly look at the river while I find my other glove.",
+					"choices": [
+						{
+							"text": "Have we done this before?",
+							"to": "fox"
+						}
+					]
+				},
+				"again": {
+					"say": "Tomorrow. You are flat on your back upon my bridge, and you wish to make an appointment. I knew a person like that once, for the length of one night. They would not lie down either.",
+					"choices": [
+						{
+							"text": "When was that?",
+							"to": "fox"
+						}
+					]
+				}
+			},
+			"bout": {
+				"to": "fought",
+				"at": [
+					256.0,
+					-304.0
+				],
+				"ring": 14.0,
+				"seconds": 120.0,
+				"foe": {
+					"name": "Dame Riya",
+					"right": "sword",
+					"radius": 0.36,
+					"height": 1.78,
+					"hp": 330,
+					"poise": 75,
+					"walk": 1.4,
+					"chase": 3.7,
+					"strafe": 1.4,
+					"turn": 7.0,
+					"sight": 40,
+					"hear": 20,
+					"leash": 60,
+					"prefer": 2.6,
+					"aggression": 0.8,
+					"block": 0.5,
+					"block_cut": 0.7,
+					"dodge": 0.18,
+					"clips": {
+						"idle": "Sword_Idle",
+						"walk": "Walk_Slow",
+						"run": "Jog",
+						"guard": "Sword_Block",
+						"hit": "Hit_Chest",
+						"stagger": "Knockback",
+						"death": "Fall_Dead"
+					},
+					"moves": [
+						{
+							"id": "cut",
+							"clip": "Sword_A",
+							"windup": 0.58,
+							"active": 0.16,
+							"recovery": 0.8,
+							"damage": 18,
+							"reach": 2.3,
+							"arc": 105,
+							"max": 2.4,
+							"weight": 5,
+							"lunge": 1.8,
+							"next": "back_cut"
+						},
+						{
+							"id": "back_cut",
+							"clip": "Sword_B",
+							"windup": 0.4,
+							"active": 0.15,
+							"recovery": 0.95,
+							"damage": 15,
+							"reach": 2.3,
+							"arc": 110,
+							"max": 0,
+							"weight": 0,
+							"lunge": 1.6
+						},
+						{
+							"id": "high",
+							"clip": "Sword_Over",
+							"windup": 0.95,
+							"active": 0.16,
+							"recovery": 1.2,
+							"damage": 27,
+							"reach": 2.4,
+							"arc": 60,
+							"max": 2.7,
+							"weight": 2,
+							"lunge": 2.2,
+							"heavy": true,
+							"cooldown": 6
+						},
+						{
+							"id": "lunge",
+							"clip": "Sword_C",
+							"windup": 0.85,
+							"active": 0.18,
+							"recovery": 1.2,
+							"damage": 21,
+							"reach": 2.3,
+							"arc": 55,
+							"min": 2.3,
+							"max": 4.6,
+							"weight": 3,
+							"lunge": 8.0,
+							"cooldown": 6
+						}
+					]
+				},
+				"lines": {
+					"begin": "Good. Mind the third pier. To a yield, if you please, and nobody is to be brave about it.",
+					"first": "Oh, well struck. I felt that. I had forgotten that one does.",
+					"low": "You are a good deal more trouble than the post.",
+					"leave": "The bridge is this way. I shall not chase you into a field, I have my dignity.",
+					"off": "No? Then we have not begun. I shall keep my place. Come back when you like.",
+					"foe": "Hold. We are not alone. I do not fight with somebody else's sword in it.",
+					"busy": "One moment. I am not quite ready.",
+					"won": "Yield! Yes. I yield. How perfectly extraordinary. Do put that down, I have said it, I do not intend to say it twice.",
+					"lost": "There. Stay down a moment. You are not hurt, I was careful. That is a yield, I think. You may nod.",
+					"drawn": "Enough! Both of us. I cannot lift it, and nor can you. Look at us. Call it a draw, before one of us sits down."
+				}
+			}
+		},
+		{
+			"n": 3,
+			"title": "A Fox in the Ditch",
+			"level": 1,
+			"hail": "You are going to ask about the fox. You have been walking up that road asking it with your whole face. Very well. Once.",
+			"ask": "Why did you let me live?",
+			"wait": "There is a question you are not asking me. I admire it. Keep it up a little longer.",
+			"steps": {
+				"start": {
+					"say": "I have a number of answers. I was tired. It was wet. One does not care to start a thing at the end of a watch. They are all true, and I have told them to myself in that order for some time.",
+					"choices": [
+						{
+							"text": "And the one you do not tell yourself?",
+							"to": "true"
+						},
+						{
+							"text": "Any of them will do. Thank you.",
+							"to": "thanks",
+							"sets": [
+								"thanked_her"
+							]
+						}
+					]
+				},
+				"thanks": {
+					"say": "Do not. I beg you. I have been able to think of it as a lapse. If you thank me it becomes a deed, and then I shall have to be the sort of person who did it.",
+					"choices": [
+						{
+							"text": "I think you are.",
+							"to": "true"
+						}
+					]
+				},
+				"true": {
+					"say": "You had your hand over it. The light. You were half dead, and you were not holding your side, where it bled. You were keeping the rain off that. I stand on a bridge, keeping the rain off nothing. I thought, one of us has a post.",
+					"choices": [
+						{
+							"text": "You could have one too.",
+							"to": "post"
+						},
+						{
+							"text": "What did it cost you, that lie?",
+							"to": "cost"
+						}
+					]
+				},
+				"post": {
+					"say": "I have one. You are standing eleven paces from it. I swore, you know. With my hand on the lintel. It is not a coat, one does not take it off because the weather has improved.",
+					"choices": [
+						{
+							"text": "What did the lie cost you?",
+							"to": "cost"
+						}
+					]
+				},
+				"cost": {
+					"say": "I had never told one before. I looked it over all night for the harm in it. By morning I had not found any, and that has been the trouble ever since. One begins to look over the other things.",
+					"choices": [
+						{
+							"text": "I will not tell your captain.",
+							"to": "end_joke"
+						},
+						{
+							"text": "I am glad it was you in the rain.",
+							"to": "end_glad"
+						}
+					]
+				},
+				"end_joke": {
+					"say": "He is a pillar by the inner stair, now. Tell him what you like. Ha. That was a laugh, I apologise, it got past me. Go away. Come again. In that order."
+				},
+				"end_glad": {
+					"say": "Yes. Well. I find that I have thought about that, and that I have no regulation for it. Good night, fox."
+				}
+			},
+			"hail_or": [
+				[
+					"bout_won",
+					"You are going to ask about the fox. You beat me, so I suppose that you have earned it. I have looked, and there is no regulation. You have been walking up that road asking it with your whole face. Very well. Once."
+				],
+				[
+					"bout_lost",
+					"You are going to ask about the fox. How are your ribs? Good. You have been walking up that road asking it with your whole face, and one does owe something to a person whom one has sat upon. Very well. Once."
+				]
+			]
+		},
+		{
+			"n": 4,
+			"title": "Truce, From Dusk",
+			"level": 1,
+			"hours": [
+				17.5,
+				23.5
+			],
+			"hail": "I have drafted a truce. Do not look so pleased, it is very narrow. From dusk until the river changes its note. The middle plank belongs to nobody. We may both sit on it.",
+			"ask": "Sit down on the middle plank.",
+			"wait": "I am drafting something. It is in clauses. Come at dusk and I may read it to you.",
+			"steps": {
+				"start": {
+					"say": "Clause one: no blades. Clause two: neither party asks the other to be on the other side. Clause three, there is eel. I am told that one opens with food.",
+					"choices": [
+						{
+							"text": "I accept all three.",
+							"to": "eat"
+						},
+						{
+							"text": "I should like to amend clause two.",
+							"to": "amend",
+							"sets": [
+								"amended"
+							]
+						}
+					]
+				},
+				"amend": {
+					"say": "Refused. It is the only one that matters. If you ask me I shall have to answer, and I have not had a supper in company since the gate closed. Let me have the eel first.",
+					"choices": [
+						{
+							"text": "Have the eel first.",
+							"to": "eat"
+						}
+					]
+				},
+				"eat": {
+					"say": "You pass it with your left hand. You guard with it as well. I have been trying not to know things like that about you. One ought not to know how the enemy takes their supper.",
+					"choices": [
+						{
+							"text": "What do you do out here, all night?",
+							"to": "night"
+						},
+						{
+							"text": "What ought one to know?",
+							"to": "ought"
+						}
+					]
+				},
+				"ought": {
+					"say": "Height, reach, bad knee. You have no bad knee. I found that I was relieved, and I wrote it in the log as \"nothing to report\".",
+					"choices": [
+						{
+							"text": "What do you do out here, all night?",
+							"to": "night"
+						}
+					]
+				},
+				"night": {
+					"say": "I call the roll. Forty-one names. I say them toward the gate, so that they are not only pillars. Nobody answers. I leave each of them the time in which they would have. It takes until about two.",
+					"choices": [
+						{
+							"text": "Say them now. I will listen.",
+							"to": "roll",
+							"sets": [
+								"heard_roll"
+							]
+						},
+						{
+							"text": "And who says yours?",
+							"to": "mine"
+						}
+					]
+				},
+				"roll": {
+					"say": "\"Ansel. Berrin the Tall. Cade, who sang.\" So she goes on, and the river keeps its voice down, and at the end there is a name that was never on the list. It is yours. She does not remark on it.",
+					"choices": [
+						{
+							"text": "Say nothing.",
+							"to": "end"
+						}
+					]
+				},
+				"mine": {
+					"say": "What an extraordinary question. Nobody. I am present. One does not call the name of the person who is holding the list.",
+					"choices": [
+						{
+							"text": "Riya Sarhane.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "Present. There. The river has changed its note. That is the end of clause one. You had better go, before I look for a way to make it say something else.",
+					"gives": "smoked_eel"
+				}
+			}
+		},
+		{
+			"n": 5,
+			"title": "What Is Cut There",
+			"level": 2,
+			"goal": {
+				"at": [
+					224.0,
+					-108.0
+				],
+				"r": 16.0,
+				"note": "Among the pickets, a low stone set apart from the others. The cutting is shallow, as if the mason had been hurried. You read it twice, so as to carry it exactly."
+			},
+			"hail": "You went. You have clay on your knees, so you read it properly. Do not soften it. I have been making up what it says for eleven years, and I promise you mine is worse.",
+			"ask": "Tell her what is cut there.",
+			"wait": "There is a stone on the Siege Ground, south, below the wall. I can see it from the third pier and I cannot leave the third pier. Would you go and tell me what is cut on it? It is a private matter.",
+			"steps": {
+				"start": {
+					"say": "Say it as it is written, please.",
+					"choices": [
+						{
+							"text": "\"Opened the postern for the villages. Hanged for it.\"",
+							"to": "say"
+						},
+						{
+							"text": "It says your brother was brave.",
+							"to": "soften",
+							"sets": [
+								"softened"
+							]
+						}
+					]
+				},
+				"soften": {
+					"say": "Does it. In those words. The Morrow masons were not given to adjectives. Clause four: do not be kind to me at the cost of being exact.",
+					"choices": [
+						{
+							"text": "\"Opened the postern for the villages. Hanged for it.\"",
+							"to": "say"
+						}
+					]
+				},
+				"say": {
+					"say": "Yes. That would be Idris. He was on the postern, and I was on the bridge. When the Queen said open, he opened. When the King said shut, he went on standing there, holding it, with people coming through under his arm.",
+					"choices": [
+						{
+							"text": "And they told you?",
+							"to": "told"
+						},
+						{
+							"text": "How many came through?",
+							"to": "many"
+						}
+					]
+				},
+				"many": {
+					"say": "Sixty, about. I passed them over this bridge with their pans and their goats, and I thought, how sensible, the order must have been changed. I did not go to see who had changed it.",
+					"choices": [
+						{
+							"text": "When did they tell you?",
+							"to": "told"
+						}
+					]
+				},
+				"told": {
+					"say": "They did not. They sent out a new man with his boots. I noticed the boots. And I stood my watch. Do you see? It was my watch. I have gone on standing it ever since, so that it need not have been the wrong thing to do.",
+					"choices": [
+						{
+							"text": "You were not the one who hanged him.",
+							"to": "kind"
+						},
+						{
+							"text": "Offer her your hand.",
+							"to": "hand"
+						},
+						{
+							"text": "You let a fox go. He would have liked that.",
+							"to": "fox"
+						}
+					]
+				},
+				"kind": {
+					"say": "No. I was the one who was punctual.",
+					"choices": [
+						{
+							"text": "Offer her your hand.",
+							"to": "hand"
+						},
+						{
+							"text": "You let a fox go. He would have liked that.",
+							"to": "fox"
+						}
+					]
+				},
+				"fox": {
+					"say": "He would have. He would have been insufferable about it. Oh. Oh, that is not fair, I was managing perfectly well. Give me your hand a moment. In a purely military sense.",
+					"embrace": "hand"
+				},
+				"hand": {
+					"say": "That is contrary to clause one. No. Leave it there. I find that I drafted it too narrowly.",
+					"embrace": "hand"
+				}
+			}
+		},
+		{
+			"n": 6,
+			"title": "Footwork",
+			"level": 2,
+			"hours": [
+				17.5,
+				23.5
+			],
+			"hail": "Your feet are a disgrace. I have been meaning to say so since the duel. Come here, on the flat of the bridge. I shall put them right. It is a professional courtesy.",
+			"ask": "Let her put them right.",
+			"wait": "I am going to do something about your feet. In the evening, when nobody on the far bank can see me being helpful.",
+			"steps": {
+				"start": {
+					"say": "Left. Left. That was your other left. Do not look down, the bridge has not gone anywhere, I should have been informed. Give me your hand. Now I step, and you are where I am not. Again.",
+					"choices": [
+						{
+							"text": "Is this a guard or a dance?",
+							"to": "dance"
+						},
+						{
+							"text": "Step where she is not.",
+							"to": "step"
+						}
+					]
+				},
+				"step": {
+					"say": "Better. Again. Good. Now you are thinking, I can hear it. Stop that. There is a count to it, one, two, and turn. The river has it, if you listen.",
+					"choices": [
+						{
+							"text": "Is this a guard or a dance?",
+							"to": "dance"
+						}
+					]
+				},
+				"dance": {
+					"say": "It is the Morrow close guard, fourth figure. Idris and I used to practise it in the long hall to a fiddle, and people did clear the floor. I suppose it has been mistaken for one before.",
+					"choices": [
+						{
+							"text": "Then teach me the fifth figure.",
+							"to": "fifth"
+						},
+						{
+							"text": "When did you last dance, Riya?",
+							"to": "last"
+						}
+					]
+				},
+				"last": {
+					"say": "With an orchestra, or with a mop? The mop was on Thursday. It leads.",
+					"choices": [
+						{
+							"text": "Teach me the fifth figure.",
+							"to": "fifth"
+						}
+					]
+				},
+				"fifth": {
+					"say": "In the fifth one stands rather nearer. It is because of the turn. One has to be able to feel which way the other person means to go. You mean to go left. No? You do not mean to go at all.",
+					"choices": [
+						{
+							"text": "No.",
+							"to": "close"
+						},
+						{
+							"text": "Do you?",
+							"to": "close"
+						}
+					]
+				},
+				"close": {
+					"say": "I have a sword-hand on your shoulder and no sword in it. I want you to know that I noticed. I have stood here for eleven years so as not to be moved, and you have done it with one foot, and it was the wrong foot.",
+					"choices": [
+						{
+							"text": "Shall I step back?",
+							"to": "back"
+						},
+						{
+							"text": "Keep dancing.",
+							"to": "on"
+						}
+					]
+				},
+				"back": {
+					"say": "That is the correct thing to ask. No. Not until the end of the figure. It would be bad form. We might go round again, for the sake of form.",
+					"embrace": "hand"
+				},
+				"on": {
+					"say": "One, two, and turn. There is no fiddle. There is nobody to clear the floor. I believe that I am happy, and I should be obliged if you would not mention it to the castle.",
+					"embrace": "hand"
+				}
+			},
+			"hail_or": [
+				[
+					"bout_won",
+					"Your feet are a disgrace. It has been preying on me. I was beaten, on my own bridge, by THOSE. Come here, on the flat. I shall put them right, so that the next time I may at least respect them."
+				],
+				[
+					"bout_lost",
+					"Your feet are a disgrace. It is why you ended upon your back. I did mean to say so at the time, but you were busy. Come here, on the flat of the bridge. I shall put them right. It is a professional courtesy."
+				],
+				[
+					"bout_drawn",
+					"Your feet are a disgrace. If they had been any better I should have lost, and if they had been any worse I should have won, and I cannot have it. Come here, on the flat of the bridge. I shall put them right."
+				]
+			]
+		},
+		{
+			"n": 7,
+			"title": "The Order",
+			"level": 3,
+			"hail": "Sit down. I have had a letter. From the castle. I had begun to think that was a thing that happened to other people. I would like you to read it, because it is about you.",
+			"ask": "Read it.",
+			"wait": "I write to the castle every month, about the mortar. I have the oddest feeling that one day it will answer.",
+			"steps": {
+				"start": {
+					"or": [
+						[
+							"boss_morrow_down",
+							"start2"
+						]
+					],
+					"say": "\"To the officer of the bridge. The light is to be put out. By your hand. You are then relieved.\" It has his seal. The ink is eleven years old. It has lain in the box behind the grille until the damp let the lid go.",
+					"choices": [
+						{
+							"text": "\"You are then relieved.\"",
+							"to": "relieved"
+						},
+						{
+							"text": "Your hand is on your sword, Riya.",
+							"to": "sword"
+						}
+					]
+				},
+				"start2": {
+					"say": "\"To the officer of the bridge. The light is to be put out. By your hand. You are then relieved.\" He is dead and he is still giving me orders. It was in the box behind the grille. Eleven years, until the damp let the lid go.",
+					"choices": [
+						{
+							"text": "\"You are then relieved.\"",
+							"to": "relieved"
+						},
+						{
+							"text": "Your hand is on your sword, Riya.",
+							"to": "sword"
+						}
+					]
+				},
+				"sword": {
+					"say": "Is it? So it is. It goes there when I am frightened. I have never told anybody that. They all suppose it is a threat.",
+					"choices": [
+						{
+							"text": "Are you frightened of me?",
+							"to": "afraid"
+						},
+						{
+							"text": "What do you want to do?",
+							"to": "want"
+						}
+					]
+				},
+				"relieved": {
+					"say": "I have wanted that word so much. I have lain awake in that hut composing it in his voice. And there it is, spelled correctly, and look what it costs. He always did know the price of a person.",
+					"choices": [
+						{
+							"text": "What do you want to do?",
+							"to": "want"
+						},
+						{
+							"text": "Take my sword. I will not fight you.",
+							"to": "trust",
+							"sets": [
+								"gave_sword"
+							]
+						}
+					]
+				},
+				"afraid": {
+					"say": "Of you? I am frightened of how quickly I read it. I got to the end of the first line and I had already refused. I did not even stop to be loyal. I did not know I could do that.",
+					"choices": [
+						{
+							"text": "What do you want to do?",
+							"to": "want"
+						}
+					]
+				},
+				"trust": {
+					"say": "Do not hand me that. Do not kneel there and hand me that, with your collar open, as if it were a loaf. You ridiculous creature. You did the same thing in the ditch. You would trust a wolf if it had been on duty long enough.",
+					"choices": [
+						{
+							"text": "I trust you.",
+							"to": "want"
+						}
+					]
+				},
+				"want": {
+					"say": "I want to write it in the log in a fair hand: sighted one fox, sixth hour, let go. And I want you to come here, because I have been very brave for some minutes and I am at the end of it.",
+					"choices": [
+						{
+							"text": "Come here, then.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "Yes. Like that. Mind the pauldron. I ought to tell you that it is not regulation, and that I have no intention of stopping until somebody relieves me.",
+					"embrace": "hug"
+				}
+			}
+		},
+		{
+			"n": 8,
+			"title": "Colours",
+			"level": 3,
+			"hours": [
+				4.5,
+				8.0
+			],
+			"hail": "You are up early, or I am up late. Stay and see it get light with me. I have a thing to ask, and I ask better when I can look at a river.",
+			"ask": "Watch the river with her.",
+			"wait": "I am awake at first light. It is the end of the watch, and the only hour at which I am not quite sure whose side I am on. Come then.",
+			"steps": {
+				"start": {
+					"say": "What do you carry? I do not mean the light. I mean, whose colours? I have grey and a gate on mine. Ceridwen has her lamp. You came up that road with nothing on you at all. I took it for a disguise.",
+					"choices": [
+						{
+							"text": "I have none. I go where it is dark.",
+							"to": "none"
+						},
+						{
+							"text": "I was made, not sworn.",
+							"to": "made"
+						},
+						{
+							"text": "Would you like me to have some?",
+							"to": "like"
+						}
+					]
+				},
+				"none": {
+					"say": "No colours. No captain. No bridge. How do you know when you have done enough?",
+					"choices": [
+						{
+							"text": "I do not. How do you?",
+							"to": "enough"
+						}
+					]
+				},
+				"made": {
+					"say": "Then nobody ever asked you. I had not thought of that. I at least put my own hand on the lintel. I did choose it, once, and it was the finest thing in the world, a promise with a wall round it.",
+					"choices": [
+						{
+							"text": "Would you choose it now?",
+							"to": "enough"
+						}
+					]
+				},
+				"like": {
+					"say": "I should like you to have a cloak that keeps the rain out, and somebody to be cross when you lose it. That is not an answer. I am aware of that.",
+					"choices": [
+						{
+							"text": "How do you know when you have done enough?",
+							"to": "enough"
+						}
+					]
+				},
+				"enough": {
+					"say": "I used to think it was when one was relieved. Now I think one looks up, some morning, and there is someone there whom one would rather not have missed. Here is the sun, such as it is. Look. It has got as far as your face.",
+					"choices": [
+						{
+							"text": "And the forty-one behind the gate?",
+							"to": "men"
+						},
+						{
+							"text": "Come away with me, Riya.",
+							"to": "away",
+							"sets": [
+								"asked_her"
+							]
+						}
+					]
+				},
+				"away": {
+					"say": "Clause two! You have broken clause two. I drafted it so that you should not say that, because I knew quite well what I should want to answer. Do not say it again. Say it once more.",
+					"choices": [
+						{
+							"text": "Come away with me.",
+							"to": "men"
+						},
+						{
+							"text": "Not until you ask me to.",
+							"to": "men"
+						}
+					]
+				},
+				"men": {
+					"say": "There are forty-one of them, and one of me. If I hang up the grey, who calls the roll? If I keep it, I shall be a very upright old woman on a very quiet bridge. Give me a day or two. Whichever it is, I shall say it to your face."
+				}
+			}
+		},
+		{
+			"n": 9,
+			"title": "The Middle Plank",
+			"level": 4,
+			"hours": [
+				17.5,
+				23.5
+			],
+			"hail": "Stand there. No, on your own side. I want to do this across the whole width of it. I have pressed my cloak. I should like you to notice that I have pressed my cloak.",
+			"ask": "Stand on your own side of the plank.",
+			"wait": "When I have decided I shall tell you, in the evening, on the middle plank. I am a slow and thorough woman. You may have remarked it.",
+			"steps": {
+				"start": {
+					"or": [
+						[
+							"boss_morrow_down",
+							"start2"
+						]
+					],
+					"say": "I swore to a gate, and the gate swallowed everyone I swore it with. I owe the gate nothing. I do find I owe them. So. I have three speeches, and I have polished all of them. Which am I to give? I will be guided. For once.",
+					"choices": [
+						{
+							"text": "Lay the grey down, Riya. Come over to me.",
+							"to": "lay"
+						},
+						{
+							"text": "I will put mine down too. No sides.",
+							"to": "both"
+						},
+						{
+							"text": "Keep your oath. They need somebody.",
+							"to": "part"
+						}
+					]
+				},
+				"start2": {
+					"say": "You put him down, and nobody has shut the gate since. I owe the wall nothing. I do find I owe the forty-one. So. I have three speeches, and I have polished all of them. Which am I to give? I will be guided. For once.",
+					"choices": [
+						{
+							"text": "Lay the grey down, Riya. Come over to me.",
+							"to": "lay"
+						},
+						{
+							"text": "I will put mine down too. No sides.",
+							"to": "both"
+						},
+						{
+							"text": "Keep your oath. They need somebody.",
+							"to": "part"
+						}
+					]
+				},
+				"lay": {
+					"say": "She takes a long time over the clasp. Then she folds the cloak in four, edge to edge, and lays it on the rail. \"Officer of the bridge,\" she says to nobody. \"Relieved.\" And she looks at the plank as if it were a mile wide.",
+					"choices": [
+						{
+							"text": "Hold out your hand.",
+							"to": "laid"
+						},
+						{
+							"text": "Let me think again.",
+							"to": "start"
+						}
+					]
+				},
+				"laid": {
+					"say": "One pace. Two. It is rather small, from this side. I shall still call the roll. You will have to put up with forty-one names after supper. Now, I believe there is something one does at a frontier, and it is not a salute.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_morrow",
+					"sets": [
+						"laid_down"
+					]
+				},
+				"both": {
+					"say": "You have nothing to put down. You told me so. Oh. The sword. You are putting down the sword. You do know that anybody could come up that road. No. There is only us. How very odd. I believe that this is what a bridge is for.",
+					"choices": [
+						{
+							"text": "Meet me in the middle.",
+							"to": "met"
+						},
+						{
+							"text": "Let me think again.",
+							"to": "start"
+						}
+					]
+				},
+				"met": {
+					"say": "Write it in the log: bridge open, to all comers, day and night, by order of the pair of us. I am extremely good at keeping things. Come here, fox. You are on neutral ground, and I have been patient for eleven years.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_morrow",
+					"sets": [
+						"open_bridge"
+					]
+				},
+				"part": {
+					"say": "Yes. I hoped you would say one of the others, and I knew you would say that, and it is why I could not have loved anybody else. They have to be called until the last of them can lie down. It is not the King's oath now. It is mine.",
+					"choices": [
+						{
+							"text": "I would have stayed on this bridge with you.",
+							"to": "parted"
+						},
+						{
+							"text": "When it is done, look for a fox.",
+							"to": "fox"
+						}
+					]
+				},
+				"fox": {
+					"say": "I look for one every night. I have done so since the ditch. I put it down in the log as weather.",
+					"choices": [
+						{
+							"text": "Goodbye, Dame Riya.",
+							"to": "parted"
+						}
+					]
+				},
+				"parted": {
+					"say": "Take this. It is Idris's spur. They sent it back with the boots. He would want it to go somewhere, and I am not going anywhere. Cross whenever you like. The bridge is shut. I am looking the other way. I have something in my eye.",
+					"end": "parted",
+					"gives": "heart_tale_spur",
+					"sets": [
+						"kept_oath"
+					]
+				}
+			}
+		}
+	]
+}

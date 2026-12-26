@@ -1,0 +1,588 @@
+{
+	"_comment": "W23-B. Written by tools/build_people.py from tools/people/*.txt and put on the ground by tools/place_people.gd; edit the roster, not this.",
+	"women": {
+		"oriel": {
+			"name": "Sister Oriel",
+			"role": "Keeper of the Sallow Chapel",
+			"trade": "grave",
+			"place": "The Sallow",
+			"home": "sallow",
+			"at": [
+				414.0,
+				762.0
+			],
+			"look": {
+				"model": "characters/folk_w_round.glb",
+				"body": "round",
+				"skin": "w_umber",
+				"hair": "#17120f",
+				"hair_piece": "Crownbraid",
+				"dress": "priestess",
+				"dye": "#a34a3a",
+				"scale": 0.988,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"long": 0.56,
+						"calm": 0.21,
+						"gamine": 0.25
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					14.8,
+					[
+						[
+							414.3,
+							762.0,
+							"Harvest",
+							8.0
+						],
+						[
+							414.8,
+							756.0,
+							"Kneel_Work",
+							8.0
+						],
+						[
+							418.2,
+							758.2,
+							"Stand",
+							5.0
+						]
+					]
+				],
+				[
+					17.8,
+					[
+						[
+							409.3,
+							763.0,
+							"Stand",
+							20.0,
+							413.0,
+							761.0
+						]
+					]
+				],
+				[
+					20.3,
+					[
+						[
+							414.3,
+							762.0,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							414.8,
+							756.0,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							418.2,
+							758.2,
+							"Idle_Lantern",
+							5.0
+						]
+					]
+				],
+				[
+					5.8,
+					[
+						[
+							414.0,
+							762.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I lay out the dead of the marsh. Rows above, rows below. I am behind in my work by about four hundred years."
+				],
+				"first": "You have come for what is under the chapel. Do not trouble to deny it. Nobody wades a marsh for the view.",
+				"again": "You came back up. Not everyone I speak to does. Sit, and drip.",
+				"night": "I ring a hand-bell each hour of the night. Not for the living. So that the ones below know someone is still counting.",
+				"boss": {
+					"boss_unlaid_down": "I went down after you. She is lying as she should. Hands folded. I did not fold them. I shall cut her a stone, and it will have every letter."
+				},
+				"morning": "Morning, such as we get. You slept above four hundred years of people and none of them minded. I asked."
+			},
+			"story": [
+				{
+					"line": "There are eleven hundred laid under that hill, and one who is not. We do not say buried. She would not lie down. You cannot make them.",
+					"trust": 1.0,
+					"mark": "The Sallow"
+				},
+				{
+					"line": "She came with no name. I do not mean she kept it back. It had been taken from her, with a file. The rite needs a name. I asked her for one. She only looked at me.",
+					"trust": 2.0
+				},
+				{
+					"line": "So I could not finish it. A rite left half done is worse than none. She got up off the slab, quite politely, and went further in. She has been pacing the deep hall since.",
+					"trust": 3.0
+				},
+				{
+					"line": "If you know what she was called, say it down there. Aloud. I have the rest of the words ready. I have had them ready for thirty years.",
+					"trust": 3.0,
+					"gives": "ash_ward"
+				}
+			],
+			"bed": true
+		},
+		"bryn": {
+			"name": "Dame Bryn Calder",
+			"role": "Knight of the Lamp",
+			"trade": "watch",
+			"place": "The Sallow",
+			"home": "sallow",
+			"at": [
+				417.0,
+				759.0
+			],
+			"look": {
+				"model": "characters/folk_w_matron.glb",
+				"body": "matron",
+				"skin": "w_fair_mid",
+				"hair": "#6e3519",
+				"hair_piece": "Tail",
+				"dress": "harness_gown",
+				"dye": "#1f3a5f",
+				"scale": 1.01,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"aquiline": 0.59,
+						"diamond": 0.49,
+						"full": 0.26
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					15.0,
+					[
+						[
+							418.5,
+							760.2,
+							"Stand",
+							9.0
+						],
+						[
+							412.6,
+							755.0,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							417.2,
+							755.2,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					18.0,
+					[
+						[
+							415.0,
+							760.5,
+							"Fold_Arms",
+							20.0,
+							413.0,
+							761.0
+						]
+					]
+				],
+				[
+					20.5,
+					[
+						[
+							418.5,
+							760.2,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							412.6,
+							755.0,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							417.2,
+							755.2,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					6.0,
+					[
+						[
+							417.0,
+							759.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I followed her from the keep. On foot, forty paces back, as an escort does who has been dismissed. She never once turned round. She knew."
+				],
+				"first": "This is as near as I am allowed. The oath says \"where it stops, I stand\". It stopped at that chapel door. So.",
+				"again": "Wick. Still standing. Both of us.",
+				"rain": "Marsh rain. It comes up as much as down. I rust from the feet.",
+				"boss": {
+					"boss_unlaid_down": "Then I am relieved. Thirty years. I do not know what a knight does next. Walk, I suppose. Which way are you going?"
+				}
+			},
+			"companion": {
+				"hp": 150.0,
+				"walk": 1.5,
+				"run": 8.2,
+				"prefer": 1.9,
+				"clips": {
+					"idle": "Sword_Idle",
+					"guard": "Sword_Block"
+				},
+				"moves": [
+					{
+						"id": "cut",
+						"clip": "Sword_A",
+						"windup": 0.42,
+						"active": 0.16,
+						"recovery": 0.6,
+						"damage": 17.0,
+						"reach": 2.3,
+						"arc": 110.0,
+						"max": 2.4,
+						"weight": 5.0,
+						"lunge": 1.8,
+						"next": "back"
+					},
+					{
+						"id": "back",
+						"clip": "Sword_B",
+						"windup": 0.34,
+						"active": 0.16,
+						"recovery": 0.7,
+						"damage": 15.0,
+						"reach": 2.3,
+						"arc": 120.0,
+						"max": 0.0,
+						"weight": 0.0,
+						"lunge": 1.4
+					},
+					{
+						"id": "over",
+						"clip": "Sword_Over",
+						"windup": 0.7,
+						"active": 0.16,
+						"recovery": 0.9,
+						"damage": 26.0,
+						"reach": 2.4,
+						"arc": 60.0,
+						"max": 2.8,
+						"weight": 2.0,
+						"lunge": 2.2,
+						"cooldown": 5.0
+					}
+				],
+				"kind": "fighter",
+				"right": "sword",
+				"left": "shield",
+				"remarks": {
+					"The Sallow": "Tread on the tussocks. The rest only looks like ground.",
+					"Castle Morrow": "I have not seen it since the night she left. It has let itself go.",
+					"The Mere Graves": "The tenth grave. I should like to stand by it a while, when it is filled. Would you wait?"
+				}
+			}
+		},
+		"wisa": {
+			"name": "Wisa Fenn",
+			"role": "Reed-woman",
+			"trade": "field",
+			"place": "The Sallow",
+			"home": "sallow",
+			"at": [
+				410.0,
+				764.0
+			],
+			"look": {
+				"model": "characters/folk_w_hunter.glb",
+				"body": "hunter",
+				"skin": "w_fair",
+				"hair": "#d0ae78",
+				"hair_piece": "Crownbraid",
+				"dress": "summer_kirtle",
+				"dye": "#a8583a",
+				"scale": 0.985,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"gamine": 0.62,
+						"soft_square": 0.33,
+						"heart": 0.29
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							416.3,
+							760.8,
+							"Plant",
+							8.0
+						],
+						[
+							422.4,
+							764.6,
+							"Harvest",
+							8.0
+						],
+						[
+							414.5,
+							767.7,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							414.1,
+							762.5,
+							"Stand",
+							7.0,
+							414.8,
+							762.5
+						],
+						[
+							413.0,
+							764.3,
+							"Talk",
+							6.0,
+							414.8,
+							762.5
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							416.3,
+							760.8,
+							"Plant",
+							8.0
+						],
+						[
+							422.4,
+							764.6,
+							"Harvest",
+							8.0
+						],
+						[
+							414.5,
+							767.7,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							413.0,
+							763.6,
+							"Stand",
+							20.0,
+							413.0,
+							761.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							410.0,
+							764.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Sallow reed made the best thatch in the Vale. I still cut it, and stack it, and it rots. But it is cut right."
+				],
+				"first": "If you can see your feet, you are not in the deep part. If you cannot, stop walking and call me.",
+				"again": "Both feet. Good. I pulled two out last year who had not listened.",
+				"night": "Do not follow the lights over the water. They are not mine. Mine is the one that swears."
+			}
+		},
+		"thandiwe": {
+			"name": "Thandiwe Low",
+			"role": "Bog-light Keeper",
+			"trade": "lamp",
+			"place": "The Sallow",
+			"home": "sallow",
+			"at": [
+				408.6,
+				755.5
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_ebony",
+				"hair": "#5e4128",
+				"hair_piece": "Curly",
+				"dress": "dancer",
+				"dye": "#a03a2c",
+				"scale": 0.99,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"calm": 0.78,
+						"heart": 0.32,
+						"gamine": 0.28
+					}
+				},
+				"jewels": [
+					"Drops"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Idle_Lantern",
+				"Stand"
+			],
+			"day": [
+				[
+					15.4,
+					[
+						[
+							411.8,
+							753.6,
+							"Idle_Lantern",
+							7.0
+						],
+						[
+							420.1,
+							765.1,
+							"Stand",
+							3.0
+						]
+					]
+				],
+				[
+					18.4,
+					[
+						[
+							414.3,
+							757.3,
+							"Fold_Arms",
+							20.0,
+							413.0,
+							761.0
+						]
+					]
+				],
+				[
+					20.9,
+					[
+						[
+							411.8,
+							753.6,
+							"Idle_Lantern",
+							7.0
+						],
+						[
+							420.1,
+							765.1,
+							"Idle_Lantern",
+							3.0
+						]
+					]
+				],
+				[
+					6.4,
+					[
+						[
+							408.6,
+							755.5,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"Marsh-lights lead you in. Mine leads you out. From the middle of the water they look the same. That is the whole of the trouble with this world."
+				],
+				"first": "I keep a true light on a pole, so that the false ones have something to be ashamed of.",
+				"again": "You found the true one again. Clever. They have been moving about to confuse you.",
+				"boss": {
+					"boss_unlaid_down": "The false lights have gone. All of them, in one night. I have the only light on the Sallow, and I find I do not know what to do with myself."
+				}
+			}
+		}
+	}
+}

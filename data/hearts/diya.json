@@ -1,0 +1,939 @@
+{
+	"_comment": "W27-B, DRAFT lore for the owner. A long love story, read by scripts/systems/romance/tale_book.gd and told by heart_story.gd; the woman herself is in tools/people/09_hearts.txt. A scene: `level` how fond she must be, `hours`, `goal` a place to have been, `hail` how she begins, `ask` the player's way in, `wait` what she says while it is not time; `steps` from `start`, each with `say` and `choices` (`to` the next, `sets` what is remembered) or, without choices, the end of the scene (`gives`, `mark`, `embrace`, `end`). `or`: [a remembered thing or a flag, the step told instead]. `forgets`: each dawn takes the day from her; `dawn` is what she says each new morning before and after she is told, `not_today` what she answers when a thing is asked on a day she has not chosen. Nothing past a held hand on such a day, and never an evening or a house while the curse holds.",
+	"forgets": true,
+	"menu": {
+		"later": "Another time.",
+		"tell": "Tell her that you have met, and how.",
+		"only_morning": "Wish her good day, and no more."
+	},
+	"greet": {
+		"": [
+			"Hello again. I still know you! It is not even tomorrow yet. Come and be warm."
+		],
+		"told": [
+			"You told me this morning, and I have had it all day, like a sweet in my cheek.",
+			"It is you. I knew that without the wall. It has only been since breakfast, but still.",
+			"Sit on the left. I am told that is where you sit, and I find I agree."
+		],
+		"together": [
+			"Good morning! You had your brown look on yesterday, and I was cross with you about the ladder, and I REMEMBER it. Is that not wonderful?",
+			"Do you know what day it is? It is the one after yesterday. I may never get tired of that.",
+			"Shall I tell you again how we met? You turned the pipe slowly. You always ask, and I always like it."
+		],
+		"kept": [
+			"You came up the path and took off your hat. I have it on good authority that you do that every day.",
+			"I have only loved you since this morning. I should like you to know that it is going very well."
+		],
+		"parted": [
+			"Good day. I am Diya. You have a kind face. Somebody was good to me once, it says on the wall, and I like to think they looked like you.",
+			"Hello! Come and be warm. I do not know why, but I have put out two cups."
+		]
+	},
+	"dawn": {
+		"stranger": [
+			"Good day, and mind the pipe, it is hot at this end. I am Diya. Is it glass you are after?",
+			"Good morning! Do come round, that side is all smoke. Have you come far?",
+			"Hello. You are looking at me as if I ought to know something. Ought I?"
+		],
+		"sign": [
+			"Good morning. I have a letter here, in my own hand, and it says to look for somebody with a kind way of waiting. Might that be you?",
+			"Stay just there a moment, would you? I am on the second page. Oh. Oh, I see. Good morning.",
+			"There was a red thread round the cup and a letter under it. I have read it twice. I should like to hear it from you as well."
+		],
+		"believes": [
+			"We have. Then you are the one on the wall. Thank you for saying it straight out. I had such a feeling about you coming up the path.",
+			"Truly? How many times? And you came again. Sit down, please, I want to look at you while I believe it.",
+			"I believe you. I always do, I am told. It is very restful, being trusting."
+		],
+		"chooses": [
+			"It is all here, and it is in my writing, and now I have seen you I agree with her. Hold out your arm. I need a second hand for the knot. There. That is today chosen.",
+			"She said I might say no. I thought about it quite hard, over the tea. I say yes. Look, I have tied it on."
+		],
+		"only_told": [
+			"I believe every word, and I think you are lovely. But I should like only to know you today. Will you mind very much? The letter says you will not.",
+			"Not the thread, not today. I woke up a little far away. Stay and talk to me, though. I should like that better than anything."
+		]
+	},
+	"not_today": {
+		"any": [
+			"Not today. I hardly know you, and I would like to do this in the right order. I am told there is one."
+		],
+		"kiss": [
+			"No, dear. I met you this morning. Ask me on a day when I have tied the thread on, and I will have tied it on myself.",
+			"I think I should like to, and that is not the same as having decided. Not today."
+		],
+		"hug": [
+			"Not yet. Let me only stand next to you. It is a great deal, from where I am.",
+			"Another day. One that I have chosen with my own hand."
+		],
+		"hand": [
+			"I beg your pardon, have we met? If we have, you must tell me so. It is the one thing I ask."
+		],
+		"flirt": [
+			"That was charming, and I have no notion who you are. Would you begin at the beginning?"
+		],
+		"tease": [
+			"You say that as if we were old friends. Are we? Then tell me, please. Do not know me in secret."
+		],
+		"walk": [
+			"With a stranger? You do not look like one. But tell me first how you know my name."
+		],
+		"evening": [
+			"No. You go home at dark. I will not have her open her eyes on somebody she has never met. I made that rule for both of us."
+		],
+		"home": [
+			"While the mornings are what they are, I must wake among my own things, with my own chalk. You do see. You come up the path instead. I like the path."
+		]
+	},
+	"says": {
+		"later": [
+			"Of course. I shall write down that you were kind about it.",
+			"Whenever you like. Tell me again who you are, that is all."
+		],
+		"parted": [
+			"What a sweet thing to say to a stranger. No, thank you. But do have some tea.",
+			"I do not think so. Is that all right? You look as if it might be, in a minute."
+		]
+	},
+	"scenes": [
+		{
+			"n": 1,
+			"title": "Eleven Chimneys",
+			"level": 0,
+			"hail": "Oh, thank goodness, somebody with two arms. Would you take the end of this pipe? It wants turning, slowly, and I need both hands for the mouth of it.",
+			"ask": "Take the pipe, and turn it slowly.",
+			"wait": "There is always a pipe that wants turning. Come by when you have an hour.",
+			"steps": {
+				"start": {
+					"say": "Slower. As if you were stirring something for a person you liked. Yes. Look at it, it is honey, and then you blink and it is a window. You have good hands. They are very cold. Did you know?",
+					"choices": [
+						{
+							"text": "I am told so.",
+							"to": "cold"
+						},
+						{
+							"text": "What are they for, all these chimneys?",
+							"to": "for"
+						},
+						{
+							"text": "Turn, and watch her work.",
+							"to": "watch"
+						}
+					]
+				},
+				"cold": {
+					"say": "Then stand on this side, by the fire. No, nearer. A person cannot be polite and warm at the same time, I have tried it.",
+					"choices": [
+						{
+							"text": "What are they for, all these chimneys?",
+							"to": "for"
+						}
+					]
+				},
+				"watch": {
+					"say": "You do not talk while a thing is hot. Do you know how rare that is? People lean in and tell me about their knees. There. That makes eleven, and the last one is half yours.",
+					"choices": [
+						{
+							"text": "What are they for?",
+							"to": "for"
+						}
+					]
+				},
+				"for": {
+					"say": "For lamps. Every lamp in the Vale that is still lit is wearing one of mine, and so is the big one out on the islet. A flame is brave but it is not clever. Somebody has to stand between it and the wind.",
+					"choices": [
+						{
+							"text": "I should like to come again tomorrow.",
+							"to": "warn"
+						},
+						{
+							"text": "You have not told me your name.",
+							"to": "warn"
+						}
+					]
+				},
+				"warn": {
+					"say": "I am Diya, and I have loved this, so I must tell you now, while I still have it. In the morning I shall not know you. It is not you. Every day is taken from me at first light. I am sorry. It is the only rude thing I do.",
+					"choices": [
+						{
+							"text": "Then I shall come back and be new.",
+							"to": "end_new",
+							"sets": [
+								"be_new"
+							]
+						},
+						{
+							"text": "Would you like me to come back?",
+							"to": "end_ask"
+						}
+					]
+				},
+				"end_new": {
+					"say": "Would you? People do say that. I am told some of them even try it. If you do come, tell me straight out that we have met. I shall believe you. I always want to."
+				},
+				"end_ask": {
+					"say": "What a thing to ask me. Yes. Today I would. I cannot promise it for tomorrow, she will have to be asked herself. But I think she and I have much the same taste."
+				}
+			}
+		},
+		{
+			"n": 2,
+			"title": "Good Day, Stranger",
+			"level": 0,
+			"hail": "Good day, and mind the pipe, it is hot at this end. Is it glass you want? I am Diya. I do not think we have met.",
+			"ask": "Good day, Diya.",
+			"wait": "Tomorrow, perhaps. I shall be somebody else by then, but I am told she is nice.",
+			"steps": {
+				"start": {
+					"say": "You stood on the warm side of the fire without being told. Most people have to be told. Have you worked with glass before?",
+					"choices": [
+						{
+							"text": "Once. Yesterday. With you.",
+							"to": "honest",
+							"sets": [
+								"honest"
+							]
+						},
+						{
+							"text": "A little.",
+							"to": "pretend",
+							"sets": [
+								"pretended"
+							]
+						},
+						{
+							"text": "We have met. You said you would believe me.",
+							"to": "honest",
+							"sets": [
+								"honest"
+							]
+						}
+					]
+				},
+				"honest": {
+					"say": "Yesterday. Oh. Then you are the cold hands! There is a line on my wall in chalk, and it says TWELFTH CHIMNEY HALF THEIRS, COLD HANDS, WAITS WELL. I have been wondering about it since breakfast.",
+					"choices": [
+						{
+							"text": "It was the eleventh.",
+							"to": "eleven"
+						},
+						{
+							"text": "I am glad you wrote it down.",
+							"to": "glad"
+						}
+					]
+				},
+				"eleven": {
+					"say": "Then I counted wrong because I was happy. That is a better thing to know about yesterday than the number.",
+					"choices": [
+						{
+							"text": "May I turn the pipe again?",
+							"to": "end"
+						}
+					]
+				},
+				"glad": {
+					"say": "So am I. It is like having a letter from somebody who lives in my house and is always just out.",
+					"choices": [
+						{
+							"text": "May I turn the pipe again?",
+							"to": "end"
+						}
+					]
+				},
+				"pretend": {
+					"say": "A little. And yet you reached for the hook with your eyes shut. Wait. There is a line on my wall. COLD HANDS, WAITS WELL. Is that you? It is. You knew me, and you let me go on.",
+					"choices": [
+						{
+							"text": "I did not want to frighten you.",
+							"to": "rule"
+						},
+						{
+							"text": "I am sorry. It was wrong of me.",
+							"to": "rule"
+						}
+					]
+				},
+				"rule": {
+					"say": "I am sure it was meant gently. But I have one thing in the world that I ask, so I shall ask it. Do not know me in secret. If you know a thing about me, hand it over. I should do the same for you.",
+					"choices": [
+						{
+							"text": "You have my word. Every morning.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "Then we are introduced. It is a pleasure to meet you. Was it a pleasure yesterday? Good. Take hold here, and slowly, as if you were stirring something for a person you liked."
+				}
+			}
+		},
+		{
+			"n": 3,
+			"title": "What the Wall Says",
+			"level": 1,
+			"hail": "Come and look at my wall. You are on it five times and I did not write any of it today, so I have been reading about you like a ballad.",
+			"ask": "Go and read the wall with her.",
+			"wait": "There is a wall in there that I would like to show you, when you have been on it a little longer.",
+			"steps": {
+				"start": {
+					"say": "There. LAUGHS AT THE POT-LID JOKE. BRINGS THINGS. DOES NOT MIND SILENCE. And here, small, down by the floor where I suppose I thought I would not look: HOPE THEY COME.",
+					"choices": [
+						{
+							"text": "I hoped you would be here.",
+							"to": "hoped"
+						},
+						{
+							"text": "What is the big one, at the top?",
+							"to": "top"
+						},
+						{
+							"text": "What is the pot-lid joke?",
+							"to": "joke"
+						}
+					]
+				},
+				"joke": {
+					"say": "I have no idea! I was relying on you. Did I tell it well?",
+					"choices": [
+						{
+							"text": "You laughed too much to finish it.",
+							"to": "top"
+						},
+						{
+							"text": "What is the big one, at the top?",
+							"to": "top"
+						}
+					]
+				},
+				"hoped": {
+					"say": "I am always here. It is the one thing about me you can count on. Oh, do not look like that, I meant it as a present.",
+					"choices": [
+						{
+							"text": "What is the big one, at the top?",
+							"to": "top"
+						}
+					]
+				},
+				"top": {
+					"say": "That is the first thing I ever chalked. YOU ARE THIRTY-TWO, it says now; I change the number. YOU GAVE THE DAYS AWAY. IT WAS ON PURPOSE. I remember everything up to a night four years ago, and there it stops, like a pier.",
+					"choices": [
+						{
+							"text": "What happened on that night?",
+							"to": "night"
+						},
+						{
+							"text": "Does it frighten you, to read that?",
+							"to": "fright"
+						}
+					]
+				},
+				"fright": {
+					"say": "Every morning, for about as long as it takes to boil water. Then I see IT WAS ON PURPOSE, and I think, well, I am not a fool, I must have had a reason. And I put the tea in.",
+					"choices": [
+						{
+							"text": "What was the reason?",
+							"to": "night"
+						}
+					]
+				},
+				"night": {
+					"say": "I do not know. That is the trouble with giving something away in the dark. Niamh knows a little, and looks at her boots. All I have is a drawing of the cairn on the shore, there, by the door, with a cross under it.",
+					"choices": [
+						{
+							"text": "Shall I go and look under it?",
+							"to": "end"
+						},
+						{
+							"text": "Do you want to know?",
+							"to": "want"
+						}
+					]
+				},
+				"want": {
+					"say": "I must have asked myself that, for look, it is written here twice. YES. And below it, in a different hand on a different day, YES, IF SOMEBODY IS WITH ME.",
+					"choices": [
+						{
+							"text": "Then I shall go and look.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "Would you? It is a little way south along the water, before Niamh's landing. I shall write it down, so that tomorrow I know to be nervous. Thank you. I like you. That is today's, that is fresh, I did not read it anywhere."
+				}
+			}
+		},
+		{
+			"n": 4,
+			"title": "Under the Cairn",
+			"level": 1,
+			"goal": {
+				"at": [
+					95.0,
+					40.0
+				],
+				"r": 12.0,
+				"note": "Under the cairn, a lamp-chimney stopped with cork and red thread, and a folded page inside. The hand is Diya's. Out on the islet the light dips, once."
+			},
+			"hail": "You have something behind your back. You have the face of somebody holding a thing they have already read. Is it from the cairn? Is it mine?",
+			"ask": "Give her the glass with the page in it.",
+			"wait": "There is a cairn south along the shore with a cross drawn under it. I cannot make myself go. I have tried, it says on the wall, nine times.",
+			"steps": {
+				"start": {
+					"say": "That is my cork, and my knot. And that is my hand. Would you sit here while I read it? Not to say anything. Only so there is somebody on the bench.",
+					"choices": [
+						{
+							"text": "Sit with her.",
+							"to": "read"
+						},
+						{
+							"text": "Shall I read it to you?",
+							"to": "aloud"
+						}
+					]
+				},
+				"aloud": {
+					"say": "No. No, I think I should like to hear it in my own voice. But sit close, in case I stop.",
+					"choices": [
+						{
+							"text": "Sit with her.",
+							"to": "read"
+						}
+					]
+				},
+				"read": {
+					"say": "\"Tonight the Light went down to a thread. Niamh was asleep on her feet. They say it never once went out, and I was the one holding the glass, and I saw it. It went out. For one breath it was out.\"",
+					"choices": [
+						{
+							"text": "Go on.",
+							"to": "read2"
+						},
+						{
+							"text": "Take your time.",
+							"to": "read2"
+						}
+					]
+				},
+				"read2": {
+					"say": "\"So I offered it something to burn. I had no oil. I said, take my days, one at a time, as I come to them. And it stood up again, white. Do not be sorry, whoever you are. You would have done it too. You did.\"",
+					"choices": [
+						{
+							"text": "You lit it. With your own days.",
+							"to": "lit"
+						},
+						{
+							"text": "Does Niamh know it went out?",
+							"to": "niamh"
+						}
+					]
+				},
+				"niamh": {
+					"say": "She must. She looks at her boots. Four years she has told people it has never once gone out, and rowed over here every week to ask me my name. Oh, poor Niamh. I shall have to be told to be kind to her. Will you tell me?",
+					"choices": [
+						{
+							"text": "I will tell you.",
+							"to": "end"
+						}
+					]
+				},
+				"lit": {
+					"say": "It has been burning my mornings. All those lamps. All those people who got home. Well. Then I do know where they went. I thought they were only lost, and it turns out they were spent.",
+					"choices": [
+						{
+							"text": "Are you angry?",
+							"to": "angry"
+						},
+						{
+							"text": "Was it worth it?",
+							"to": "angry"
+						}
+					]
+				},
+				"angry": {
+					"say": "Ask me when I have had it for longer than an hour. And I shall not, shall I? I have until dawn to be angry in. How extravagant. No. I should rather have supper. Will you stay and have supper? Only supper.",
+					"choices": [
+						{
+							"text": "I will stay for supper.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "I am going to chalk it up large. IT WENT OUT AND YOU LIT IT. That is a good thing to wake up to. And underneath, look: COLD HANDS SAT ON THE BENCH. So she will know that part as well."
+				}
+			}
+		},
+		{
+			"n": 5,
+			"title": "Two Cups",
+			"level": 2,
+			"hail": "I want to ask you something odd. When I came out this morning there were two cups on the bench. I live alone. I had put out two. I only noticed when I went to pour.",
+			"ask": "Ask her about the cups.",
+			"wait": "Something odd is going on with my crockery. Let me watch it for another day or so.",
+			"steps": {
+				"start": {
+					"say": "It is not on the wall. I looked. So I did not read it and I did not remember it. My hands did it by themselves, like the glass. The second cup is always on the left. Where do you sit?",
+					"choices": [
+						{
+							"text": "On the left.",
+							"to": "left"
+						},
+						{
+							"text": "Sit down on the left.",
+							"to": "left"
+						}
+					]
+				},
+				"left": {
+					"say": "Oh.",
+					"choices": [
+						{
+							"text": "Say nothing.",
+							"to": "quiet"
+						},
+						{
+							"text": "Hands remember pipes. Why not people?",
+							"to": "hands"
+						}
+					]
+				},
+				"quiet": {
+					"say": "You do wait well. It is on the wall and it is quite true. I thought it had all been taken, you see. Every day, right to the bottom. I never thought to look in my hands.",
+					"choices": [
+						{
+							"text": "What else do they know?",
+							"to": "know"
+						}
+					]
+				},
+				"hands": {
+					"say": "Then the Light does not get everything. It takes the day and leaves the crumbs. I have been going about for weeks with my pockets full of you.",
+					"choices": [
+						{
+							"text": "What else do they know?",
+							"to": "know"
+						}
+					]
+				},
+				"know": {
+					"say": "I do not know. I am a little afraid of asking them. I have been told who you are, and I believe it, but that is only being told. This is the first thing I have had from the inside.",
+					"choices": [
+						{
+							"text": "May I hold one? You can ask it.",
+							"to": "hold"
+						},
+						{
+							"text": "There is no hurry, Diya.",
+							"to": "slow",
+							"sets": [
+								"no_hurry"
+							]
+						}
+					]
+				},
+				"slow": {
+					"say": "There is, a little. There is always until morning. But thank you. You say that as if I had all the time anybody has. All right. Here. I am asking you, it is not only that you asked me. Hold it a minute.",
+					"embrace": "hand"
+				},
+				"hold": {
+					"say": "Yes. Here. It is a working hand, mind, there are burns. Well, look at that. It has gone quite quiet. As if somebody had come home and it could stop listening for the gate.",
+					"embrace": "hand"
+				}
+			}
+		},
+		{
+			"n": 6,
+			"title": "The Red Thread",
+			"level": 2,
+			"hours": [
+				16.5,
+				22.0
+			],
+			"hail": "Sit down, please, before I lose my nerve. The sun is going, and I have about nine hours of courage and a sheet of paper. I want to write to her.",
+			"ask": "To whom?",
+			"wait": "Come when the sun is low. There is a letter I think I should like to write, and I do not want to be alone with it.",
+			"steps": {
+				"start": {
+					"say": "To tomorrow's. Every day you come and tell her, and she believes you, because she is trusting. But she has only your word. She ought to have mine. I want to leave her a sign that I chose this, and that nobody chose it for me.",
+					"choices": [
+						{
+							"text": "What will you say to her?",
+							"to": "say"
+						},
+						{
+							"text": "Write that she may say no.",
+							"to": "no",
+							"sets": [
+								"may_say_no"
+							]
+						},
+						{
+							"text": "Are you sure you want this, Diya?",
+							"to": "sure"
+						}
+					]
+				},
+				"sure": {
+					"say": "I am sure today, and today is all anybody is ever sure in. You only notice it more with me. That is why I am writing it down and not merely feeling it at you.",
+					"choices": [
+						{
+							"text": "What will you say to her?",
+							"to": "say"
+						},
+						{
+							"text": "Write that she may say no.",
+							"to": "no",
+							"sets": [
+								"may_say_no"
+							]
+						}
+					]
+				},
+				"no": {
+					"say": "I had that first. Look. I had it before my own name. YOU MAY SAY NO, ON ANY DAY, AND YOU NEED NOT GIVE A REASON. And you thought of it too. I am going to put that in as well. It is evidence.",
+					"choices": [
+						{
+							"text": "What else?",
+							"to": "say"
+						}
+					]
+				},
+				"say": {
+					"say": "\"The one with the cold hands is telling you the truth. I have checked. You will not remember it, but look at the cups. If you want it, tie on the thread. If you do not, burn this, with my love.\"",
+					"choices": [
+						{
+							"text": "And when does she tie it?",
+							"to": "when"
+						},
+						{
+							"text": "I will not ask her to.",
+							"to": "when",
+							"sets": [
+								"will_not_ask"
+							]
+						}
+					]
+				},
+				"when": {
+					"say": "When she has read it, and looked at you, and made up her own mind. Not before. And there is one more rule, and it is mine. You go home at dark. I will not have her open her eyes on a person she has never met. Not even you.",
+					"choices": [
+						{
+							"text": "Not even me. I promise.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "Good. Then tonight I will tie it on myself, to show her how the knot goes. There. My teacher used it to mark the pieces that were not for sale. Would you hold that hand? I want to have been the one who asked.",
+					"embrace": "hand",
+					"chosen": true,
+					"sets": [
+						"sign"
+					]
+				}
+			}
+		},
+		{
+			"n": 7,
+			"title": "In My Own Hand",
+			"level": 3,
+			"hours": [
+				5.5,
+				12.0
+			],
+			"hail": "I have read it four times. The first time I cried, and the second I corrected the spelling. She says you are telling the truth. She says to look at the cups.",
+			"ask": "Did you look at the cups?",
+			"wait": "Come in the morning one of these days, when the letter is still new to me. I want to tell you what it is like.",
+			"steps": {
+				"start": {
+					"say": "There were two. So I sat down across from the empty one and tried to picture who would come. I had you taller. I had the hands right.",
+					"choices": [
+						{
+							"text": "Are you disappointed?",
+							"to": "taller"
+						},
+						{
+							"text": "And the thread?",
+							"to": "thread"
+						}
+					]
+				},
+				"taller": {
+					"say": "Not in the least. I am only surprised that I should be so lucky and so badly informed.",
+					"choices": [
+						{
+							"text": "And the thread?",
+							"to": "thread"
+						}
+					]
+				},
+				"thread": {
+					"say": "It is in my pocket. I did not put it on, because I wanted to see you first. Then you came round the woodpile and stopped, well back, and waited to be told whether you might. She did write that down. WAITS WELL.",
+					"choices": [
+						{
+							"text": "You need not put it on today.",
+							"to": "neednt"
+						},
+						{
+							"text": "What would you like to do?",
+							"to": "like"
+						}
+					]
+				},
+				"neednt": {
+					"say": "I know. It is the first line of the letter. Do you know what that did? It made me want to. If it had said I must, I would have burnt it and gone fishing.",
+					"choices": [
+						{
+							"text": "What would you like to do?",
+							"to": "like"
+						}
+					]
+				},
+				"like": {
+					"say": "I would like you to hold out your arm, because I cannot tie a knot with one hand. There. Twice round, and through. Now it is on, and I did it, and it is half past eight in the morning and I am entirely awake.",
+					"choices": [
+						{
+							"text": "Good morning, Diya.",
+							"to": "end"
+						},
+						{
+							"text": "What does it feel like?",
+							"to": "feel"
+						}
+					]
+				},
+				"feel": {
+					"say": "Like walking into a house I have never seen and knowing where the spoons are.",
+					"choices": [
+						{
+							"text": "Good morning, Diya.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "Good morning. I have known you for twenty minutes and I have missed you for longer than that. Is it all right if I do not try to explain it? Come here.",
+					"embrace": "hug",
+					"chosen": true
+				}
+			}
+		},
+		{
+			"n": 8,
+			"title": "What the Light Wants",
+			"level": 3,
+			"goal": {
+				"at": [
+					115.0,
+					47.0
+				],
+				"r": 14.0,
+				"hours": [
+					19.5,
+					5.0
+				],
+				"note": "Out on the islet the light leans, as if somebody had bent close to hear. It would let her go. It wants one day for all of hers: a day that is loved. You know at once which one it means."
+			},
+			"hail": "You have been out on the shore in the dark, talking to it. Niamh told me. She came up the path to say it dipped, and she looked me in the face the whole time. What did it say?",
+			"ask": "Tell her what it asked for.",
+			"wait": "The Light took my days, so I suppose one could ask it. Not I. I should only offer it more. But if you ever stood at the water after dark, up by Niamh's landing, it might listen to you.",
+			"steps": {
+				"start": {
+					"say": "It would let go of me? For one day? One! I have given it fourteen hundred. What sort of day does it want, that one would be enough?",
+					"choices": [
+						{
+							"text": "One that somebody loves. One of mine.",
+							"to": "mine"
+						},
+						{
+							"text": "The day I met you.",
+							"to": "mine"
+						}
+					]
+				},
+				"mine": {
+					"say": "Oh. That one. With the pipe, and the eleven chimneys. The one I have only read about. You are the only person in the world who has it, and it wants you to put it on the fire.",
+					"choices": [
+						{
+							"text": "You would have every day after.",
+							"to": "after"
+						},
+						{
+							"text": "I would have it from you. You could tell it to me.",
+							"to": "tell",
+							"sets": [
+								"tell_me"
+							]
+						},
+						{
+							"text": "I have not decided.",
+							"to": "undecided"
+						}
+					]
+				},
+				"after": {
+					"say": "I would. I should have a Tuesday, and then a Wednesday that knew about it. I should be allowed to be cross with you for something you did last week. You cannot think how I long to be cross about last week.",
+					"choices": [
+						{
+							"text": "And if we left it as it is?",
+							"to": "asis"
+						}
+					]
+				},
+				"tell": {
+					"say": "From a chalk wall and a bit of thread? You would have to believe me on nothing but my word. You would have to sit there and be told that you had been happy. Yes. I do see that you know how that is done.",
+					"choices": [
+						{
+							"text": "And if we left it as it is?",
+							"to": "asis"
+						}
+					]
+				},
+				"undecided": {
+					"say": "Good. I should not trust it if you had. One ought to be a little slow about burning things, I was very quick, and look at me.",
+					"choices": [
+						{
+							"text": "What if we left it as it is?",
+							"to": "asis"
+						}
+					]
+				},
+				"asis": {
+					"say": "Then I meet you every morning. Most people get to do that once. I read that I have done it forty times, and in all that chalk I have never once written down that I minded.",
+					"choices": [
+						{
+							"text": "Which would you choose?",
+							"to": "choose"
+						},
+						{
+							"text": "Then we need not be afraid of either.",
+							"to": "choose"
+						}
+					]
+				},
+				"choose": {
+					"say": "I shall not say, not yet. It is my life and it is your day, so it wants both of us, and in daylight. Well. Evening light. Come when you are sure, and I will read tomorrow's Diya what we said, so that she has a vote."
+				}
+			}
+		},
+		{
+			"n": 9,
+			"title": "The Day You Met Me",
+			"level": 4,
+			"hours": [
+				16.5,
+				22.0
+			],
+			"hail": "I have read it all, right up to the ceiling. I had to stand on the stool. She has been arguing with herself up there for a week, in three colours. We have both got a vote, she says. Sit on the left.",
+			"ask": "Sit on the left.",
+			"wait": "Come in the evening, when you are sure. I will have the lamp lit, and I will have read everything.",
+			"steps": {
+				"start": {
+					"say": "So. Your day, to have mine back. Or keep your day, and meet me in the morning, and the next one. Or let me go on as I was, and go kindly. I can bear any of the three. I should like to hear it from you.",
+					"choices": [
+						{
+							"text": "Let the Light have the day I met you.",
+							"to": "give"
+						},
+						{
+							"text": "Keep the curse. I will be new every morning.",
+							"to": "keep"
+						},
+						{
+							"text": "I cannot be a stranger to you every day.",
+							"to": "part"
+						}
+					]
+				},
+				"give": {
+					"say": "Wait. Tell it to me first. All of it, the way you have it, so there are two of us who heard it. Slowly.",
+					"choices": [
+						{
+							"text": "There was wind, and you needed two arms.",
+							"to": "give2"
+						},
+						{
+							"text": "Let me think again.",
+							"to": "start"
+						}
+					]
+				},
+				"give2": {
+					"say": "It is out there now, on the water. Look, it has stood up a hand high. White. Do you feel it go? What is your name? No, you have that. Tell me how we met.",
+					"choices": [
+						{
+							"text": "I do not know. I only know that I love you.",
+							"to": "cured"
+						},
+						{
+							"text": "There was a pipe, I think. You will have to tell me.",
+							"to": "cured"
+						}
+					]
+				},
+				"cured": {
+					"say": "You came up the shore with your cold hands, and I put you to work before I said good day. You turned the pipe as if you were stirring something for a person you liked. Now kiss me. I shall know it in the morning.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_reed",
+					"chosen": true,
+					"sets": [
+						"cured"
+					]
+				},
+				"keep": {
+					"say": "Every morning? When we are old? You would come up that path with a stick, and take off your hat, and say, \"Good day, Diya, you do not know me\"?",
+					"choices": [
+						{
+							"text": "I have had a great deal of practice.",
+							"to": "kept"
+						},
+						{
+							"text": "You wrote that you never minded.",
+							"to": "kept"
+						},
+						{
+							"text": "Let me think again.",
+							"to": "start"
+						}
+					]
+				},
+				"kept": {
+					"say": "Then the lamps stay lit, and I am going to be courted every day of my life by somebody who does it better each time. I had better write that down. No. Later. Kiss me first, and I will write that down as well.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_reed",
+					"chosen": true
+				},
+				"part": {
+					"say": "No. I wondered whether you could. It is not a small thing to be forgotten forty times and take your hat off again. You must not be ashamed. I read it all, and there is not one unkind day up there.",
+					"choices": [
+						{
+							"text": "What will you tell her, in the morning?",
+							"to": "tell"
+						},
+						{
+							"text": "I shall remember it for both of us.",
+							"to": "both"
+						}
+					]
+				},
+				"tell": {
+					"say": "Nothing that would make her wait at the window. I shall burn the letter; it said I might. I will leave one line. SOMEBODY WAS GOOD TO YOU. She will like that. She will go about all day wondering who, and be nice to everybody.",
+					"choices": [
+						{
+							"text": "I shall remember it for both of us.",
+							"to": "both"
+						}
+					]
+				},
+				"both": {
+					"say": "Yes. You keep it. You were always the one with the pockets. Here is the thread. I would like you to have it, since I shall not know, tomorrow, why it makes me cry. Good night. Good night, cold hands.",
+					"end": "parted",
+					"gives": "heart_tale_thread"
+				}
+			}
+		}
+	]
+}

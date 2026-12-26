@@ -1,0 +1,74 @@
+# Wyrdhollow: six houses inside a ring of high ground, round the standing stones. Ten women.
+== wyrdhollow | Wyrdhollow | wyrdhollow
+@ square=221,170 fire=217,172 well=224,166 market=226,174 field=212,180 post=209,192 water=224,166 smithy=235,152
+
+amara | Amara Oyelaran | Healer | herb | hourglass | k | priestess | wyrdhollow_00 | comp=healer:staff bed
+f: Sit down before you tell me you are well. People who are well do not walk into Wyrdhollow. It is not on the way to anything.
+a: Let me look at you. No new cracks. One old one has closed. I shall take the credit.
+s: I mend what comes through the gap. Shepherds, mostly. One knight. And once a woman made of wax, though that has only just happened.
+r: Rain on the stones. Listen. Each one takes it differently. I use it to keep time while I stitch.
+m: You slept nine hours and did not turn once. I checked twice that you were still lit.
+c The Sallow: Marsh air. Breathe through your scarf. You have no scarf. Breathe less.
+c The Mere Graves: I knew two of the nine. Both terrible patients. I miss them every day.
+c The Quiet Bell: I come here to wash my hands. Do not laugh. It is the cleanest water in the Vale.
+1: The Sisters of the Lamp sent their sick to me, and I sent them back. That was the whole treaty between Wyrdhollow and the world. {trust=1}
+2: The last one I treated was not sick. She was tired. I do not have a tincture for tired. I gave her honey and a bed, and in the morning she had gone to the row at the Mere Graves. {trust=2}
+3: All nine went the same week. Not a fever. Not a blade. The Hearth guttered, and a lamp lit from it guttered, and a woman who had tended that lamp for forty years... sat down. {trust=3}
+4: So I do not think you can be hurt quite as other people are. I think you can only be put out. Take this. It is the honey I gave her. It is the only thing that worked for an hour. {trust=3} {gives=heather_honey}
+5: Take me with you, some day you go somewhere bad. I am tired of meeting people at the end. I should like to see one through the middle. {trust=4} {gives=red_tincture}
+
+yseult | Yseult Wyrd | Keeper of the Stones | learned | elder | b | star_robe | wyrdhollow_stones | night
+f: You came through the gap on the left foot. The stones mind that. I do not. I only mention it.
+a: Right foot, this time. They told you, or you are lucky. Both are welcome here.
+s: Seven stones, one fallen. I stand them a candle each at dusk. The fallen one gets two. It has more to bear.
+n: Now you may count them. By day there are seven. Count again. I shall wait.
+b unlaid: The fallen stone is warm this morning. On the underside. I had to lie down in the grass to be sure.
+
+ngozi | Ngozi Fenn | Potter | craft | matron | k | kirtle_apron | wyrdhollow_01 |
+f: Do not lean on that shelf. Nor that one. You may lean on me. I am fired harder.
+a: Nothing broken while you were gone. I half missed it.
+s: Ash glaze. It is the only glaze left, and I have more of it each morning than I can use. The pots come out the colour of the sky. Nobody likes them.
+r: Rain. So nothing dries and nothing fires and I may sit. Do not tell the kiln.
+
+hoshi | Hoshi Wren | Paper-maker | craft | petite | a | wrap_dress | wyrdhollow_04 |
+f: Careful. That is tomorrow's paper. It is asleep.
+a: You are back. I pressed a sheet for you. I do not know what you would write. That is your affair.
+s: Rag and nettle, beaten in the stream. The scholar at the castle road takes all I make. She says it holds a ghost well.
+n: I couch the sheets at night. Moonlight shows the thin places. There is less moon than there was.
+
+anwen | Anwen Rhee | Goatherd | field | hunter | a | shepherdess | wyrdhollow_02 |
+f: They will eat your sleeve. Do not look at me, I warned you. That counts as warning.
+a: The brown one remembers you. It is not affection. It is appetite with a good memory.
+s: Goats do not go into the mist. They have more sense than sheep and less than me. I stay here too.
+r: Under the ledge with the goats, then. Mind the brown one.
+
+calla | Calla Dray | Charcoal-burner | craft | smith | w | fur_coat | wyrdhollow_03 |
+f: Stand upwind. No, the other upwind.
+a: You smell of fire again. Good fire, this time. I can tell them apart.
+s: Three days to burn a clamp and I do not sleep for two of them. If it flames, I have lost it. Everything I make is a fire that was told no.
+b weaver: Something on the reef burned, did it? Not burned. Well. It is all one in the end. I should know.
+
+mirela | Mirela Stroud | Innkeeper | stall | hourglass | w | bodice_skirt | wyrdhollow_g00 | bed
+f: A guest. Do not move. I want to remember what one looks like.
+a: Your bed is as you left it. I have not let anybody else have it. There has been nobody else. Even so.
+s: The Gap Inn. Four beds, one guest, and that is you. I have started charging the swallows.
+n: I bar the door at dark, but I know your knock. Everybody's is different. Yours is very polite.
+m: Good morning. You are the first guest ever to make the bed. I have stood here admiring it.
+
+tsering | Tsering Holm | Bell-wether Woman | field | tall | a | winter_fur | wyrdhollow_02 |
+f: I hang the bells on the lead goats. If you hear one where no goat should be, walk the other way.
+a: You walked the right way, I see. Or you would not be here to be told so.
+s: I come from over the western water, where the snow is. I walked here to be warm. You may laugh. I do.
+r: This is not rain. Where I was born, rain has edges.
+
+ffion | Ffion Gale | Stone-reader's Daughter | learned | slim | w | petal_gown | wyrdhollow_04 |
+f: My mother read the stones. I only dust them. I am told it is the same work, done more often.
+a: The stones asked after you. That is a joke. I have very few.
+s: There are marks on the seventh stone that are not weather. A lamp, and a hand under it. I keep the moss off that one.
+b unlaid: There is a new mark on the seventh. A line, laid flat. I did not cut it. I asked everyone.
+
+oyin | Oyin Marsh | Brewster | craft | round | k | tiered_skirt | wyrdhollow_01 |
+f: Heather beer. It is better than it sounds. It would have to be.
+a: You look dry. I can mend that at once, or slowly. Slowly is dearer.
+s: I brew for six houses and an inn with one guest. I have beer older than some marriages.
+n: I listen to the barrels at night. A good one ticks. A bad one sighs. I have a cellar full of sighs.

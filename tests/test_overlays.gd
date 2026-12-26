@@ -81,7 +81,8 @@ func test_headless_probe_opens_inventory_shows_the_card_and_equips() -> void:
 	if not inventory.is_empty():
 		assert_eq(inventory["open"], "true", "an injected Tab opened the inventory panel")
 		assert_eq(inventory["state"], "PAUSED", "the open panel holds PAUSED")
-		assert_eq(inventory["rows"], "43", "every known item has a row, the traveller's first sword among them")
+		assert_eq(inventory["rows"], "49", "every known item has a row, the Wayfarer suit, cape and longsword worn from the first step among them")
+		assert_eq(inventory["dressed"], "4", "and helm, plate, gauntlets and greaves of the first suit are on the body")
 		assert_eq(inventory["unknown"], "42", "a fresh journey holds nothing: all silhouettes")
 	var card: Dictionary = _probe_line(text, "PROBE itemcard")
 	if not card.is_empty():

@@ -7,6 +7,8 @@ signal item_removed(id: StringName, amount: int)
 
 const ITEMS_PATH := "res://data/items.json"
 const GEAR_PATH := "res://data/items_gear.json"
+## Keepsakes; known from the start so that a worn one is whole when a save is read.
+const HEART_PATH := "res://data/romance.json"
 
 var _counts: Dictionary = {}
 var _definitions: Dictionary = {}
@@ -77,9 +79,10 @@ func _load_definitions() -> void:
 	_definitions = {}
 	for path: String in [ITEMS_PATH, GEAR_PATH]:
 		_load_file(path)
+	_load_file(HEART_PATH, "items")
 
 
-func _load_file(path: String) -> void:
+func _load_file(path: String, under: String = "") -> void:
 	if not FileAccess.file_exists(path):
 		push_error("Inventory: %s missing" % path)
 		return
@@ -87,6 +90,7 @@ func _load_file(path: String) -> void:
 	if json.parse(FileAccess.get_file_as_string(path)) != OK or not json.data is Dictionary:
 		push_error("Inventory: %s is not a valid JSON object" % path)
 		return
-	for key: Variant in json.data:
-		if json.data[key] is Dictionary:
-			_definitions[StringName(key)] = json.data[key]
+	var rows: Dictionary = json.data if under.is_empty() else (json.data as Dictionary).get(under, {})
+	for key: Variant in rows:
+		if rows[key] is Dictionary:
+			_definitions[StringName(key)] = rows[key]

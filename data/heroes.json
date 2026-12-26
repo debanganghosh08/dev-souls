@@ -1,0 +1,213 @@
+{
+	"_comment": "The women seen close (scripts/systems/hero.gd): hair colour, shape of the brows, and the numbers of hero_skin.gdshader and hero_eye.gdshader that are hers. The form of face and hair: tools/humans/heroes.json.",
+	"women": {
+		"aurora": {
+			"hair": "#8a4125",
+			"hair_pale": "#d38458",
+			"brows": "soft",
+			"lash": "#1d100b",
+			"paint": {
+				"skin": "#dcab93",
+				"flush": "#d97a6b",
+				"blush": 0.6,
+				"lips": "#a03a45",
+				"lip_much": 0.85,
+				"gloss": 0.62,
+				"micro": 1.3,
+				"unevenness": 0.8,
+				"lid": "#4a251d",
+				"lid_much": 0.75,
+				"brow": "#341a10",
+				"brow_much": 1.0,
+				"freckles": 0.35,
+				"iris": "#5d6b64",
+				"iris_inner": "#77745a"
+			},
+			"hair_paint": {
+				"gloss": 0.62
+			}
+		},
+		"diya": {
+			"hair": "#3f2b25",
+			"hair_pale": "#5e4336",
+			"brows": "arched",
+			"own_face": 0,
+			"lash": "#0f0a08",
+			"gold": "#d9a441",
+			"dot": "#4a1a1a",
+			"paint": {
+				"gloss": 0.62,
+				"micro": 1.3,
+				"unevenness": 0.45,
+				"lid_much": 1.0,
+				"brow_dense": 1.14,
+				"brow_much": 0.93,
+				"brow_dry": 1.0,
+				"scalp_from": 0.0,
+				"blush": 0.45,
+				"lip_much": 0.9,
+				"skin": "#ba8778",
+				"flush": "#b3625f",
+				"lips": "#9b5858",
+				"lid": "#1a0d0b",
+				"brow": "#120d0b",
+				"freckles": 0.05,
+				"iris": "#463229",
+				"iris_inner": "#66503f",
+				"white": "#a89e9a",
+				"lid_dry": 1.0, "shade_least": 0.42,
+				"pupil": 0.43
+			},
+			"hair_paint": {
+				"gloss": 0.8,
+				"tips": 0.3,
+				"own_light": 0.75
+			}
+		},
+		"riya": {
+			"hair": "#1d1716",
+			"hair_pale": "#2c2624",
+			"brows": "straight",
+			"own_face": 1,
+			"lash": "#0c0908",
+			"gold": "#d9a65a",
+			"paint": {
+				"tight": 1.0, "gloss": 0.62,
+				"micro": 1.3,
+				"unevenness": 0.45,
+				"lid_much": 0.9,
+				"brow_dense": 1.14,
+				"brow_much": 0.97,
+				"brow_dry": 1.0,
+				"scalp_from": 0.0,
+				"blush": 0.5,
+				"lip_much": 0.9,
+				"skin": "#c4917b",
+				"flush": "#b8605c",
+				"lips": "#975856",
+				"lid": "#22130f",
+				"brow": "#120d0b",
+				"freckles": 0.04,
+				"iris": "#3c2f28",
+				"iris_inner": "#544237",
+				"lid_dry": 1.0, "shade_least": 0.42,
+				"white": "#a89e9a",
+				"pupil": 0.43
+			},
+			"hair_paint": {
+				"gloss": 1.1,
+				"tips": 0.12,
+				"own_light": 0.6,
+				"roots": 0.2
+			}
+		},
+		"sophie": {
+			"hair": "#46312a",
+			"hair_pale": "#75574a",
+			"brows": "soft",
+			"own_face": 2,
+			"lash": "#130d0a",
+			"gold": "#cdd0d6",
+			"paint": {
+				"tight": 1.0, "gloss": 0.62,
+				"micro": 1.3,
+				"unevenness": 0.45,
+				"lid_much": 0.9,
+				"brow_dense": 1.14,
+				"brow_much": 0.97,
+				"brow_dry": 1.0,
+				"scalp_from": 0.0,
+				"blush": 0.5,
+				"lip_much": 0.9,
+				"skin": "#d2a094",
+				"flush": "#c96f6e",
+				"lips": "#a55a63",
+				"lid": "#2a1712",
+				"brow": "#1b1412",
+				"freckles": 0.08,
+				"iris": "#4d5138",
+				"iris_inner": "#6f6a48",
+				"lid_dry": 1.0, "shade_least": 0.42,
+				"white": "#aca39f",
+				"pupil": 0.4
+			},
+			"hair_paint": {
+				"gloss": 0.9,
+				"tips": 0.34,
+				"own_light": 0.75
+			}
+		},
+		"maya": {
+			"hair": "#2b2120",
+			"hair_pale": "#3c2d28",
+			"brows": "full",
+			"own_face": 3,
+			"lash": "#0c0908",
+			"gold": "#dca54a",
+			"paint": {
+				"gloss": 0.62,
+				"micro": 1.3,
+				"unevenness": 0.45,
+				"lid_much": 0.9,
+				"brow_dense": 1.14,
+				"brow_much": 0.97,
+				"brow_dry": 1.0,
+				"scalp_from": 0.0,
+				"blush": 0.5,
+				"lip_much": 0.9,
+				"skin": "#b0856f",
+				"flush": "#a85850",
+				"lips": "#985957",
+				"lid": "#22120e",
+				"brow": "#120d0b",
+				"freckles": 0.04,
+				"iris": "#40362c",
+				"iris_inner": "#5c4d3a",
+				"lid_dry": 1.0, "shade_least": 0.42,
+				"white": "#a89e9a",
+				"pupil": 0.43
+			},
+			"hair_paint": {
+				"gloss": 1.0,
+				"tips": 0.18,
+				"own_light": 0.7,
+				"roots": 0.25
+			}
+		},
+		"elara": {
+			"hair": "#7a4522",
+			"hair_pale": "#b86c42",
+			"brows": "straight",
+			"own_face": 4,
+			"lash": "#1d120c",
+			"gold": "#cdd0d6",
+			"paint": {
+				"gloss": 0.62,
+				"micro": 1.3,
+				"unevenness": 0.45,
+				"lid_much": 0.9,
+				"brow_dense": 1.14,
+				"brow_much": 0.97,
+				"brow_dry": 1.0,
+				"scalp_from": 0.0,
+				"blush": 0.45,
+				"lip_much": 0.95,
+				"skin": "#cd9b8c",
+				"flush": "#c06e64",
+				"lips": "#a05f5a",
+				"lid": "#2c1812",
+				"brow": "#3a2017",
+				"freckles": 0.8,
+				"iris": "#41473a",
+				"iris_inner": "#77765a",
+				"lid_dry": 1.0, "shade_least": 0.42,
+				"white": "#aca39f",
+				"pupil": 0.4
+			},
+			"hair_paint": {
+				"gloss": 0.62,
+				"tips": 0.36
+			}
+		}
+	}
+}

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/interactables/sleep_bed.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(1.2, 0.8, 1.6)
+
+[node name="SleepBed" type="Area3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1")
+prompt = "Sleep until morning"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Shape")

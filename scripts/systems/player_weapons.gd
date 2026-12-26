@@ -16,6 +16,8 @@ const SPEAR := &"spear"
 # The Wick's armature carries the x100 scale of its centimetre export, so one unit in the hand attachment's
 # local space is 100 model-metres. Props are authored in metres and shrunk by this on the way in.
 const HAND_METRE := 0.01
+## Metres between the two hands on a long shaft.
+const HOLD_APART := 0.26
 # The Sword node's transform inside Middle1_R, read headlessly from the glb: grip centre at the origin, blade
 # down local -Y, pommel +Y, blade width across X. Every prop is built in that frame so it sits where the sword
 # sits, and this copy covers the case where the Sword node is gone.
@@ -63,6 +65,8 @@ var _light: OmniLight3D
 var _flame: TorchFlame
 var _flame_quad: MeshInstance3D
 var _shown: StringName = UNARMED
+## Weapon -> how far along its shaft the second hand takes it.
+var _holds: Dictionary = {}
 var _time: float = 0.0
 var _afloat: bool = false
 var _stowed: bool = false
@@ -319,6 +323,36 @@ func _build_props() -> void:
 	_flame_quad = _flame.build_flame()
 	if _flame_quad != null:
 		_light.add_child(_flame_quad)
+
+
+## Where the second hand takes a two-handed weapon, in the frame of the bone it hangs on and with +Y toward its head:
+## down the grip as far as there is grip, and on a shaft that ends under the first hand, up it instead. A weapon hangs
+## in the hand with its head along -Y.
+func haft_hold() -> Transform3D:
+	var prop: Node3D = _prop_for(_shown)
+	if prop == null or _hand == null:
+		return Transform3D.IDENTITY
+	if not _holds.has(_shown):
+		var foot: float = _foot_of(prop)
+		_holds[_shown] = minf(foot - 0.05, HOLD_APART) if foot > 0.16 else -HOLD_APART
+	var at: Transform3D = prop.transform
+	return Transform3D(at.basis.orthonormalized() * Basis(Vector3.RIGHT, PI), at * Vector3(0.0, _holds[_shown], 0.0))
+
+
+# How far a weapon goes on under the first hand, in metres along its shaft.
+static func _foot_of(prop: Node3D) -> float:
+	var foot: float = 0.0
+	for node: Node in prop.find_children("*", "MeshInstance3D", true, false) + [prop]:
+		var part: MeshInstance3D = node as MeshInstance3D
+		if part == null or part.mesh == null:
+			continue
+		var place := Transform3D.IDENTITY
+		var up: Node = part
+		while up != prop:
+			place = (up as Node3D).transform * place
+			up = up.get_parent()
+		foot = maxf(foot, (place * part.mesh.get_aabb()).end.y)
+	return foot
 
 
 func _prop_for(id: StringName) -> Node3D:

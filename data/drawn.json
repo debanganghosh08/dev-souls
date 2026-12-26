@@ -1,0 +1,736 @@
+{
+	"_comment": "DRAFT for the owner. W33: who is drawn to the player and how she is won (scripts/systems/romance/drawn_book.gd). `ease`: smitten makes the first move, playful wants a dare or a dance first, hard says no and says why (`way`: gift, favour, walk, days, deed, or the tale of one of the six). `dance` in `dancers` is a dance of dance_book.gd, `hours` when she will. Lines by temper, and by how fond she is. %s in a gift's terms is the thing. Nothing here goes past a short kiss.",
+	"age": {
+		"sefa": 33, "ember": 62, "kaede": 27, "ashild": 51, "neve": 57, "tova": 27, "sunna": 42, "ragna": 48, "aiko": 30, "folasade": 28,
+		"ylva": 34, "chidera": 33, "sigrun": 64, "freydis": 34, "ylfa": 40, "gudrun": 38, "ysolt": 33, "brida": 29, "thessaly": 46, "marta": 28,
+		"edda": 45, "sunniva": 31, "nkiru": 27, "mei": 28, "priya": 48, "oona": 43, "gytha": 56, "rhosyn": 35, "halla": 36, "zainab": 29,
+		"abeni": 27, "yuki": 34, "dorcas": 50, "willa": 42, "greta": 39, "ines": 56, "morwenna": 68, "kezia": 27, "tamar": 31, "ottilie": 39,
+		"saoirse": 32, "bronwen": 33, "signe": 31, "leoma": 49, "annis": 30, "rosmund": 37, "brigid": 28, "sunita": 35, "oddny": 35, "nomvula": 32,
+		"ceridwen": 29, "hesper": 35, "isaura": 36, "maelis": 39, "rohese": 28, "avice": 35, "sabine": 31, "kestrel": 28, "petronel": 48, "elowen": 31,
+		"odalys": 37, "runa": 47, "pernille": 50, "ayo": 30, "signy": 28, "ilse": 33, "kamala": 39, "hedda": 66, "temperance": 36, "xiulan": 33,
+		"maud": 59, "lin": 29, "ingrith": 33, "wren": 32, "blanche": 44, "tamsin": 38, "yrsa": 31, "rosalind": 27, "ragnild": 45, "imani": 27,
+		"clemence": 42, "niamh": 32, "beatrix": 66, "hild": 35, "zofia": 34, "marit": 37, "solveig": 39, "ottoline": 34, "una": 40, "oriel": 31,
+		"bryn": 50, "wisa": 27, "thandiwe": 32, "anselma": 62, "nessa": 32, "brenna": 31, "thora": 33, "ebele": 29, "jorun": 35, "sidra": 31,
+		"lioba": 33, "maiwen": 29, "odila": 52, "amara": 31, "yseult": 43, "ngozi": 34, "hoshi": 31, "anwen": 36, "calla": 35, "mirela": 31,
+		"tsering": 36, "ffion": 39, "oyin": 29, "agathe": 38, "femi": 30, "rowena": 66, "delphine": 38, "oksana": 38, "adaeze": 38, "jinhua": 36,
+		"mab": 64, "liesel": 37, "nadira": 39, "honor": 29, "cosima": 27, "teodora": 34, "ife": 30, "gwenllian": 36, "sakura": 29, "bettany": 32,
+		"corisande": 30, "dunya": 31, "gerda": 63, "chiamaka": 29, "rhona": 29, "akua": 27, "haruka": 35, "isolde": 50, "zuri": 34, "aurora": 31,
+		"diya": 32, "riya": 34, "sophie": 29, "maya": 30, "elara": 33
+	},
+	"ease": {
+		"sefa": "playful", "ember": "smitten", "kaede": "smitten", "ashild": "hard", "neve": "playful", "tova": "playful", "sunna": "playful", "ragna": "hard",
+		"aiko": "playful", "folasade": "playful", "ylva": "smitten", "chidera": "smitten", "sigrun": "hard", "freydis": "playful", "ylfa": "smitten", "gudrun": "smitten",
+		"ysolt": "playful", "brida": "hard", "thessaly": "hard", "marta": "playful", "edda": "playful", "sunniva": "playful", "nkiru": "playful", "mei": "playful",
+		"priya": "playful", "oona": "playful", "gytha": "playful", "rhosyn": "playful", "halla": "hard", "zainab": "smitten", "abeni": "smitten", "yuki": "smitten",
+		"dorcas": "smitten", "willa": "playful", "greta": "smitten", "ines": "smitten", "morwenna": "hard", "kezia": "smitten", "tamar": "smitten", "ottilie": "hard",
+		"saoirse": "smitten", "bronwen": "smitten", "signe": "smitten", "leoma": "hard", "annis": "hard", "rosmund": "hard", "brigid": "playful", "sunita": "smitten",
+		"oddny": "smitten", "nomvula": "playful", "ceridwen": "hard", "hesper": "playful", "isaura": "playful", "maelis": "hard", "rohese": "playful", "avice": "smitten",
+		"sabine": "smitten", "kestrel": "smitten", "petronel": "smitten", "elowen": "hard", "odalys": "playful", "runa": "playful", "pernille": "hard", "ayo": "smitten",
+		"signy": "playful", "ilse": "smitten", "kamala": "smitten", "hedda": "hard", "temperance": "smitten", "xiulan": "hard", "maud": "playful", "lin": "smitten",
+		"ingrith": "hard", "wren": "playful", "blanche": "smitten", "tamsin": "playful", "yrsa": "smitten", "rosalind": "hard", "ragnild": "playful", "imani": "smitten",
+		"clemence": "playful", "niamh": "smitten", "beatrix": "playful", "hild": "smitten", "zofia": "hard", "marit": "playful", "solveig": "smitten", "ottoline": "playful",
+		"una": "smitten", "oriel": "playful", "bryn": "hard", "wisa": "smitten", "thandiwe": "smitten", "anselma": "hard", "nessa": "hard", "brenna": "playful",
+		"thora": "hard", "ebele": "playful", "jorun": "smitten", "sidra": "smitten", "lioba": "playful", "maiwen": "smitten", "odila": "smitten", "amara": "playful",
+		"yseult": "hard", "ngozi": "hard", "hoshi": "hard", "anwen": "playful", "calla": "smitten", "mirela": "playful", "tsering": "smitten", "ffion": "smitten",
+		"oyin": "smitten", "agathe": "playful", "femi": "smitten", "rowena": "smitten", "delphine": "playful", "oksana": "smitten", "adaeze": "smitten", "jinhua": "playful",
+		"mab": "smitten", "liesel": "playful", "nadira": "smitten", "honor": "smitten", "cosima": "playful", "teodora": "hard", "ife": "smitten", "gwenllian": "hard",
+		"sakura": "playful", "bettany": "smitten", "corisande": "hard", "dunya": "playful", "gerda": "playful", "chiamaka": "smitten", "rhona": "playful", "akua": "smitten",
+		"haruka": "smitten", "isolde": "smitten", "zuri": "playful", "aurora": "hard", "diya": "hard", "riya": "hard", "sophie": "hard", "maya": "hard",
+		"elara": "hard"
+	},
+	"way": {
+		"ashild": "days", "ragna": "favour", "sigrun": "days", "halla": "walk", "brida": "favour", "thessaly": "days", "ottilie": "gift", "morwenna": "days",
+		"leoma": "gift", "annis": "favour", "rosmund": "walk", "ceridwen": "deed", "elowen": "gift", "maelis": "walk", "hedda": "days", "pernille": "favour",
+		"xiulan": "gift", "anselma": "days", "nessa": "walk", "thora": "favour", "yseult": "days", "hoshi": "gift", "ngozi": "favour", "bryn": "deed",
+		"ingrith": "days", "rosalind": "deed", "zofia": "gift", "gwenllian": "favour", "corisande": "gift", "teodora": "favour", "aurora": "tale", "diya": "tale",
+		"riya": "tale", "sophie": "tale", "maya": "tale", "elara": "tale"
+	},
+	"gift": {
+		"ottilie": "heather_honey", "leoma": "smoked_eel", "elowen": "heather_honey", "xiulan": "heel_of_bread", "hoshi": "thistledown", "zofia": "heather_honey", "corisande": "heather_honey"
+	},
+	"dare": {
+		"sefa": "still", "neve": "jump", "tova": "round", "sunna": "back", "aiko": "still", "folasade": "jump", "freydis": "round", "ysolt": "back",
+		"marta": "dance", "edda": "still", "sunniva": "jump", "nkiru": "round", "mei": "back", "priya": "still", "oona": "jump", "gytha": "round",
+		"rhosyn": "back", "willa": "dance", "brigid": "still", "nomvula": "jump", "hesper": "round", "isaura": "back", "rohese": "still", "odalys": "dance",
+		"runa": "jump", "signy": "dance", "maud": "round", "wren": "back", "tamsin": "still", "ragnild": "jump", "clemence": "round", "beatrix": "back",
+		"marit": "still", "ottoline": "jump", "oriel": "round", "brenna": "back", "ebele": "still", "lioba": "dance", "amara": "jump", "anwen": "round",
+		"mirela": "dance", "agathe": "back", "delphine": "still", "jinhua": "jump", "liesel": "round", "cosima": "back", "sakura": "still", "dunya": "dance",
+		"gerda": "jump", "rhona": "round", "zuri": "dance"
+	},
+	"dancers": {
+		"willa": {"dance": "tide", "hours": [16, 22.4], "where": "the tavern"},
+		"marta": {"dance": "reel", "hours": [17, 22.4], "where": "the square"},
+		"greta": {"dance": "candle", "hours": [18, 22.4], "where": "the fire at night"},
+		"mirela": {"dance": "reel", "hours": [16, 22.4], "where": "the inn"},
+		"calla": {"dance": "candle", "hours": [17.5, 22.4], "where": "the fire at night"},
+		"odalys": {"dance": "tide", "hours": [14, 22.4], "where": "the shore"},
+		"signy": {"dance": "reel", "hours": [16, 22.4], "where": "the market end"},
+		"dunya": {"dance": "tide", "hours": [15, 22.4], "where": "the shore"},
+		"lioba": {"dance": "reel", "hours": [16.5, 22.4], "where": "the village fire"},
+		"akua": {"dance": "candle", "hours": [16, 22.4], "where": "the camp fire"},
+		"femi": {"dance": "tide", "hours": [16.5, 22.4], "where": "the farm corner"},
+		"thandiwe": {"dance": "candle", "hours": [18.5, 5.5], "where": "the watch fire"},
+		"oksana": {"dance": "reel", "hours": [16.5, 22.4], "where": "the farm yard"},
+		"zuri": {"dance": "tide", "hours": [16, 22.4], "where": "the roadside"},
+		"aurora": {"dance": "reel", "hours": [18, 22.4], "where": "her evening"},
+		"maya": {"dance": "tide", "hours": [18, 22.4], "where": "her evening"}
+	},
+	"better": {
+		"steady_heart": {"effect": "Health +20 until dawn.", "effects": {"max_health": 20}},
+		"warded": {"effect": "Defence +10 until dawn.", "effects": {"defence": 10}},
+		"mending": {"effect": "What heals you heals a quarter more until dawn.", "effects": {"healing": 1.25}},
+		"light_step": {"effect": "Falls hurt a third less until dawn.", "effects": {"fall_damage": 0.67}},
+		"long_breath": {"effect": "Swimming tires you a third less until dawn.", "effects": {"swim_drain": 0.67}},
+		"bright_wick": {"effect": "Your torch reaches two fifths further until dawn.", "effects": {"torch": 1.4}},
+		"soft_tread": {"effect": "You are a third quieter until dawn.", "effects": {"noise": 0.67}},
+		"kept_blood": {"effect": "Each blow you land gives back 3 health until dawn.", "effects": {"heal_on_hit": 3}}
+	},
+	"barks": {
+		"shy": {
+			"stranger": [
+				"Oh. I looked up before I heard you. How odd.",
+				"Good day. I had a whole sentence ready. That was the first half of it.",
+				"Do not mind me. I am only standing here. On purpose, as it turns out.",
+				"You are warm. I mean the day is warm. It is not, is it.",
+				"I dropped a stitch when you came round the corner, and I am not even sewing.",
+				"I shall look at the ground now. In a moment. Yes. Now."
+			],
+			"known": [
+				"It is you. I knew it was. I had already put my hair straight.",
+				"I was thinking of you. Of somebody. Of you.",
+				"Say something first, would you? I always spoil the beginning.",
+				"I know your step now. I did not set out to learn it.",
+				"You came this way. There are two other ways, and you came this one."
+			],
+			"fond": [
+				"I saved you the dry end of the bench. Nobody noticed. Everybody noticed.",
+				"I told myself I would not run. This is me not running.",
+				"There is a smile I only have when you are about. I found it in the pail this morning.",
+				"Stay in sight a little. You need not do anything. Just that.",
+				"I practised being calm all morning, and look, there it goes over the wall."
+			],
+			"loved": [
+				"There you are. Now the day may begin.",
+				"I can feel you all the way down the lane. I used to think that was the sun.",
+				"Nobody told me it would be this loud, being fond of somebody quietly.",
+				"I kissed you once and I have been brave ever since. Well. Since breakfast."
+			]
+		},
+		"bold": {
+			"stranger": [
+				"Well now. Who left the lamp walking about on its own?",
+				"Stop there. Turn round. No, all the way. Yes, I thought so.",
+				"I do not know your name, and I mind that more than I expected.",
+				"You have a good walk. Bring it back this way when you are done.",
+				"Somebody warm my hands or tell me your name. I will take either.",
+				"I was winning an argument. Now I cannot recall which side I was on."
+			],
+			"known": [
+				"I put on the good scarf. You may assume it was for you.",
+				"If you are looking for trouble, I am off at sundown.",
+				"Back again? One of us has excellent taste.",
+				"Walk past me once more, slower. I was not ready.",
+				"I told them I would have you talking by the harvest. Help me win it."
+			],
+			"fond": [
+				"Come here where I can look at you without shouting.",
+				"I have been thinking about your mouth. What it might say, I mean. Mostly.",
+				"They asked who I was waiting for. I said the whole Vale could guess, and it did.",
+				"Do not smile at me from over there. It is a waste of a good smile.",
+				"I am not chasing you. I am walking quickly in your direction."
+			],
+			"loved": [
+				"That one is mine. Look all you like, ladies, and then look away.",
+				"I kissed that. I would do it again, and I am a woman of my word.",
+				"You owe me a kiss. I have not counted properly. Say four.",
+				"Whatever you were doing, stop, and do it nearer to me."
+			]
+		},
+		"wry": {
+			"stranger": [
+				"Do not look now, but there is somebody interesting standing where you are.",
+				"I am told it is rude to stare. I am being very rude.",
+				"You have the look of a person about to be talked to.",
+				"Lost, or only handsome? The road is the same either way.",
+				"I looked up. I do not look up. Write down the hour.",
+				"If you are selling something, I am ashamed to say I would buy it."
+			],
+			"known": [
+				"Ah. My favourite interruption.",
+				"You again. I had nearly got some work done.",
+				"I have decided not to be charmed today. You may begin.",
+				"The hens have been asking after you. It is certainly the hens.",
+				"I had a clever remark for you. It was very good. It has gone."
+			],
+			"fond": [
+				"I missed you. There, I have said it, and nobody will ever believe you.",
+				"You are late. We had no appointment. I am cross about it all the same.",
+				"I was going to be mysterious, and then you smiled like that. Honestly.",
+				"Stand on that side. The light is better, and so are my chances.",
+				"I have three faults, and you are looking at me as if they were rings."
+			],
+			"loved": [
+				"I used to be a sensible woman. Ask anyone. Ask quickly, before they forget.",
+				"Look at us. A cautionary tale, and I would not change a line.",
+				"I kissed you and my wit went out like a candle. It is coming back. Slowly.",
+				"Do go on looking at me like that. I shall complain about it later."
+			]
+		},
+		"warm": {
+			"stranger": [
+				"Come out of the wind, dear heart. You look like a good fire on a long road.",
+				"I felt that. Like somebody opening an oven door on a frosty morning. Was that you?",
+				"You have a kind face under all that road. Let it out now and then.",
+				"Good day to you. No, stay a moment. It got brighter, and I want to see why.",
+				"I have not blushed since the last good harvest. Well done.",
+				"There is a cup here, and I find I would like you to be holding it."
+			],
+			"known": [
+				"There is my favourite pair of boots, and somebody nice standing in them.",
+				"Have you eaten? Have you slept? Have you thought of me? In that order, mind.",
+				"I put another log on. I do not know why. I knew by the time you got here.",
+				"I tell the kettle about you. It has started to sing.",
+				"You look well. I shall look a little longer and make certain."
+			],
+			"fond": [
+				"Give me the first of your smiles today. I like to have it before the others do.",
+				"I keep a place for you at the fire. It is the one beside mine.",
+				"My heart went up like a lark just now. It does that. You do that.",
+				"If you were a loaf I should have you on the sill, where I could see you.",
+				"Let them work round us. I want to look at you a while."
+			],
+			"loved": [
+				"There is my dear one. Every stone in the lane knows it.",
+				"I could find you with my eyes shut. I have tried it. I walked into the well.",
+				"A kiss from you lasts until noon. I have timed it. It is past noon.",
+				"Come home by this road tonight, love. I will leave the lamp talking to itself."
+			]
+		}
+	},
+	"gossip": [
+		{
+			"two": [
+				"Is he looking?",
+				"He is now. Stop fixing your hair, it is fixed."
+			]
+		},
+		{
+			"two": [
+				"You said he was plain.",
+				"I said it was plain. How I felt about him."
+			]
+		},
+		{
+			"two": [
+				"I saw him first.",
+				"You saw his hat first. I saw him."
+			]
+		},
+		{
+			"two": [
+				"Say something to him.",
+				"I did. In my head. It went very well."
+			]
+		},
+		{
+			"two": [
+				"He walks as if the cold were somebody else's trouble.",
+				"I should like to be somebody else's trouble."
+			]
+		},
+		{
+			"two": [
+				"Do I look flushed?",
+				"You look like a sunset. A nice one."
+			]
+		},
+		{
+			"two": [
+				"My grandmother kept a fire that turned heads like that.",
+				"Your grandmother's fire did not have those shoulders."
+			]
+		},
+		{
+			"two": [
+				"He asked after my roof.",
+				"He asked after mine as well. I made a hole in it."
+			]
+		},
+		{
+			"two": [
+				"I shall count to ten and then go and talk to him.",
+				"You have counted to ten nine times."
+			]
+		},
+		{
+			"two": [
+				"Would you kiss him?",
+				"I would ask his name first. I am not a savage. Then yes."
+			]
+		},
+		{
+			"two": [
+				"They say he carries the lent flame.",
+				"I do not care if he carries turnips."
+			]
+		},
+		{
+			"two": [
+				"He smiled at me.",
+				"He smiled at the cat. You were behind the cat."
+			]
+		},
+		{
+			"flag": "boss_unlaid_down",
+			"two": [
+				"He put the Unlaid to rest. With his own two hands.",
+				"I should like a word with those hands. To thank them."
+			]
+		},
+		{
+			"flag": "boss_unlaid_down",
+			"two": [
+				"I slept right through the night, after he laid that thing down.",
+				"I did not sleep at all. I was thinking about who did it."
+			]
+		},
+		{
+			"flag": "boss_keel_down",
+			"two": [
+				"The whole Keel saw it. One man, and that horror from the hold.",
+				"And then he asked the way to the well, as polite as you please."
+			]
+		},
+		{
+			"flag": "boss_keel_down",
+			"two": [
+				"They tell it on the boats already. He gets taller every time.",
+				"He is quite tall enough. I have checked against the door."
+			]
+		},
+		{
+			"flag": "boss_weaver_down",
+			"two": [
+				"No webs on the wood road. Not one. I walked it singing.",
+				"You walked it slowly, in case he came by."
+			]
+		},
+		{
+			"flag": "boss_weaver_down",
+			"two": [
+				"He went in after the Weaver alone. Who does that?",
+				"Somebody who ought to be met at the door by a grateful woman."
+			]
+		},
+		{
+			"flag": "saved/",
+			"two": [
+				"She was as good as gone, and he stood between.",
+				"I know. She has told me eleven times. I ask her to."
+			]
+		},
+		{
+			"flag": "saved/",
+			"two": [
+				"He fetched her home and would not take a coin.",
+				"I would have offered something better than a coin."
+			]
+		},
+		{
+			"flag": "favour/",
+			"two": [
+				"He went all that way for her errand. And wiped his boots after.",
+				"Wiped his boots? Oh, now I am in difficulties."
+			]
+		},
+		{
+			"flag": "favour/",
+			"two": [
+				"Ask him for something. He says yes to people.",
+				"That is what frightens me. I know what I would ask."
+			]
+		},
+		{
+			"two": [
+				"Aurora goes down to the pond before noon, when it is clear.",
+				"I know. The whole south shore looks warmer for it."
+			]
+		},
+		{
+			"two": [
+				"Diya has written POND, NOON on her wall.",
+				"And his name beside it. She asked me how it is spelled."
+			]
+		},
+		{
+			"two": [
+				"Elara shut the library at noon to go and look at the pond.",
+				"Elara? Then somebody must be worth looking at down there."
+			]
+		},
+		{
+			"two": [
+				"The map-maker walks all the way to the pond past noon, if there is no cloud.",
+				"It is a long way for a pond. It is not so long for him."
+			]
+		},
+		{
+			"two": [
+				"The knight left her bridge for two hours. She stands by the shallows, east of it.",
+				"Ask her if he may pass. Go on. She will go quite pink."
+			]
+		},
+		{
+			"two": [
+				"Maya stands about on the bank above her fire of an afternoon.",
+				"She says she is minding the river. She is minding who comes along it."
+			]
+		}
+	],
+	"deeds": [
+		{
+			"flag": "boss_unlaid_down",
+			"say": [
+				"You laid the Unlaid down. I left my shutters open that night, for the first time in years.",
+				"That was you, at the grave-field. I had a speech of thanks. You are standing too near for it."
+			]
+		},
+		{
+			"flag": "boss_keel_down",
+			"say": [
+				"They say the thing in the hold is dead, and that you are the reason. You wear it well.",
+				"You fought that horror on the Keel, and came back with the same easy smile. Unfair."
+			]
+		},
+		{
+			"flag": "boss_weaver_down",
+			"say": [
+				"The wood is quiet since you met the Weaver. I would walk in it, with the right company.",
+				"No more webs. I ought to embroider you something. It feels like tempting fate."
+			]
+		},
+		{
+			"flag": "saved/",
+			"say": [
+				"You stood in front of one of ours when it counted. We do talk about it. I talk about it most.",
+				"I heard who you brought home alive. I have been trying to look at you calmly ever since."
+			]
+		},
+		{
+			"flag": "favour/",
+			"say": [
+				"You run errands for lonely women. Do you know what that does to a village?",
+				"She says you came back with exactly what she asked for. Nobody has ever done that. Nobody."
+			]
+		}
+	],
+	"ask": {
+		"shy": {
+			"come": [
+				"I am coming over. I have started, so I shall have to finish.",
+				"Wait there, please. If you move I shall lose my nerve.",
+				"I am only going to say good day. From rather close."
+			],
+			"talk": [
+				"There. I walked all the way. Would you talk with me a little?",
+				"I had a question for you. I forgot it at the well. Would you talk to me while I look for it?"
+			],
+			"cheek": [
+				"That was the nicest talk I have had since the frost. Hold still. Only your cheek. If I may?",
+				"May I? On the cheek. I will be quick, and then I will be red."
+			],
+			"first": [
+				"I kissed your cheek, and the world did not end. I thought perhaps we might test it again. A little to the left."
+			],
+			"kiss": [
+				"Nobody warned me one thinks of it all day. Might we? So that I can think of something else?",
+				"I would like to kiss you. There. It sounded much longer when I practised."
+			],
+			"yes": [
+				"Oh. Oh, that was me. I did that.",
+				"I shall remember where I was standing."
+			],
+			"no": [
+				"That is quite all right. Truly. I am proud I asked.",
+				"Another day, then, or no day. I like you just the same."
+			],
+			"silence": [
+				"You are thinking. I shall leave you to it. I do it too.",
+				"I will just go back over there, where I was brave."
+			]
+		},
+		"bold": {
+			"come": [
+				"You. Stay. I am on my way.",
+				"Clear the road, ladies. I saw him first and I walk fastest.",
+				"If I wait for you to come over here we shall both be grey."
+			],
+			"talk": [
+				"Right. I walked, so you talk. What is a man like you doing in a place like this?",
+				"Here I am. Say something clever, or something kind. I am not fussy."
+			],
+			"cheek": [
+				"You talk well. I pay my debts. Your cheek, if you please.",
+				"Hold still, handsome. I am going to kiss your cheek, and you may say no, and you would be a fool."
+			],
+			"first": [
+				"The cheek was a down payment. Shall we settle up?"
+			],
+			"kiss": [
+				"There is a kiss going to waste here, and I was raised not to waste things. Yes?",
+				"I want to kiss you properly, and I want you to want it. Well, do you?"
+			],
+			"yes": [
+				"Ha! There. Now try to walk in a straight line.",
+				"I told them I would, and I did, and it was better."
+			],
+			"no": [
+				"No? Good. A man who can say it means the other thing when he says that.",
+				"Fair. I can lose. I have simply never practised."
+			],
+			"silence": [
+				"Struck dumb. I have that effect on horses, too.",
+				"I shall take that for a yes, and leave before you correct me."
+			]
+		},
+		"wry": {
+			"come": [
+				"I appear to be walking toward you. I shall have a word with my feet.",
+				"Do not run. It only encourages me.",
+				"I had an excuse for coming over. It was about turnips. You would not have believed it."
+			],
+			"talk": [
+				"Pretend I dropped something, and that you picked it up. There. Now we are talking.",
+				"I am conducting a study of strangers. You are the whole of it. Will you answer some questions?"
+			],
+			"cheek": [
+				"I have enjoyed this, which is suspicious. Your cheek, please. For the records.",
+				"You have something on your face. It is about to be me. The cheek, if you allow it."
+			],
+			"first": [
+				"I have reviewed the matter of your cheek, and I find the evidence incomplete. Shall we be thorough?"
+			],
+			"kiss": [
+				"I could go on being clever, or you could kiss me. I leave it to your judgment.",
+				"I propose a kiss. Short. Decent. Ruinous to my reputation. All in favour?"
+			],
+			"yes": [
+				"Oh, that is very annoying. That was lovely.",
+				"I had a remark for afterwards. You have mislaid it for me."
+			],
+			"no": [
+				"Motion denied. I respect the chair.",
+				"Very wise. I should have warned you against me myself."
+			],
+			"silence": [
+				"No answer. I shall enter it as shyness and not as taste.",
+				"I will go and stand over there and be witty at a fence."
+			]
+		},
+		"warm": {
+			"come": [
+				"There now, do not go yet. I am coming to say hello.",
+				"Let me come to you for once, dear heart. You have walked enough.",
+				"Stay in that bit of sun. I want to come and share it."
+			],
+			"talk": [
+				"Sit or stand, whichever is kinder to your feet. But talk to me a while, would you?",
+				"I thought, that one has not been asked how he is. So. How are you?"
+			],
+			"cheek": [
+				"You have done me good, talking so. Let me kiss your cheek for it?",
+				"Come, bend down a little. That is for being kind. May I?"
+			],
+			"first": [
+				"That cheek of yours has been on my mind since. I believe I stopped a little short. May I?"
+			],
+			"kiss": [
+				"I have carried this one about since last we spoke. Would you like it?",
+				"I would dearly love to kiss you. Only if you would dearly love it too."
+			],
+			"yes": [
+				"There. Now we are both warmer.",
+				"Oh, my dear. I felt that all the way to my boots."
+			],
+			"no": [
+				"Then I shall keep it by me. It will not spoil.",
+				"Bless you for saying it kindly. Off you go, and mind the step."
+			],
+			"silence": [
+				"You are tired. Never mind me. I only wanted to be near a minute.",
+				"Some things need no answer. Go well, dear."
+			]
+		}
+	},
+	"dares": {
+		"still": {
+			"ask": [
+				"You may not kiss me. Yet. Stand quite still, and do not so much as shuffle, while I look you over. I bet you cannot."
+			],
+			"won": [
+				"Not a twitch. I even made a face. Very well, I am a woman of my word."
+			],
+			"lost": [
+				"You moved! I saw it. A whole foot. Come back when you have grown roots."
+			]
+		},
+		"jump": {
+			"ask": [
+				"Here is my price. Jump. Three times. In front of everybody, with that serious face."
+			],
+			"won": [
+				"Oh, that was dreadful. Nobody has ever made such a fool of himself for me. Come here."
+			],
+			"lost": [
+				"Too proud to hop? A pity. I had the good seat for it."
+			]
+		},
+		"round": {
+			"ask": [
+				"Walk round me once, slowly, and tell me I have no mud on my hem. Then we shall see about you."
+			],
+			"won": [
+				"All the way round, and you looked me in the eye the whole time. Now I am the one who is dizzy."
+			],
+			"lost": [
+				"Half a woman seen is no answer at all. Off with you."
+			]
+		},
+		"back": {
+			"ask": [
+				"Turn your back on me and count to five. No peeping. If I am still here when you turn round, you have won something."
+			],
+			"won": [
+				"Still here. I did think about hiding. Then I thought about you turning round."
+			],
+			"lost": [
+				"You peeped! He peeped. I shall have it carved over the well."
+			]
+		},
+		"dance": {
+			"ask": [
+				"I do not kiss anybody I have not danced with. It is a rule. I made it just now. Well, can you?"
+			],
+			"won": [
+				"You kept time, you kept your feet off mine, and you kept looking at me. That is three out of three."
+			],
+			"lost": [
+				"Run out of music, have we? The rule stands. So do I. Come back."
+			]
+		}
+	},
+	"playful": {
+		"debt": [
+			"A bargain is a bargain. Come and be paid, if you want it.",
+			"I lost, which is to say I won. Well? Do you mean to collect?",
+			"Fairly earned. I should tell you I have been hoping you would not trip."
+		]
+	},
+	"hard": {
+		"come": [
+			"You were going to ask me something. They generally do.",
+			"Let us save time. You smile, I raise an eyebrow, and then you ask. Go on.",
+			"I noticed you. I notice weather, too. It need not mean anything."
+		],
+		"won": [
+			"I said no to you once, and I said why. You listened. Do you know how rare that is? Ask me again. No. Let me.",
+			"I have run out of reasons, and I looked for some. Come here, if you still want to."
+		],
+		"yes": [
+			"I do not do that lightly. You will find it stays with you.",
+			"There. That one had a good long wait behind it."
+		],
+		"no": [
+			"Then no it is, and we are even. I think the better of you.",
+			"Good. Never take a thing because it was hard to get."
+		],
+		"silence": [
+			"Quiet. I like that better than most of what I am told.",
+			"Think it over. I always do."
+		]
+	},
+	"terms": {
+		"gift": [
+			"No. I do not kiss for a smile, everybody has one. Find out what I like. I shall tell you: %s. Put it in my hand, and we will talk again.",
+			"Not yet. A woman wants to be thought of when she is out of sight. Bring me %s and I shall know that I was."
+		],
+		"favour": [
+			"No. Words are cheap, and I have a job that wants doing. Ask me what I need, do it, and come back. Then ask me the other thing.",
+			"Not for the asking. Ask what you can do for me first. I watch what people do."
+		],
+		"walk": [
+			"No. I do not know you. Be a friend to me a while, then ask me to walk with you. I learn a person by how they walk.",
+			"Not standing about in the road. When we are friends, take me walking, and do not talk the whole way. After that, perhaps."
+		],
+		"days": [
+			"No. Anyone can be charming on a Tuesday. Come and talk to me on other days, dull ones. When I trust you, I shall say so.",
+			"Not now. Come back tomorrow, and after that. I want to see if you are a habit or a gust of wind."
+		],
+		"deed": [
+			"No. There are horrors sleeping in this land, and people who lie awake for them. Lay one of the great ones down. Then look at me like that.",
+			"No. I gave my word to stand between folk and the dark. I would not kiss a man who had not. Bring one of the great ones down, and come and find me."
+		],
+		"tale": [
+			"No. And it is not you. There is something in my life I have to see through first. Walk some of that road with me, and ask me at the end of it.",
+			"I like you. I am not going to say yes today. You will know why when I have told you all of it. So let me tell you."
+		]
+	},
+	"dance": {
+		"start": [
+			"Oh, I know this one. There is no music? There is now.",
+			"Do not go. My feet have just seen you.",
+			"Watch, if you like. I would rather you did.",
+			"Every fire wants somebody to dance at it. Here I am, and there you are."
+		],
+		"ask": [
+			"Well? You can stand there glowing, or you can dance with me.",
+			"Give me your hands. I will do the difficult parts.",
+			"One dance. I shall lead, and you shall think it was you."
+		],
+		"with": [
+			"Mind my left foot. It has opinions.",
+			"There, you see? The trick is to look at me and not at the ground.",
+			"You are warm as an oven. Do not stop."
+		],
+		"after": [
+			"Oh, my heart is going like a mill. Again, some evening.",
+			"You dance like a man with somewhere to be, and then you stayed. Thank you.",
+			"I have not laughed in the middle of a dance for years."
+		],
+		"bow": [
+			"There. That one was for you, whoever you were pretending not to be.",
+			"Thank you, thank you. Coin to the hat, sighs to me.",
+			"And that is all, before I fall into the fire.",
+			"You watched the whole of it. I counted your blinks. Two."
+		],
+		"no": [
+			"Then only watch. Watching is half of a dance.",
+			"No matter. I dance better alone, and I look better too."
+		],
+		"late": [
+			"Leaving in the middle? I shall finish it at your back, then.",
+			"Go on, then. I shall be here, being unforgettable."
+		],
+		"stop": [
+			"Another time. Not before small eyes.",
+			"That is enough for now. There is company."
+		]
+	},
+	"prompt": {
+		"offer": "[%s]  %s      [%s]  %s",
+		"talk": "Talk with her",
+		"cheek": "Let her",
+		"kiss": "Kiss her",
+		"hug": "Hold her",
+		"dare": "Take the dare",
+		"terms": "Ask her for a kiss",
+		"dance": "Dance with her",
+		"no": "Not now",
+		"part": "[%s]  Let go",
+		"still": "Stand quite still",
+		"jump": "Jump three times",
+		"round": "Walk once round her",
+		"back": "Turn your back and do not look",
+		"gift": "a gift"
+	}
+}

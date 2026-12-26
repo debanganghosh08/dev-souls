@@ -31,6 +31,7 @@ const BONES: Array[String] = ["Chest", "Spine2", "Spine_02", "spine_02", "UpperC
 
 const ArmourKit := preload("res://scripts/systems/armour_kit.gd")
 const Models := preload("res://scripts/systems/item_models.gd")
+const Knight := preload("res://scripts/systems/knight_kit.gd")
 
 var _definitions: Dictionary = {}
 ## piece -> the item definition it was cut for, and the meshes that show it (I-ITEMS).
@@ -44,6 +45,7 @@ var _inventory: Node = null
 
 func _ready() -> void:
 	_definitions = load_from()
+	_definitions.merge(Knight.capes())
 	_attach = _find_attachment()
 	_dress()
 	if _inventory == null and is_inside_tree():
@@ -66,6 +68,10 @@ const OWN_LOOK := {
 	"Boots": {"grime": 0.6, "mud_line": 0.3, "fuzz": 0.0, "bump": 1.0},
 	"Straps": {"grime": 0.3, "mud_line": 0.1, "fuzz": 0.0, "bump": 1.0},
 }
+
+
+## Parts of the traveller that a suit may cover (`hides` in data/items_gear.json).
+const COVERED: Array[String] = ["Robe", "Hood", "Straps", "Trousers", "Boots", "Hair", "Beard", "Brows", "Lashes", "Eyes"]
 
 
 func _dress() -> void:
@@ -107,7 +113,10 @@ func wear(id: StringName) -> bool:
 	var entry: Dictionary = _definitions[String(id)]
 	var figure: Node = get_node_or_null(skeleton_path)
 	if figure != null and HumanLook.is_human(figure):
-		_node = HumanLook.cloak(figure, entry)
+		if entry.has("set"):
+			_node = Knight.cape(entry)
+		if _node == null:
+			_node = HumanLook.cloak(figure, entry)
 	if _node != null:
 		_node.name = "Worn_" + String(id)
 		figure.add_child(_node)
@@ -151,6 +160,21 @@ func show_armour(pieces: Dictionary) -> void:
 			skeleton.add_child(node)
 			node.skeleton = node.get_path_to(skeleton)
 		_armour_nodes[piece] = made
+	_tuck()
+
+
+## What a piece of a suit covers whole is not drawn: a robe under a breastplate would only come through it.
+func _tuck() -> void:
+	var gone: Array = []
+	for piece: Variant in _armour:
+		if _armour_nodes.get(piece, []).is_empty() or not Knight.has(Knight.set_of(_armour[piece])):
+			continue
+		gone.append_array((_armour[piece] as Dictionary).get("hides", []))
+	var skeleton: Node = get_node_or_null(skeleton_path)
+	for part: String in COVERED:
+		var own: MeshInstance3D = skeleton.get_node_or_null(NodePath(part)) as MeshInstance3D if skeleton != null else null
+		if own != null:
+			own.visible = not gone.has(part)
 
 
 func armour_pieces() -> Array:

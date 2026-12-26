@@ -27,7 +27,7 @@ float face_swell(vec3 p) {
 	out_by += 0.0050 * face_side.y * face_bell(q, vec3(0.056, 0.010, -0.050), vec3(0.018, 0.013, 0.026));
 	out_by += 0.0080 * face_side.z * face_bell(q, vec3(0.058, -0.052, -0.088), vec3(0.028, 0.022, 0.036));
 	out_by += 0.0075 * face_side.w * face_bell(q, vec3(0.0, -0.064, -0.030), vec3(0.022, 0.015, 0.022));
-	out_by += 0.0042 * face_brow * face_bell(q, vec3(0.018, 0.064, -0.024), vec3(0.034, 0.010, 0.020));
+	out_by += 0.0042 * face_brow * face_bell(vec3(sqrt(q.x * q.x + 0.0001), q.yz), vec3(0.018, 0.064, -0.024), vec3(0.034, 0.010, 0.020));
 	// the lips are two edges lying on each other, and would part: every head has them at this height
 	float mouth = smoothstep(0.018, 0.007, abs(p.y - 1.680)) * smoothstep(0.046, 0.030, q.x) * smoothstep(-0.075, -0.055, q.z);
 	return out_by * (1.0 - mouth);

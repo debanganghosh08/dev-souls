@@ -1,0 +1,1054 @@
+{
+	"_comment": "W29, DRAFT lore for the owner. A long love story, read by scripts/systems/romance/tale_book.gd and told by heart_story.gd (the keys are explained in riya.json); the woman herself is in tools/people/09_hearts.txt. New keys: `hail_or` first words that remember a choice, `needs` a flag that must be there first (her short story in the roster), `back` what she says when the errand is done but it is too soon, `goal.stops` places to find in order before the last (each `note`, and `wait` what she says until it is found), `goal.run` a race to the last place (tale_run.gd). Sophie draws what is missing; the yellow door is the door of the player's own cottage (site home_wanderer), and nothing in the world is painted by it yet.",
+	"menu": {
+		"later": "Another time."
+	},
+	"greet": {
+		"": [
+			"You came by the low path again. I have worn the dotted line quite through with rubbing it out and putting it back.",
+			"Do sit. Mind the sea, it is still wet.",
+			"I was looking at the road, and then there was somebody on it. It is a great improvement."
+		],
+		"together": [
+			"There you are. I have stopped putting a figure on the road, you know. I only ever drew one to have somebody to wait for.",
+			"I walked all the way to the first standing stone today. By myself. On my feet! Do ask me what it was like.",
+			"Come and look at this. No, not at the map. The sky. It is doing it all by itself, and nobody has labelled it."
+		],
+		"parted": [
+			"You are thinner than I draw you. Sit down. I shall not put it in.",
+			"I had you somewhere by the Overlook this week, and then I thought, no, let them be wherever they are."
+		]
+	},
+	"says": {
+		"later": [
+			"Of course. It will keep. Ink is extremely patient, once it is dry.",
+			"Yes. Do. I shall just go on with this bay until you come."
+		],
+		"parted": [
+			"No. I should start again at the beginning of the road, and I know every stone of it. Sit by me instead, and tell me where you have been.",
+			"Dear heart, no. But I have a new coast, and nobody else to show it to."
+		]
+	},
+	"scenes": [
+		{
+			"n": 1,
+			"title": "Somebody on the Road",
+			"level": 0,
+			"hail": "Do stop there. No, forgive me, do go on, only slower. I am trying to see whether you walk the way that I have you walking.",
+			"ask": "Walk slower.",
+			"wait": "I am in the middle of a coast. If you come back I shall have got to the end of it, and I shall be very much easier to talk to.",
+			"steps": {
+				"start": {
+					"say": "Oh dear. You do. A little to the left, as if the road had been pulled out from under you once and you had not quite forgiven it. I beg your pardon. That was a personal remark. I am better with rivers.",
+					"choices": [
+						{
+							"text": "You have drawn me before?",
+							"to": "before"
+						},
+						{
+							"text": "Stand still, and let her look.",
+							"to": "still",
+							"sets": [
+								"posed"
+							]
+						},
+						{
+							"text": "What is wrong with how I walk?",
+							"to": "walk"
+						}
+					]
+				},
+				"walk": {
+					"say": "Nothing! It is a very good walk. One could find it on a map at any scale. I only mean that I know it, and I have never seen you in my life.",
+					"choices": [
+						{
+							"text": "You have drawn me before?",
+							"to": "before"
+						},
+						{
+							"text": "Stand still, and let her look.",
+							"to": "still",
+							"sets": [
+								"posed"
+							]
+						}
+					]
+				},
+				"still": {
+					"say": "She looks for a long time, and forgets to be shy while she does it. Then she remembers, all at once, and hides behind the pen. \"The cloak is wrong,\" she says. \"I had it longer. You have been burning it.\"",
+					"choices": [
+						{
+							"text": "You have drawn me before?",
+							"to": "before"
+						}
+					]
+				},
+				"before": {
+					"say": "Eleven times. It was always the same small figure, a long way off. I never meant it. I would be putting in a hedge, and there you would be, coming round it with a light. I thought you were a slip of the pen.",
+					"choices": [
+						{
+							"text": "Perhaps I am.",
+							"to": "slip"
+						},
+						{
+							"text": "Where was I going?",
+							"to": "where"
+						}
+					]
+				},
+				"slip": {
+					"say": "Then you are the best mistake I have made, and I have made a peninsula. Oh. I said that aloud. Would you look at the horizon for a moment? I shall say when.",
+					"choices": [
+						{
+							"text": "Look at the horizon.",
+							"to": "end"
+						}
+					]
+				},
+				"where": {
+					"say": "To a house with a yellow door. I have not the least idea whose it is. You never get there. I run out of paper. It is a great worry to me at night, you know, you out on that road, and my having run out of paper.",
+					"choices": [
+						{
+							"text": "Then use a larger piece.",
+							"to": "larger",
+							"sets": [
+								"larger"
+							]
+						},
+						{
+							"text": "I am here now. I got this far.",
+							"to": "end"
+						}
+					]
+				},
+				"larger": {
+					"say": "A larger piece. Two years I have lain awake over that. Do go away now, please, I need to think, and I find that I cannot do it with you standing there being the right size."
+				},
+				"end": {
+					"say": "Yes. Well. How do you do. I am Sophie. I should have begun with that, people do. Come again, and I shall do it in the proper order."
+				}
+			}
+		},
+		{
+			"n": 2,
+			"title": "The Far Side of the Hill",
+			"level": 0,
+			"hail_or": [
+				[
+					"larger",
+					"I have pasted four papers together, because of what you said. There is a great deal more road now. I am a little alarmed by it. Tell me a place that you have seen and I have not, and I shall put it on the new part."
+				],
+				[
+					"posed",
+					"I have mended the cloak. It is shorter, and burnt at the hem. Now sit, please. I have saved you a clean corner. Tell me a place that you have seen and I have not."
+				]
+			],
+			"hail": "I have saved you a clean corner. Tell me a place that you have seen and I have not. It is not difficult. I have been as far as that thorn tree.",
+			"ask": "Tell her about a road.",
+			"wait": "I am ruling a margin. When it is done I am going to ask you for something, so do be thinking of a place.",
+			"steps": {
+				"start": {
+					"say": "Wait, let me wet the pen. There. Begin where your feet were. People always begin with the view, and then I have nowhere to stand.",
+					"choices": [
+						{
+							"text": "Tell it as it was: mud, and a dead horse.",
+							"to": "true"
+						},
+						{
+							"text": "Leave out the horse. Give her a duck pond.",
+							"to": "kind",
+							"sets": [
+								"kind_road"
+							]
+						},
+						{
+							"text": "Ask her why she has only been to the thorn.",
+							"to": "thorn"
+						}
+					]
+				},
+				"thorn": {
+					"say": "Because I can see it from here. After the thorn the path goes down, and I should be somewhere that has no stool in it. Do not laugh. I have crossed four seas, on this table. It is only the walking that I cannot do.",
+					"choices": [
+						{
+							"text": "Then I will do the walking. It was mud, and a dead horse.",
+							"to": "true"
+						},
+						{
+							"text": "Then I will do the walking. There was a duck pond.",
+							"to": "kind",
+							"sets": [
+								"kind_road"
+							]
+						}
+					]
+				},
+				"true": {
+					"say": "Which side did it lie? On the left, by the ditch. Was there a bridle? No. Somebody took the trouble, then. She puts in the ditch, and the gap in the hedge, and a very small horse, lying as if it slept.",
+					"choices": [
+						{
+							"text": "You need not have put it in.",
+							"to": "putin"
+						},
+						{
+							"text": "You draw it kinder than it was.",
+							"to": "kinder"
+						}
+					]
+				},
+				"putin": {
+					"say": "But it was there. If I leave it out, then the next person comes round the hedge with nobody to warn them. That is all that a map is, you know. It is somebody going first, and being decent about it.",
+					"choices": [
+						{
+							"text": "That is the best account of it I have heard.",
+							"to": "end"
+						}
+					]
+				},
+				"kinder": {
+					"say": "No. Only smaller. Most things may be borne if one gets the scale right. I tell myself so about the edge of the world, over there. It is quite a thin line, if you use the fine nib.",
+					"choices": [
+						{
+							"text": "Sit and watch her ink it.",
+							"to": "end"
+						}
+					]
+				},
+				"kind": {
+					"say": "Ducks! How many? You need not count, I shall put five. She draws them one by one, with great tenderness, and you stand there and feel the weight of every duck.",
+					"choices": [
+						{
+							"text": "There were no ducks, Sophie.",
+							"to": "noducks"
+						},
+						{
+							"text": "Say nothing about the ducks.",
+							"to": "ducks",
+							"sets": [
+								"kept_ducks"
+							]
+						}
+					]
+				},
+				"noducks": {
+					"say": "Oh, I know. You looked up and to the right. It was something dead, was it not? I shall leave them in, all the same. Nobody has ever invented a duck on my account before.",
+					"choices": [
+						{
+							"text": "Next time I will tell you the horse.",
+							"to": "end"
+						}
+					]
+				},
+				"ducks": {
+					"say": "There. It is a very good road now. I shall go down it tonight when I cannot sleep, and I shall stop and look at them. Thank you. You cannot think how seldom I am brought anything alive.",
+					"choices": [
+						{
+							"text": "Sit and watch her ink it.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "When I have done a hundred of these I shall have the whole Vale, and I shall not have left my stool. Do come and tell me another. I had the oddest feeling, just then, of having been out."
+				}
+			}
+		},
+		{
+			"n": 3,
+			"title": "Three Scraps",
+			"level": 1,
+			"goal": {
+				"stops": [
+					{
+						"at": [
+							300.5,
+							235.8
+						],
+						"r": 12.0,
+						"note": "Under the leaning stone, folded small: a scrap of drawing paper, a stair in blue ink. On the back is a heap of stones, and a hut that turns away from it. The hermit's cairn, in the south."
+					},
+					{
+						"at": [
+							145.0,
+							272.0
+						],
+						"r": 12.0,
+						"note": "Wedged in the hermit's cairn, a second scrap: a hand with a lamp. On the back is a ring of stones, and past it nothing but white. That will be the ring at the southern edge.",
+						"wait": "A heap of stones, and a hut that has its back to it? That is the hermit's cairn, south and west of here. I have it on the old chart. How very odd. I have it on the new one too."
+					}
+				],
+				"at": [
+					45.0,
+					350.0
+				],
+				"r": 15.0,
+				"note": "In the middle of the ring, under a flat stone, is the third scrap: a door, and it is yellow. There is nothing on the back. Whoever drew it had come to the end of the country.",
+				"wait": "A ring of stones with only white behind it. There is one, right on the southern edge. Please do keep hold of something while you are there."
+			},
+			"back": "You have them? No, do not show me yet. I should want to know you a little better before I look at those with anybody. Come and tell me some more roads first.",
+			"hail": "You have something in your hand. No. You have three. Where did you get those? Do not tell me that you found them under a stone, because that is my ink.",
+			"ask": "Lay the three scraps on her table.",
+			"wait": "I drew a cross last night, and I do not draw crosses. It is by the standing stones, just east of this camp. You can almost see it. I am sure that it is nothing. Would you go and be sure too?",
+			"steps": {
+				"start": {
+					"say": "A stair, with one tread shaded. A hand, holding a lamp. And this is a door. The paper is old. It has been rained on, and dried, and rained on. How long would you say that these had lain out there?",
+					"choices": [
+						{
+							"text": "A long time. Two winters, at least.",
+							"to": "old"
+						},
+						{
+							"text": "Not long, I think.",
+							"to": "new"
+						}
+					]
+				},
+				"new": {
+					"say": "You looked up and to the right again. Please do not. I have just had a scrap of my own handwriting come in from the far end of the country. I should like one thing on this table to be exactly what it looks like.",
+					"choices": [
+						{
+							"text": "Two winters. Perhaps more.",
+							"to": "old"
+						}
+					]
+				},
+				"old": {
+					"say": "Then they were out there before I had ever drawn a door. I make that blue myself, from oak gall and a copper nail. Nobody else has it. It would be too much trouble. I put them there, or someone has my hand.",
+					"choices": [
+						{
+							"text": "Are you frightened?",
+							"to": "afraid"
+						},
+						{
+							"text": "Put them together. See if they join.",
+							"to": "join"
+						}
+					]
+				},
+				"afraid": {
+					"say": "I am interested. It is the same feeling, only one sits up straight for it. Will you push that one over to the left?",
+					"choices": [
+						{
+							"text": "Put them together. See if they join.",
+							"to": "join"
+						}
+					]
+				},
+				"join": {
+					"say": "The torn edges meet. The stair goes up to the door, and the hand is opening it, from the inside. She does not say anything. Then she reaches for the pen, very slowly, as one reaches toward a bird.",
+					"choices": [
+						{
+							"text": "Whose hand is it?",
+							"to": "whose"
+						},
+						{
+							"text": "Leave it for tonight, Sophie.",
+							"to": "leave",
+							"sets": [
+								"stopped_her"
+							]
+						}
+					]
+				},
+				"whose": {
+					"say": "It has a callus, there, on the second finger, where a pen would sit. I am going to put my own hand under the table for a while, and we are going to talk about something else. How is the weather, where you have been?"
+				},
+				"leave": {
+					"say": "Yes. You are quite right. It is only that nobody has ever told me to stop before. They say, how clever, and go home. Would you stay until the ink is dry? It will not be long. I may have put on too much."
+				}
+			}
+		},
+		{
+			"n": 4,
+			"title": "Names for What Is Missing",
+			"level": 1,
+			"hours": [
+				19.5,
+				4.0
+			],
+			"hail_or": [
+				[
+					"stopped_her",
+					"You told me to stop, that night, and I did, and I slept. I have been wanting to give you something for it. The lamp is out. It is quite safe. Sit where the stool is, and look up."
+				]
+			],
+			"hail": "There is no moon, so I have put the lamp out. It is quite safe. Sit where the stool is, and look up, and I shall introduce you to the ones who are not there.",
+			"ask": "Sit, and look up.",
+			"wait": "I want to show you something, but it only works in the dark. Come at lantern time, when there is more of nothing to look at.",
+			"steps": {
+				"start": {
+					"say": "Follow my hand. There, the Ladle. Then a gap. That was the Little Clerk. Then the Three Aunts, and only one of them is in tonight. I say their names every night, in their places, so that nobody else moves in.",
+					"choices": [
+						{
+							"text": "Where did they go?",
+							"to": "go"
+						},
+						{
+							"text": "Say them again. I will say them with you.",
+							"to": "with"
+						}
+					]
+				},
+				"with": {
+					"say": "\"The Little Clerk,\" you say, to a piece of dark. \"The elder Aunt. The Goose.\" You hear her breath catch. She has never heard them in another voice. It makes them sound like people whom one might ask to supper.",
+					"choices": [
+						{
+							"text": "Where did they go?",
+							"to": "go"
+						}
+					]
+				},
+				"go": {
+					"say": "The books say that they burned out. I do not think so. If a thing burns out it leaves a place that is empty. These are not empty. They are missing. Those are quite different. One can feel it with a pen.",
+					"choices": [
+						{
+							"text": "What is the difference?",
+							"to": "diff"
+						},
+						{
+							"text": "What would you call the gap over the thorn tree?",
+							"to": "name"
+						}
+					]
+				},
+				"diff": {
+					"say": "An empty chair is a chair. A missing person is a shape, and it has edges. I could draw you the edges of everyone who has ever left. I have to be careful, or I do it in the margins.",
+					"choices": [
+						{
+							"text": "Who left, Sophie?",
+							"to": "who"
+						},
+						{
+							"text": "What would you call the gap over the thorn tree?",
+							"to": "name"
+						}
+					]
+				},
+				"who": {
+					"say": "Nobody in particular. That is just what is so silly. I have a gap, and there was never anybody in it. I looked. I went all the way round it with the fine nib.",
+					"choices": [
+						{
+							"text": "What would you call the gap over the thorn tree?",
+							"to": "name"
+						}
+					]
+				},
+				"name": {
+					"say": "That one? It has no name, it never had a star. It has only always been rather dark there. You choose. I have named things all my life, and nobody has ever given me one.",
+					"choices": [
+						{
+							"text": "Call it Sophie's Lamp.",
+							"to": "lamp",
+							"sets": [
+								"named_star"
+							]
+						},
+						{
+							"text": "Leave it dark. It is resting.",
+							"to": "rest"
+						},
+						{
+							"text": "Call it the Sixth Duck.",
+							"to": "duck",
+							"sets": [
+								"named_duck"
+							]
+						}
+					]
+				},
+				"lamp": {
+					"say": "But then it will have to be a kind one, and get up early. She writes it down very small. You see that she writes it twice, once upon the chart, and once on the inside of her own wrist."
+				},
+				"rest": {
+					"say": "Resting. Oh, that is good. All these years I have been standing over it with a pen, like a creditor. She leans back, and for a while neither of you gives a name to anything."
+				},
+				"duck": {
+					"say": "She laughs so suddenly that she has to hold on to the table. \"It will be there for ever, you know,\" she says. \"Sailors will steer by it.\" And she writes it down in her best hand, with a very small beak."
+				}
+			}
+		},
+		{
+			"n": 5,
+			"title": "The One Rolled Up",
+			"level": 2,
+			"needs": "story/sophie/4",
+			"hail": "You know which one it is. I have moved it three times today so as not to be sitting next to it. I said that I should not look at it alone, and you are here, so I seem to have run out of reasons.",
+			"ask": "Unroll it with her.",
+			"wait": "There is a map that I have rolled up. I have not told you all of it. Ask me about myself, one of these evenings, and keep on asking. I shall go round and round it, but do keep on.",
+			"steps": {
+				"start": {
+					"say": "Hold that corner. No, with your hand flat. It wants to close. There is the road, and the hedge, and the town. And there is the door, and it is open, and I give you my word that I drew it shut.",
+					"choices": [
+						{
+							"text": "What is inside?",
+							"to": "inside"
+						},
+						{
+							"text": "Where is the figure on the road?",
+							"to": "figure"
+						}
+					]
+				},
+				"figure": {
+					"say": "Not on the road. I looked for you on the road, first thing, as I always do. The road has nobody on it. I had not known how much I should mind that. Look in at the door. I could not. I only drew it.",
+					"choices": [
+						{
+							"text": "Look in at the door.",
+							"to": "inside"
+						}
+					]
+				},
+				"inside": {
+					"say": "A table, a hand's breadth of floor, a lamp. Two cups. All in her fine blue line, no bigger than a thumbnail. One of the cups has steam over it, and she never puts in steam. She says that it dates a map.",
+					"choices": [
+						{
+							"text": "Two cups.",
+							"to": "cups"
+						},
+						{
+							"text": "It is only a room, Sophie. It looks a kind one.",
+							"to": "kind"
+						}
+					]
+				},
+				"kind": {
+					"say": "Do you think so? I had got as far as \"open\", and I stopped. All my life, when a door was open, it meant that somebody had gone. It did not come to me that it could be open the other way.",
+					"choices": [
+						{
+							"text": "Two cups, look.",
+							"to": "cups"
+						}
+					]
+				},
+				"cups": {
+					"say": "So there are. I have had this under the bench for a month like a snake in a jar. And it is somebody's supper. Would you put your finger here? That is the road. It has turnings. I think it is meant to be walked.",
+					"choices": [
+						{
+							"text": "Then I will walk it.",
+							"to": "walk"
+						},
+						{
+							"text": "Come with me.",
+							"to": "come",
+							"sets": [
+								"asked_come"
+							]
+						}
+					]
+				},
+				"come": {
+					"say": "I got up, just then. Did you see? I got as far as standing. That is not nothing. No. You go. Go for both of us, and I shall follow with my finger, and if you stop I shall know it.",
+					"choices": [
+						{
+							"text": "Where does it begin?",
+							"to": "walk"
+						}
+					]
+				},
+				"walk": {
+					"say": "It begins at the hoop of stone, out past the Holt, the one with nine spokes. I shall tell you the rest as I read it. And do take your cloak. It rains, in the second fold. I shall leave out nothing that is there.",
+					"mark": "The Sunken Wheel"
+				}
+			}
+		},
+		{
+			"n": 6,
+			"title": "As the Road Is Drawn",
+			"level": 2,
+			"goal": {
+				"stops": [
+					{
+						"at": [
+							304.0,
+							-34.0
+						],
+						"r": 18.0,
+						"note": "Nine spokes. You count them twice, because she will ask. The ninth has been scratched with a line of old chalk, and it points down the forest road, to the wayside shrine."
+					},
+					{
+						"at": [
+							238.0,
+							5.0
+						],
+						"r": 11.0,
+						"note": "The wayside shrine. It rains here, a very little, out of a clear sky, and then it stops. Second fold. The candle leans south and west, toward cairns on a hill.",
+						"wait": "Nine! I knew it was nine. And the last one points to a shrine beside the forest road, does it not? I have a little rain over it. I am so sorry about the rain."
+					},
+					{
+						"at": [
+							160.0,
+							110.0
+						],
+						"r": 13.0,
+						"note": "The cairns. You sit down for a while, because it has been a long road. Below you, to the west, there is a bell tower, and beside it a cottage. You know that roof. It is yours.",
+						"wait": "There ought to be some cairns on a rise, south and west of the shrine. I have written \"rest here\". I do not know why. I never tell anybody to rest."
+					}
+				],
+				"at": [
+					68.0,
+					116.0
+				],
+				"r": 11.0,
+				"note": "The road ends at your own door. It is as grey as ever. You stand in front of it for some time with your hand on the latch, like somebody who has been expected.",
+				"wait": "After the cairns it goes down, to the west. A tower with a bell in it, and a cottage beside. My finger is on the door. I shall not press."
+			},
+			"back": "You have been all the way along it. I felt you stop. I am not going to ask yet, if you do not mind. I want to be a little braver first. Talk to me about ordinary things.",
+			"hail": "You stopped. At the cairns, for quite a time. I had my finger on you. And then you went on, and there was a door, and I took my hand away, because it is rude to look. Well? Whose is it?",
+			"ask": "It is mine, Sophie.",
+			"wait": "The road begins at the Sunken Wheel, north of here and right at the eastern rim. Count the spokes for me. Then look which way the last one points.",
+			"steps": {
+				"start": {
+					"say": "Yours. You have a house. You have had it all this time, over by the Quiet Bell, and you let me lie awake about where you would sleep!",
+					"choices": [
+						{
+							"text": "It never felt like mine. I only leave things there.",
+							"to": "only"
+						},
+						{
+							"text": "Your map is wrong, though. The door is grey.",
+							"to": "grey"
+						}
+					]
+				},
+				"only": {
+					"say": "No. I could tell. I drew it eleven times, and I never once drew anybody at home. I thought it was the pen being sad. It was just being accurate.",
+					"choices": [
+						{
+							"text": "Your map is wrong, though. The door is grey.",
+							"to": "grey"
+						}
+					]
+				},
+				"grey": {
+					"say": "Grey. It cannot be grey. I know that yellow, I know it better than my own sleeve. I mixed it from weld and an egg. Is it quite grey? Are you sure that you are not standing in the shade?",
+					"choices": [
+						{
+							"text": "Quite grey. It has never been painted.",
+							"to": "never"
+						},
+						{
+							"text": "Perhaps it is only not yellow yet.",
+							"to": "yet"
+						}
+					]
+				},
+				"never": {
+					"say": "Then I have been wrong eleven times running, in the same way. That is not a mistake. A mistake wobbles. She looks at the wet pen, and at the door, and at you, and a slow colour comes up out of her collar.",
+					"choices": [
+						{
+							"text": "Which stair creaks?",
+							"to": "stair"
+						}
+					]
+				},
+				"yet": {
+					"say": "Not yet. Oh. You ought to be careful with a thing like that, near ink. I might put it in the title. She looks at the pen, and at you, and a slow colour comes up out of her collar.",
+					"choices": [
+						{
+							"text": "Which stair creaks?",
+							"to": "stair"
+						}
+					]
+				},
+				"stair": {
+					"say": "The fourth. You know it does. You step over it, coming in late, so as not to wake anybody, and there is nobody to wake. I put a tick beside it on the plan. I did not know that I was drawing how lonely you were.",
+					"choices": [
+						{
+							"text": "Say nothing. Hold out your hand.",
+							"to": "hand"
+						},
+						{
+							"text": "You drew yourself opening it.",
+							"to": "self"
+						}
+					]
+				},
+				"self": {
+					"say": "I know I did. I have known since the callus. I had hoped that we might go on not mentioning it until I was old. May I have your hand? I only want to see how it is made. I have always had it too small.",
+					"embrace": "hand"
+				},
+				"hand": {
+					"say": "Oh. It is warm. I had not put that in. Eleven maps, and a scale, and a compass rose, and I never once thought to write down that it was warm.",
+					"embrace": "hand"
+				}
+			}
+		},
+		{
+			"n": 7,
+			"title": "What the Pen Was Doing",
+			"level": 3,
+			"hail": "I know how it is done! I have not slept. Sit down, no, do not sit, you will crush Riverend. It is not magic. It is so much worse. It is only me.",
+			"ask": "Tell me.",
+			"wait": "I am very close to something. I have been drawing chairs. Do not ask yet. Bring me a day or two.",
+			"steps": {
+				"start": {
+					"say": "The scraps, first. I looked in my own waste-box, and it has no lid, and it stands on the edge of a cliff. Two winters of bad drafts! They blew away. I have not been haunted. I have been littering.",
+					"choices": [
+						{
+							"text": "Laugh.",
+							"to": "laugh"
+						},
+						{
+							"text": "And the door? And me?",
+							"to": "door"
+						}
+					]
+				},
+				"laugh": {
+					"say": "She laughs too, helplessly, with both hands over her face and blue all down her nose. \"Under stones!\" she says. \"Somebody has been tidying up after me! All over the south! I shall have to write to the hermit!\"",
+					"choices": [
+						{
+							"text": "And the door? And me?",
+							"to": "door"
+						}
+					]
+				},
+				"door": {
+					"say": "I drew a bench today, without thinking. Then I looked, and it was the bench that I have always wished were just there, under the thorn. I never drew what is. I have been drawing what is missing. It comes out as a map.",
+					"choices": [
+						{
+							"text": "So I was missing.",
+							"to": "missing"
+						},
+						{
+							"text": "Then the door was only a wish?",
+							"to": "wish"
+						}
+					]
+				},
+				"wish": {
+					"say": "\"Only.\" Say that again when you have looked at the size of it. I have twelve feet of wish, in two colours, with a scale bar. I did the drains.",
+					"choices": [
+						{
+							"text": "So I was missing.",
+							"to": "missing"
+						}
+					]
+				},
+				"missing": {
+					"or": [
+						[
+							"kind_road",
+							"missing_kind"
+						]
+					],
+					"say": "Before I ever saw you. That is what frightens the carter, I think, and he is right. There was a gap on the road, and I went round it with the fine nib until it had a cloak. And then you came up the low path and filled it in.",
+					"choices": [
+						{
+							"text": "I am not quite what you drew.",
+							"to": "notquite"
+						},
+						{
+							"text": "What if I had never come?",
+							"to": "never"
+						}
+					]
+				},
+				"missing_kind": {
+					"say": "Before I ever saw you. There was a gap on the road, and I went round it with the fine nib until it had a cloak. And then you came up the low path, and lied to me about ducks, and I thought, oh, it is a person.",
+					"choices": [
+						{
+							"text": "I am not quite what you drew.",
+							"to": "notquite"
+						},
+						{
+							"text": "What if I had never come?",
+							"to": "never"
+						}
+					]
+				},
+				"notquite": {
+					"say": "No. You are a great deal more trouble. The one in the ink never got mud upon my sea, or fell asleep on Riverend. I should not go back to that one for a whole ream of good paper.",
+					"choices": [
+						{
+							"text": "And the wheel? You never wished for that.",
+							"to": "wheel"
+						}
+					]
+				},
+				"never": {
+					"say": "Then I should have died a very good map-maker, and nobody would have known what was the matter with me. They would have cut it on the stone. \"Her roads were much admired.\"",
+					"choices": [
+						{
+							"text": "And the wheel? You never wished for that.",
+							"to": "wheel"
+						}
+					]
+				},
+				"wheel": {
+					"say": "No. I did not. Nine spokes, and I have never been east. I cannot explain the wheel. Do leave me the wheel. One ought to be allowed one thing. Would you come round to this side of the table now? I cannot reach.",
+					"embrace": "hug"
+				}
+			}
+		},
+		{
+			"n": 8,
+			"title": "As Far As the Thorn",
+			"level": 3,
+			"hours": [
+				4.5,
+				8.0
+			],
+			"hail": "I am standing up. You will observe that there is no stool under me. I am going to walk to the thorn tree, and round it, and down the other side, and I should like it very much if you came.",
+			"ask": "Give her your arm.",
+			"wait": "I am practising something. I do it at first light, before there is anybody to see. If you happened to be passing at that hour, I should not send you away.",
+			"steps": {
+				"start": {
+					"say": "One. Two. It is quite springy, is it not, the ground? I always thought of it as a tint. Do not let me look at the edge. Talk to me. Tell me what is after the thorn.",
+					"choices": [
+						{
+							"text": "I will not say. You will have to see it.",
+							"to": "see",
+							"sets": [
+								"made_her_look"
+							]
+						},
+						{
+							"text": "Four hundred paces of grass, a gate, and a stream.",
+							"to": "tell"
+						},
+						{
+							"text": "We can turn round whenever you like.",
+							"to": "turn",
+							"sets": [
+								"offered_back"
+							]
+						}
+					]
+				},
+				"turn": {
+					"say": "I know. That is what makes it possible to go on. Everyone else has always said \"come along\". You have no idea how much farther one can walk with somebody who would stop.",
+					"choices": [
+						{
+							"text": "Walk on.",
+							"to": "thorn"
+						}
+					]
+				},
+				"tell": {
+					"say": "Grass. Gate. Stream. I have that stream! I have it bending left. Does it bend left? No, do not tell me. Yes, do tell me. No. I am being ridiculous, and we have gone thirty paces, and I did not count one of them.",
+					"choices": [
+						{
+							"text": "Walk on.",
+							"to": "thorn"
+						}
+					]
+				},
+				"see": {
+					"say": "That is a dreadful thing to say to a map-maker. I ought to have it framed. Very well. She shuts her eyes for the last ten steps, and holds your arm so tightly that you will have the marks of it tomorrow.",
+					"choices": [
+						{
+							"text": "You can open them now.",
+							"to": "thorn"
+						}
+					]
+				},
+				"thorn": {
+					"say": "And then she is past it. The path goes down. There is mist in the hollow, and a wet gate, and the sun just getting its elbows on the hill. She does not say anything at all for some time.",
+					"choices": [
+						{
+							"text": "Is it as you drew it?",
+							"to": "drew"
+						},
+						{
+							"text": "Wait. Let her have it.",
+							"to": "quiet"
+						}
+					]
+				},
+				"drew": {
+					"say": "No. I had it all correct, and it is not at all like it. There is so much of it! And it goes on doing it, even on the side where one is not looking. Who is it all for?",
+					"choices": [
+						{
+							"text": "You, this morning.",
+							"to": "sea"
+						}
+					]
+				},
+				"quiet": {
+					"say": "\"It smells,\" she says at last, in wonder. \"Nobody told me. Four hundred charts, and not one of them says that a field smells of anything.\" She has let go of your arm. She has not noticed.",
+					"choices": [
+						{
+							"text": "What will you want to see next?",
+							"to": "sea"
+						}
+					]
+				},
+				"sea": {
+					"say": "The sea. But not this week. I should like to be able to say \"not this week\" about the sea, as people do. Might we go back by the stream? I want to see it bend. And you may keep hold of my hand, if you have a use for it.",
+					"embrace": "hug"
+				}
+			}
+		},
+		{
+			"n": 9,
+			"title": "The Yellow Door",
+			"level": 4,
+			"hours": [
+				17.0,
+				23.5
+			],
+			"hail_or": [
+				[
+					"asked_come",
+					"You asked me once to come with you, and I got as far as standing. Well. I walked to your gate, in the dusk, with a pot. And then home again, because one ought to ask. It is weld and an egg. It dries in a day."
+				],
+				[
+					"offered_back",
+					"You said that we might turn round whenever I liked, and so I have now been as far as your gate. By myself, in the dusk, with a pot. Then I came home, because one ought to ask. It is weld and an egg. It dries in a day."
+				],
+				[
+					"made_her_look",
+					"I kept my eyes open the whole way. You would have been proud. As far as your gate, in the dusk, with a pot. Then I came home, because one ought to ask. It is weld and an egg. It dries in a day."
+				]
+			],
+			"hail": "I walked. As far as your gate, in the dusk, with a pot. I stood there like a parcel. Then I came all the way home again, because one ought to ask. So I am asking. It is weld and an egg. It dries in a day.",
+			"ask": "What do you want to do, Sophie?",
+			"wait": "I have something in a pot. It is not ink. Come in the evening, when I have got my courage and my shoes on at the same time.",
+			"steps": {
+				"start": {
+					"say": "I can see three ways to finish it, and I have drawn them all, very small. In one the door is yellow. In one there is no map. And in one you are still upon the road. I do not know which is true. They are all to scale.",
+					"choices": [
+						{
+							"text": "Paint my door, Sophie. And come in.",
+							"to": "paint"
+						},
+						{
+							"text": "Put the pen down. Let us not know.",
+							"to": "blank"
+						},
+						{
+							"text": "I think I am the one on the road.",
+							"to": "part"
+						}
+					]
+				},
+				"paint": {
+					"say": "Then there would be two cups. I have been so careful not to look at the two cups. You must know that I sing when I cannot sleep, and I shall want to put labels on things. I shall label the stair.",
+					"choices": [
+						{
+							"text": "Label the stair.",
+							"to": "painted"
+						},
+						{
+							"text": "Let me think again.",
+							"to": "start"
+						}
+					]
+				},
+				"painted": {
+					"or": [
+						[
+							"named_star",
+							"painted_star"
+						],
+						[
+							"named_duck",
+							"painted_duck"
+						]
+					],
+					"say": "Oh. Hold the pot, then, before I drop it. I have drawn this so often, and I always stopped just here, with my hand out. I did not know what came next. Do you see? It was never the paper that ran out.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_compass",
+					"sets": [
+						"painted"
+					]
+				},
+				"painted_duck": {
+					"say": "Hold the pot, before I drop it. And do not look up, or I shall see the Sixth Duck and begin to laugh, and I want to be quite serious. I always stopped drawing just here. I did not know what came next. Do you see?",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_compass",
+					"sets": [
+						"painted"
+					]
+				},
+				"painted_star": {
+					"say": "Hold the pot, before I drop it. And look up. Over the thorn. It is still quite dark there, and it has your name for me on it, and I do not feel missing at all. I always stopped drawing just here. Do you see why?",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_compass",
+					"sets": [
+						"painted"
+					]
+				},
+				"blank": {
+					"say": "Not know. On purpose? She lays the pen on the table, exactly straight, as one would set down something asleep. Her hand looks quite strange without it. \"There is a road there,\" she says. \"I have no idea where it goes.\"",
+					"choices": [
+						{
+							"text": "Nor have I. Shall we?",
+							"to": "blanked"
+						},
+						{
+							"text": "Let me think again.",
+							"to": "start"
+						}
+					]
+				},
+				"blanked": {
+					"say": "Yes. This way. Or that one! It does not matter, does it, nobody has written it down. Oh, wait. Wait. Before we have gone anywhere at all. I should like there to be one thing that I did see coming.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_compass",
+					"sets": [
+						"blank_map"
+					]
+				},
+				"part": {
+					"say": "Yes. I thought so. I have drawn you standing still, to see, and it comes out like somebody else. You carry a light, and it is dark in a great many places. I would not be the reason why one of them stayed so.",
+					"choices": [
+						{
+							"text": "I would come back. By the low path.",
+							"to": "back"
+						},
+						{
+							"text": "You could draw me sitting down. Once.",
+							"to": "sit"
+						}
+					]
+				},
+				"back": {
+					"say": "I know you would. I shall always have the lamp out on this side. But I shall not watch the road any more. I have a gate to look at, and a stream, and it bends to the right. I had it wrong for years.",
+					"choices": [
+						{
+							"text": "Goodbye, Sophie Linnet.",
+							"to": "parted"
+						}
+					]
+				},
+				"sit": {
+					"say": "So she does, in the last of the light, and it takes her a long while. \"There,\" she says. \"That one is not for anybody. It is only so that I know it happened.\" And she rolls it up, and ties it, and does not label it.",
+					"choices": [
+						{
+							"text": "Goodbye, Sophie Linnet.",
+							"to": "parted"
+						}
+					]
+				},
+				"parted": {
+					"or": [
+						[
+							"kept_ducks",
+							"parted_ducks"
+						]
+					],
+					"say": "Take this one. It is the whole Vale, and I have left you out. It is the first time. There is a road, all round the place where you were. You will have to go and be in it yourself. Do mind the horse, by the ditch.",
+					"end": "parted",
+					"gives": "heart_tale_map",
+					"sets": [
+						"kept_walking"
+					]
+				},
+				"parted_ducks": {
+					"say": "Take this one. It is the whole Vale, and I have left you out. It is the first time. You will have to go and be in it yourself. The ducks are there. I know. I always knew. I would not have them out for anything.",
+					"end": "parted",
+					"gives": "heart_tale_map",
+					"sets": [
+						"kept_walking"
+					]
+				}
+			}
+		}
+	]
+}

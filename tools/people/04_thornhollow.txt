@@ -1,0 +1,71 @@
+# Thornhollow: a village in a clearing that would rather not be found. Ten women.
+== thornhollow | Thornhollow | thornhollow
+@ square=-205,-198 fire=-208,-202 well=-199,-192 market=-203,-196 field=-222,-199 post=-196,-210 water=-199,-192 smithy=-217,-212
+
+anselma | Mother Anselma | Seer of the Pyre | learned | elder | k | priestess | thornhollow_cottage_north | night
+f: So. It walks. They said it would walk in from the east, and here it is from the south. I shall have words with them.
+a: Come to the fire. Not so close. I say that to everyone. To you I mean it.
+s: I keep the pyre. It is the last thing in this country lit from the Hearth, and it is going down by a finger a year.
+n: Look into it, then. Everybody does. You will see a road. They nearly all see a road.
+b unlaid: The pyre stood up straight this morning. One breath. Then it stooped again. I have not seen it do that since I was a bride.
+1: Nine lamps and one pyre. The lamps were for the roads. The pyre was for the day the lamps failed. We were told never to speak of it, so of course we speak of little else. {trust=1}
+2: The Sisters came here every midwinter and relit their lamps from ours. Not the other way. People get that wrong, and we let them. It is quieter. {trust=2}
+3: The Queen came once. On foot. She put her hand in the pyre and it did not burn her. She said "so it knows me". Then she asked for a cup of water like anyone. {trust=3}
+4: When you go under the pond, take a coal from here. No. You cannot carry it. I forget what you are. Then carry the ash. It remembers what it was. {trust=3} {gives=ash_ward} {mark=Mirror Pond}
+
+nessa | Nessa Thorne | Scout of the Girdle | watch | hunter | w | ranger | thornhollow_woodcutters | comp=scout:spear
+f: You found the way in. Then I have a path to move. Thank you, I suppose.
+a: The same way in. Good. I left it where it was, for you.
+s: I keep the Girdle. One gap in a ring of stone, and I decide each morning where it is.
+n: After dark there is no gap at all. If you are inside, you stay. If you are outside, you were never coming.
+c Thornwood: Three thousand trees. I know perhaps two thousand. Stay by me.
+c The Edge Shrine: People leave things here on their way out of the Vale. Do not take any. They are not gifts.
+c The Cold Watch: I can see this tower from the Girdle. Nobody on it but crows. I count the crows.
+
+brenna | Brenna Holt | Woodcutter | craft | smith | w | fur_coat | thornhollow_woodcutters |
+f: Mind. Not you. The tree. It is thinking of coming down.
+a: Still in one piece. So is the wood. We are both doing better than expected.
+s: I fell one tree in ten and plant two. The two do not come up. I plant them anyway. A habit is a kind of forest.
+r: Wet wood. It will not split and it will not burn. It only wants to lie there. I know the feeling.
+
+thora | Thora Black | Wall-mender | craft | tall | w | field_tunic | thornhollow_plaster_shack |
+f: You came over or through? Through. Good. Over, and I should have to ask you to show me where.
+a: The wall held while you were out. I mention it because nobody else will.
+s: Dry stone, no mortar. A wall that can be taken down in a night and put up somewhere else. We have moved the village twice. Do not ask where from.
+b keel: The Keel fell? That was a wall with a man for mortar. They never last.
+
+ebele | Ebele Rowan | Well-keeper | water | middle | k | kirtle | thornhollow_well_house |
+f: One cup for a stranger. Two for a guest. You are a stranger until I say.
+a: Two cups. I have decided.
+s: The well is the only reason there is a village. Sweet water in a sour wood. I let the rope down myself. Nobody else has the patience for how far.
+r: Rain fills the butts and I get a day off the rope. I spend it looking down the well. I miss it.
+
+jorun | Jorun Ashe | Trapper | field | hunter | w | huntress | thornhollow_animal_pen |
+f: Walk where I walk. Not near. Where. There are eleven snares between you and me.
+a: You missed all eleven again. Either you are careful or you weigh nothing.
+s: Hare, when there is hare. Crow, when there is not. I do not say which is in the pot. It is kinder.
+n: I check the lines at night. The things I catch at night I let go. We have an understanding.
+
+sidra | Sidra Vane | Smoke-reader | learned | slim | b | star_robe | thornhollow_cottage_south |
+f: Mother Anselma reads the fire. I read what comes off it. She says that is the lesser art. She is welcome to her opinion.
+a: The smoke leaned east the day you left. And here you are from the east. I am right once a week or so.
+s: White smoke, a death. Black, a birth. Grey means nothing has changed. I have seen a great deal of grey.
+b unlaid: It went up white, three mornings past. Straight as a mast. I thought, somebody old. I did not think, somebody that old.
+
+lioba | Lioba Kern | Goose-herd | field | round | w | shepherdess | thornhollow_animal_pen |
+f: They are louder than dogs and cheaper. If they hiss at you, you may stay. If they are silent, I should worry.
+a: They hissed. You are still you, then.
+s: Twelve geese on the wall at night. Nobody has come over it since I put them there. I do not think it is the wall.
+r: Geese in rain. The only content things in the Vale. I come out and stand among them for the company.
+
+maiwen | Maiwen Lu | Herb-gatherer | herb | petite | a | herb_smock | thornhollow_cottage_south |
+f: That is nightshade. That is not. If you cannot tell, keep your hands in your sleeves.
+a: Sleeves. Good. You listen. It is rarer than the herb.
+s: I gather for the healer in Wyrdhollow. A day's walk each way. We have met four times. She is my closest friend.
+n: Some leaves are only awake now. So am I. We are well matched.
+
+odila | Odila Marsh | Ash-carter | sweep | matron | b | plaid_shawl | thornhollow_cottage_north |
+f: Out of the cart's way. It only holds ash, but there is a great deal of ash, and I am not stopping.
+a: Still in my way. I am starting to plan my rounds by it.
+s: I take the pyre's ash out to the Girdle and bank it against the stones. Forty years of it. The wall is half my work, though the menders will not say so.
+b weaver: The reef is quiet, they say. Then the tide will bring ash back in instead of taking it. I shall need a bigger cart.

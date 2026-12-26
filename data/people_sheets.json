@@ -280,6 +280,364 @@
 				0.1492,
 				0.0788
 			]
+		},
+		"Grain_w_young": {
+			"normal": "res://assets/textures/people/Grain_w_young_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_young_orm.jpg",
+			"kind": "grain"
+		},
+		"Skin_w_fair": {
+			"albedo": "res://assets/textures/people/Skin_w_fair_albedo.jpg",
+			"normal": "res://assets/textures/people/Grain_w_young_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_young_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_w_rose": {
+			"albedo": "res://assets/textures/people/Skin_w_rose_albedo.jpg",
+			"normal": "res://assets/textures/people/Grain_w_young_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_young_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_w_ebony": {
+			"albedo": "res://assets/textures/people/Skin_w_ebony_albedo.jpg",
+			"normal": "res://assets/textures/people/Grain_w_young_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_young_orm.jpg",
+			"kind": "skin"
+		},
+		"Eyes_w_brown": {
+			"albedo": "res://assets/textures/people/Eyes_w_brown_albedo.jpg",
+			"kind": "eyes"
+		},
+		"Eyes_w_blue": {
+			"albedo": "res://assets/textures/people/Eyes_w_blue_albedo.jpg",
+			"kind": "eyes"
+		},
+		"Linen": {
+			"albedo": "res://assets/textures/people/Linen_albedo.jpg",
+			"normal": "res://assets/textures/people/Linen_normal.png",
+			"orm": "res://assets/textures/people/Linen_orm.jpg",
+			"kind": "cloth",
+			"metres": 0.17,
+			"mean": [
+				0.4212,
+				0.4212,
+				0.4212
+			]
+		},
+		"Grain_w_middle": {
+			"normal": "res://assets/textures/people/Grain_w_middle_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_middle_orm.jpg",
+			"kind": "grain"
+		},
+		"Grain_w_old": {
+			"normal": "res://assets/textures/people/Grain_w_old_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_old_orm.jpg",
+			"kind": "grain"
+		},
+		"Skin_w_olive": {
+			"albedo": "res://assets/textures/people/Skin_w_olive_albedo.jpg",
+			"normal": "res://assets/textures/people/Grain_w_young_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_young_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_w_fair_mid": {
+			"albedo": "res://assets/textures/people/Skin_w_fair_mid_albedo.jpg",
+			"normal": "res://assets/textures/people/Grain_w_middle_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_middle_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_w_fair_old": {
+			"albedo": "res://assets/textures/people/Skin_w_fair_old_albedo.jpg",
+			"normal": "res://assets/textures/people/Grain_w_old_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_old_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_w_amber": {
+			"albedo": "res://assets/textures/people/Skin_w_amber_albedo.jpg",
+			"normal": "res://assets/textures/people/Grain_w_young_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_young_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_w_brown": {
+			"albedo": "res://assets/textures/people/Skin_w_brown_albedo.jpg",
+			"normal": "res://assets/textures/people/Grain_w_young_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_young_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_w_brown_mid": {
+			"albedo": "res://assets/textures/people/Skin_w_brown_mid_albedo.jpg",
+			"normal": "res://assets/textures/people/Grain_w_middle_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_middle_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_w_umber": {
+			"albedo": "res://assets/textures/people/Skin_w_umber_albedo.jpg",
+			"normal": "res://assets/textures/people/Grain_w_young_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_young_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_w_umber_old": {
+			"albedo": "res://assets/textures/people/Skin_w_umber_old_albedo.jpg",
+			"normal": "res://assets/textures/people/Grain_w_old_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_old_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_w_ivory": {
+			"albedo": "res://assets/textures/people/Skin_w_ivory_albedo.jpg",
+			"normal": "res://assets/textures/people/Grain_w_young_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_young_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_w_gold": {
+			"albedo": "res://assets/textures/people/Skin_w_gold_albedo.jpg",
+			"normal": "res://assets/textures/people/Grain_w_young_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_young_orm.jpg",
+			"kind": "skin"
+		},
+		"Skin_w_ivory_old": {
+			"albedo": "res://assets/textures/people/Skin_w_ivory_old_albedo.jpg",
+			"normal": "res://assets/textures/people/Grain_w_old_normal.png",
+			"orm": "res://assets/textures/people/Grain_w_old_orm.jpg",
+			"kind": "skin"
+		},
+		"Hair_w_braid": {
+			"albedo": "res://assets/textures/people/Hair_w_braid_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.2163,
+				0.2163,
+				0.2163
+			]
+		},
+		"Hair_w_tail": {
+			"albedo": "res://assets/textures/people/Hair_w_tail_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.1453,
+				0.1453,
+				0.1453
+			]
+		},
+		"Hair_w_bob": {
+			"albedo": "res://assets/textures/people/Hair_w_bob_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.202,
+				0.202,
+				0.202
+			]
+		},
+		"Hair_w_pixie": {
+			"albedo": "res://assets/textures/people/Hair_w_pixie_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.2238,
+				0.2238,
+				0.2238
+			]
+		},
+		"Hair_w_short": {
+			"albedo": "res://assets/textures/people/Hair_w_short_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.2169,
+				0.2169,
+				0.2169
+			]
+		},
+		"Hair_coil": {
+			"albedo": "res://assets/textures/people/Hair_coil_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.28,
+				0.28,
+				0.28
+			]
+		},
+		"Eyes_w_dark": {
+			"albedo": "res://assets/textures/people/Eyes_w_dark_albedo.jpg",
+			"kind": "eyes"
+		},
+		"Eyes_w_hazel": {
+			"albedo": "res://assets/textures/people/Eyes_w_hazel_albedo.jpg",
+			"kind": "eyes"
+		},
+		"Eyes_w_green": {
+			"albedo": "res://assets/textures/people/Eyes_w_green_albedo.jpg",
+			"kind": "eyes"
+		},
+		"Eyes_w_grey": {
+			"albedo": "res://assets/textures/people/Eyes_w_grey_albedo.jpg",
+			"kind": "eyes"
+		},
+		"Wool": {
+			"albedo": "res://assets/textures/people/Wool_albedo.jpg",
+			"normal": "res://assets/textures/people/Wool_normal.png",
+			"orm": "res://assets/textures/people/Wool_orm.jpg",
+			"kind": "cloth",
+			"metres": 0.2,
+			"mean": [
+				0.3915,
+				0.3915,
+				0.3915
+			]
+		},
+		"Velvet": {
+			"albedo": "res://assets/textures/people/Velvet_albedo.jpg",
+			"normal": "res://assets/textures/people/Velvet_normal.png",
+			"orm": "res://assets/textures/people/Velvet_orm.jpg",
+			"kind": "cloth",
+			"metres": 0.34,
+			"mean": [
+				0.3192,
+				0.3192,
+				0.3192
+			]
+		},
+		"Silk": {
+			"albedo": "res://assets/textures/people/Silk_albedo.jpg",
+			"normal": "res://assets/textures/people/Silk_normal.png",
+			"orm": "res://assets/textures/people/Silk_orm.jpg",
+			"kind": "cloth",
+			"metres": 0.3,
+			"mean": [
+				0.4773,
+				0.4773,
+				0.4773
+			]
+		},
+		"Suede": {
+			"albedo": "res://assets/textures/people/Suede_albedo.jpg",
+			"normal": "res://assets/textures/people/Suede_normal.png",
+			"orm": "res://assets/textures/people/Suede_orm.jpg",
+			"kind": "cloth",
+			"metres": 0.3,
+			"mean": [
+				0.3469,
+				0.3469,
+				0.3469
+			]
+		},
+		"Yarn": {
+			"albedo": "res://assets/textures/people/Yarn_albedo.jpg",
+			"normal": "res://assets/textures/people/Yarn_normal.png",
+			"orm": "res://assets/textures/people/Yarn_orm.jpg",
+			"kind": "cloth",
+			"metres": 0.21,
+			"mean": [
+				0.3218,
+				0.3218,
+				0.3218
+			]
+		},
+		"Fur": {
+			"albedo": "res://assets/textures/people/Fur_albedo.jpg",
+			"normal": "res://assets/textures/people/Fur_normal.png",
+			"orm": "res://assets/textures/people/Fur_orm.jpg",
+			"kind": "cloth",
+			"metres": 0.24,
+			"mean": [
+				0.2789,
+				0.2789,
+				0.2789
+			]
+		},
+		"Gold": {
+			"albedo": "res://assets/textures/people/Gold_albedo.jpg",
+			"normal": "res://assets/textures/people/Gold_normal.png",
+			"orm": "res://assets/textures/people/Gold_orm.jpg",
+			"kind": "cloth",
+			"mean": [
+				0.4835,
+				0.4835,
+				0.4835
+			]
+		},
+		"Pattern_blossom": {
+			"albedo": "res://assets/textures/people/Pattern_blossom.png",
+			"kind": "pattern",
+			"metres": 0.34
+		},
+		"Pattern_stripe": {
+			"albedo": "res://assets/textures/people/Pattern_stripe.png",
+			"kind": "pattern",
+			"metres": 0.24
+		},
+		"Pattern_check": {
+			"albedo": "res://assets/textures/people/Pattern_check.png",
+			"kind": "pattern",
+			"metres": 0.3
+		},
+		"Pattern_dots": {
+			"albedo": "res://assets/textures/people/Pattern_dots.png",
+			"kind": "pattern",
+			"metres": 0.16
+		},
+		"Pattern_damask": {
+			"albedo": "res://assets/textures/people/Pattern_damask.png",
+			"kind": "pattern",
+			"metres": 0.3
+		},
+		"Pattern_diaper": {
+			"albedo": "res://assets/textures/people/Pattern_diaper.png",
+			"kind": "pattern",
+			"metres": 0.26
+		},
+		"Pattern_star": {
+			"albedo": "res://assets/textures/people/Pattern_star.png",
+			"kind": "pattern",
+			"metres": 0.42
+		},
+		"Trims": {
+			"albedo": "res://assets/textures/people/Trims.png",
+			"kind": "pattern"
+		},
+		"Hair_w_brows": {
+			"albedo": "res://assets/textures/people/Hair_w_brows_albedo.png",
+			"kind": "brow",
+			"mean": [
+				0.2214,
+				0.2214,
+				0.2214
+			]
+		},
+		"Hair_w_brows_thin": {
+			"albedo": "res://assets/textures/people/Hair_w_brows_thin_albedo.png",
+			"kind": "brow",
+			"mean": [
+				0.2145,
+				0.2145,
+				0.2145
+			]
+		},
+		"Hair_w_brows_old": {
+			"albedo": "res://assets/textures/people/Hair_w_brows_old_albedo.png",
+			"kind": "brow",
+			"mean": [
+				0.1633,
+				0.1633,
+				0.1633
+			]
+		},
+		"Hair_plait": {
+			"albedo": "res://assets/textures/people/Hair_plait_albedo.png",
+			"kind": "hair",
+			"mean": [
+				0.3072,
+				0.3072,
+				0.3072
+			]
+		},
+		"Steel": {
+			"albedo": "res://assets/textures/people/Steel_albedo.jpg",
+			"normal": "res://assets/textures/people/Steel_normal.png",
+			"orm": "res://assets/textures/people/Steel_orm.jpg",
+			"kind": "cloth",
+			"mean": [
+				0.4507,
+				0.4507,
+				0.4507
+			]
 		}
 	}
 }

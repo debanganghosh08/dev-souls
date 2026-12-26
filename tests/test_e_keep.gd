@@ -118,7 +118,7 @@ func test_what_lies_in_the_keep_has_a_floor_or_a_table_under_it() -> void:
 			for oz: int in range(-4, 5):
 				near = near or walk.floor_near(at + Vector3(ox * 0.3, 0.0, oz * 0.3), 1.1) != INF
 		assert_true(near, "%s is within reach of where somebody can stand" % raw["id"])
-	assert_eq(seen, 5, "all five were looked at")
+	assert_eq(seen, 12, "all twelve were looked at, the royal suit among them")
 
 
 func test_the_guards_of_the_keep_stand_on_its_floors() -> void:

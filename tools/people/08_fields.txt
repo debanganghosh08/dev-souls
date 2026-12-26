@@ -1,0 +1,291 @@
+# The empty stretches: farms, cottages, towers, the light, the west camp and the Between. Twenty-six women.
+== farm_corner_sw | Ashfarm Corner | yonder
+@ square=-259,-101 fire=-259,-101 field=-270,-112
+agathe | Agathe Morcant | Furrow-hand | field | tall | w | field_tunic | farm_corner_sw |
+f: If you have come to help, take the far end. If you have come to watch, stand where you are not on the seed.
+a: Back again, and still no hoe. I admire a person who holds to a principle.
+s: Three of us work ground that gave up years ago. It has not noticed yet that we are too stubborn to agree.
+s: I talk to the soil. It is the one party on this farm that never interrupts.
+p: The horse-woman has the house along the way, and we have the ground. She gets the better of it, having a mare to talk to.
+n: My back says night. The furrows say one more. I side with my back, being fond of it.
+r: Let it come down. I have carried water to this field by hand, and the sky does it for nothing.
+1: When I took the plough here it turned up an iron hook, such as you hang a lamp from. A long way from any wall. {trust=1}
+2: The old furrows all bend round one spot, by the hedge. You plough round a thing when you mean it to stay. {trust=2}
+3: There is a post foot under there. I put the earth back. People left things at the shrine on the rim when they quit the Vale. I think whoever lit this went that way. Only think. {trust=3} {mark=The Edge Shrine}
+
+femi | Femi Adebayo | Thatcher | craft | hourglass | k | wrap_dress | farm_corner_sw |
+f: Mind the reed bundles. Mind me too, while you are about it. I am the harder one to replace.
+a: You again. Hold this end. No, it is not a favour, it is the price of standing there looking pleased.
+s: A roof is only a great many small decisions, all leaning the same way. I wish people were.
+s: I learned on my mother's barn. She said a good thatcher is never admired, only dry.
+p: Half these roofs I could save. The other half are only waiting for somebody to stop being polite about them.
+n: I count the bundles before I sleep. There are always fewer than at noon. I suspect mice with ambitions.
+r: Now we find out which parts I did well. Do not speak to me until it stops.
+
+rowena | Rowena Tull | Seed-keeper | herb | elder | w | widow | farm_corner_sw |
+f: Sit, if your knees are as old as mine. No? Then stand there and be insufferable.
+a: Still walking about. Good. I had put you down in my head as one of the ones that last.
+s: I keep the seed. Beans, barley, a little flax. Whatever happens to us, somebody will want to plant something.
+s: My husband sowed by the moon. I sow when the ground is warm. We argued it for thirty years and both ate.
+p: This farm fed forty once. I was one of the mouths. Now I am the pantry.
+n: The seed jars sleep by my bed. They are better company than he was, and they do not snore.
+r: Damp is the enemy. Not wolves, not the grey. Damp. Shut the lid.
+
+== village_farm_corner | The Village Farm | yonder
+@ square=-240,107 fire=-240,107 field=-251,120 market=-238,108
+delphine | Delphine Arkwright | Egg-seller | stall | round | a | market_stripe | village_farm_corner |
+f: Eggs. Brown ones, mostly. The hens do not take requests and neither do I, though you may try me.
+a: My favourite customer, who buys nothing. Come closer, the basket does not bite.
+s: Eleven hens and a cockerel who thinks he arranged the sunrise. There has not been a proper one in years. He carries on.
+s: I count in eggs. A blanket is nine. A pair of boots is forty. A kind word I give away, when the laying is good.
+p: The village is down the slope, what stands of it. I sell to whoever walks up. It weeds out the idle.
+n: The hens go in at dusk and I count them twice. Foxes can count as well.
+r: Wet hens look at you as though you did it. I have stopped apologising.
+1: One of my hens lays by the old well-stone and nowhere else. I moved her three times. She walks back. {trust=1}
+2: I dug there to see. Under the stone is a tin of tally sticks, a household's debts. All of them scored through. Somebody forgave the lot before leaving. {trust=2}
+3: I kept one stick. It has a name half burnt off. I hold it when the trade is bad and I want to be unkind. Here, take some honey before I turn sentimental. {trust=3} {gives=heather_honey}
+
+oksana | Oksana Bell | Haymaker | field | tall | b | plaid_shawl | village_farm_corner |
+f: Look at the height on the pair of us. You could be useful in a loft.
+a: There you are. I saved you the heavy end. You may call it affection.
+s: Hay is patient work. Cut it, turn it, turn it again. Do it wrong and it heats in the stack and burns the barn out of spite.
+s: I was asked to marry once, at haymaking. I said ask me when it is in. It has never quite all been in.
+p: Good flat ground and a view of ruins. You get used to the ruins. The flat ground you never stop being thankful for.
+n: I watch the stacks after dark. A warm stack smells of bread, and then it is too late.
+r: Rain on cut hay. Say nothing comforting. There is nothing comforting.
+
+adaeze | Adaeze Northcott | Yard-keeper | sweep | hourglass | k | kirtle_apron | village_farm_corner |
+f: Wipe your feet. I know it is a yard. Wipe them anyway.
+a: You wiped them. I saw. I am more touched than I intend to show.
+s: Somebody has to keep the yard. Leave it a week and the place begins to think it has been abandoned.
+s: I sweep round the others' tools. I know who never puts a thing back. I am saving it for a day when it will do the most harm.
+p: Three houses' worth of broken tile in that corner. I sort it. A whole one is a good day.
+n: A clean yard shows a track. In the morning I read who came. Mostly hedgehogs.
+r: The drain is blocked. It is always the drain. I knew it last week and hoped.
+
+== village_shack | The Village Shack | yonder
+@ square=-245,146 fire=-245,146
+jinhua | Jinhua Salter | Basket-weaver | craft | slim | a | orchard_wrap | village_shack |
+f: Talk if you like. I can weave and listen. I cannot weave and count, so ask me no numbers.
+a: You are back. Sit on the good stool. It is good on two legs and hopeful on the third.
+s: Willow from the river, soaked a night. It does what you ask while it is wet. After that it keeps your mistakes for good.
+s: A basket is mostly holes. People pay for it just the same, and I have never liked to point it out.
+p: The shack leans east. I lean a little west when I work and we call it level.
+n: I weave by feel after dark. In the morning I see what I have done, and sometimes it is better.
+r: The rods stay supple in this. It is the one weather that takes my side.
+
+mab | Mab Cotterill | Mender | craft | elder | w | travel_hood | village_shack |
+f: Take that coat off. No, I am not being forward. There is a hole in the elbow and it offends me.
+a: The traveller, with a fresh tear. You do it to see me. I have decided to believe that.
+s: I darn. Socks, sacks, elbows. Thread is dear, so I unpick what is past saving and use it on what is not.
+s: I knew every household down the lane by its mending. Some of the men I could tell by one knee.
+p: Quiet, this end. The noisy ones went first. I am not saying there is a lesson in it.
+n: I cannot see to thread a needle after dusk. So I thread six before it.
+r: Nothing dries, so nobody brings me anything. I sit and wind thread and feel idle.
+
+== outskirt_cottage_n | The North Cottage | yonder
+@ square=-213,88 fire=-213,88 market=-214,89
+liesel | Liesel Furrow | Dyer | craft | round | b | tiered_skirt | outskirt_cottage_n |
+f: The blue hands are not a sickness. They are a trade. Shake one if you are brave.
+a: There is my visitor. Stand in the light, I want to see whether that colour of yours has faded.
+s: Woad for blue, onion skin for gold, and patience for both. I am short of the third.
+s: In a grey country people will give a week of bread for a yard of yellow. I do not argue with them. I eat the bread.
+p: Nobody built this cottage for a dyer. The floor tells on me. Every spill since spring.
+n: The vat must be kept warm. I get up twice to it, like a mother to nothing at all.
+r: Soft water, straight out of the sky. I put out every pot I own.
+
+nadira | Nadira Shale | Keeper of the leaving-book | learned | hourglass | b | scholar | outskirt_cottage_n |
+f: Your name, if you care to give it. I write down who passes. You may invent one, but make it a good one.
+a: I have you already. Page forty, under "came back". It is a short column, and I was pleased to use it.
+s: When the houses emptied, somebody had to set down who went which way. I had ink. That was the whole of the election.
+s: Some left a message for whoever followed. I have seventeen not yet delivered. One is only the word "sorry".
+p: From the back window you can count the chimneys. I do, when I cannot sleep. The number goes down.
+n: The dark is for copying. Old ink browns. If I do not copy it, those people go a second time.
+r: The book goes in the crock and the lid goes on. I can get wet. It cannot.
+1: Most entries are the same. A name, a road, a day. One family wrote "gone to the light". I took it for a figure of speech. {trust=1}
+2: Then I found it written eight times, by eight hands, in one month. They all took the north-west road, past the long hedge. {trust=2} {mark=The Long Hedge}
+3: The eighth added "the lamp on the hill has gone out and we are going to the next". There was no next. They had not heard. {trust=3}
+4: I have no way to tell them. I have written them under "still looking", which is not a column I had. Keep this oil. If you find a dark lamp, think of page twelve. {trust=4} {gives=lamp_oil}
+
+honor | Honor Pettifer | Physic-gardener | herb | matron | k | herb_smock | outskirt_cottage_n |
+f: Show me your hands. You have been grabbing nettles or swords. One of those I can help with.
+a: Still in one piece, or near enough. I do like to see my advice ignored so successfully.
+s: Comfrey, yarrow, a row of something the last tenant planted. I have not used it on anyone I like.
+s: People come to me for a cure and stay for a sit-down. The sit-down does most of the work.
+p: South wall, good soil, one beam about to come down. I have grown attached to the soil and given the beam a wide berth.
+n: Some leaves are best picked in the dark. Others I pick in the dark because I forgot.
+r: The garden drinks and I put my feet up. It is the only arrangement we have ever agreed on.
+
+== road_cottage | The Road Cottage | yonder
+@ square=-153,134 fire=-153,134 smithy=-152,126 market=-151,133
+cosima | Cosima Drury | Road-baker | stall | round | w | baker_gown | road_cottage |
+f: You smelled it from the bend, do not pretend you were passing. Sit, it wants a minute yet.
+a: My handsome appetite returns. I say that to all the hungry ones. I mean it to about three.
+s: Flat loaves, seeded when I have seed. A traveller cannot carry a tall one and keep any dignity.
+s: I used to bake for a wedding now and then. Now I bake for whoever is walking. The walking ones are more grateful and cry less.
+p: The roof holds, the oven draws, and the road goes past the door. I have asked for less and got it.
+n: I set the dough before I lie down. It rises while I do not. One of us should.
+r: Nobody walks in this. So I eat the stock, to save it from going stale. It is a duty.
+1: There is a loaf I put on the step each evening. It is for a carter who said she would be back by dark. That was some winters ago. {trust=1}
+2: The loaf is always gone. I am not a fool. I know about rats. Rats do not leave the cloth folded. {trust=2}
+3: I waited up once. An old man, from the hills, ashamed to ask. I went to bed and let him think I never saw. Here is a draught. Do not thank me, I shall only burn something. {trust=3} {gives=hearth_draught}
+
+teodora | Teodora Kask | Farrier | smith | smith | a | smith_apron | road_cottage |
+f: No horse? Then I cannot help your feet. I have looked at the matter before.
+a: You walk heavier on the left. It is nothing to me. It will be something to you by the month's end.
+s: I shoe what comes. Two horses and a goat this season. The goat was not my idea.
+s: A horse tells you the truth about its rider. Where they stop, what they spare. I have thought less of some fine people.
+p: The forge is a ring of stones and a bellows I stitched myself. It breathes like an old dog, and I love it.
+n: Iron shows its colour best in the dark. That is the hour for the careful work.
+r: Rain hisses on the anvil and I swear at it. We have both heard worse.
+
+ife | Ife Langley | Road-mender | sweep | tall | k | kirtle | road_cottage |
+f: You are standing in the hole I am about to fill. Unless you mean to stay, which would save me stones.
+a: Ah, the one who steps round my patches. I notice. I notice and I am grateful.
+s: One stone at a time, from here to the bend. Past the bend it is somebody else's road, and there is no somebody else.
+s: A good road is one nobody remarks on. I have had no remarks in two years. I am very proud.
+p: Every cart left a rut here. You can tell which way the village emptied. The deep ones all go out.
+n: I stack my stones by the door at dusk. Left out, they walk into other people's walls.
+r: The puddles show me my failures, very exactly. I mark each with a stick.
+
+== hill_tower_2 | The Hill Tower | yonder
+@ square=-40,-79 fire=-40,-79 post=-49,-89
+gwenllian | Gwenllian Pryce | Archer of the Hill Tower | watch | tall | w | ranger | hill_tower_2 | comp=archer:bow
+f: I saw you a long way off. I had time to decide about you. You did well, on the whole.
+a: You wave now, from the foot of the hill. Nobody waves at a lookout. I find I wait for it.
+s: The stair is half gone and I go up it every day. The half that is left and I have an understanding.
+s: I shoot what comes for the flocks. There are no flocks. I keep in practice against their return.
+p: From the top you see the river, the pond and the dark part to the north. I spend most of my time on the dark part.
+n: Night is my watch. Things move that were careful all day. So do I.
+r: Wet string. I keep a spare inside my shirt, and I will thank you not to remark on it.
+c The Cold Watch: Five storeys once, four now. I have half a stair and they have lost a whole floor. I feel better.
+c Mirror Pond: I have watched this water from up there for a year. It is bigger close to. Most things are.
+c The Sunken Field: Water where the furrows were. Stay to the ridges and let me go second. I shoot better from behind.
+c The North Watch: A hut with a fire on its roof. Warmer than my post, I grant it. I am being fair.
+1: Each evening I count the lights I can see. It was a habit of whoever had this post. The marks are cut into the sill. {trust=1}
+2: The oldest marks count nine. Then eight for a long time, and a hard scratch through the line. Then numbers falling fast. {trust=2}
+3: The last mark is nought. Below it, in another hand, one stroke. Somebody saw a light again after. I want to know which way they were facing. {trust=3}
+4: If it is north, it is past the river. I have looked until my eyes ran. Take these, and if we go, you watch the ground and I will watch for that stroke. {trust=4} {gives=throwing_knife}
+
+sakura | Sakura Penrose | Bird-counter | learned | hourglass | a | falconer | hill_tower_2 |
+f: Softly. There is a kestrel over your head and it has not made up its mind about you.
+a: The kestrel stayed this time. So shall I. You may take it as a compliment from us both.
+s: I count what flies. Which kinds, which way, how many. Birds leave a place before people know they should.
+s: I had a hawk of my own once. I let her go when I could not feed her. Some mornings I think I see her being polite to me.
+p: A broken tower is a fine thing to a bird. Six holes, no landlord. They have done better out of all this than we have.
+n: Owls only, after dark, and I count them by ear. One of them repeats herself to confuse the figures.
+r: Nothing flies. I sit with the tally and discover that I cannot add.
+
+bettany | Bettany Croft | Beacon-tender | lamp | round | b | winter_fur | hill_tower_2 |
+f: Cold up here. Warm by me, though. I run hot, everyone says so, and I have stopped arguing.
+a: Back up the hill for the view, are you? I shall assume I am the view.
+s: I lay the beacon and keep it dry. It has not been lit in my time. That is either very good news or nobody is left to answer it.
+s: I turn the wood over weekly. It is the most looked-after pile of sticks in the Vale.
+p: Wind from every side. I have tried each corner of this hill. There is no lee. There was a rumour of one.
+n: I walk round with the lantern so that anyone out there knows the tower is not empty. It is most of the job.
+r: Oilcloth over the beacon, stones on the oilcloth, me on the stones if it blows.
+
+== pond_lighthouse | The Drowned Light | yonder
+@ square=21,33 fire=21,33 water=22,36
+corisande | Corisande Lisle | Watcher on the Islet | learned | hourglass | w | petal_gown | pond_lighthouse |
+f: You swam. Or you found the shallow way and wet yourself for show. Either is welcome. I get few callers.
+a: Dripping on my step again. I have begun to leave a cloth out. Do not let it go to your head.
+s: I came to watch one light for a week and write down what it did. That was in the spring.
+s: Niamh rows out to trim it. She does not care to be watched at her work, so I study my page very hard.
+p: A rock, a tower and water all round. It was built to be seen. By whom, I have stopped pretending to know.
+n: I sit under it and it lights my page. I have never had so steady a lamp to read by, or so few things to read.
+r: Rain on the pond, the light going on above. I sit between them and feel very well placed.
+b unlaid: The water went flat tonight. No wind to account for it. As if the whole pond had let a breath go.
+1: My page has two columns, one for the flame high and one for the flame low. I ruled them very neatly. {trust=1}
+2: There is nothing in the second. Not in gales, and not in the week nobody rowed out. {trust=2}
+3: I have given up ruling columns. I sit with it instead, and I am easier in my mind than I have been in years. {trust=3} {mark=Mirror Pond}
+4: I bought this oil for it, before I understood that it does not ask for any. Take it. You have farther to go in the dark than I have. {trust=4} {gives=lamp_oil}
+
+dunya | Dunya Reth | Eel-catcher | water_edge | tall | b | summer_kirtle | pond_lighthouse |
+f: Step over the line, not on it. There is an eel at the end who has waited all day to be disappointed.
+a: You have come about the eels. Nobody comes about the eels. Humour me and say you have.
+s: I set traps at dusk and lift them at dawn. Between, I mend the ones the big one has been through.
+s: I smoke them over alder. You will smell of it for two days. People make room for you, which has its uses.
+p: My neighbour has the tower and I have the shore. We share a kettle and disagree about salt.
+n: Eels run on a dark night. So I am busy when sensible people are asleep, and cross when they are not.
+r: Good. They move in rain. So do I, but with less grace.
+
+== hermit_shack | The Hermit's Shack | yonder
+@ square=104,268 fire=104,268 field=99,263
+gerda | Gerda Moss | Forager | herb | elder | a | shepherdess | hermit_shack |
+f: If you want the hermit, that is her door. I am only the neighbour, with the better mushrooms.
+a: You found the door twice. Most people only manage it going away.
+s: Mushrooms, nettles, sloes. The meadow sets a fair table if you are not particular and have read it closely.
+s: I have eaten one wrong thing in my life. I saw colours for a day and apologised to a fence.
+p: Open grass, far from the road. Oduya and I are excellent neighbours. Some weeks we very nearly speak.
+n: I bank the fire and listen to the grass. When it stops hissing, something is standing in it.
+r: Three days after this there will be mushrooms by the north stones. Tell nobody.
+1: I keep a shelf of pebbles, one for each day. It began as a way of knowing when the sloes were due. {trust=1}
+2: A day with a visitor gets a long scratch. I went through them in the winter. There are five long ones in some hundreds. {trust=2}
+3: You are on the shelf twice now, and do not look so pleased, so is the fox. Have this, it is good for the chest. {trust=3} {gives=bitterroot_tonic}
+
+chiamaka | Chiamaka Stour | Charcoal-burner | craft | round | k | bodice_skirt | hermit_shack |
+f: That mound is alight inside. Sit on it and you will not do it twice.
+a: Here is trouble. The pleasant sort. Upwind, please, you will thank me.
+s: Cover the wood, starve it of air, watch it four days. It is the dullest work there is and it cannot be left.
+s: I am always the colour of my trade by noon. I wash on the seventh day and startle my friends.
+p: Dry ground, deadfall to hand and nobody near enough to complain of the smoke. A burner's idea of a palace.
+n: I sleep in snatches. A blue smoke means all is well. A white one means run for the turf.
+r: A little is a help. A lot gets under the covering and then I have baked a heap of wet sticks.
+
+== edge_camp_west | The West Camp | yonder
+@ square=-327,33 fire=-330,30 post=-338,24 market=-326,34
+rhona | Rhona Teague | Outrider of the West Camp | watch | hunter | w | huntress | edge_camp_west | comp=scout:spear
+f: You came in from the open side. Good. People who creep up on a camp get answered before they are asked.
+a: I knew your step this time. Do not be flattered. I know the badger's too.
+s: I go out before the others wake and see what has walked round us. Then I decide how much to tell them.
+s: There is a bear near here who has agreed with me on a boundary. He is not as strict about it as I am.
+p: Far enough from the village to be left alone, near enough to hear if something is wrong. I chose it.
+n: Half sleep, one hand on the spear. It is a bad way to rest and a good way to wake.
+r: Tracks fill. After a rain the ground is honest again, and everything on it is new.
+c Ashfarm: There is a mare here with opinions. Walk where she can see you.
+c The Overlook: I come up here to see what I missed on foot. It is always something.
+c The Long Hedge: Stay on this side of it. I have gone through, and I came out somewhere I had to think about.
+c The Fisher's Shack: Smoke and fish scales. Somebody has a sensible life here. I could not bear it for a week.
+
+akua | Akua Fennimore | Tanner | craft | round | k | fur_coat | edge_camp_west |
+f: Yes, that is me you can smell. It is the hides. Mostly the hides.
+a: Still willing to come near. That is either affection or a cold in the nose.
+s: Scrape, soak, stretch, and do not ask what goes in the soak. I will tell you, and you will be sorry.
+s: A good hide outlasts the beast, the tanner and very likely the owner. I like to make something that stays.
+p: They put me downwind. I was not consulted. I have the better view and I have not mentioned it.
+n: By the fire I work the leather soft in my lap. It is the one part of the trade a person may do in company.
+r: Everything comes in under the awning, including me, including the smell. The others go and stand in the rain.
+
+haruka | Haruka Sollis | Camp cook | stall | hourglass | a | tavern_dress | edge_camp_west |
+f: There is pottage. There is only ever pottage. Today it is very nearly a different pottage.
+a: You came back for more. Sit here by me and say something nice about it. Take your time, invent.
+s: I cooked at an inn with nine tables. Now it is one pot and two critics. The critics are worse.
+s: Feed people first and ask after. A hungry one will tell you anything, and a fed one will tell you the truth.
+p: The stones round the fire were here before us. Others camped. I have found their spoon.
+n: The pot sits at the edge of the coals till morning. Anyone coming in cold may have it. Wash the bowl.
+r: A lid, a plank over the lid, and me holding the plank. Supper is a matter of honour.
+
+== between_hall | The Between | yonder
+@ square=247,-904 fire=247,-904 post=245,-900
+isolde | Isolde Anchorhold | Reader of the arches | learned | middle | b | star_robe | between_hall |
+f: Do not be alarmed, the floor holds. It is the edge that does not. You have arrived in the middle, which shows sense.
+a: Through again. Which arch? No, do not tell me. Let me see if I can guess it from your boots.
+s: I came by an arch to stay an afternoon. That was before the winter. I have not finished reading the columns.
+s: Every gate hums its own note. I have them all by ear. I sing them when I am sure I am alone, so forget I said it.
+p: Sea all round, far below, and no way up it. A hall nobody can walk to was built by people who did not walk.
+n: The stars are very close here. I used to think that would be a comfort. It is mostly draughty.
+r: There is no roof. I have been through every column looking for one. I wear the hood and complain.
+1: There are words round the foot of each column, worn almost flat. I read them with flour and a soft brush. {trust=1}
+2: They are not prayers. They are directions, for someone carrying a flame who is not sure of the way. "Do not stop to be thanked." {trust=2}
+3: One column speaks of still water, and of lamps lit from under it. The rest of the line is gone. I have tried flour twice. {trust=3} {mark=Mirror Pond}
+4: I have read the last one. It says, "if you are reading, you are late, and welcome". I cried, a little, and then I was cross with the mason. Take this ash. It was with the brush. {trust=4} {gives=ash_ward}
+
+zuri | Zuri Vantry | Hall-sweeper | sweep | tall | k | may_dress | between_hall |
+f: A visitor. And me in the frock I save for visitors, which by good luck is the one I have on.
+a: I hoped that hum was you. Do not stand so near the arch, you will make me lose my place.
+s: I sweep a floor with no roof over it, on a rock with the sea all round. It is not work that ends.
+s: The dust is from somewhere. No two days the same colour. I think it comes through with the travellers.
+p: Sixteen columns. I have names for them. The leaning one is my favourite, he makes an effort.
+n: I sit against a column, out of the wind, and listen to the arches settle. They tick like a cooling pot.
+r: The rain does the floor for me, and I let it. I am not too proud.

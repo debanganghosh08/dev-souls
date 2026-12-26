@@ -4,6 +4,8 @@ render_mode cull_disabled, alpha_to_coverage;
 #include "res://scripts/systems/face.gdshaderinc"
 // Strands are cut out, never blended: they keep their place in the depth buffer and take shadows.
 uniform float cut : hint_range(0.0, 1.0) = 0.4;
+// 1 = brushed and shining
+uniform float sheen : hint_range(0.0, 1.0) = 0.0;
 // how far the light strands of the sheet stand out, in metres, so that a head of hair does not shine like a helmet
 uniform float strands : hint_range(0.0, 0.01) = 0.003;
 
@@ -38,6 +40,6 @@ void fragment() {
 	float area = dot(across, a);
 	vec3 slope = sign(area) * (dFdx(high) * a + dFdy(high) * b);
 	NORMAL = normalize(max(abs(area), 1e-9) * NORMAL - slope);
-	ROUGHNESS = 0.72;
-	SPECULAR = 0.25;
+	ROUGHNESS = 0.72 - 0.24 * sheen;
+	SPECULAR = 0.25 + 0.20 * sheen;
 }

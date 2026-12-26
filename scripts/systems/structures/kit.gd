@@ -185,6 +185,8 @@ static func make_node(piece: Dictionary, name: String) -> Node3D:
 	var mi := MeshInstance3D.new()
 	mi.name = "Mesh"
 	Dress.wear(mi, piece)
+	if not bool(piece.get("shadow", true)): # what stands indoors, where the walls have the sun already
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(mi)
 	var shapes: Array = piece["shapes"]
 	if not shapes.is_empty():

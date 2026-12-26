@@ -1,0 +1,4242 @@
+{
+	"_comment": "W23-B. Written by tools/build_people.py from tools/people/*.txt and put on the ground by tools/place_people.gd; edit the roster, not this.",
+	"women": {
+		"ysolt": {
+			"name": "Ysolt Venn",
+			"role": "Lamp-lighter",
+			"trade": "lamp",
+			"place": "Hollowmere",
+			"home": "hollowmere_townhouse_04",
+			"at": [
+				-128.5,
+				236.0
+			],
+			"look": {
+				"model": "characters/folk_w_hunter.glb",
+				"body": "hunter",
+				"skin": "w_rose",
+				"hair": "#d0ae78",
+				"hair_piece": "Wavy",
+				"dress": "travel_hood",
+				"dye": "#4d5a3c",
+				"scale": 0.994,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"aquiline": 0.56,
+						"almond": 0.46,
+						"long": 0.28
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Necklace"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Idle_Lantern",
+				"Stand"
+			],
+			"day": [
+				[
+					14.8,
+					[
+						[
+							-105.0,
+							244.3,
+							"Idle_Lantern",
+							7.0
+						],
+						[
+							-114.2,
+							250.9,
+							"Stand",
+							3.0
+						]
+					]
+				],
+				[
+					17.8,
+					[
+						[
+							-123.1,
+							254.8,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					20.3,
+					[
+						[
+							-105.0,
+							244.3,
+							"Idle_Lantern",
+							7.0
+						],
+						[
+							-114.2,
+							250.9,
+							"Idle_Lantern",
+							3.0
+						]
+					]
+				],
+				[
+					5.8,
+					[
+						[
+							-128.5,
+							236.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I light eleven lamps and put out none. Morning does that for me. It is the one thing it still does."
+				],
+				"first": "You carry no light. That is noticed here. Not held against you. Noticed.",
+				"again": "Still unlit, Wick? No hurry. The lamps have waited longer than you have walked.",
+				"night": "This is my hour. Walk beside me if you like. People are kinder to a stranger who arrives with the lamp.",
+				"rain": "Rain does not put a lamp out. Carelessness does. Rain only gets the blame.",
+				"boss": {
+					"boss_unlaid_down": "They say something under the Sallow lay down at last. I lit one extra tonight. I could not tell you why."
+				},
+				"morning": "You slept through the putting-out. Most do. There is bread, and the lamp by the door is yours to trim."
+			},
+			"story": [
+				{
+					"line": "There were nine lamps, one for each road out of Mournhearth, and nine women to keep them. The Sisterhood of the Lamp. You will not find it written. I looked."
+				},
+				{
+					"line": "Each lamp was lit from the one fire under the pond. Not a flame carried. A flame lent. My mother said the difference mattered, and died before saying why.",
+					"trust": 1.0
+				},
+				{
+					"line": "When the keep fell the nine were buried in one row, in one day, by one woman with one spade. Ask Maren who paid her. She will say nobody. That is nearly true.",
+					"trust": 2.0,
+					"mark": "The Mere Graves"
+				},
+				{
+					"line": "A lamp wants three things. Oil, glass, and a wick. We kept the oil. We kept the glass. We were told the third would come walking.",
+					"trust": 3.0,
+					"gives": "lamp_oil"
+				},
+				{
+					"line": "My mother kept the ninth lamp. Its oil is still in the house. Take some. I am tired of deciding that nobody will ever need it.",
+					"trust": 4.0,
+					"gives": "hearth_draught"
+				}
+			],
+			"bed": true
+		},
+		"brida": {
+			"name": "Brida Orrin",
+			"role": "Bell-founder",
+			"trade": "smith",
+			"place": "Hollowmere",
+			"home": "hollowmere_smithy",
+			"at": [
+				-134.5,
+				216.8
+			],
+			"look": {
+				"model": "characters/folk_w_smith.glb",
+				"body": "smith",
+				"skin": "w_olive",
+				"hair": "#3a2618",
+				"hair_piece": "Waves",
+				"dress": "smith_apron",
+				"dye": "#5a4a3a",
+				"scale": 1.01,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"diamond": 0.61,
+						"gamine": 0.44,
+						"long": 0.28
+					}
+				},
+				"jewels": [
+					"Hoops"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Fold_Arms",
+				"Stand"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							-138.3,
+							220.3,
+							"Chop",
+							9.0,
+							-134.0,
+							221.0
+						],
+						[
+							-135.0,
+							217.0,
+							"Stand",
+							3.0,
+							-134.0,
+							221.0
+						],
+						[
+							-132.4,
+							224.8,
+							"Chop",
+							7.0,
+							-134.0,
+							221.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							-108.9,
+							251.0,
+							"Stand",
+							7.0,
+							-106.2,
+							250.5
+						],
+						[
+							-108.7,
+							249.4,
+							"Talk",
+							6.0,
+							-106.2,
+							250.5
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							-138.3,
+							220.3,
+							"Chop",
+							9.0,
+							-134.0,
+							221.0
+						],
+						[
+							-135.0,
+							217.0,
+							"Stand",
+							3.0,
+							-134.0,
+							221.0
+						],
+						[
+							-132.4,
+							224.8,
+							"Chop",
+							7.0,
+							-134.0,
+							221.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							-121.4,
+							245.0,
+							"Stand",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							-134.5,
+							216.8,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I cast bells. The last one I poured cracked on the second day. I have been thinking about it for six years."
+				],
+				"first": "Mind the mould. No, it is cold. Everything here is cold. Mind it anyway, it is a habit worth keeping.",
+				"again": "You again. Good. Hold this. No, I am joking, nobody holds anything of mine.",
+				"rain": "Wet weather is good for casting. The metal cools slowly and has time to make up its mind.",
+				"boss": {
+					"boss_keel_down": "The Keel is open? Then somebody can bring me my grandmother's tongs back. She left them there in a hurry."
+				}
+			},
+			"story": [
+				{
+					"line": "The Sisters carried no bells. People think they did. They carried lamps, and the bells were ours, one to answer each lamp. Nine lamps. Nine bells.",
+					"trust": 1.0
+				},
+				{
+					"line": "When a lamp was lit, its bell was rung once. So a woman here could count the roads that were still safe without leaving her bread.",
+					"trust": 2.0
+				},
+				{
+					"line": "The chapel bell at the Quiet Bell is the ninth. It is the only one I did not have to recast. Nobody dares ring it. I should like to hear it wrong, once.",
+					"trust": 2.0,
+					"mark": "The Quiet Bell"
+				},
+				{
+					"line": "The founder's mark on all nine is a crowned A. My grandmother filed it off eight of them, on an order. She could not reach the ninth. That was her story. She was tall.",
+					"trust": 3.0,
+					"gives": "pine_resin"
+				}
+			]
+		},
+		"thessaly": {
+			"name": "Thessaly Marr",
+			"role": "Gravekeeper's Heir",
+			"trade": "grave",
+			"place": "Hollowmere",
+			"home": "hollowmere_graveyard",
+			"at": [
+				-63.9,
+				268.0
+			],
+			"look": {
+				"model": "characters/folk_w_matron.glb",
+				"body": "matron",
+				"skin": "w_fair_mid",
+				"hair": "#6e3519",
+				"hair_piece": "Bun",
+				"dress": "widow",
+				"dye": "#2a2f2c",
+				"scale": 0.972,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"diamond": 0.69,
+						"calm": 0.48,
+						"heart": 0.22
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					15.2,
+					[
+						[
+							-61.9,
+							272.8,
+							"Harvest",
+							8.0
+						],
+						[
+							-63.3,
+							267.8,
+							"Kneel_Work",
+							8.0
+						],
+						[
+							-59.4,
+							267.6,
+							"Stand",
+							5.0
+						]
+					]
+				],
+				[
+					18.2,
+					[
+						[
+							-116.1,
+							256.1,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					20.7,
+					[
+						[
+							-61.9,
+							272.8,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-63.3,
+							267.8,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-59.4,
+							267.6,
+							"Idle_Lantern",
+							5.0
+						]
+					]
+				],
+				[
+					6.2,
+					[
+						[
+							-63.9,
+							268.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"Maren is my aunt. I shall have the spade when she has done with it. She has no plans to have done with it."
+				],
+				"first": "Careful where you stand. Not for their sake. The ground is soft and I have just got it level.",
+				"again": "Back among us. Among them, I mean. I say us from habit.",
+				"night": "I keep the night here. They are no trouble. It is the living who come at night, and only to ask the dead for things.",
+				"boss": {
+					"boss_unlaid_down": "My aunt sent word. One line. \"The tenth is filled.\" She has never sent me a whole line before."
+				}
+			},
+			"story": [
+				{
+					"line": "Nine in this row, all women, all one day. The stones are blank. They asked for that. A lamp-keeper's name is the lamp, my aunt says.",
+					"trust": 1.0,
+					"mark": "The Mere Graves"
+				},
+				{
+					"line": "The tenth was dug the same day and left open. I asked who for. Aunt Maren said \"whoever the nine were waiting on\". I was seven. I slept badly.",
+					"trust": 2.0
+				},
+				{
+					"line": "I have the burial tally. Nine fees entered and paid. The hand that paid them signed with a mark, not a name. A crown, and under it somebody has scraped the page thin.",
+					"trust": 3.0
+				},
+				{
+					"line": "I think the tenth was for a queen who had nowhere else to lie. You cannot bury what has no name. You can only keep the hole tidy. I keep it very tidy.",
+					"trust": 4.0,
+					"gives": "ash_ward"
+				}
+			]
+		},
+		"marta": {
+			"name": "Marta Lowe",
+			"role": "Baker",
+			"trade": "craft",
+			"place": "Hollowmere",
+			"home": "hollowmere_market_01",
+			"at": [
+				-108.6,
+				250.9
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_rose",
+				"hair": "#94683c",
+				"hair_piece": "Curly",
+				"dress": "baker_gown",
+				"dye": "#5a6480",
+				"scale": 0.994,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"soft_square": 0.92,
+						"heart": 0.5,
+						"aquiline": 0.27
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							-108.4,
+							251.4,
+							"Kneel_Work",
+							10.0,
+							-106.0,
+							250.0
+						],
+						[
+							-108.4,
+							249.2,
+							"Stand",
+							5.0,
+							-106.0,
+							250.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							-103.4,
+							250.0,
+							"Talk",
+							7.0,
+							-106.2,
+							250.5
+						],
+						[
+							-103.6,
+							251.6,
+							"Fold_Arms",
+							6.0,
+							-106.2,
+							250.5
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							-108.4,
+							251.4,
+							"Kneel_Work",
+							10.0,
+							-106.0,
+							250.0
+						],
+						[
+							-108.4,
+							249.2,
+							"Stand",
+							5.0,
+							-106.0,
+							250.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							-126.3,
+							249.9,
+							"Stand",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							-108.6,
+							250.9,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I bake at four. The oven is the warmest thing in Hollowmere now, and I am the second. Do not tell the oven."
+				],
+				"first": "You look like somebody who has not eaten since being dead. Sit. It is only bread, it will not ask you questions.",
+				"again": "There you are. I kept a heel back. I always keep a heel back, it is how I know someone is coming.",
+				"rain": "Rain? Good. Flour behaves in the damp. People do not, but they buy more.",
+				"morning": "Up already? The loaf by the door is for you. The one beside it is for the door."
+			},
+			"bed": true
+		},
+		"edda": {
+			"name": "Edda Thrush",
+			"role": "Brewer",
+			"trade": "craft",
+			"place": "Hollowmere",
+			"home": "hollowmere_workshop_01",
+			"at": [
+				-106.5,
+				219.8
+			],
+			"look": {
+				"model": "characters/folk_w_middle.glb",
+				"body": "middle",
+				"skin": "w_fair_mid",
+				"hair": "#4b3322",
+				"hair_piece": "Wavy",
+				"dress": "bodice_skirt",
+				"dye": "#8a6a34",
+				"scale": 1.016,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"aquiline": 0.62,
+						"heart": 0.46,
+						"calm": 0.3
+					}
+				},
+				"jewels": [
+					"Drops"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							-101.6,
+							224.4,
+							"Kneel_Work",
+							10.0,
+							-106.0,
+							224.0
+						],
+						[
+							-107.8,
+							228.3,
+							"Stand",
+							5.0,
+							-106.0,
+							224.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							-112.7,
+							248.5,
+							"Stand",
+							7.0,
+							-112.9,
+							249.2
+						],
+						[
+							-113.8,
+							250.3,
+							"Talk",
+							6.0,
+							-112.9,
+							249.2
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							-101.6,
+							224.4,
+							"Kneel_Work",
+							10.0,
+							-106.0,
+							224.0
+						],
+						[
+							-107.8,
+							228.3,
+							"Stand",
+							5.0,
+							-106.0,
+							224.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							-114.5,
+							248.6,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							-106.5,
+							219.8,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Three barrels a month and nothing to put in them but ash-water and patience. Patience brews badly."
+				],
+				"first": "If you are here for the ale, it is thin. If you are here for the company, so is that. Welcome anyway.",
+				"again": "The Wick returns. I shall water the ale less. Slightly less.",
+				"night": "The night shift drinks more and says less. I prefer them."
+			},
+			"bed": true
+		},
+		"sunniva": {
+			"name": "Sunniva Hale",
+			"role": "Weaver",
+			"trade": "craft",
+			"place": "Hollowmere",
+			"home": "hollowmere_townhouse_02",
+			"at": [
+				-126.5,
+				263.0
+			],
+			"look": {
+				"model": "characters/folk_w_smith.glb",
+				"body": "smith",
+				"skin": "w_fair",
+				"hair": "#b8863a",
+				"hair_piece": "Braid",
+				"dress": "tiered_skirt",
+				"dye": "#a07328",
+				"scale": 0.987,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"full": 0.83,
+						"almond": 0.47,
+						"long": 0.29
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangle"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							-133.9,
+							256.4,
+							"Kneel_Work",
+							10.0,
+							-132.0,
+							262.0
+						],
+						[
+							-126.8,
+							262.9,
+							"Stand",
+							5.0,
+							-132.0,
+							262.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							-111.7,
+							250.1,
+							"Talk",
+							7.0,
+							-112.9,
+							249.2
+						],
+						[
+							-114.9,
+							248.8,
+							"Fold_Arms",
+							6.0,
+							-112.9,
+							249.2
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							-133.9,
+							256.4,
+							"Kneel_Work",
+							10.0,
+							-132.0,
+							262.0
+						],
+						[
+							-126.8,
+							262.9,
+							"Stand",
+							5.0,
+							-132.0,
+							262.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							-121.7,
+							257.2,
+							"Stand",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							-126.5,
+							263.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Grey wool is all that comes now. I weave it in three greys so that I can still call it a pattern."
+				],
+				"first": "Stand in the light, would you. No, I am not being friendly. I am counting threads.",
+				"again": "You have torn something since I saw you. I can always tell. Leave it, I am not offering.",
+				"boss": {
+					"boss_weaver_down": "A thing that spun, out on the reef, and you ended it? I should feel kinship. I find I do not."
+				}
+			},
+			"bed": true
+		},
+		"nkiru": {
+			"name": "Nkiru Oba",
+			"role": "Herb-wife",
+			"trade": "herb",
+			"place": "Hollowmere",
+			"home": "hollowmere_cottage_core_01",
+			"at": [
+				-149.1,
+				244.7
+			],
+			"look": {
+				"model": "characters/folk_w_round.glb",
+				"body": "round",
+				"skin": "w_ebony",
+				"hair": "#1f1814",
+				"hair_piece": "Afro",
+				"dress": "orchard_wrap",
+				"dye": "#3f6b78",
+				"scale": 1.001,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"heart": 0.6,
+						"almond": 0.48,
+						"long": 0.28
+					}
+				},
+				"jewels": [
+					"Necklace",
+					"Bangle"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Nod"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							-149.6,
+							251.3,
+							"Kneel_Work",
+							9.0
+						],
+						[
+							-149.5,
+							244.3,
+							"Harvest",
+							6.0
+						],
+						[
+							-143.8,
+							247.3,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							-115.2,
+							233.3,
+							"Stand",
+							7.0,
+							-115.8,
+							232.8
+						],
+						[
+							-116.3,
+							235.1,
+							"Talk",
+							6.0,
+							-115.8,
+							232.8
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							-149.6,
+							251.3,
+							"Kneel_Work",
+							9.0
+						],
+						[
+							-149.5,
+							244.3,
+							"Harvest",
+							6.0
+						],
+						[
+							-143.8,
+							247.3,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							-124.9,
+							247.6,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							-149.1,
+							244.7,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Half of what I grow no longer comes up. The other half comes up bitter. Bitter still works. Ask anyone I have dosed."
+				],
+				"first": "Show me your hands. Wax. I thought so. You will want something for the cracking, come winter.",
+				"again": "Hands again. Better. You have been near a fire, and good for you.",
+				"rain": "This is when the bitterroot opens. Walk round it, please, not through."
+			}
+		},
+		"mei": {
+			"name": "Mei Arrow",
+			"role": "Fletcher",
+			"trade": "craft",
+			"place": "Hollowmere",
+			"home": "hollowmere_workshop_02",
+			"at": [
+				-88.5,
+				219.8
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_ivory",
+				"hair": "#1f1814",
+				"hair_piece": "Wavy",
+				"dress": "summer_kirtle",
+				"dye": "#3f6b78",
+				"scale": 1.023,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"gamine": 0.69,
+						"long": 0.47,
+						"almond": 0.24
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Bangles"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							-90.1,
+							227.8,
+							"Kneel_Work",
+							10.0,
+							-88.0,
+							224.0
+						],
+						[
+							-87.9,
+							220.0,
+							"Stand",
+							5.0,
+							-88.0,
+							224.0
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							-116.4,
+							232.4,
+							"Talk",
+							7.0,
+							-115.8,
+							232.8
+						],
+						[
+							-118.4,
+							232.9,
+							"Fold_Arms",
+							6.0,
+							-115.8,
+							232.8
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							-90.1,
+							227.8,
+							"Kneel_Work",
+							10.0,
+							-88.0,
+							224.0
+						],
+						[
+							-87.9,
+							220.0,
+							"Stand",
+							5.0,
+							-88.0,
+							224.0
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							-114.0,
+							253.2,
+							"Stand",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							-88.5,
+							219.8,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Grey goose for the Vale, white for the islands. An arrow should look like where it is going to land."
+				],
+				"first": "Do not touch the shafts. They are drying straight and they take offence.",
+				"again": "Back, and nothing sticking out of you. My congratulations to whoever was shooting.",
+				"night": "I fletch by one candle. Two, and I start to make them pretty. Pretty arrows miss."
+			}
+		},
+		"priya": {
+			"name": "Priya Dunmore",
+			"role": "Dyer",
+			"trade": "craft",
+			"place": "Hollowmere",
+			"home": "hollowmere_workshop_03",
+			"at": [
+				-160.2,
+				218.5
+			],
+			"look": {
+				"model": "characters/folk_w_matron.glb",
+				"body": "matron",
+				"skin": "w_brown_mid",
+				"hair": "#17120f",
+				"hair_piece": "Tail",
+				"dress": "wrap_dress",
+				"dye": "#7a2f3c",
+				"scale": 0.985,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"soft_square": 0.56,
+						"calm": 0.47,
+						"round": 0.3
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							-159.9,
+							216.0,
+							"Kneel_Work",
+							10.0,
+							-156.0,
+							218.0
+						],
+						[
+							-152.0,
+							216.2,
+							"Stand",
+							5.0,
+							-156.0,
+							218.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							-108.9,
+							256.1,
+							"Stand",
+							7.0,
+							-108.3,
+							255.7
+						],
+						[
+							-110.0,
+							257.9,
+							"Talk",
+							6.0,
+							-108.3,
+							255.7
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							-159.9,
+							216.0,
+							"Kneel_Work",
+							10.0,
+							-156.0,
+							218.0
+						],
+						[
+							-152.0,
+							216.2,
+							"Stand",
+							5.0,
+							-156.0,
+							218.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							-125.0,
+							252.4,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							-160.2,
+							218.5,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I had seven colours when I married. I have three now, and one of them is brown. I am very good at brown."
+				],
+				"first": "Mind the vats. That one is woad. That one was woad. That one I do not discuss.",
+				"again": "You came back the same colour. People do not, always, in this country.",
+				"rain": "Rain rinses for nothing. I hang everything out and call it thrift."
+			}
+		},
+		"oona": {
+			"name": "Oona Fairweather",
+			"role": "Miller",
+			"trade": "craft",
+			"place": "Hollowmere",
+			"home": "hollowmere_mill",
+			"at": [
+				-150.1,
+				278.3
+			],
+			"look": {
+				"model": "characters/folk_w_middle.glb",
+				"body": "middle",
+				"skin": "w_fair_mid",
+				"hair": "#a5502a",
+				"hair_piece": "Bun",
+				"dress": "orchard_wrap",
+				"dye": "#a8583a",
+				"scale": 1.007,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"almond": 0.9,
+						"diamond": 0.47,
+						"aquiline": 0.27
+					}
+				},
+				"jewels": [
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							-145.7,
+							278.2,
+							"Kneel_Work",
+							10.0,
+							-148.0,
+							282.0
+						],
+						[
+							-147.0,
+							287.0,
+							"Stand",
+							5.0,
+							-148.0,
+							282.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							-107.2,
+							255.8,
+							"Talk",
+							7.0,
+							-108.3,
+							255.7
+						],
+						[
+							-108.7,
+							254.3,
+							"Fold_Arms",
+							6.0,
+							-108.3,
+							255.7
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							-145.7,
+							278.2,
+							"Kneel_Work",
+							10.0,
+							-148.0,
+							282.0
+						],
+						[
+							-147.0,
+							287.0,
+							"Stand",
+							5.0,
+							-148.0,
+							282.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							-117.3,
+							245.2,
+							"Stand",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							-150.1,
+							278.3,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"My husband's family ground here for nine lives. I married in and outlasted them. The stones do not know the difference."
+				],
+				"first": "The wheel turns when it likes. If you are waiting for flour, wait with something else to do.",
+				"again": "Still walking. Good. The mill could use the example.",
+				"boss": {
+					"boss_keel_down": "Grain used to come by the Keel, in ships. If the Keel is open, tell the ships. I have forgotten how."
+				}
+			}
+		},
+		"gytha": {
+			"name": "Gytha Stone",
+			"role": "Mason's Widow",
+			"trade": "sweep",
+			"place": "Hollowmere",
+			"home": "hollowmere_townhouse_06",
+			"at": [
+				-129.1,
+				274.7
+			],
+			"look": {
+				"model": "characters/folk_w_elder.glb",
+				"body": "elder",
+				"skin": "w_fair_old",
+				"hair": "#b3aea6",
+				"hair_piece": "Waves",
+				"dress": "widow",
+				"dye": "#24232a",
+				"scale": 0.966,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"almond": 0.91,
+						"round": 0.47,
+						"long": 0.25
+					}
+				},
+				"jewels": [
+					"Hoops"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							-128.8,
+							273.7,
+							"Harvest",
+							7.0
+						],
+						[
+							-136.8,
+							280.4,
+							"Harvest",
+							6.0
+						],
+						[
+							-134.7,
+							269.4,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							-112.9,
+							242.6,
+							"Stand",
+							7.0,
+							-112.7,
+							243.3
+						],
+						[
+							-114.0,
+							244.4,
+							"Talk",
+							6.0,
+							-112.7,
+							243.3
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							-128.8,
+							273.7,
+							"Harvest",
+							7.0
+						],
+						[
+							-136.8,
+							280.4,
+							"Harvest",
+							6.0
+						],
+						[
+							-134.7,
+							269.4,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							-118.5,
+							255.7,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							-129.1,
+							274.7,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"My man cut stone for the keep. They paid him to cut a name out of one, once. He came home and washed for an hour."
+				],
+				"first": "Wipe your feet. I know it is a street. Wipe them anyway.",
+				"again": "You. The one with the feet.",
+				"night": "I sweep at night because the ash falls at night. If it fell by day I should have a life."
+			},
+			"bed": true
+		},
+		"rhosyn": {
+			"name": "Rhosyn Pell",
+			"role": "Water-carrier",
+			"trade": "water",
+			"place": "Hollowmere",
+			"home": "hollowmere_townhouse_01",
+			"at": [
+				-128.8,
+				245.8
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_fair",
+				"hair": "#b98d5a",
+				"hair_piece": "Curls",
+				"dress": "summer_kirtle",
+				"dye": "#7a8a4e",
+				"scale": 0.988,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"full": 0.92,
+						"calm": 0.48,
+						"diamond": 0.29
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangles",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							-123.3,
+							235.8,
+							"Drink",
+							5.0,
+							-120.0,
+							237.0
+						],
+						[
+							-128.8,
+							245.8,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							-112.1,
+							244.5,
+							"Talk",
+							7.0,
+							-112.7,
+							243.3
+						],
+						[
+							-114.4,
+							242.9,
+							"Fold_Arms",
+							6.0,
+							-112.7,
+							243.3
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							-123.3,
+							235.8,
+							"Drink",
+							5.0,
+							-120.0,
+							237.0
+						],
+						[
+							-128.8,
+							245.8,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							-126.7,
+							248.5,
+							"Stand",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							-128.8,
+							245.8,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Forty pails a day. I have a name for each. No, I shall not tell you the names."
+				],
+				"first": "If you want the well, I am before you. If you want to carry for me, I am behind you.",
+				"again": "The well is still there. So am I. It is close-run, some days.",
+				"rain": "It rains, and I still carry. Rain-water is for washing. Nobody trusts it to drink. It has been through the sky."
+			},
+			"bed": true
+		},
+		"halla": {
+			"name": "Halla Brandt",
+			"role": "Shieldmaiden of the North Gate",
+			"trade": "watch",
+			"place": "Hollowmere",
+			"home": "hollowmere_gate_north",
+			"at": [
+				-120.6,
+				205.3
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_rose",
+				"hair": "#8a3a16",
+				"hair_piece": "Long",
+				"dress": "mail_surcoat",
+				"dye": "#4a4a52",
+				"scale": 1.014,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"diamond": 0.72,
+						"full": 0.5
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Necklace"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					15.2,
+					[
+						[
+							-121.5,
+							212.1,
+							"Stand",
+							9.0
+						],
+						[
+							-122.1,
+							205.0,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							-117.4,
+							210.9,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					18.2,
+					[
+						[
+							-115.0,
+							251.4,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					20.7,
+					[
+						[
+							-121.5,
+							212.1,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							-122.1,
+							205.0,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-117.4,
+							210.9,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					6.2,
+					[
+						[
+							-120.6,
+							205.3,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I hold the north gate. Nothing has come at it in two years. That is either my doing or an insult."
+				],
+				"first": "State your name. No? Then state where you woke. The grave by the pond. That will do for a name here.",
+				"again": "Wick. Pass. You are the only one this week I have not had to ask twice.",
+				"night": "Night watch. Stand where I can see you, and I will count you as one of mine.",
+				"boss": {
+					"boss_keel_down": "Hadrec is down? I trained under a woman who trained under him. She said he never once lowered the shield to look at who he was hitting."
+				}
+			},
+			"companion": {
+				"hp": 150.0,
+				"walk": 1.5,
+				"run": 8.2,
+				"prefer": 1.9,
+				"clips": {
+					"idle": "Sword_Idle",
+					"guard": "Sword_Block"
+				},
+				"moves": [
+					{
+						"id": "cut",
+						"clip": "Sword_A",
+						"windup": 0.42,
+						"active": 0.16,
+						"recovery": 0.6,
+						"damage": 17.0,
+						"reach": 2.3,
+						"arc": 110.0,
+						"max": 2.4,
+						"weight": 5.0,
+						"lunge": 1.8,
+						"next": "back"
+					},
+					{
+						"id": "back",
+						"clip": "Sword_B",
+						"windup": 0.34,
+						"active": 0.16,
+						"recovery": 0.7,
+						"damage": 15.0,
+						"reach": 2.3,
+						"arc": 120.0,
+						"max": 0.0,
+						"weight": 0.0,
+						"lunge": 1.4
+					},
+					{
+						"id": "over",
+						"clip": "Sword_Over",
+						"windup": 0.7,
+						"active": 0.16,
+						"recovery": 0.9,
+						"damage": 26.0,
+						"reach": 2.4,
+						"arc": 60.0,
+						"max": 2.8,
+						"weight": 2.0,
+						"lunge": 2.2,
+						"cooldown": 5.0
+					}
+				],
+				"kind": "fighter",
+				"right": "axe",
+				"left": "round_shield",
+				"remarks": {
+					"Castle Morrow": "I was told never to come up here armed. I was told by the people in those graves.",
+					"The Siege Ground": "Do not step on the pickets. Somebody set those in an order. Somebody always does."
+				}
+			}
+		},
+		"zainab": {
+			"name": "Zainab Marlowe",
+			"role": "Spice-seller",
+			"trade": "stall",
+			"place": "Hollowmere",
+			"home": "hollowmere_market_02",
+			"at": [
+				-108.6,
+				239.9
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_amber",
+				"hair": "#1f1814",
+				"hair_piece": "Waves",
+				"dress": "market_stripe",
+				"dye": "#5b6a4a",
+				"scale": 0.976,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"aquiline": 0.88,
+						"soft_square": 0.5,
+						"full": 0.15
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Necklace"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							-109.7,
+							248.3,
+							"Stand",
+							9.0,
+							-108.0,
+							249.0
+						],
+						[
+							-103.6,
+							249.7,
+							"Talk",
+							6.0,
+							-108.0,
+							249.0
+						],
+						[
+							-110.8,
+							249.6,
+							"Fold_Arms",
+							6.0,
+							-108.0,
+							249.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							-111.3,
+							238.1,
+							"Stand",
+							7.0,
+							-112.1,
+							238.1
+						],
+						[
+							-112.4,
+							239.9,
+							"Talk",
+							6.0,
+							-112.1,
+							238.1
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							-109.7,
+							248.3,
+							"Stand",
+							9.0,
+							-108.0,
+							249.0
+						],
+						[
+							-103.6,
+							249.7,
+							"Talk",
+							6.0,
+							-108.0,
+							249.0
+						],
+						[
+							-110.8,
+							249.6,
+							"Fold_Arms",
+							6.0,
+							-108.0,
+							249.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							-122.8,
+							255.0,
+							"Stand",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							-108.6,
+							239.9,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I came up the south road with nine sacks and a husband. I have four sacks. The arithmetic of this place is all subtraction."
+				],
+				"first": "Pepper, salt, ash. Two of them I sell. One of them I only sweep off the other two.",
+				"again": "My best customer. My only one today, which makes it easy.",
+				"rain": "Cover the saffron. No, I have none. It is what I say when it rains. It keeps my hand in."
+			}
+		},
+		"abeni": {
+			"name": "Abeni Cole",
+			"role": "Cheesewife",
+			"trade": "stall",
+			"place": "Hollowmere",
+			"home": "hollowmere_animal_pen_01",
+			"at": [
+				-94.5,
+				233.8
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_ebony",
+				"hair": "#5e4128",
+				"hair_piece": "Curls",
+				"dress": "orchard_wrap",
+				"dye": "#6b7a3a",
+				"scale": 0.994,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"heart": 0.55,
+						"full": 0.47,
+						"aquiline": 0.15
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							-108.9,
+							246.4,
+							"Stand",
+							9.0,
+							-108.0,
+							249.0
+						],
+						[
+							-110.8,
+							251.3,
+							"Talk",
+							6.0,
+							-108.0,
+							249.0
+						],
+						[
+							-111.3,
+							247.9,
+							"Fold_Arms",
+							6.0,
+							-108.0,
+							249.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							-112.8,
+							238.0,
+							"Talk",
+							7.0,
+							-112.1,
+							238.1
+						],
+						[
+							-113.9,
+							239.8,
+							"Fold_Arms",
+							6.0,
+							-112.1,
+							238.1
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							-108.9,
+							246.4,
+							"Stand",
+							9.0,
+							-108.0,
+							249.0
+						],
+						[
+							-110.8,
+							251.3,
+							"Talk",
+							6.0,
+							-108.0,
+							249.0
+						],
+						[
+							-111.3,
+							247.9,
+							"Fold_Arms",
+							6.0,
+							-108.0,
+							249.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							-122.6,
+							243.6,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							-94.5,
+							233.8,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Three goats and a temper. The temper is mine, the goats are worse."
+				],
+				"first": "Hard, soft, or the one that walks. I am joking about the last. Mostly.",
+				"again": "You are thinner. Everyone is thinner. I am doing what I can, one wheel at a time.",
+				"night": "I turn the wheels at night. A cheese is a slow animal. It likes to be visited."
+			}
+		},
+		"yuki": {
+			"name": "Yuki Hartwell",
+			"role": "Seamstress",
+			"trade": "craft",
+			"place": "Hollowmere",
+			"home": "hollowmere_townhouse_03",
+			"at": [
+				-106.5,
+				257.8
+			],
+			"look": {
+				"model": "characters/folk_w_round.glb",
+				"body": "round",
+				"skin": "w_ivory",
+				"hair": "#3a2618",
+				"hair_piece": "Bob",
+				"dress": "feast_dress",
+				"dye": "#6b1f2a",
+				"scale": 1.02,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"heart": 0.64,
+						"calm": 0.48,
+						"soft_square": 0.19
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							-105.3,
+							258.2,
+							"Kneel_Work",
+							10.0,
+							-106.0,
+							262.0
+						],
+						[
+							-109.3,
+							265.8,
+							"Stand",
+							5.0,
+							-106.0,
+							262.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							-115.3,
+							254.6,
+							"Stand",
+							7.0,
+							-115.0,
+							253.9
+						],
+						[
+							-117.3,
+							255.1,
+							"Talk",
+							6.0,
+							-115.0,
+							253.9
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							-105.3,
+							258.2,
+							"Kneel_Work",
+							10.0,
+							-106.0,
+							262.0
+						],
+						[
+							-109.3,
+							265.8,
+							"Stand",
+							5.0,
+							-106.0,
+							262.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							-116.1,
+							255.6,
+							"Stand",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							-106.5,
+							257.8,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I sew for the living and for the laid-out. The laid-out do not fidget. I charge them the same."
+				],
+				"first": "That hem is a disgrace. I say it kindly. I say everything kindly, it saves time.",
+				"again": "You wore it through again. Sit. No, I do not want paying, I want it not to be seen near my door like that.",
+				"rain": "Rain on a slate roof and a needle going. I should not say so here, but I am nearly content.",
+				"morning": "I took in your sleeve while you slept. Do not thank me. It was looking at me."
+			},
+			"bed": true
+		},
+		"dorcas": {
+			"name": "Dorcas Finch",
+			"role": "Midwife",
+			"trade": "herb",
+			"place": "Hollowmere",
+			"home": "hollowmere_cottage_core_02",
+			"at": [
+				-86.4,
+				248.4
+			],
+			"look": {
+				"model": "characters/folk_w_matron.glb",
+				"body": "matron",
+				"skin": "w_fair_mid",
+				"hair": "#d0ae78",
+				"hair_piece": "Crownbraid",
+				"dress": "plaid_shawl",
+				"dye": "#6b2f2a",
+				"scale": 0.983,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"gamine": 0.7,
+						"calm": 0.49
+					}
+				},
+				"jewels": [
+					"Drops"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Nod"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							-93.9,
+							243.1,
+							"Kneel_Work",
+							9.0
+						],
+						[
+							-86.7,
+							248.1,
+							"Harvest",
+							6.0
+						],
+						[
+							-97.2,
+							252.1,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							-114.7,
+							253.2,
+							"Talk",
+							7.0,
+							-115.0,
+							253.9
+						],
+						[
+							-112.7,
+							252.7,
+							"Fold_Arms",
+							6.0,
+							-115.0,
+							253.9
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							-93.9,
+							243.1,
+							"Kneel_Work",
+							9.0
+						],
+						[
+							-86.7,
+							248.1,
+							"Harvest",
+							6.0
+						],
+						[
+							-97.2,
+							252.1,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							-127.6,
+							252.0,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							-86.4,
+							248.4,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I brought half this village into the cold. I told every one of them it would get warmer. I should like to stop lying to infants."
+				],
+				"first": "Nobody is due this month. Nobody has been due in four years. I keep the cloths boiled regardless.",
+				"again": "You look well, for a candle. I mean it. I have seen people look worse and be alive.",
+				"boss": {
+					"boss_unlaid_down": "Something laid down that should have, long ago? Then perhaps something else may get up. I shall boil the cloths again."
+				}
+			},
+			"bed": true
+		},
+		"willa": {
+			"name": "Willa Tarn",
+			"role": "Tavern-keeper",
+			"trade": "stall",
+			"place": "Hollowmere",
+			"home": "hollowmere_townhouse_07",
+			"at": [
+				-110.9,
+				275.5
+			],
+			"look": {
+				"model": "characters/folk_w_matron.glb",
+				"body": "matron",
+				"skin": "w_fair_mid",
+				"hair": "#4b3322",
+				"hair_piece": "Curly",
+				"dress": "tavern_dress",
+				"dye": "#2f5a58",
+				"scale": 1.002,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"long": 0.81,
+						"heart": 0.49,
+						"soft_square": 0.26
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangle"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							-106.2,
+							245.4,
+							"Stand",
+							9.0,
+							-108.0,
+							249.0
+						],
+						[
+							-109.0,
+							253.3,
+							"Talk",
+							6.0,
+							-108.0,
+							249.0
+						],
+						[
+							-109.2,
+							244.9,
+							"Fold_Arms",
+							6.0,
+							-108.0,
+							249.0
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							-108.6,
+							240.2,
+							"Stand",
+							7.0,
+							-106.0,
+							240.2
+						],
+						[
+							-108.4,
+							238.6,
+							"Talk",
+							6.0,
+							-106.0,
+							240.2
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							-106.2,
+							245.4,
+							"Stand",
+							9.0,
+							-108.0,
+							249.0
+						],
+						[
+							-109.0,
+							253.3,
+							"Talk",
+							6.0,
+							-108.0,
+							249.0
+						],
+						[
+							-109.2,
+							244.9,
+							"Fold_Arms",
+							6.0,
+							-108.0,
+							249.0
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							-114.5,
+							247.0,
+							"Stand",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							-110.9,
+							275.5,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"The Sitting Goose. No sign. The sign blew down, and the goose it was painted from was eaten. We are a tavern in mourning."
+				],
+				"first": "Door is open, fire is lit, bed is aired. I say that to everyone. You are the first in a year to look as though it mattered.",
+				"again": "Your corner is free. It is always free. Do not read anything into it.",
+				"night": "Last light, last cup. Stay if you are staying. I lock at midnight and I do not unlock for knocking.",
+				"morning": "Morning. You did not snore. Candles do not, I suppose. Porridge is on the hob and there is nothing in it."
+			},
+			"bed": true
+		},
+		"greta": {
+			"name": "Greta Hollis",
+			"role": "Shepherdess",
+			"trade": "field",
+			"place": "Hollowmere",
+			"home": "hollowmere_barn_mid_02",
+			"at": [
+				-141.5,
+				294.1
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_rose",
+				"hair": "#6e3519",
+				"hair_piece": "Wavy",
+				"dress": "shepherdess",
+				"dye": "#6a7a5a",
+				"scale": 1.027,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"long": 0.77,
+						"aquiline": 0.5,
+						"gamine": 0.19
+					}
+				},
+				"jewels": [
+					"Necklace",
+					"Bangle"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							-157.1,
+							302.0,
+							"Plant",
+							8.0
+						],
+						[
+							-163.9,
+							298.9,
+							"Harvest",
+							8.0
+						],
+						[
+							-157.6,
+							298.1,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							-103.5,
+							240.2,
+							"Talk",
+							7.0,
+							-106.0,
+							240.2
+						],
+						[
+							-103.1,
+							242.1,
+							"Fold_Arms",
+							6.0,
+							-106.0,
+							240.2
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							-157.1,
+							302.0,
+							"Plant",
+							8.0
+						],
+						[
+							-163.9,
+							298.9,
+							"Harvest",
+							8.0
+						],
+						[
+							-157.6,
+							298.1,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							-119.8,
+							257.9,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							-141.5,
+							294.1,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Sixty head once. Eleven now. They go into the mist one by one, like people leaving a room they find dull."
+				],
+				"first": "Have you seen a ewe with a torn ear? No. Nobody has. I ask for the conversation.",
+				"again": "Still no ewe. Still you. I am starting to prefer the arrangement.",
+				"rain": "Sheep do not mind the wet. They mind everything else."
+			}
+		},
+		"ines": {
+			"name": "Ines Calloway",
+			"role": "Candle-maker",
+			"trade": "craft",
+			"place": "Hollowmere",
+			"home": "hollowmere_cottage_mid_01",
+			"at": [
+				-70.4,
+				248.4
+			],
+			"look": {
+				"model": "characters/folk_w_elder.glb",
+				"body": "elder",
+				"skin": "w_fair_old",
+				"hair": "#8d8983",
+				"hair_piece": "Braid",
+				"dress": "baker_gown",
+				"dye": "#a0744a",
+				"scale": 1.016,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"round": 0.83,
+						"aquiline": 0.5
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Bangles"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							-70.5,
+							246.8,
+							"Kneel_Work",
+							10.0,
+							-76.0,
+							249.0
+						],
+						[
+							-77.4,
+							253.9,
+							"Stand",
+							5.0,
+							-76.0,
+							249.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							-114.4,
+							246.3,
+							"Stand",
+							7.0,
+							-115.3,
+							245.2
+						],
+						[
+							-115.6,
+							243.9,
+							"Talk",
+							6.0,
+							-115.3,
+							245.2
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							-70.5,
+							246.8,
+							"Kneel_Work",
+							10.0,
+							-76.0,
+							249.0
+						],
+						[
+							-77.4,
+							253.9,
+							"Stand",
+							5.0,
+							-76.0,
+							249.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							-123.6,
+							245.2,
+							"Stand",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							-70.4,
+							248.4,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I made the tapers for the nine lamps. Fat ones, to burn a night and a day. Nobody has ordered one since. I still make nine each spring."
+				],
+				"first": "Wax. Well now. Come here and let me look at the workmanship. Hm. Poured, not dipped. Somebody was in a hurry with you.",
+				"again": "The walking candle. Do not stand so close to my hearth, dear, I should never forgive myself.",
+				"night": "Dipping is night work. The wax sets truer when nothing is watching but me."
+			},
+			"story": [
+				{
+					"line": "Sit. You of all people should know what you are made of. Tallow for the poor, beeswax for the altar, and for the nine lamps, something else.",
+					"trust": 1.0
+				},
+				{
+					"line": "Ash from the Hearth itself, stirred into the wax. A thimble to the pound. A taper made so will not light from any fire but its own mother.",
+					"trust": 2.0
+				},
+				{
+					"line": "That is what you are, I think. Wax and Hearth-ash. Somebody made a tenth taper. I did not. I should have made the wick straighter.",
+					"trust": 3.0,
+					"gives": "hearth_draught"
+				}
+			],
+			"bed": true
+		},
+		"morwenna": {
+			"name": "Meilin Ashdown",
+			"role": "Seer",
+			"trade": "learned",
+			"place": "Hollowmere",
+			"home": "hollowmere_cottage_mid_02",
+			"at": [
+				-62.1,
+				265.8
+			],
+			"look": {
+				"model": "characters/folk_w_elder.glb",
+				"body": "elder",
+				"skin": "w_ivory_old",
+				"hair": "#b3aea6",
+				"hair_piece": "Long",
+				"dress": "star_robe",
+				"dye": "#17383a",
+				"scale": 0.992,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"round": 0.63,
+						"calm": 0.48,
+						"almond": 0.16
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					14.8,
+					[
+						[
+							-63.0,
+							265.9,
+							"Stand",
+							8.0
+						],
+						[
+							-71.4,
+							261.2,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							-63.2,
+							255.2,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					17.8,
+					[
+						[
+							-110.9,
+							251.7,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					20.3,
+					[
+						[
+							-63.0,
+							265.9,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-71.4,
+							261.2,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-63.2,
+							255.2,
+							"Idle_Lantern",
+							2.0
+						]
+					]
+				],
+				[
+					5.8,
+					[
+						[
+							-62.1,
+							265.8,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I read ash. It falls on a black cloth and I say what it looks like. It looks like ash. People pay to hear that slowly."
+				],
+				"first": "I saw you come. Not in a vision. Through the window. I am old, I am allowed windows.",
+				"again": "You are back, and I did not foresee it. I never foresee the pleasant things.",
+				"night": "Now it falls thickest. Hold out your hand. There. That one means a road. They nearly all mean a road.",
+				"boss": {
+					"boss_weaver_down": "The reef is quiet. I read that in the ash a week ago and thought it meant the washing."
+				}
+			},
+			"bed": true
+		},
+		"kezia": {
+			"name": "Kezia Brook",
+			"role": "Poultry-wife",
+			"trade": "field",
+			"place": "Hollowmere",
+			"home": "hollowmere_yard_east",
+			"at": [
+				-66.5,
+				238.1
+			],
+			"look": {
+				"model": "characters/folk_w_slim.glb",
+				"body": "slim",
+				"skin": "w_amber",
+				"hair": "#5e4128",
+				"hair_piece": "Curly",
+				"dress": "summer_kirtle",
+				"dye": "#a8583a",
+				"scale": 0.974,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"long": 0.94,
+						"almond": 0.49
+					}
+				},
+				"jewels": [
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							-156.2,
+							296.4,
+							"Plant",
+							8.0
+						],
+						[
+							-162.0,
+							304.1,
+							"Harvest",
+							8.0
+						],
+						[
+							-164.5,
+							296.7,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							-117.7,
+							244.5,
+							"Talk",
+							7.0,
+							-115.3,
+							245.2
+						],
+						[
+							-117.0,
+							242.3,
+							"Fold_Arms",
+							6.0,
+							-115.3,
+							245.2
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							-156.2,
+							296.4,
+							"Plant",
+							8.0
+						],
+						[
+							-162.0,
+							304.1,
+							"Harvest",
+							8.0
+						],
+						[
+							-164.5,
+							296.7,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							-124.8,
+							255.2,
+							"Stand",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							-66.5,
+							238.1,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Twenty hens, two eggs. I have explained their position to them. They have explained mine to me."
+				],
+				"first": "Do not chase them. They are laying out of spite as it is.",
+				"again": "The hens remember you. I can tell, they have gone quiet.",
+				"rain": "Wet hens. There is no lower thing. Go round the other way, they will want to tell you about it."
+			}
+		},
+		"tamar": {
+			"name": "Tamar Whitlock",
+			"role": "Orchard-keeper",
+			"trade": "field",
+			"place": "Hollowmere",
+			"home": "hollowmere_orchard_outer",
+			"at": [
+				-59.8,
+				216.4
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_brown",
+				"hair": "#4b3322",
+				"hair_piece": "Braid",
+				"dress": "summer_kirtle",
+				"dye": "#8a5a7a",
+				"scale": 0.996,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"almond": 0.92,
+						"soft_square": 0.46
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Anklet"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							-56.1,
+							212.0,
+							"Plant",
+							8.0
+						],
+						[
+							-59.9,
+							218.9,
+							"Harvest",
+							8.0
+						],
+						[
+							-64.0,
+							212.2,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							-112.4,
+							246.4,
+							"Stand",
+							7.0,
+							-117.4,
+							246.0
+						],
+						[
+							-121.7,
+							244.6,
+							"Talk",
+							6.0,
+							-117.4,
+							246.0
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							-56.1,
+							212.0,
+							"Plant",
+							8.0
+						],
+						[
+							-59.9,
+							218.9,
+							"Harvest",
+							8.0
+						],
+						[
+							-64.0,
+							212.2,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							-117.9,
+							243.6,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							-59.8,
+							216.4,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"My mother grafted every tree in these rows. She would say the roots are only waiting. She said the same of my father."
+				],
+				"first": "They are dead trees. I prune them all the same. A dead tree badly pruned is a disgrace twice over.",
+				"again": "One apple, since you were here. One. I have put a fence round it.",
+				"boss": {
+					"boss_unlaid_down": "The old pear by the wall has a bud on it. One. It will come to nothing. I have told nobody but you."
+				}
+			}
+		},
+		"ottilie": {
+			"name": "Ottilie Crane",
+			"role": "Schoolmistress",
+			"trade": "learned",
+			"place": "Hollowmere",
+			"home": "hollowmere_townhouse_ruined_01",
+			"at": [
+				-148.5,
+				257.8
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_fair",
+				"hair": "#a5502a",
+				"hair_piece": "Waves",
+				"dress": "scholar",
+				"dye": "#4a2f3a",
+				"scale": 1.01,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"diamond": 0.92,
+						"almond": 0.48
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangles",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							-149.5,
+							258.3,
+							"Stand",
+							8.0
+						],
+						[
+							-147.1,
+							257.7,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							-147.6,
+							265.9,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							-118.1,
+							241.1,
+							"Talk",
+							7.0,
+							-117.4,
+							246.0
+						],
+						[
+							-120.9,
+							242.7,
+							"Fold_Arms",
+							6.0,
+							-117.4,
+							246.0
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							-149.5,
+							258.3,
+							"Stand",
+							8.0
+						],
+						[
+							-147.1,
+							257.7,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							-147.6,
+							265.9,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							-116.6,
+							258.0,
+							"Stand",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							-148.5,
+							257.8,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I taught letters to forty. Then to twelve. Now I teach them to the wall, and the wall is behind in its work."
+				],
+				"first": "Sit up. Oh. Forgive me. There has been nobody to say it to, and it gets out on its own.",
+				"again": "You came back. Full marks. They are easily had these days.",
+				"night": "I read at night, aloud. The empty benches like a story. I like to think they do."
+			}
+		},
+		"saoirse": {
+			"name": "Saoirse Flint",
+			"role": "Lamp-lighter's Second",
+			"trade": "lamp",
+			"place": "Hollowmere",
+			"home": "hollowmere_shack_intact_02",
+			"at": [
+				-164.6,
+				198.9
+			],
+			"look": {
+				"model": "characters/folk_w_petite.glb",
+				"body": "petite",
+				"skin": "w_rose",
+				"hair": "#17120f",
+				"hair_piece": "Crownbraid",
+				"dress": "ranger",
+				"dye": "#5a4a34",
+				"scale": 0.982,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"soft_square": 0.9,
+						"full": 0.42
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Idle_Lantern",
+				"Stand"
+			],
+			"day": [
+				[
+					14.6,
+					[
+						[
+							-117.8,
+							244.9,
+							"Idle_Lantern",
+							7.0
+						],
+						[
+							-107.5,
+							243.3,
+							"Stand",
+							3.0
+						]
+					]
+				],
+				[
+					17.6,
+					[
+						[
+							-124.7,
+							249.5,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					20.1,
+					[
+						[
+							-117.8,
+							244.9,
+							"Idle_Lantern",
+							7.0
+						],
+						[
+							-107.5,
+							243.3,
+							"Idle_Lantern",
+							3.0
+						]
+					]
+				],
+				[
+					5.6,
+					[
+						[
+							-164.6,
+							198.9,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I walk the lamp-road ahead of her, at dusk, to see what is standing in it. There is usually something standing in it."
+				],
+				"first": "Ysolt has the lamps. I have the ladder. Guess which of us they thank.",
+				"again": "Wick. Ysolt said you would be back. I said nothing. I never bet against her.",
+				"night": "Stay behind the light and in front of me. That is the safe place. There is only the one."
+			},
+			"companion": {
+				"hp": 110.0,
+				"walk": 1.6,
+				"run": 8.6,
+				"prefer": 1.8,
+				"clips": {
+					"idle": "Stand"
+				},
+				"moves": [
+					{
+						"id": "chop",
+						"clip": "Chop",
+						"windup": 0.36,
+						"active": 0.14,
+						"recovery": 0.5,
+						"damage": 13.0,
+						"reach": 2.0,
+						"arc": 95.0,
+						"max": 2.1,
+						"weight": 5.0,
+						"lunge": 2.0,
+						"next": "again"
+					},
+					{
+						"id": "again",
+						"clip": "Sword_B",
+						"windup": 0.3,
+						"active": 0.14,
+						"recovery": 0.7,
+						"damage": 12.0,
+						"reach": 2.0,
+						"arc": 100.0,
+						"max": 0.0,
+						"weight": 0.0,
+						"lunge": 2.4
+					},
+					{
+						"id": "leap",
+						"clip": "Sword_Over",
+						"windup": 0.55,
+						"active": 0.18,
+						"recovery": 0.9,
+						"damage": 20.0,
+						"reach": 2.1,
+						"arc": 70.0,
+						"min": 2.8,
+						"max": 5.5,
+						"weight": 4.0,
+						"lunge": 9.0,
+						"cooldown": 5.0
+					}
+				],
+				"kind": "scout",
+				"right": "axe",
+				"remarks": {
+					"The Drowned Light": "That one is not ours to light. Somebody lights it. We have agreed not to ask.",
+					"The Cutting": "Lamp six stood here. The bracket is still in the rock. Look, there. Do not look long."
+				}
+			}
+		},
+		"bronwen": {
+			"name": "Bronwen Sedge",
+			"role": "Thatcher",
+			"trade": "craft",
+			"place": "Hollowmere",
+			"home": "hollowmere_barn_mid_01",
+			"at": [
+				-95.1,
+				294.7
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_olive",
+				"hair": "#6e3519",
+				"hair_piece": "Tail",
+				"dress": "summer_kirtle",
+				"dye": "#8a5a7a",
+				"scale": 1.002,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"aquiline": 0.93,
+						"diamond": 0.39,
+						"round": 0.27
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Necklace"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							-105.0,
+							294.6,
+							"Kneel_Work",
+							10.0,
+							-100.0,
+							295.0
+						],
+						[
+							-95.0,
+							294.5,
+							"Stand",
+							5.0,
+							-100.0,
+							295.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							-101.4,
+							245.1,
+							"Stand",
+							7.0,
+							-98.6,
+							244.7
+						],
+						[
+							-101.2,
+							243.5,
+							"Talk",
+							6.0,
+							-98.6,
+							244.7
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							-105.0,
+							294.6,
+							"Kneel_Work",
+							10.0,
+							-100.0,
+							295.0
+						],
+						[
+							-95.0,
+							294.5,
+							"Stand",
+							5.0,
+							-100.0,
+							295.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							-113.7,
+							250.0,
+							"Stand",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							-95.1,
+							294.7,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Reed from the Sallow made the best thatch. Nobody goes for it now. I use straw and apologise to the house."
+				],
+				"first": "Look up. That roof is mine. So is that one. The one with the hole is also mine, but I do not point at it.",
+				"again": "You are not rained on. You are welcome.",
+				"rain": "Listen. Hear that? No drip. That is me. That is thirty years of me."
+			}
+		},
+		"signe": {
+			"name": "Signe Aldergrove",
+			"role": "Horse-doctor",
+			"trade": "herb",
+			"place": "Hollowmere",
+			"home": "hollowmere_yard_west",
+			"at": [
+				-177.8,
+				253.7
+			],
+			"look": {
+				"model": "characters/folk_w_round.glb",
+				"body": "round",
+				"skin": "w_fair",
+				"hair": "#94683c",
+				"hair_piece": "Waves",
+				"dress": "riding_habit",
+				"dye": "#2a2a33",
+				"scale": 1.025,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"almond": 0.93,
+						"full": 0.47,
+						"gamine": 0.11
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Nod"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							-175.5,
+							254.9,
+							"Kneel_Work",
+							9.0
+						],
+						[
+							-180.7,
+							245.0,
+							"Harvest",
+							6.0
+						],
+						[
+							-171.5,
+							243.2,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							-97.3,
+							243.5,
+							"Talk",
+							7.0,
+							-98.6,
+							244.7
+						],
+						[
+							-98.5,
+							242.1,
+							"Fold_Arms",
+							6.0,
+							-98.6,
+							244.7
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							-175.5,
+							254.9,
+							"Kneel_Work",
+							9.0
+						],
+						[
+							-180.7,
+							245.0,
+							"Harvest",
+							6.0
+						],
+						[
+							-171.5,
+							243.2,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							-123.7,
+							257.6,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							-177.8,
+							253.7,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"There is a lame horse out by the pond that will not let me near. I leave oats. We are negotiating."
+				],
+				"first": "If it has four legs I can help. If it has two, see Nkiru. If it has none, see Thessaly.",
+				"again": "You walk evenly. I notice gaits. It is a compliment, take it.",
+				"night": "A horse sleeps standing and so, most nights, do I."
+			}
+		},
+		"leoma": {
+			"name": "Leoma Vance",
+			"role": "Chandler",
+			"trade": "stall",
+			"place": "Hollowmere",
+			"home": "hollowmere_cottage_mid_03",
+			"at": [
+				-158.0,
+				232.5
+			],
+			"look": {
+				"model": "characters/folk_w_middle.glb",
+				"body": "middle",
+				"skin": "w_brown_mid",
+				"hair": "#1f1814",
+				"hair_piece": "Bun",
+				"dress": "tavern_dress",
+				"dye": "#7a2f3c",
+				"scale": 1.003,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"heart": 0.58,
+						"round": 0.44,
+						"aquiline": 0.28
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							-107.4,
+							254.3,
+							"Stand",
+							9.0,
+							-108.0,
+							249.0
+						],
+						[
+							-112.6,
+							250.6,
+							"Talk",
+							6.0,
+							-108.0,
+							249.0
+						],
+						[
+							-103.4,
+							246.5,
+							"Fold_Arms",
+							6.0,
+							-108.0,
+							249.0
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							-125.0,
+							246.9,
+							"Stand",
+							7.0,
+							-124.1,
+							246.9
+						],
+						[
+							-124.8,
+							245.2,
+							"Talk",
+							6.0,
+							-124.1,
+							246.9
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							-107.4,
+							254.3,
+							"Stand",
+							9.0,
+							-108.0,
+							249.0
+						],
+						[
+							-112.6,
+							250.6,
+							"Talk",
+							6.0,
+							-108.0,
+							249.0
+						],
+						[
+							-103.4,
+							246.5,
+							"Fold_Arms",
+							6.0,
+							-108.0,
+							249.0
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							-121.2,
+							242.9,
+							"Stand",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							-158.0,
+							232.5,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I buy from whoever comes down the road. Nobody comes down the road. I am learning to buy from myself."
+				],
+				"first": "Rope, nails, lamp-oil, and advice. The advice is free and worth it.",
+				"again": "You broke it, or you lost it. Which? I stock both kinds of customer.",
+				"rain": "Everything I sell is better dry. So am I. Come under the awning or go away wet."
+			},
+			"bed": true
+		},
+		"annis": {
+			"name": "Annis Wray",
+			"role": "Bee-skep Weaver",
+			"trade": "craft",
+			"place": "Hollowmere",
+			"home": "hollowmere_crofts_shack",
+			"at": [
+				-78.6,
+				283.3
+			],
+			"look": {
+				"model": "characters/folk_w_hunter.glb",
+				"body": "hunter",
+				"skin": "w_olive",
+				"hair": "#3a2618",
+				"hair_piece": "Long",
+				"dress": "orchard_wrap",
+				"dye": "#7a3f5a",
+				"scale": 1.012,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"diamond": 0.82,
+						"heart": 0.49,
+						"long": 0.28
+					}
+				},
+				"jewels": [
+					"Drops"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							-74.7,
+							285.5,
+							"Kneel_Work",
+							10.0,
+							-78.0,
+							286.0
+						],
+						[
+							-78.9,
+							288.8,
+							"Stand",
+							5.0,
+							-78.0,
+							286.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							-126.5,
+							248.0,
+							"Talk",
+							7.0,
+							-124.1,
+							246.9
+						],
+						[
+							-126.4,
+							245.5,
+							"Fold_Arms",
+							6.0,
+							-124.1,
+							246.9
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							-74.7,
+							285.5,
+							"Kneel_Work",
+							10.0,
+							-78.0,
+							286.0
+						],
+						[
+							-78.9,
+							288.8,
+							"Stand",
+							5.0,
+							-78.0,
+							286.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							-114.1,
+							255.4,
+							"Fold_Arms",
+							20.0,
+							-120.0,
+							251.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							-78.6,
+							283.3,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I sell to Tamsin at the orchard shack, the last who keeps a hive. She pays in honey. I am paid perhaps twice a year."
+				],
+				"first": "Straw and bramble, coiled. A skep, for bees. I know there are no bees. One makes the house first.",
+				"again": "You again. You hum, did you know? Very faintly. I thought for a moment they had come.",
+				"boss": {
+					"boss_unlaid_down": "I heard a bee yesterday. One. It was probably a fly. I am telling people it was a bee."
+				}
+			}
+		}
+	}
+}

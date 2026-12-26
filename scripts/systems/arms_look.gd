@@ -6,10 +6,19 @@ extends RefCounted
 ## whoever asks keeps its plain shape for when it was not.
 
 const DIR := "res://assets/models/arms/"
+## The knights' arms (W23-D, tools/arms/armoury.py), built by the same tool and with a budget of their own.
+const ARMOURY := "res://assets/models/armoury/"
 const SURFACE := preload("res://scripts/systems/arms.gdshader")
 ## Items whose picture has another name than they have.
 const NAMES := {"torch": "hand_torch"}
-const UPRIGHT: Array[String] = ["shield", "round_shield", "barrel_lid", "sluice_door", "lantern"]
+const UPRIGHT: Array[String] = ["shield", "round_shield", "barrel_lid", "sluice_door", "lantern", "wayfarer_shield", "scallop_shield",
+		"morrow_sunshield", "saints_mirror"]
+## What some of them have burning in them: colour and strength.
+const FIRES := {
+	"hoar_longsword": [Color(0.45, 0.78, 1.0), 1.3], "crescent_hymn": [Color(0.42, 0.95, 0.85), 1.5], "tidebeard_axe": [Color(0.25, 0.95, 0.72), 1.2],
+	"kiln_tongue": [Color(1.0, 0.33, 0.07), 3.4], "cinder_fang": [Color(1.0, 0.36, 0.08), 3.0], "twin_vigil": [Color(1.0, 0.74, 0.34), 2.6],
+	"ravens_beak": [Color(1.0, 0.12, 0.05), 1.6], "saints_mirror": [Color(1.0, 0.82, 0.45), 1.1],
+}
 ## Point down and the edge toward -X, the side of the hand that leads when the slash comes down.
 const TURNED := Basis(Vector3(-1, 0, 0), Vector3(0, -1, 0), Vector3(0, 0, 1))
 const PART_NAME := &"Arm"
@@ -23,7 +32,8 @@ static func name_for(id: StringName) -> String:
 
 
 static func path_of(id: StringName) -> String:
-	return DIR + name_for(id) + ".glb"
+	var file: String = name_for(id) + ".glb"
+	return ARMOURY + file if ResourceLoader.exists(ARMOURY + file) else DIR + file
 
 
 static func has(id: StringName) -> bool:
@@ -42,6 +52,9 @@ static func warm(id: StringName) -> bool:
 	if not found.is_empty():
 		_meshes[name] = (found[0] as MeshInstance3D).mesh
 		_materials[name] = surface((_meshes[name] as Mesh).surface_get_material(0) as BaseMaterial3D)
+		if FIRES.has(name):
+			(_materials[name] as ShaderMaterial).set_shader_parameter(&"glow_colour", FIRES[name][0])
+			(_materials[name] as ShaderMaterial).set_shader_parameter(&"glow", FIRES[name][1])
 	scene.free()
 	return _meshes.has(name)
 

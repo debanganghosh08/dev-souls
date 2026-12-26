@@ -1,0 +1,1190 @@
+{
+	"_comment": "W23-B. Written by tools/build_people.py from tools/people/*.txt and put on the ground by tools/place_people.gd; edit the roster, not this.",
+	"women": {
+		"aurora": {
+			"name": "Aurora Tallis",
+			"role": "Keeper of the Lost Hearths",
+			"trade": "craft",
+			"place": "The South Meadow",
+			"home": "lost_hearth_south_meadow",
+			"at": [
+				57.4,
+				185.9
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_rose",
+				"hair": "#5e2a17",
+				"hair_piece": "Curls",
+				"dress": "wrap_dress",
+				"dye": "#2f5a58",
+				"scale": 0.98,
+				"grime": 0.0,
+				"jewels": [
+					"Hoops"
+				],
+				"jewel": "#c8983a",
+				"hero": "aurora"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							59.2,
+							187.9,
+							"Kneel_Work",
+							10.0,
+							60.0,
+							185.0
+						],
+						[
+							60.0,
+							182.1,
+							"Stand",
+							5.0,
+							60.0,
+							185.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							56.8,
+							185.5,
+							"Stand",
+							7.0,
+							60.0,
+							185.0
+						],
+						[
+							55.7,
+							187.3,
+							"Talk",
+							6.0,
+							60.0,
+							185.0
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							59.2,
+							187.9,
+							"Kneel_Work",
+							10.0,
+							60.0,
+							185.0
+						],
+						[
+							60.0,
+							182.1,
+							"Stand",
+							5.0,
+							60.0,
+							185.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							57.4,
+							185.4,
+							"Stand",
+							20.0,
+							60.0,
+							185.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							57.4,
+							185.9,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"water": {
+				"from": 10.8,
+				"to": 13.2,
+				"shore": "The Mirror Pond",
+				"way": [
+					45.0,
+					104.0
+				],
+				"stops": [
+					[
+						43.9,
+						75.2,
+						"Talk",
+						9.0,
+						45.0,
+						75.0
+					],
+					[
+						43.9,
+						75.2,
+						"Nod",
+						3.0,
+						45.0,
+						75.0
+					],
+					[
+						39.9,
+						78.3,
+						"Stand",
+						8.0,
+						34.0,
+						71.5
+					],
+					[
+						43.9,
+						75.2,
+						"Stand",
+						12.0,
+						45.0,
+						75.0
+					]
+				]
+			},
+			"say": {
+				"self": [
+					"I keep four fires that nobody asked for. It is a living in the sense that I am alive, and I have never once been bored.",
+					"My aunt Bethan taught me. She had it from the last woman the Hearth Sisters ever trained, who was ninety, and very cross.",
+					"People think a fire is a thing. It is a promise with wood in it. Stop bringing the wood and see how long you have a thing.",
+					"I chased a wolf off with a burning broom once. I should like to say I was brave. I was holding supper.",
+					"Somebody built this hearth for two, and then the grass came. All I did was take away the grass. Look at her. Two hundred years old and still drawing.",
+					"On a clear day I go down to the south shore of the pond, before noon. A keeper of fires ought to know what she is up against. Come by, if you like. I should like it."
+				],
+				"first": "Quick, you, with the hands. Kneel there and keep the wind off this. I shall be charming to you afterward, I promise.",
+				"again": "There you are! Sit on that side, the stones have had the sun on them. I was about to win an argument with a log.",
+				"place": "If you go by the pond, there is a glass-blower on the east shore who has asked me my name on nine separate days. Be nice to her. I am.",
+				"night": "I bank it at dark, ash over coal. Then I lie awake and listen for whether it worked, and it does, and I am proud every single time.",
+				"rain": "Rain is not the end of a hearth. You put the lid on, and sit on the lid, and sing something rude at the sky.",
+				"boss": {
+					"boss_morrow_down": "The gate is open? Then somebody go in and light a fire in that kitchen. Never mind. I am somebody. Lend me your pail."
+				},
+				"water": [
+					"You found me. I leave the fires to look after themselves till one o'clock, and they never burn better. I try not to take it personally.",
+					"Come and stand here, it is the warm side. The water is cold, the sun is not, and now the company is good as well."
+				]
+			},
+			"age": 31
+		},
+		"diya": {
+			"name": "Diya Ravell",
+			"role": "Maker of Lamp-glass",
+			"trade": "craft",
+			"place": "The Glass Shore",
+			"home": "shore_fire_east",
+			"at": [
+				98.2,
+				13.9
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_amber",
+				"hair": "#3a2618",
+				"hair_piece": "Curls",
+				"dress": "petal_gown",
+				"dye": "#3a5a44",
+				"scale": 0.955,
+				"grime": 0.0,
+				"jewels": [
+					"Jhumkas",
+					"Bangles",
+					"Necklace"
+				],
+				"jewel": "#c8983a",
+				"hero": "diya"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							100.4,
+							13.0,
+							"Kneel_Work",
+							10.0,
+							100.0,
+							15.0
+						],
+						[
+							100.5,
+							17.4,
+							"Stand",
+							5.0,
+							100.0,
+							15.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							102.0,
+							12.5,
+							"Stand",
+							7.0,
+							100.0,
+							15.0
+						],
+						[
+							100.0,
+							13.0,
+							"Talk",
+							6.0,
+							100.0,
+							15.0
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							100.4,
+							13.0,
+							"Kneel_Work",
+							10.0,
+							100.0,
+							15.0
+						],
+						[
+							100.5,
+							17.4,
+							"Stand",
+							5.0,
+							100.0,
+							15.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							101.1,
+							12.5,
+							"Fold_Arms",
+							20.0,
+							100.0,
+							15.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							98.2,
+							13.9,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"water": {
+				"from": 11.4,
+				"to": 13.6,
+				"shore": "The Mirror Pond",
+				"way": [
+					72.0,
+					82.0
+				],
+				"stops": [
+					[
+						45.5,
+						74.0,
+						"Stand",
+						9.0,
+						45.0,
+						75.0
+					],
+					[
+						45.5,
+						74.0,
+						"Nod",
+						3.0,
+						45.0,
+						75.0
+					],
+					[
+						48.3,
+						71.1,
+						"Stand",
+						8.0,
+						42.4,
+						64.3
+					],
+					[
+						45.5,
+						74.0,
+						"Talk",
+						12.0,
+						45.0,
+						75.0
+					]
+				]
+			},
+			"say": {
+				"self": [
+					"My hands know things I do not. I pick up the pipe and they are off like two old horses going home, and I only follow along.",
+					"Good glass is sand that has been forgiven. My teacher said that. I have it written on the wall, so I may go on liking it.",
+					"I count my chimneys at dawn. If there are eleven, and I remember making none, then yesterday was a good day, and I am glad for whoever had it.",
+					"Niamh keeps the flame out there and I keep the glass round it. She tells me we have been friends for four years. I think I have excellent taste.",
+					"When it is clear I walk round to the south shore of the pond at noon. It is on my wall, so I never miss it. I shall write your name beside it, if you would come."
+				],
+				"first": "Good day, and mind the pipe, it is hot at this end. I am Diya. If we have met before, forgive me. I will explain if you sit down.",
+				"again": "Hello. You have a kind way of standing there. Have I told you about the mornings yet? No? Then come and be warm, and I shall.",
+				"place": "Travellers speak of one in a grey cloak at the castle bridge, up north, who lets nobody by and is sorry about it. I wrote that down. It seemed lonely.",
+				"night": "I like the evenings best. By evening I have a whole day in me, and I carry it about as you would a full cup.",
+				"rain": "Rain on hot glass is a small murder. In, in, bring that tray. Thank you. You did that as if you had done it before.",
+				"boss": {
+					"boss_unlaid_down": "The light burned blue, and it ran down the inside of every chimney I have. I wrote it on my wall in large letters. BLUE. DO NOT BE AFRAID."
+				},
+				"water": [
+					"Hello. I wrote on my hand, IF THE SUN IS OUT, GO TO THE WATER. Underneath, smaller, I have written, SOMEBODY NICE MAY COME. And look.",
+					"All this glass, and nobody had to blow it. I come round to this side at noon to be shown up by a pond. Stay a little? You are good to look at things with."
+				]
+			},
+			"age": 32
+		},
+		"riya": {
+			"name": "Dame Riya Sarhane",
+			"role": "Knight of the Morrow Guard",
+			"trade": "watch",
+			"place": "The Castle Bridge",
+			"home": "castle_bridge",
+			"at": [
+				259.3,
+				-310.8
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_brown",
+				"hair": "#17120f",
+				"hair_piece": "Waves",
+				"dress": "harness_gown",
+				"dye": "#5a2430",
+				"scale": 0.985,
+				"grime": 0.0,
+				"jewels": [
+					"Hoops",
+					"Bangle"
+				],
+				"jewel": "#c8983a",
+				"hero": "riya"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					12.3,
+					[
+						[
+							256.0,
+							-304.6,
+							"Stand",
+							20,
+							253.0,
+							-307.0
+						]
+					]
+				],
+				[
+					15.0,
+					[
+						[
+							255.3,
+							-303.5,
+							"Stand",
+							9.0
+						],
+						[
+							245.4,
+							-308.1,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							258.1,
+							-309.3,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					18.0,
+					[
+						[
+							256.0,
+							-304.6,
+							"Stand",
+							20.0,
+							253.0,
+							-307.0
+						]
+					]
+				],
+				[
+					20.5,
+					[
+						[
+							255.3,
+							-303.5,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							245.4,
+							-308.1,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							258.1,
+							-309.3,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					6.0,
+					[
+						[
+							259.3,
+							-310.8,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				12.0
+			],
+			"water": {
+				"from": 13.4,
+				"to": 15.5,
+				"shore": "The Castle Shallows",
+				"way": [
+					273.0,
+					-298.0
+				],
+				"stops": [
+					[
+						294.0,
+						-277.0,
+						"Stand",
+						14.0,
+						291.7,
+						-268.3
+					],
+					[
+						290.2,
+						-278.1,
+						"Stand",
+						8.0,
+						287.9,
+						-269.4
+					],
+					[
+						294.0,
+						-277.0,
+						"Nod",
+						3.0,
+						291.7,
+						-268.3
+					],
+					[
+						297.8,
+						-275.9,
+						"Stand",
+						8.0,
+						295.5,
+						-267.2
+					]
+				]
+			},
+			"say": {
+				"self": [
+					"I have the watch until I am relieved. Nobody has come to relieve me. You will see the difficulty.",
+					"They say the Morrow Guard went grey behind the gate. I was on this side of it when it closed. I do not call that luck. I have not found the word.",
+					"I polish the harness every day. It is not vanity. It is the only conversation in which I get the last word.",
+					"In clear weather I take two hours off the bridge, past one o'clock. Down the bank, east of it, by the shallows. I tell you so that you know where to report."
+				],
+				"first": "That is near enough. The bridge is shut, by order of a lord who has not given an order in eleven years. I did not say it was a good post.",
+				"again": "You again. The bridge is still shut. I am still on it. One of us ought to learn something.",
+				"place": "Good bridge. Three piers, one bad. I have asked for mortar in writing. My letters go into the castle and are not refused.",
+				"night": "Most of my watch is dark. One learns the river by ear. It says the same thing all night, and by dawn one has begun to agree with it.",
+				"rain": "Yes, I am wet. No, I am not coming under a tree. A tree is eleven paces from the bridge.",
+				"boss": {
+					"boss_morrow_down": "So he is down. Eleven years I have stood with my back to him. I should like a moment, if you please. Facing the other way."
+				},
+				"water": [
+					"I can see the bridge from here. I am therefore on watch. If you were to stand beside me, that would be two on watch, and quite in order.",
+					"Two hours by the water, in clear weather. I put it to myself in writing and I granted it. I did not foresee you. I have no objection to you."
+				]
+			},
+			"age": 34
+		},
+		"sophie": {
+			"name": "Sophie Linnet",
+			"role": "Map-maker and Star-watcher",
+			"trade": "learned",
+			"place": "The Rim Camp",
+			"home": "southeast_camp",
+			"at": [
+				260.0,
+				240.5
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_fair",
+				"hair": "#3a2618",
+				"hair_piece": "Waves",
+				"dress": "star_robe",
+				"dye": "#17383a",
+				"scale": 0.965,
+				"grime": 0.0,
+				"jewels": [
+					"Drops"
+				],
+				"jewel": "#c8983a",
+				"hero": "sophie"
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					12.5,
+					[
+						[
+							258.1,
+							238.7,
+							"Fold_Arms",
+							20,
+							262.0,
+							240.0
+						]
+					]
+				],
+				[
+					15.2,
+					[
+						[
+							263.5,
+							241.5,
+							"Stand",
+							8.0
+						],
+						[
+							259.6,
+							241.0,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							265.9,
+							240.7,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					18.2,
+					[
+						[
+							258.1,
+							238.7,
+							"Fold_Arms",
+							20.0,
+							262.0,
+							240.0
+						]
+					]
+				],
+				[
+					20.7,
+					[
+						[
+							263.5,
+							241.5,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							259.6,
+							241.0,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							265.9,
+							240.7,
+							"Idle_Lantern",
+							2.0
+						]
+					]
+				],
+				[
+					6.2,
+					[
+						[
+							260.0,
+							240.5,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				12.0
+			],
+			"water": {
+				"from": 12.6,
+				"to": 14.7,
+				"shore": "The Mirror Pond",
+				"way": [
+					65.0,
+					95.0
+				],
+				"stops": [
+					[
+						43.9,
+						77.1,
+						"Stand",
+						9.0,
+						45.0,
+						75.0
+					],
+					[
+						43.9,
+						77.1,
+						"Nod",
+						3.0,
+						45.0,
+						75.0
+					],
+					[
+						41.6,
+						79.4,
+						"Stand",
+						8.0,
+						35.7,
+						72.6
+					],
+					[
+						43.9,
+						77.1,
+						"Talk",
+						12.0,
+						45.0,
+						75.0
+					]
+				]
+			},
+			"say": {
+				"self": [
+					"I draw places I have not been to. It began as a mistake. I was copying a coast and my hand went on after the coast had stopped.",
+					"There is a town I have drawn eleven times. It has a yellow door. I know which stair creaks. I do not know what country it is in.",
+					"The woman at the Overlook draws what she can see, and she does it far better than I. We write to each other. She is worried about me.",
+					"When there is no cloud I walk all the way to the pond, a little after noon, the south shore. It is a long way for a small water. I have put a dotted line on the map, for you."
+				],
+				"first": "Oh. You are real. Do stand still a moment. I drew somebody just there, on that slope, a month ago, and I had the cloak nearly right.",
+				"again": "You came round by the low path. I hoped you would. I had put a small dotted line for it.",
+				"place": "The country ends here, over the edge, in white. Everyone sits with their back to it. I turned my stool round the first night and never turned it back.",
+				"night": "There were more stars once. I have the old charts. I still say the names of the missing ones, in their places, so nobody moves in.",
+				"rain": "No sky tonight. I am colouring in the sea. I have never seen the sea. Do tell me if it is not like this.",
+				"water": [
+					"I drew this shore with one more person on it than there was. I did wonder who it would be. I am so glad it is you.",
+					"Look, the sky is in it. By day it is the only place I can stand over the stars and not fall in. Come a little nearer the edge. I will hold the map."
+				]
+			},
+			"story": [
+				{
+					"line": "I asked a carter to check one of mine. A well, two thorns, a wall with a gap. He came back white as milk. He had drunk from the well.",
+					"trust": 1.0
+				},
+				{
+					"line": "So I tried another. A hoop of worked stone, going into the ground, out past the Holt. I had never been east of here. You may go and count the spokes. I put nine.",
+					"trust": 2.0,
+					"mark": "The Sunken Wheel"
+				},
+				{
+					"line": "Here is what I do not tell the carter. In every one of them there is a small figure on the road, a long way off, with a light. I never mean to draw it. It is always walking toward the yellow door.",
+					"trust": 3.0
+				},
+				{
+					"line": "Last night I drew the door open. I have rolled that one up and I am not going to look at it alone. Not yet. Ask me again when the nights are longer. Take this for the road, I find I mind about your road.",
+					"trust": 3.0,
+					"gives": "lamp_oil"
+				}
+			],
+			"age": 29
+		},
+		"maya": {
+			"name": "Maya Quayle",
+			"role": "Night-ferrywoman",
+			"trade": "water_edge",
+			"place": "The Last Mouth",
+			"home": "last_mouth_fire",
+			"at": [
+				-141.8,
+				-263.1
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_amber",
+				"hair": "#17120f",
+				"hair_piece": "Waves",
+				"dress": "dancer",
+				"dye": "#a03a2c",
+				"scale": 0.97,
+				"grime": 0.0,
+				"jewels": [
+					"Hoops"
+				],
+				"jewel": "#c8983a",
+				"hero": "maya"
+			},
+			"idle": [
+				"Lean_Rail",
+				"Stand"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							-141.9,
+							-263.1,
+							"Lean_Rail",
+							9.0
+						],
+						[
+							-137.2,
+							-262.5,
+							"Throw",
+							3.0
+						],
+						[
+							-139.8,
+							-260.0,
+							"Stand",
+							6.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							-136.8,
+							-261.9,
+							"Stand",
+							7.0,
+							-140.0,
+							-262.0
+						],
+						[
+							-137.9,
+							-260.1,
+							"Talk",
+							6.0,
+							-140.0,
+							-262.0
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							-141.9,
+							-263.1,
+							"Lean_Rail",
+							9.0
+						],
+						[
+							-137.2,
+							-262.5,
+							"Throw",
+							3.0
+						],
+						[
+							-139.8,
+							-260.0,
+							"Stand",
+							6.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							-137.4,
+							-261.9,
+							"Stand",
+							20.0,
+							-140.0,
+							-262.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							-141.8,
+							-263.1,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"water": {
+				"from": 14.6,
+				"to": 16.8,
+				"shore": "The Last Mouth",
+				"way": [
+					-131.0,
+					-251.0
+				],
+				"stops": [
+					[
+						-148.0,
+						-234.0,
+						"Stand",
+						12.0,
+						-156.5,
+						-237.1
+					],
+					[
+						-147.0,
+						-237.0,
+						"Stand",
+						8.0,
+						-155.5,
+						-240.1
+					],
+					[
+						-148.0,
+						-234.0,
+						"Nod",
+						3.0,
+						-156.5,
+						-237.1
+					],
+					[
+						-150.0,
+						-231.0,
+						"Stand",
+						8.0,
+						-158.5,
+						-234.1
+					]
+				]
+			},
+			"say": {
+				"self": [
+					"Odalys runs the ferry at Riverend, with a lamp and a bell and a fair price. I run the other one. I have a very quiet oar.",
+					"What do I carry? Salt. Lamp oil. Letters. Twice, a goat. Once a man who wept the whole way over and paid me in buttons. I still have the buttons.",
+					"If I am making a great many jokes, by the way, look behind you. It is the only warning I give and I never notice I am giving it.",
+					"If the day is clear, I have the afternoon on the bank upstream of my fire, past half two. No cargo, no lamp, no goat. There is room for one more, and I do mean you."
+				],
+				"first": "Whatever it is, I never saw it, it was like that when I got here, and it fell off somebody else's cart. Good day! Now, what are we talking about?",
+				"again": "My favourite honest citizen! Quick, stand there and look respectable. It rubs off, I am told. It has not yet.",
+				"place": "The river goes over the edge just there. Everyone else moored upstream. I moored here, because who would look? Also I cannot swim. It adds something.",
+				"night": "My working hours, these. No lamp, no moon to speak of, and me telling the boat a funny story so that one of us keeps calm.",
+				"rain": "Lovely weather! Truly! No honest person is out in it. I could move a cathedral.",
+				"water": [
+					"A ferrywoman on dry land, by daylight. Tell nobody. I have a name to keep up. You, though, may tell yourself as often as you like.",
+					"No, I still cannot swim. I stand beside it and we look at each other. It is going well. Better, now there is somebody handsome to pull me out."
+				]
+			},
+			"story": [
+				{
+					"line": "There is a knight on the castle bridge who has never once taken a bribe. I tried honey. I tried flattery. I tried a goat. She said \"The goat may pass.\" I think about her a good deal, professionally.",
+					"trust": 1.0
+				},
+				{
+					"line": "In the siege year they shut the gates and the bread stopped. I had an uncle, a boat and no sense. Fourteen nights we ran flour under the castle wall. I was funny for fourteen nights. I have never been so funny.",
+					"trust": 2.0,
+					"mark": "The Siege Ground"
+				},
+				{
+					"line": "The fifteenth night I said the water looked wrong, and I said it as a joke, so he laughed. That is all. He laughed, and he went. So now you know what the jokes are for, and I would be glad if you did not say anything.",
+					"trust": 3.0
+				},
+				{
+					"line": "He had a second landing. He would never tell me where, he said I would only be clever about it. Last week somebody hung a lamp out on the far bank, at his hour, in his way. I have not gone over. I have made nine jokes about it.",
+					"trust": 3.0,
+					"gives": "smoked_eel"
+				}
+			],
+			"age": 30
+		},
+		"elara": {
+			"name": "Elara Vesper",
+			"role": "Keeper of the Lamp Library",
+			"trade": "learned",
+			"place": "The Lamp Library",
+			"home": "chapel",
+			"at": [
+				92.4,
+				119.8
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_fair",
+				"hair": "#6e3b22",
+				"hair_piece": "Curls",
+				"dress": "scholar",
+				"dye": "#4a3a2e",
+				"scale": 1.0,
+				"grime": 0.0,
+				"jewels": [
+					"Drops"
+				],
+				"jewel": "#c8983a",
+				"hero": "elara"
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							92.5,
+							119.2,
+							"Stand",
+							8.0
+						],
+						[
+							92.3,
+							121.0,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							81.7,
+							119.6,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							81.1,
+							122.4,
+							"Stand",
+							7.0,
+							87.0,
+							120.0
+						],
+						[
+							80.6,
+							121.0,
+							"Talk",
+							6.0,
+							87.0,
+							120.0
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							92.5,
+							119.2,
+							"Stand",
+							8.0
+						],
+						[
+							92.3,
+							121.0,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							81.7,
+							119.6,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							80.8,
+							122.2,
+							"Fold_Arms",
+							20.0,
+							87.0,
+							120.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							92.4,
+							119.8,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"water": {
+				"from": 12.0,
+				"to": 14.2,
+				"shore": "The Mirror Pond",
+				"way": [
+					66.0,
+					90.0
+				],
+				"stops": [
+					[
+						45.9,
+						75.8,
+						"Talk",
+						9.0,
+						45.0,
+						75.0
+					],
+					[
+						45.9,
+						75.8,
+						"Nod",
+						3.0,
+						45.0,
+						75.0
+					],
+					[
+						48.2,
+						73.5,
+						"Stand",
+						8.0,
+						42.3,
+						66.7
+					],
+					[
+						45.9,
+						75.8,
+						"Stand",
+						12.0,
+						45.0,
+						75.0
+					]
+				]
+			},
+			"say": {
+				"self": [
+					"I am consulted, you understand, from as far away as Riverend. Last year there were two letters. I answered both by return, with notes, and one correction to the question.",
+					"People run up to me in the lane and ask whether the kettle is on. I say, \"You are thinking of the other one.\" Then they look at my cuffs and apologise to the ink.",
+					"A lamp burns for a night. A sentence about a lamp, if it is exact, burns until somebody is careless with it. I am not careless. It is the whole of my character.",
+					"In clear weather I close the books at noon and go down to the south shore of the pond until two. It is the one appointment I keep without notes. You might be punctual."
+				],
+				"first": "Welcome to the Lamp Library: nine tending-books, four hundred and six letters, and one keeper. If it is the fires you want, that is Aurora, in the meadow. We are not related. I have checked.",
+				"again": "Ah, my most promising reader. I have set aside three volumes for you, in order of how much I expect you to argue with them.",
+				"place": "Sister Maud holds the chapel, and I hold what was written in it. She believes, and I verify. We take our tea together at four and neither has yet converted the other.",
+				"night": "One candle, eleven inches from the page, never nearer. I have calculated what we would lose. I did the sum once, and I do not care to do it again.",
+				"rain": "Observe the third bucket from the door. It has kept perfect time since noon. I have been reading aloud to it, and its attention is exemplary.",
+				"water": [
+					"You observe me at leisure. It is entered in my day as research. Noon to two, clear weather, one pond. I now add, one visitor, most welcome.",
+					"I had meant to count the ripples. I have lost count since you came round the shore, and I find I am not sorry. That is unlike me. Do stay."
+				]
+			},
+			"story": [
+				{
+					"line": "The nine Sisters each kept a book of her lamp: the oil, the wick, the weather, every night for some sixty years. It is the longest true thing ever written in the Vale. I am its fourth reader. I should be delighted to have a fifth.",
+					"trust": 1.0
+				},
+				{
+					"line": "Consider the last week. Nine women, nine hands, nine miles apart; and on the final night each of them wrote the same eleven words. I have compared the ink. They did not copy. There was no time to copy.",
+					"trust": 2.0,
+					"mark": "The Mere Graves"
+				},
+				{
+					"line": "I shall tell you the words when I am certain what they are. Ten I can read. The eleventh is in no tongue I possess, and I possess six. I do not enjoy saying so. Kindly observe that I have said it to you.",
+					"trust": 3.0
+				},
+				{
+					"line": "And here is a tenth book. It came last month, wrapped in sailcloth, with no letter. The hand is mine. I have not written it. You see that I am perfectly calm. Would you stay until the candle is done?",
+					"trust": 3.0,
+					"gives": "ash_ward"
+				}
+			],
+			"age": 33
+		}
+	}
+}

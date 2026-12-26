@@ -49,9 +49,9 @@ func step() -> void:
 		4:
 			if _frames >= STEP_FRAMES:
 				var panel: InventoryPanel = _main._inventory_panel
-				print("PROBE inventory open=%s rows=%d unknown=%d state=%s" % [
+				print("PROBE inventory open=%s rows=%d unknown=%d state=%s dressed=%d" % [
 					panel != null and panel.is_open(), panel.row_count() if panel != null else 0,
-					panel.unknown_count() if panel != null else 0, _main._state_name(),
+					panel.unknown_count() if panel != null else 0, _main._state_name(), _dressed(),
 				])
 				_press(&"inventory")
 				_next()
@@ -101,7 +101,7 @@ func step() -> void:
 				if _main._save != null:
 					_main._save.delete()
 				_next()
-				_main.get_tree().quit()
+				_main._quit()
 
 
 func _next() -> void:
@@ -116,3 +116,10 @@ func _press(action: StringName) -> void:
 		event.action = action
 		event.pressed = pressed
 		Input.parse_input_event(event)
+
+
+## Pieces of armour the player's body really shows, not what the bag or the flags say.
+func _dressed() -> int:
+	var player: Node = _main._find_player()
+	var wardrobe: Node = player.get_node_or_null(^"Wardrobe") if player != null else null
+	return wardrobe.call(&"armour_pieces").size() if wardrobe != null else 0

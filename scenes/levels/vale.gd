@@ -13,6 +13,8 @@ extends Node3D
 ## sweeps a grid of centres across the whole map (PROBE stream) so every site and chunk is built at least
 ## once and the content counts the older tests pin are still measured, not assumed.
 
+## Places built into the scene, and the metres from which the largest piece of each is still drawn.
+const LANDMARKS: Dictionary[NodePath, float] = {^"CastleMorrow": 900.0, ^"Village": 420.0, ^"HearthChamber": 70.0}
 const PROBE_SETTLE_FRAMES := 240
 const PROBE_MAX_FRAMES := 1500
 ## `--probe-sprint` (W8-G): once the lattice has settled, the player runs at sprint speed along a straight
@@ -143,6 +145,10 @@ func _ready() -> void:
 		_settlements.prepare(hf)
 		_settlements.settle(_spawn)
 		_settlements.track(_player)
+	# The three places that are part of this scene: a buttress of the castle is a landmark, its door hinges are not.
+	for place: NodePath in LANDMARKS:
+		if has_node(place):
+			Settlements.limit_draw(get_node(place), LANDMARKS[place], LANDMARKS[place] * 0.1)
 	# What lies about to be picked up (I-ITEMS): data/pickups/vale.json, stood up near the player.
 	var pickups: Node = get_node_or_null(^"%Pickups")
 	if pickups != null:

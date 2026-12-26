@@ -8,11 +8,56 @@ class_name PlayerLoadout
 const PRIORITY: Array[StringName] = [&"sword", &"spear", &"hammer", &"torch"]
 const TORCH := &"torch"
 ## What a traveller has at their side from the first step.
-const FIRST := &"levy_shortsword"
+const FIRST := &"wayfarer_longsword"
+## And on their back and arm (W23-D): what goes in which slot of PlayerGear.
+const FIRST_GEAR := {&"head": &"wayfarer_helm", &"chest": &"wayfarer_plate", &"hands": &"wayfarer_gauntlets",
+		&"legs": &"wayfarer_greaves", &"cloak": &"wayfarer_cape", &"shield": &"wayfarer_shield"}
+const PLAIN := &"levy_shortsword"
+## Set once the gear above was handed over, so that whoever takes it off stays without it.
+const DRESSED := &"loadout/wayfarer"
 
 
 ## Nobody walks the Vale with empty hands: whoever holds no weapon is given the plain sword. True when it was.
+## In the game itself the first gear comes with it, for old journeys too.
 static func arm(inventory: Node) -> bool:
+	var armed: bool = _arm(inventory)
+	if inventory != null and inventory.is_inside_tree():
+		dress(inventory, inventory.get_node_or_null(^"/root/Flags"))
+	return armed
+
+
+## The Wayfarer's gear, put in the bag and on, once in a journey and without a word. What somebody already wears stays
+## on: only an empty slot is filled. The sword takes the place of the plain one only for whoever has no other. The
+## choices are PlayerGear's own flags; it reads them at the end of the frame the level is entered in.
+static func dress(inventory: Node, flags: Node) -> bool:
+	if inventory == null or flags == null or flags.has(DRESSED):
+		return false
+	var held: Dictionary = inventory.to_dict()
+	var only_plain: bool = _weapons_in(inventory) == [PLAIN]
+	for id: StringName in FIRST_GEAR.values() + [FIRST]:
+		if not held.has(String(id)):
+			held[String(id)] = 1
+	inventory.restore(held)
+	for slot: StringName in FIRST_GEAR:
+		if flags.count_with_prefix("gear/%s/" % slot) == 0:
+			flags.set_flag(StringName("gear/%s/%s" % [slot, FIRST_GEAR[slot]]))
+	if only_plain:
+		flags.clear_flag(StringName("gear/weapon/%s" % PLAIN))
+		flags.set_flag(StringName("gear/weapon/%s" % FIRST))
+	flags.set_flag(DRESSED)
+	return true
+
+
+static func _weapons_in(inventory: Node) -> Array[StringName]:
+	var out: Array[StringName] = []
+	for id: Variant in inventory.items():
+		if str((inventory.definition(StringName(str(id))) as Dictionary).get("slot", "")) == "weapon" or PRIORITY.has(StringName(str(id))):
+			if StringName(str(id)) != TORCH:
+				out.append(StringName(str(id)))
+	return out
+
+
+static func _arm(inventory: Node) -> bool:
 	if inventory == null or not best_weapon(inventory) in [WeaponTable.UNARMED, TORCH]:
 		return false
 	# put in the bag, not found on the road: nothing to announce

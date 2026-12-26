@@ -105,7 +105,9 @@ func test_the_sheets_are_compressed_and_fit_the_budget() -> void:
 		assert_true(note.get_value("params", "mipmaps/generate"), "%s has mipmaps" % file)
 		for path: String in note.get_value("deps", "dest_files", []):
 			bytes += FileAccess.get_file_as_bytes(path).size()
-	assert_true(sheets >= _built().size() * 3, "colour, normal and surface sheet for each (%d)" % sheets)
+	# The armoury (tools/arms/armoury.py) lies in a folder of its own with a budget of its own: test_w23_knights.
+	var here: Array[String] = _built().filter(func(name: String) -> bool: return FileAccess.file_exists(Arms.DIR + name + ".glb.import"))
+	assert_true(not here.is_empty() and sheets >= here.size() * 3, "colour, normal and surface sheet for each (%d)" % sheets)
 	assert_true(bytes > 0 and bytes <= MOST_BYTES, "%.1f MB on the card, 40 at most" % (bytes / 1048576.0))
 
 

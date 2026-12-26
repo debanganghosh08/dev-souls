@@ -79,8 +79,16 @@
 	"quick_line": "[%s]  %s  ×%d",
 	"running_line": "%s  %d s",
 	"controls_hint": "[%s]  torch    [%s]  use    [%s]  next    [%s]  guard    [%s]  hold an enemy in view",
+	"heart_hint": "Beside a beloved:  [%s]  a kiss    hold it  an embrace    [%s]  a kind no",
 	"torch_hint": "It is dark. Press %s to raise your torch.",
 	"use_whole": "You are whole. Save it.",
 	"use_no_weapon": "There is nothing in your hand to coat.",
-	"pickup_prompt": "Take the %s"
+	"pickup_prompt": "Take the %s",
+	"talk_hint": "[1-4]  answer    [%s]  leave",
+	"talk_received": "Received: %s",
+	"talk_given": "Given: %s",
+	"talk_marked": "Worth finding: %s",
+	"talk_trust": "She thinks better of you.",
+	"talk_travels": "%s walks with you.",
+	"said_format": "%s:  %s"
 }

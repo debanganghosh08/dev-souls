@@ -22,7 +22,7 @@ const RIDGE := 520.0
 const RIDGE_STEP := 8.0
 ## Every height inside the ridge on an 8 m grid, in millimetres, folded into one number (see _ridge_digest).
 ## S2-K1 changed no terrain data; a later task that means to move the Vale's ground re-pins this.
-const RIDGE_DIGEST := 507821779
+const RIDGE_DIGEST := 1862146261
 
 var _area: Dictionary = {}
 var _hf: Heightfield

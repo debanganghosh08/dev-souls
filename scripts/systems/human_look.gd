@@ -7,6 +7,7 @@ extends RefCounted
 const CLOTH := preload("res://scripts/systems/human_cloth.gdshader")
 const SKIN := preload("res://scripts/systems/human_skin.gdshader")
 const HAIR := preload("res://scripts/systems/human_hair.gdshader")
+const MenLook := preload("res://scripts/systems/men_look.gd")
 const HAIRY: Array[String] = ["Hair", "Beard", "Brows", "Lashes"]
 ## Surfaces that keep the glb's own material: a wet eye needs nothing more, the sword is the scene's business.
 const PLAIN: Array[String] = ["Eyes", "Metal", "Metal_Dark", "Brown2"]
@@ -37,6 +38,7 @@ static func is_human(model: Node) -> bool:
 
 ## `look` may name a surface: {"grime": 0.5, "Robe": {"tint": "#8a8478"}}. `key` tells one look from another.
 static func dress(model: Node, look: Dictionary = {}, key: String = "") -> void:
+	var man: bool = MenLook.has_head(model) # his head and hands are those of the men of the Vale (W30)
 	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
 		var part: MeshInstance3D = node as MeshInstance3D
 		if part.mesh == null or part.skin == null:
@@ -46,6 +48,9 @@ static func dress(model: Node, look: Dictionary = {}, key: String = "") -> void:
 			continue
 		for s: int in part.mesh.get_surface_count():
 			var source: BaseMaterial3D = part.mesh.surface_get_material(s) as BaseMaterial3D
+			if man and source != null and MenLook.HIS.has(source.resource_name):
+				part.set_surface_override_material(s, MenLook.paint_player(part, s))
+				continue
 			if source == null or PLAIN.has(source.resource_name):
 				continue
 			part.set_surface_override_material(s, material_for(source, look, key))

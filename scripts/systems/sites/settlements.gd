@@ -38,6 +38,12 @@ const Turn := preload("res://scripts/systems/frame_turn.gd")
 @export var draw_fade: float = 30.0
 const SIGHT_LEAST := 70.0
 const SIGHT_PER_METRE := 60.0
+## What stands inside four walls, by the start of its piece's name: nobody makes it out from further off than this, and
+## the shadow it would throw falls on the floor of a room the sun does not reach. Panes and floor slabs throw none
+## worth seeing either. The square of Hollowmere drew a third of its shadows for these.
+const INDOOR_SIGHT := 45.0
+const INDOORS: Array[String] = ["home_", "hearth_living", "hearth_fire"]
+const NO_SHADOW: Array[String] = ["pane", "floor", "foundation"]
 @export var area: String = "vale"
 ## Ground sampling step under a footprint, in metres.
 @export var sample_step: float = 1.0
@@ -448,18 +454,33 @@ static func set_coerced(node: Object, key: String, value: Variant) -> void:
 
 
 func _limit_draw(node: Node) -> void:
+	limit_draw(node, draw_distance, draw_fade)
+
+
+## The same for a place that is part of the level's scene and not of the stream: `limit` is how far it is ever seen.
+static func limit_draw(node: Node, limit: float, fade: float, indoors: bool = false) -> void:
 	# A fire (W9-F) culls itself, and far shorter than a house does: its flame and its light stop at
 	# FireLight.cull_distance, so a 320 m draw range must not be written over them.
 	if node is FireLight:
 		return
+	var inside: bool = indoors or _named(node, INDOORS)
 	if node is GeometryInstance3D:
 		var g: GeometryInstance3D = node
-		var sight: float = sight_of(g, draw_distance)
+		var sight: float = sight_of(g, minf(limit, INDOOR_SIGHT) if inside else limit)
 		g.visibility_range_end = sight
-		g.visibility_range_end_margin = draw_fade * sight / draw_distance
+		g.visibility_range_end_margin = fade * sight / limit
 		g.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		if inside or _named(node, NO_SHADOW) or _named(node.get_parent(), NO_SHADOW):
+			g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for child: Node in node.get_children():
-		_limit_draw(child)
+		limit_draw(child, limit, fade, inside)
+
+
+static func _named(node: Node, starts: Array[String]) -> bool:
+	for start: String in starts:
+		if node != null and String(node.name).begins_with(start):
+			return true
+	return false
 
 
 ## How far off a piece is still drawn. A stool is a pixel at 150 m but costs a draw in every shadow cascade; a wall is

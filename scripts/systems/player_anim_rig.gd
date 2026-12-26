@@ -106,6 +106,8 @@ static func build(
 	var pick: AnimationNodeTransition = AnimationNodeTransition.new()
 	pick.xfade_time = ATTACK_CROSS if captured else 0.0
 	pick.input_count = attacks.size()
+	# without it a blow picked twice running stays frozen on its last frame
+	pick.allow_transition_to_self = true
 	root.add_node(&"AttackPick", pick)
 	for i: int in attacks.size():
 		var node_name: StringName = StringName("Attack%d" % i)

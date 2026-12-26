@@ -12,6 +12,8 @@ stands where the source's lower foot stands."""
 import json, os, site, struct, sys
 sys.path.append(site.getusersitepackages())  # python -I leaves it out
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ual_grace, ual_hands, ual_walk
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHARS = os.path.join(ROOT, "assets", "models", "characters")
@@ -20,10 +22,14 @@ GROUPS = {"a": "wick.glb", "b": "man_tunic.glb", "c": "traveller_pack.glb"}
 # the textured people (tools/build_folk.py) have a library each; `--only a,folk_man` retargets just those
 FOLK = ("man", "lad", "broad", "elder", "woman", "crone", "youth", "dead", "bones", "unlaid")
 GROUPS |= {f"folk_{n}": f"folk_{n}.glb" for n in FOLK if os.path.exists(os.path.join(CHARS, f"folk_{n}.glb"))}
+# the women of the Vale (tools/build_women.py); they have the clips of WOMEN besides, and none of the walking dead's
+GROUPS |= {f[:-4]: f for f in sorted(os.listdir(CHARS)) if f.startswith("folk_w_") and f.endswith(".glb")}
 # the player's own body; it alone also gets the clips of PLAYER
 GROUPS["wanderer"] = "wanderer.glb"
 if "--only" in sys.argv:
     GROUPS = {g: f for g, f in GROUPS.items() if g in sys.argv[sys.argv.index("--only") + 1].split(",")}
+# `--clips Walk_Slow,Walk_Formal` does those alone and leaves the others in the files as they are
+SOME = sys.argv[sys.argv.index("--clips") + 1].split(",") if "--clips" in sys.argv else None
 FPS = 30
 # out name: (library, [source clips joined end to end], loops)
 CLIPS = {
@@ -46,7 +52,19 @@ PLAYER = {
     "Roll": (1, ["Roll"], 0), "Jump_Start": (1, ["Jump_Start"], 0), "Jump_Air": (1, ["Jump_Loop"], 1), "Jump_Land": (1, ["Jump_Land"], 0),
     "Jab": (1, ["Punch_Jab"], 0), "Cross": (1, ["Punch_Cross"], 0), "Take": (1, ["PickUp_Table"], 0), "Use": (1, ["Interact"], 0),
 }
+WOMEN = {
+    "Dance": (1, ["Dance_Loop"], 1), "Sit_Down": (1, ["Sitting_Enter"], 0), "Sit_Up": (1, ["Sitting_Exit"], 0), "Take": (1, ["PickUp_Table"], 0),
+    "Use": (1, ["Interact"], 0), "Water": (2, ["Farm_Watering"], 0), "Call": (2, ["Idle_Rail_Call"], 0),
+    **{n: (1, ["Idle_Loop"], 1) for n in ual_grace.MORE},
+}
 FINGERS = {"Index": "index", "Middle": "middle", "Ring": "ring", "Pinky": "pinky"}
+LIMP = (*FINGERS, "Thumb")
+
+
+def clips_of(group):
+    if group.startswith("folk_w_"):
+        return {n: c for n, c in CLIPS.items() if not n.startswith("Zombie")} | WOMEN
+    return CLIPS | (PLAYER if group == "wanderer" else {})
 
 
 def bone_map(lib):
@@ -176,10 +194,13 @@ def retarget(group, lib_id, lib, tgt, bind, joints):
     foot_t = {s: np.linalg.inv(bind[tgt.names[f"LowerLeg.{s}"]]) @ bind[tgt.names[f"Foot.{s}"]] for s in "LR"}
     leg = lambda g, h, f: abs(g[h][1, 3] - g[f][1, 3])
     ratio = leg(bind, tgt.names["UpperLeg.L"], tgt.names["Foot.L"]) / leg(src, lib.names[m["UpperLeg.L"]], lib.names[m["Foot.L"]])
-    root_s = lib.j["scenes"][0]["nodes"][0]
+    woman = ual_grace.Rig(tgt, bind, foot_t) if group.startswith("folk_w_") else None
+    if woman:
+        woman.tips = ual_hands.tips(tgt, bind)
+        woman.open = ual_hands.OPEN.get(group, {})
     out = {}
-    for name, (which, parts, loop) in (CLIPS | (PLAYER if group == "wanderer" else {})).items():
-        if which != lib_id:
+    for name, (which, parts, loop) in clips_of(group).items():
+        if which != lib_id or (SOME and name not in SOME):
             continue
         frames = []
         for part in parts:
@@ -188,6 +209,7 @@ def retarget(group, lib_id, lib, tgt, bind, joints):
             frames += [(clip, lib.length(clip) * k / (n - 1)) for k in range(1 if frames else 0, n)]
         tracks = {names[i]: [] for i in joints}
         spots = {names[i]: [] for i in joints}
+        poses = []
         for clip, t in frames:
             gs = lib.globals(lib.sample(clip, t))
             drift = gs[lib.names["root"]][:3, 3] * np.array([1, 0, 1])
@@ -217,9 +239,23 @@ def retarget(group, lib_id, lib, tgt, bind, joints):
                     want = {s: (gs[lib.names[m[f"Foot.{s}"]]][1, 3] - src[lib.names[m[f"Foot.{s}"]]][1, 3]) * ratio + bind[tgt.names[f"Foot.{s}"]][1, 3] for s in "LR"}
                     low = min("LR", key=lambda s: want[s])
                     lift = want[low] - g[tgt.names[f"Foot.{low}"]][1, 3]
+            if woman:
+                woman.pose(g, name, t)
+            poses.append(g)
+        speed = None
+        if woman and name in ual_walk.WALKS:  # a walk is set right as a whole; it ends as it began
+            speed = ual_walk.upright(woman, bind, poses[:-1], name, FPS)
+            poses[-1] = poses[0]
+        if woman:
+            ual_hands.finish(woman, poses[:-1] if poses[-1] is poses[0] else poses, name)
+        for g in poses:
             for i in joints:
                 local = np.linalg.inv(g[tgt.parent[i]]) @ g[i]
                 q = quat(rot(local))
+                if woman and name in ual_grace.OPEN and name not in ual_hands.SHAPE and names[i][:-3] in LIMP:  # a hand at rest, not a fist
+                    flat = quat(rot(np.linalg.inv(bind[tgt.parent[i]]) @ bind[i]))
+                    q = q * 0.22 + flat * (0.78 if flat @ q > 0 else -0.78)
+                    q /= np.linalg.norm(q)
                 hist = tracks[names[i]]
                 if hist and np.dot(hist[-1], q) < 0:
                     q = -q
@@ -227,6 +263,8 @@ def retarget(group, lib_id, lib, tgt, bind, joints):
                 spots[names[i]].append([round(float(v), 7) for v in local[:3, 3]])
         moving = {n: p for n, p in spots.items() if n in ("Body", "Foot.L", "Foot.R")}
         out[name] = {"fps": FPS, "loop": loop, "length": round((len(frames) - 1) / FPS, 4), "rot": tracks, "pos": moving}
+        if speed:
+            out[name]["mps"] = round(speed, 3)  # metres a second at which her feet stand still
     return out
 
 
@@ -244,9 +282,9 @@ if __name__ == "__main__":
         # every mesh node carries the armature's own transform, so mesh space times it is model space
         bind = {j: arm @ np.linalg.inv(ibm[k]) for k, j in enumerate(skin["joints"])}
         bind_all[group] = bind
-        data = {}
+        path = os.path.join(ROOT, ".cache", "ual", f"ual_{group}.json")
+        data = json.load(open(path)) if SOME else {}
         for lib_id, lib in libs.items():
             data.update(retarget(group, lib_id, lib, tgt, bind, [j for j in skin["joints"]]))
-        path = os.path.join(ROOT, ".cache", "ual", f"ual_{group}.json")
         json.dump(data, open(path, "w"), separators=(",", ":"))
         print(group, file, len(data), "clips", os.path.getsize(path) // 1024, "KB", {n: bind[tgt.names[n]][:3, 3].round(2).tolist() for n in ("UpperArm.L", "Wrist.L", "Foot.L", "Head")})

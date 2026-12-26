@@ -50,6 +50,7 @@ func test_every_blow_can_be_asked_for() -> void:
 	var rig: PlayerAnimRig = PlayerAnimRig.build(player, stand, PlayerMoves.clip("Jog"), PlayerMoves.clip("Sprint"), stand, stand, stand, stand, blows, true)
 	_nodes.append(rig.tree)
 	var pick: AnimationNodeTransition = (rig.tree.tree_root as AnimationNodeBlendTree).get_node(&"AttackPick")
+	assert_true(pick.allow_transition_to_self, "the same blow twice running starts afresh, not frozen on its last frame")
 	for i: int in blows.size():
 		assert_eq(pick.get_input_name(i), String(PlayerAnimRig.input_of(blows[i])), "%s has its own input" % blows[i])
 

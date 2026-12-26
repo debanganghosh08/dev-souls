@@ -138,7 +138,7 @@ play.bat
 | **WASD** move | **Shift** sprint | **Space** dodge | **F** jump |
 | **E** interact | **Tab** inventory | **M** map | **Esc** pause |
 | **LMB / RMB** light / heavy attack | **T** torch | **Ctrl** guard with a shield | **Q** / **R** use / next item |
-| **X / middle mouse** lock on; flick the mouse to change target | **F3** debug readout | | |
+| **X / middle mouse** lock on; flick the mouse to change target | **F3** debug readout | **K** (pad **X**) beside a beloved: a kiss, held an embrace | **N** (pad **LB**) a kind no |
 
 A packaged Windows build is **526 MB** (`DevSouls.exe` + `DevSouls.pck`). There is no public
 release yet — see [Status](#status).

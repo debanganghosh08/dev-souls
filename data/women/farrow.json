@@ -1,0 +1,1194 @@
+{
+	"_comment": "W23-B. Written by tools/build_people.py from tools/people/*.txt and put on the ground by tools/place_people.gd; edit the roster, not this.",
+	"women": {
+		"neve": {
+			"name": "Neve Farrow",
+			"role": "Net-captain",
+			"trade": "water_edge",
+			"place": "The Farrow",
+			"home": "farrow_cot_square",
+			"at": [
+				-703.7,
+				-683.9
+			],
+			"look": {
+				"model": "characters/folk_w_elder.glb",
+				"body": "elder",
+				"skin": "w_fair_old",
+				"hair": "#b3aea6",
+				"hair_piece": "Crownbraid",
+				"dress": "plaid_shawl",
+				"dye": "#6b2f2a",
+				"scale": 0.988,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"round": 0.84,
+						"long": 0.5,
+						"heart": 0.25
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Lean_Rail",
+				"Stand"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							-714.5,
+							-701.5,
+							"Lean_Rail",
+							9.0
+						],
+						[
+							-713.1,
+							-700.7,
+							"Throw",
+							3.0
+						],
+						[
+							-714.4,
+							-699.8,
+							"Stand",
+							6.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							-696.1,
+							-691.3,
+							"Stand",
+							7.0,
+							-688.2,
+							-688.5
+						],
+						[
+							-697.8,
+							-690.3,
+							"Talk",
+							6.0,
+							-688.2,
+							-688.5
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							-714.5,
+							-701.5,
+							"Lean_Rail",
+							9.0
+						],
+						[
+							-713.1,
+							-700.7,
+							"Throw",
+							3.0
+						],
+						[
+							-714.4,
+							-699.8,
+							"Stand",
+							6.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							-696.0,
+							-691.6,
+							"Fold_Arms",
+							20.0,
+							-694.0,
+							-689.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							-703.7,
+							-683.9,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Half our bowl is under the sea. My mother's house is there, and my bed. At a spring ebb I can see the chimney. I do not look."
+				],
+				"first": "You came by the causeway, at low water. Then you have six hours, or twelve, or you are one of us. The sea decides. I only tell people.",
+				"again": "The tide let you back. It likes you. I should not lean on that.",
+				"rain": "Rain on salt water. There is no sadder sound. Come in to the smoke.",
+				"boss": {
+					"boss_weaver_down": "The Mother of the Reef. You. Well. She had four of my boats and two of my sons. I shall not thank you. I shall mend a net for you instead. It is more than thanks."
+				},
+				"morning": "The tide is out and the kettle is on. In that order. You slept in a drowned woman's sheets. I ought to have said."
+			},
+			"story": [
+				{
+					"line": "We had no lamp of the nine. Farrow never did. We had wells. Four of them, and each with a light at the bottom that was not a reflection.",
+					"trust": 1.0,
+					"mark": "The Farrow"
+				},
+				{
+					"line": "When the sea came in, three wells went salt. The lights went out in them one by one, like houses going to bed. The fourth is the open well in the square. Look down it.",
+					"trust": 2.0
+				},
+				{
+					"line": "A Sister came, before the end. She let her lamp down the open well on a line, as far as it would go. She pulled it up lit. She said, \"It reaches further than we thought.\"",
+					"trust": 3.0
+				},
+				{
+					"line": "So what you are looking for is under more than a pond. It is under us as well, and under the sea between. Carry that. And this, it is all the Farrow has.",
+					"trust": 4.0,
+					"gives": "smoked_eel"
+				}
+			],
+			"bed": true
+		},
+		"tova": {
+			"name": "Tova Reed",
+			"role": "Archer of the Gate",
+			"trade": "watch",
+			"place": "The Farrow",
+			"home": "farrow_gate",
+			"at": [
+				-658.0,
+				-657.3
+			],
+			"look": {
+				"model": "characters/folk_w_round.glb",
+				"body": "round",
+				"skin": "w_fair",
+				"hair": "#4b3322",
+				"hair_piece": "Curls",
+				"dress": "huntress",
+				"dye": "#46382c",
+				"scale": 0.983,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"aquiline": 0.9,
+						"gamine": 0.48
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Necklace"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					14.6,
+					[
+						[
+							-659.2,
+							-663.1,
+							"Stand",
+							9.0
+						],
+						[
+							-658.0,
+							-657.4,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							-663.1,
+							-659.9,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					17.6,
+					[
+						[
+							-700.5,
+							-687.1,
+							"Stand",
+							20.0,
+							-694.0,
+							-689.0
+						]
+					]
+				],
+				[
+					20.1,
+					[
+						[
+							-659.2,
+							-663.1,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							-658.0,
+							-657.4,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-663.1,
+							-659.9,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					5.6,
+					[
+						[
+							-658.0,
+							-657.3,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I hold the gate with a bow, because the gate is open on one side. It was built to keep out the land. Nobody thought of the sea."
+				],
+				"first": "Hands. Good. You may come as far as the square. Further, and I shall want to know your mother's name.",
+				"again": "The Wick. Come through. I have stopped counting your arrows for you.",
+				"night": "I shoot by ear after dark. Speak before you move. Then move."
+			},
+			"companion": {
+				"hp": 95.0,
+				"walk": 1.5,
+				"run": 8.4,
+				"prefer": 11.0,
+				"clips": {
+					"idle": "Stand"
+				},
+				"moves": [
+					{
+						"id": "loose",
+						"clip": "Idle_Gun_Pointing",
+						"windup": 0.9,
+						"active": 0.1,
+						"recovery": 0.8,
+						"damage": 15.0,
+						"reach": 0.0,
+						"arc": 0.0,
+						"min": 4.5,
+						"max": 22.0,
+						"weight": 5.0,
+						"lunge": 0.0,
+						"shot": {
+							"speed": 24.0,
+							"drop": 2.0,
+							"model": "items/arrow.glb"
+						},
+						"cooldown": 1.2
+					},
+					{
+						"id": "kick",
+						"clip": "Kick_Right",
+						"windup": 0.4,
+						"active": 0.14,
+						"recovery": 0.8,
+						"damage": 8.0,
+						"reach": 1.8,
+						"arc": 80.0,
+						"max": 1.8,
+						"weight": 5.0,
+						"lunge": 1.0
+					}
+				],
+				"kind": "archer",
+				"right": "bow",
+				"remarks": {
+					"The Farrow": "Home. Mind the wells. Not all of them are covered.",
+					"The Broken Causeway": "Count the stones as you go. If the number changes, run.",
+					"The Spine": "I can hear the reef from here. No, wait. I cannot. That is new."
+				}
+			}
+		},
+		"sunna": {
+			"name": "Sunna Brine",
+			"role": "Salt-wife",
+			"trade": "craft",
+			"place": "The Farrow",
+			"home": "farrow_shed_gate",
+			"at": [
+				-687.8,
+				-663.1
+			],
+			"look": {
+				"model": "characters/folk_w_middle.glb",
+				"body": "middle",
+				"skin": "w_fair_mid",
+				"hair": "#b8863a",
+				"hair_piece": "Curly",
+				"dress": "kirtle_apron",
+				"dye": "#8a6a34",
+				"scale": 1.005,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"full": 0.93,
+						"soft_square": 0.46,
+						"heart": 0.27
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							-688.3,
+							-663.4,
+							"Kneel_Work",
+							10.0,
+							-689.08,
+							-669.98
+						],
+						[
+							-692.3,
+							-664.1,
+							"Stand",
+							5.0,
+							-689.08,
+							-669.98
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							-695.8,
+							-693.5,
+							"Talk",
+							7.0,
+							-688.2,
+							-688.5
+						],
+						[
+							-697.9,
+							-692.3,
+							"Fold_Arms",
+							6.0,
+							-688.2,
+							-688.5
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							-688.3,
+							-663.4,
+							"Kneel_Work",
+							10.0,
+							-689.08,
+							-669.98
+						],
+						[
+							-692.3,
+							-664.1,
+							"Stand",
+							5.0,
+							-689.08,
+							-669.98
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							-696.4,
+							-694.1,
+							"Fold_Arms",
+							20.0,
+							-694.0,
+							-689.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							-687.8,
+							-663.1,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Sea in, salt out. The sea took half our village and I make it pay rent, a pan at a time."
+				],
+				"first": "Do not put your hand in the pan. It is not hot. It is only that you would spoil the salt, and it is the one thing we sell.",
+				"again": "You kept your hands out. I shall remember you fondly at the next boiling.",
+				"rain": "Rain in the pans. A day's work thinned. I shall start again tomorrow, and the sea knows it."
+			}
+		},
+		"ragna": {
+			"name": "Ragna Well-warden",
+			"role": "Well-warden",
+			"trade": "water",
+			"place": "The Farrow",
+			"home": "farrow_well_gate",
+			"at": [
+				-674.2,
+				-663.6
+			],
+			"look": {
+				"model": "characters/folk_w_matron.glb",
+				"body": "matron",
+				"skin": "w_fair_mid",
+				"hair": "#a5502a",
+				"hair_piece": "Braid",
+				"dress": "kirtle",
+				"dye": "#4d4a3f",
+				"scale": 1.028,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"heart": 0.66,
+						"gamine": 0.44,
+						"diamond": 0.14
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							-697.6,
+							-698.6,
+							"Drink",
+							5.0,
+							-700.0,
+							-700.0
+						],
+						[
+							-674.2,
+							-663.6,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							-699.5,
+							-689.4,
+							"Stand",
+							7.0,
+							-694.9,
+							-689.8
+						],
+						[
+							-699.6,
+							-691.0,
+							"Talk",
+							6.0,
+							-694.9,
+							-689.8
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							-697.6,
+							-698.6,
+							"Drink",
+							5.0,
+							-700.0,
+							-700.0
+						],
+						[
+							-674.2,
+							-663.6,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							-697.1,
+							-690.5,
+							"Stand",
+							20.0,
+							-694.0,
+							-689.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							-674.2,
+							-663.6,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Four wells, and I taste each every morning. Three are sea. I taste them all the same. One has to be told when a thing comes back."
+				],
+				"first": "Sweet or salt? You cannot tell by looking. That is what I am for.",
+				"again": "Sweet, for you. I drew it early, before the tide had its say.",
+				"boss": {
+					"boss_weaver_down": "The north well was less salt today. I tasted it twice. Do not tell Neve. She will hope."
+				}
+			}
+		},
+		"aiko": {
+			"name": "Aiko Tern",
+			"role": "Smoke-wife",
+			"trade": "craft",
+			"place": "The Farrow",
+			"home": "farrow_smokehouse",
+			"at": [
+				-693.9,
+				-698.9
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_gold",
+				"hair": "#1f1814",
+				"hair_piece": "Long",
+				"dress": "herb_smock",
+				"dye": "#8a7a4a",
+				"scale": 0.99,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"long": 0.64,
+						"full": 0.39,
+						"diamond": 0.25
+					}
+				},
+				"jewels": [
+					"Drops"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							-693.5,
+							-699.6,
+							"Kneel_Work",
+							10.0,
+							-682.0,
+							-699.68
+						],
+						[
+							-667.2,
+							-697.3,
+							"Stand",
+							5.0,
+							-682.0,
+							-699.68
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							-698.0,
+							-693.9,
+							"Talk",
+							7.0,
+							-694.9,
+							-689.8
+						],
+						[
+							-701.4,
+							-688.4,
+							"Fold_Arms",
+							6.0,
+							-694.9,
+							-689.8
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							-693.5,
+							-699.6,
+							"Kneel_Work",
+							10.0,
+							-682.0,
+							-699.68
+						],
+						[
+							-667.2,
+							-697.3,
+							"Stand",
+							5.0,
+							-682.0,
+							-699.68
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							-698.5,
+							-689.7,
+							"Fold_Arms",
+							20.0,
+							-694.0,
+							-689.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							-693.9,
+							-698.9,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Herring, eel, and the long grey thing nobody has a name for. I smoke that one longest. We call it \"the other\"."
+				],
+				"first": "Eyes will sting. That is the oak. If your throat stings, that is the fish. If neither, you are standing outside.",
+				"again": "You are getting used to it. Another month and you would not notice. Another year and you would be cured.",
+				"night": "Banking the fire. It must smoulder and never burn. I envy you, in a way. Somebody tends you."
+			}
+		},
+		"folasade": {
+			"name": "Folasade Kerr",
+			"role": "Causeway-keeper",
+			"trade": "sweep",
+			"place": "The Farrow",
+			"home": "farrow_lane_gate",
+			"at": [
+				-671.8,
+				-671.8
+			],
+			"look": {
+				"model": "characters/folk_w_slim.glb",
+				"body": "slim",
+				"skin": "w_umber",
+				"hair": "#17120f",
+				"hair_piece": "Curls",
+				"dress": "field_tunic",
+				"dye": "#8a6a34",
+				"scale": 1.012,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"gamine": 0.61,
+						"full": 0.5
+					}
+				},
+				"jewels": [
+					"Jhumkas"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							-671.2,
+							-671.9,
+							"Harvest",
+							7.0
+						],
+						[
+							-667.9,
+							-672.3,
+							"Harvest",
+							6.0
+						],
+						[
+							-673.2,
+							-669.0,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							-695.6,
+							-695.3,
+							"Stand",
+							7.0,
+							-685.8,
+							-694.2
+						],
+						[
+							-695.2,
+							-696.9,
+							"Talk",
+							6.0,
+							-685.8,
+							-694.2
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							-671.2,
+							-671.9,
+							"Harvest",
+							7.0
+						],
+						[
+							-667.9,
+							-672.3,
+							"Harvest",
+							6.0
+						],
+						[
+							-673.2,
+							-669.0,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							-695.4,
+							-695.6,
+							"Stand",
+							20.0,
+							-694.0,
+							-689.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							-671.8,
+							-671.8,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Six hours of sweeping, and the sea puts it all back. People say, why? I say, why do you make a bed?"
+				],
+				"first": "I sweep the weed off the causeway at each low water, so that it can be walked. Nobody walks it. You walked it. I could cry.",
+				"again": "My customer. I did the middle stones twice for you.",
+				"rain": "Rain on the causeway does no harm. It is fresh. The stones like a change."
+			}
+		},
+		"ylva": {
+			"name": "Ylva Skerry",
+			"role": "Boat-mender",
+			"trade": "smith",
+			"place": "The Farrow",
+			"home": "farrow_smokehouse_east",
+			"at": [
+				-703.4,
+				-756.9
+			],
+			"look": {
+				"model": "characters/folk_w_smith.glb",
+				"body": "smith",
+				"skin": "w_olive",
+				"hair": "#17120f",
+				"hair_piece": "Waves",
+				"dress": "smith_apron",
+				"dye": "#6a3f2c",
+				"scale": 1.026,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"soft_square": 0.59,
+						"diamond": 0.46,
+						"almond": 0.25
+					}
+				},
+				"jewels": [
+					"Necklace"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Fold_Arms",
+				"Stand"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							-693.9,
+							-701.3,
+							"Chop",
+							9.0,
+							-682.0,
+							-700.0
+						],
+						[
+							-694.8,
+							-697.7,
+							"Stand",
+							3.0,
+							-682.0,
+							-700.0
+						],
+						[
+							-695.3,
+							-699.4,
+							"Chop",
+							7.0,
+							-682.0,
+							-700.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							-694.2,
+							-699.3,
+							"Talk",
+							7.0,
+							-685.8,
+							-694.2
+						],
+						[
+							-693.9,
+							-700.9,
+							"Fold_Arms",
+							6.0,
+							-685.8,
+							-694.2
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							-693.9,
+							-701.3,
+							"Chop",
+							9.0,
+							-682.0,
+							-700.0
+						],
+						[
+							-694.8,
+							-697.7,
+							"Stand",
+							3.0,
+							-682.0,
+							-700.0
+						],
+						[
+							-695.3,
+							-699.4,
+							"Chop",
+							7.0,
+							-682.0,
+							-700.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							-700.0,
+							-687.1,
+							"Fold_Arms",
+							20.0,
+							-694.0,
+							-689.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							-703.4,
+							-756.9,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Eleven hulls on the strand, and four float. I mend the seven. A boat that is being mended is not yet a wreck."
+				],
+				"first": "Pitch. Hot. Behind you. Do not step back.",
+				"again": "You did not step back. People do, you would be amazed.",
+				"boss": {
+					"boss_weaver_down": "Then I may launch one. Round by the east, past the Spine. I have not said that sentence in twenty years."
+				}
+			}
+		},
+		"chidera": {
+			"name": "Chidera Lowe",
+			"role": "Shell-gatherer",
+			"trade": "field",
+			"place": "The Farrow",
+			"home": "farrow_cot_lip",
+			"at": [
+				-715.5,
+				-701.3
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_umber",
+				"hair": "#1f1814",
+				"hair_piece": "Curly",
+				"dress": "may_dress",
+				"dye": "#a35a5a",
+				"scale": 0.992,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"full": 0.59,
+						"aquiline": 0.39,
+						"round": 0.29
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Bangles"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							-708.0,
+							-693.5,
+							"Plant",
+							8.0
+						],
+						[
+							-700.4,
+							-690.4,
+							"Harvest",
+							8.0
+						],
+						[
+							-708.0,
+							-685.0,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							-702.6,
+							-685.3,
+							"Stand",
+							7.0,
+							-690.3,
+							-683.3
+						],
+						[
+							-702.1,
+							-686.8,
+							"Talk",
+							6.0,
+							-690.3,
+							-683.3
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							-708.0,
+							-693.5,
+							"Plant",
+							8.0
+						],
+						[
+							-700.4,
+							-690.4,
+							"Harvest",
+							8.0
+						],
+						[
+							-708.0,
+							-685.0,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							-697.3,
+							-692.7,
+							"Stand",
+							20.0,
+							-694.0,
+							-689.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							-715.5,
+							-701.3,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I gather at the ebb and I am back before the turn. I have been late once. I do not do that part of the strand any more."
+				],
+				"first": "Mind the line of shells. That is how far the sea came last night. Tomorrow I shall move it. I never move it out.",
+				"again": "You stepped over the line. Thank you. It is the only record we keep.",
+				"night": "At night the tide-line shines a little. Not the water. The shells. I have stopped asking them why."
+			}
+		}
+	}
+}

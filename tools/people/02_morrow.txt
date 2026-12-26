@@ -1,0 +1,87 @@
+# The Wardens' camp on the castle road, below Castle Morrow. Ten women.
+== morrow_camp | The Castle Road | morrow
+@ square=150,-97 fire=150,-97 post=158,-104 smithy=143,-90 market=146,-102 field=156,-90 water=150,-97
+
+ceridwen | Dame Ceridwen Vale | Knight of the Lamp | watch | tall | w | lady_knight | 156,-100 | comp=fighter:sword+shield bed
+f: Halt. No. Walk on, slowly. I want to see whether you cast a shadow. Good. Welcome to what is left of the Wardens.
+a: Wick. The watch is quiet, which means it is listening.
+s: The Sisters kept the lamps. We kept the Sisters. Twelve knights, sworn to nine women. I am what the arithmetic left.
+n: I take the dark hours. A lamp-knight who sleeps at night has misunderstood the work.
+b unlaid: You put her down. Do not tell me how. Tell me whether she stood straight. She always stood straight.
+m: You slept under a Warden's cloak. Nobody has in eleven years. It is yours to borrow again.
+c The Mere Graves: Nine of mine to guard, and I guard them lying down. Stand a moment. Thank you.
+c The Sallow: She is under that hill. I was not let in to stand her vigil. I have stood it out here instead.
+c The Keel: Hadrec's rock. He taught me the shield. I shall not thank him for it today.
+1: Our oath was short. "Where the lamp goes, I go. Where it stops, I stand." We said it to the Queen, not the King. He noticed. {trust=1}
+2: Queen Aldreth. Say it quietly. She founded the Sisterhood out of her own purse, and when the siege came she ordered the lamps kept lit and the gates opened to the villages. {trust=2}
+3: The King shut the gates again. Then he had her name cut out of every stone in the keep. Go and look at the lintels. There is a smooth place over each door. {trust=2} {mark=Castle Morrow}
+4: A queen with no stone has no grave. She walked out by the sluice, and south, and under the chapel on the Sallow. We call what she became the Unlaid. We do not say it to her face. {trust=3} {mark=The Sallow}
+5: If you go down to her, go as a guest. She was a guest in her own house for thirty years. And take this. It was issued to me to give to the last lamp. I think it meant you. {trust=4} {gives=ash_ward}
+
+hesper | Hesper Quillon | Scholar of the Lintels | learned | slim | a | scholar | 146,-103 |
+f: Do you read? Do not be modest, it wastes my day. Good. Then you are the second person within a mile.
+a: I have a new rubbing. Sit. You will not understand it. Neither do I. It is more companionable with two.
+s: I copy what the keep's stones say before they finish falling. One hundred and twelve inscriptions. In every one, the same gap.
+r: Rain. Paper weather, the bad kind. I shall talk instead of write. You have been warned.
+1: Kings of Morrow, listed over the great door. Fourteen names. Between the ninth and the tenth the mason left a hand's width. Masons do not leave a hand's width. {trust=1}
+2: I took a rubbing with charcoal and a wet thumb. What is cut away leaves a ghost. A crowned A, and seven letters. {trust=2} {mark=Castle Morrow}
+3: She reigned eleven years between two men, and the stones were made to say the men touched. The siege tally in the camp still counts her bread ration. Nobody remembered to erase the bread. {trust=3} {mark=The Siege Ground}
+4: Here. My fair copy of the great lintel, with the gap filled in. If the keep comes down, this is the keep. Do not get it wet. You are wax, you will manage. {trust=4} {gives=bitterroot_tonic}
+
+isaura | Lady Isaura Dellamere | Queen's Envoy | noble | hourglass | w | noble_mantle | 152,-92 |
+f: I am an envoy. Kindly do not ask whose. It has been some time, and the answer has become awkward.
+a: You return. I have nothing new to report. I say so to everyone, it is the profession.
+s: I carry a sealed letter. I was to deliver it "when the lamps are relit". The instruction did not allow for their going out.
+n: An envoy does not sleep on the road. An envoy rests her eyes, upright, and denies it.
+b unlaid: Then I may break the seal. I find I am in no hurry. I have carried it longer than I knew her.
+1: The seal is a crowned A in black wax. Thirty years unbroken. I have re-warmed the edges twice. That is permitted. I looked it up. {trust=1}
+2: It is addressed "To whoever carries the flame back". Not to a king. Not to a sister. To whoever. She had a low opinion of prophecy and a high one of walking. {trust=2}
+3: I was told the first line, in case the letter was lost. "You owe this country nothing. Light it anyway." I have never decided whether that is an order. {trust=3}
+4: I shall not open it for you. But I shall walk as far as the pond the day you go down, and read it to the water. An envoy delivers. {trust=4} {gives=heather_honey}
+
+maelis | Dame Maelis Thorne | Knight of the Lamp | watch | smith | k | harness_gown | 160,-96 | comp=fighter:greatsword
+f: Ceridwen talks. I do not. Between us you will get a fair account.
+a: Wick. Good.
+s: I was a squire when the lamps went out. I was knighted in the dark, by a woman who could not find my shoulder.
+r: Rain rusts. Rust teaches. I have learned a great deal.
+c Castle Morrow: I have not been through that gate since it shut on her. After you.
+c The Cinder: Warm ground. My feet do not trust it.
+
+rohese | Rohese Barrow | Camp Cook | craft | round | w | kirtle_apron | 147,-94 | bed
+f: One pot, one ladle, no choice. You will find it simplifies the evening.
+a: You have the look of somebody who walked past three meals. Bowl.
+s: I fed the siege. Both sides, near the end. Nobody noticed. Hungry men do not look up at the ladle.
+n: The pot stays on all night. The watch eats when it can. So may you.
+m: You were out like a pinched wick. There is barley. It is yesterday's and none the worse.
+
+avice | Avice Marsh | Laundress | sweep | petite | w | kirtle | 144,-99 |
+f: If it is blood, cold water. If it is ash, do not bother. If it is wax, I have no idea, you are my first.
+a: Still clean, more or less. You walk carefully. I approve of it in a customer.
+s: I wash for two knights and an envoy. The envoy's linen has a crown stitched in the hem. I wash it face down.
+r: The sky rinses, I wring. We have an arrangement.
+
+sabine | Sabine Okoro | Field Surgeon | herb | middle | k | herb_smock | 154,-106 |
+f: Anything broken? Bleeding? Loose? No? Then you are the healthiest thing I have examined this year.
+a: Turn round. Walk. Good. Whatever you are doing, keep doing it in that direction.
+s: I learned on the siege lines. I can take off a leg in a minute and I have never once been thanked in under a month.
+b keel: Hadrec. I set his arm once. He did not make a sound. I thought well of him for a week.
+
+kestrel | Kestrel Ashby | Archer of the Wall-walk | watch | hunter | w | huntress | 162,-106 | comp=archer:bow
+f: I saw you from the ridge an hour ago. You scuff your left foot. It carries.
+a: Left foot. Still. I heard you before I saw you, and I see everything.
+s: I kept the wall-walk until there was no wall under it. Now I keep the road. A road is a wall lying down.
+n: Night shooting is listening. Stand still and I will show you. Stiller.
+c The Green Watch: Good tower. Nobody on it. I should like that fixed.
+c The Spine: I could put an arrow across that water, if there were anything on the far side worth it.
+
+petronel | Petronel Gray | Armourer | smith | middle | w | smith_apron | 143,-90 |
+f: That is not armour, that is an opinion. Stand still, let me see what can be done.
+a: You came back with the same dents. Sensible. New ones are how I earn.
+s: I keep two harnesses bright for two knights. Twelve stands in the shed. Ten of them I oil for nobody.
+r: Oil day, then. Everything gets oil. You, if you stand there long enough.
+
+elowen | Lady Elowen Morrow | Last of the Name | noble | slim | w | court_brocade | 150,-104 |
+f: Yes, that Morrow. No, I do not want it back. Have you seen it? It is mostly staircase.
+a: The pilgrim. I was told you had gone up to the castle. And here you are, not ennobled. Wise.
+s: My great-uncle was the King who shut the gates. I was raised to be proud of him. Then I learned to read, and that was that.
+b unlaid: My great-aunt, then, by marriage. At rest. I shall wear black. I have, as it happens, nothing else left.

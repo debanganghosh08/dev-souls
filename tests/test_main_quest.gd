@@ -72,9 +72,12 @@ func test_holding_what_lies_about_opens_both_endings() -> void:
 func test_the_green_kindling_lies_on_the_deep_halls_dais() -> void:
 	var catacomb: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/structures/sallow/catacomb.json"))
 	var room: Array = catacomb["rooms"]["deep_hall"]
+	var found: int = 0
 	for entry: Dictionary in Field.load_entries("vale"):
-		if str(entry.get("site", "")) != "sallow_catacomb":
+		if str(entry["id"]) != "quest_kindling_green":
 			continue
+		found += 1
+		assert_eq(str(entry["site"]), "sallow_catacomb", "it is in the catacomb")
 		var at: Array = entry["at"]
 		assert_true(at[0] > room[0] + 0.6 and at[0] < room[1] - 0.6 and at[2] > room[2] + 0.6 and at[2] < room[3] - 0.6, "%s is inside the deep hall" % entry["id"])
 		for piece: Dictionary in catacomb["pieces"]:
@@ -83,6 +86,19 @@ func test_the_green_kindling_lies_on_the_deep_halls_dais() -> void:
 				assert_true(absf(at[0] - piece["at"][0]) < piece["params"]["w"] * 0.5 and absf(at[2] - piece["at"][2]) < piece["params"]["d"] * 0.5, "not beside it")
 			elif piece["name"] == "deep_tomb":
 				assert_true(absf(at[0] - piece["at"][0]) > piece["params"]["w"] * 0.5 + 0.4, "and in front of the tomb, not in it")
+	assert_eq(found, 1, "there is one green kindling")
+
+
+func test_nothing_in_the_catacomb_lies_inside_a_wall() -> void:
+	var catacomb: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/structures/sallow/catacomb.json"))
+	for entry: Dictionary in Field.load_entries("vale"):
+		if str(entry.get("site", "")) != "sallow_catacomb":
+			continue
+		var at: Array = entry["at"]
+		var roomed: bool = false
+		for room: Array in (catacomb["rooms"] as Dictionary).values():
+			roomed = roomed or (at[0] > room[0] + 0.4 and at[0] < room[1] - 0.4 and at[2] > room[2] + 0.4 and at[2] < room[3] - 0.4)
+		assert_true(roomed, "%s lies in one of the rooms" % entry["id"])
 
 
 func test_a_room_under_the_marsh_is_dry_and_the_marsh_is_not() -> void:

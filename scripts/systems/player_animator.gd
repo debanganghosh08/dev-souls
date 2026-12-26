@@ -12,6 +12,7 @@ const RUN_BLEND := PlayerAnimRig.RUN_BLEND
 const FLOAT_LIFT := 0.12
 const STROKE_LIFT := 0.46
 const ClimbPose := preload("res://scripts/systems/player_climb_pose.gd")
+const RidingPose := preload("res://scripts/systems/riding_pose.gd")
 
 @export var controller_path: NodePath = ^".."
 @export var model_path: NodePath = ^"../Body/Model"
@@ -81,6 +82,7 @@ var _stroke: float = 0.0
 var _figure: Node3D
 var _climbing: SkeletonModifier3D
 var _on_ladder: bool = false
+var _riding: SkeletonModifier3D
 
 
 func _ready() -> void:
@@ -107,6 +109,7 @@ func _ready() -> void:
 			var bones: Skeleton3D = skeletons[0] as Skeleton3D if not skeletons.is_empty() else null
 			_strafe = PlayerStrafe.on(bones, model as Node3D)
 			_climbing = ClimbPose.on(bones, _controller)
+			_riding = RidingPose.on(bones, _controller)
 	if _controller != null:
 		_controller.dodged.connect(_on_dodged)
 		_controller.damaged.connect(_on_damaged)
@@ -195,6 +198,11 @@ func _carry_on(delta: float) -> void:
 			if weapons != null:
 				weapons.stow(_on_ladder)
 		_figure.position.z = -_climbing.lean()
+	if _riding != null:
+		_riding.follow(_controller.current_boat(), swinging, delta)
+		if _figure != null and (_riding.weight > 0.0 or _figure.rotation.x != 0.0):
+			_figure.rotation.x = _riding.lean()
+			_figure.position.y += _riding.rise()
 
 
 func _foe_near() -> bool:

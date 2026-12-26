@@ -1,0 +1,210 @@
+{
+	"_comment": "W27-A. What a beloved says when she walks up in the open, by temper (scripts/systems/romance/heart_open.gd), what the village says after, and the prompts. %s in `later` is the other woman's name. Nothing here goes past a short kiss.",
+	"prompts": {
+		"offer": "[%s]  %s      [%s]  %s",
+		"kiss": "Kiss her",
+		"hug": "Hold her",
+		"hand": "Take her hand",
+		"no": "Not now, love",
+		"near": "[%s]  Kiss her      hold [%s]  Put your arms round her"
+	},
+	"lines": {
+		"shy": {
+			"come": [
+				"Oh. It is you. I was going to walk past. I find I am not walking past.",
+				"Wait. Please. I have been practising this since the well.",
+				"I saw you from over there, and my feet did not ask me."
+			],
+			"offer_hand": [
+				"There are so many people. Would you... only your hand, then. I should like them to see that much."
+			],
+			"offer_hug": [
+				"Might I? Only for a moment. I have been cold since you left and it is not the weather.",
+				"I do not know how to ask for this. I thought if I stood near enough you might guess."
+			],
+			"offer_kiss": [
+				"Nobody is looking. I have checked twice. If you wanted to. If you did not, I should quite understand, I should just die of it."
+			],
+			"yes": [
+				"Oh. You said yes. I had only prepared for the other thing.",
+				"There. I did that. In the open air. I did that."
+			],
+			"no": [
+				"No, no, that is quite all right. It was the asking I was afraid of, and now that is done. Good day to you, love.",
+				"Another time. I shall be braver for having tried it once."
+			],
+			"unanswered": [
+				"You are thinking of something else. That is all right. I like to watch you do it.",
+				"I shall just... yes. I was going this way in any case."
+			],
+			"asked_yes": [
+				"Here? With the whole sky watching? ...Yes. Here.",
+				"You always ask as if I might say no. I like that you do. I do not say no."
+			],
+			"instead": [
+				"Not with everybody by. But here. Take my hand, and know I meant the other."
+			],
+			"later": [
+				"You asked %s's hand before mine this week. Come and talk to me first. I am not angry. I am only standing here with it."
+			]
+		},
+		"bold": {
+			"come": [
+				"You! Stand still. I have been walking toward you since the corner and I am not a patient woman.",
+				"There you are. Do not move. It took me the whole street to think of an excuse, and I have dropped it.",
+				"I was busy. Then I saw you. Now look."
+			],
+			"offer_hand": [
+				"Give me your hand. I want to walk you past those three and watch their faces."
+			],
+			"offer_hug": [
+				"Come here and put your arms round me. I have had a day like a sack of hammers.",
+				"I won my wager, my feet hurt, and you are the nearest good thing. Well?"
+			],
+			"offer_kiss": [
+				"I mean to kiss you in front of all these good people, unless you have some objection. Have you?",
+				"One kiss. In daylight. Let them have something to talk about besides turnips."
+			],
+			"yes": [
+				"That is what I like about you. No speeches.",
+				"Ha! Did you hear that? Somebody dropped a basket."
+			],
+			"no": [
+				"Fair enough. I like a person who knows their own mind. I shall ask again tomorrow, in a better hat.",
+				"No? Then no. Keep it safe for me. Go on, before I think of an argument."
+			],
+			"unanswered": [
+				"Lost for words. I have that effect. Find me when you have found them.",
+				"I shall take that for a very long yes and collect it later."
+			],
+			"asked_yes": [
+				"I thought you would never ask. I had started counting.",
+				"Here in the road? Good. Mind the cart."
+			],
+			"instead": [
+				"Your hand, then. For now."
+			],
+			"later": [
+				"I hear you have been keeping %s company. We shall have that talk before we have this one. My door. Bring your honesty."
+			]
+		},
+		"wry": {
+			"come": [
+				"I was on my way to somewhere important. Do not ask where. I should have to invent it.",
+				"Do not look round. There is a woman walking up to you with intentions.",
+				"What a remarkable coincidence, meeting you in the exact place I followed you to."
+			],
+			"offer_hand": [
+				"My hand is cold and yours is idle. I see a solution that would suit both parties."
+			],
+			"offer_hug": [
+				"I am told that people sometimes hold one another for no reason at all. I should like to look into it.",
+				"You look like a post somebody ought to lean on. I volunteer."
+			],
+			"offer_kiss": [
+				"I have a theory about you and I need to test it. It takes about two seconds. You may refuse. Science will weep.",
+				"I made a short list of things worth doing today. You are at the top. It is a very short list."
+			],
+			"yes": [
+				"Well. That was quick. I had three more arguments ready, and one of them rhymed.",
+				"Agreed, then. Let the record show nobody had to be bribed."
+			],
+			"no": [
+				"Very sensible. I should not trust me either, at this hour. As you were.",
+				"Refused, and so prettily. I shall dine on it for a week. Mind how you go."
+			],
+			"unanswered": [
+				"No answer. I shall put you down as undecided and come back when the harvest is in.",
+				"I see I have struck you dumb. It is usually my cooking that does that."
+			],
+			"asked_yes": [
+				"If I must. I must. Oh dear. Come here.",
+				"You realise the hens will tell everyone."
+			],
+			"instead": [
+				"Half measures, I know. Here is my hand. It is attached to the rest."
+			],
+			"later": [
+				"I had a kiss put by for you, and then somebody mentioned %s. It has gone back in the cupboard. Come and talk me round."
+			]
+		},
+		"warm": {
+			"come": [
+				"There you are, my dear. I saw your walk before I saw you.",
+				"Stop a minute. You always look as if the next thing were already waiting. Let it.",
+				"I had both hands full and I put it all down on a wall. That is how glad I am."
+			],
+			"offer_hand": [
+				"Give me your hand a moment. There is a crowd, and I should not like to lose you in it."
+			],
+			"offer_hug": [
+				"You look worn right through. Come here to me, if you would like that.",
+				"Let me hold on to you a moment. It has been one of those days, and you are not one of those things."
+			],
+			"offer_kiss": [
+				"I should like to kiss you good day, in the middle of the road, like people who have nothing to fear. May I?",
+				"I have been saving this since breakfast. It is yours, if you want it."
+			],
+			"yes": [
+				"Good. There. Now we have both eaten.",
+				"Come here, then. The world can walk round us."
+			],
+			"no": [
+				"Then not. You need not have a reason. You are just as dear to me from here.",
+				"Of course, my dear. Go on with your day. I only wanted you to know it was there."
+			],
+			"unanswered": [
+				"You are miles away. Go on, then, and come back from there safe.",
+				"Never mind it now. It will keep. That sort of thing does."
+			],
+			"asked_yes": [
+				"Always. You need never ask twice.",
+				"Yes, my dear. Here is as good as anywhere, and better than most."
+			],
+			"instead": [
+				"Take my hand, love."
+			],
+			"later": [
+				"My dear, I have been hearing about %s. Sit with me and tell me about it, before anything else. I would sooner know than wonder."
+			]
+		}
+	},
+	"village": {
+		"kiss": [
+			"Well! About time. I had money on midsummer.",
+			"In the open street. And why not? Nobody ever froze of it.",
+			"My man used to do that. Right there, by that same wall. Go on with you both.",
+			"I saw nothing. I saw it very clearly.",
+			"Look at that. And they told us there was no good news this year.",
+			"You will frighten the hens. Do it again.",
+			"That is the first thing I have seen all week that was not grey."
+		],
+		"hug": [
+			"Hold on tight, that is right. The wind will take anybody these days.",
+			"There. That does a body good only to look at.",
+			"Somebody has come home safe, I see."
+		],
+		"hand": [
+			"Hand in hand, and by daylight. My grandmother would have had the bells rung.",
+			"I like to see that. I do. Pass along."
+		]
+	},
+	"plain": {
+		"child": [
+			"Not just now. There are small ears about. Later, love.",
+			"Later. We have company, and it comes up to my elbow."
+		],
+		"foe": [
+			"Not here. Something is awake out there. Keep your eyes on it, and then on me."
+		],
+		"no_room": [
+			"Not here. There is hardly room to turn round."
+		],
+		"apart": [
+			"There. Little feet coming."
+		],
+		"hurt": [
+			"You are hurt. Sit, drink something, and ask me when you can stand up straight."
+		]
+	}
+}

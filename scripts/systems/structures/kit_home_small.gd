@@ -8,6 +8,8 @@ const Furniture := preload("res://scripts/systems/structures/kit_furniture.gd")
 const Casement := preload("res://scripts/systems/structures/kit_window.gd")
 const Hoop := preload("res://scripts/systems/structures/kit_hoop.gd")
 const Door := preload("res://scripts/systems/structures/kit_door.gd")
+const Rooms := preload("res://scripts/systems/structures/kit_home_rooms.gd")
+const Walls := preload("res://scripts/systems/structures/kit_home_walls.gd")
 const POLE := Color(0.15, 0.095, 0.05)
 const STEEL := Color(0.075, 0.07, 0.068)
 const TWINE := Color(0.16, 0.12, 0.07)
@@ -32,7 +34,9 @@ static func make(kind: String, p: Dictionary, name: String = "") -> Dictionary:
 			return Door.door(p, name)
 		"hoop":
 			return Hoop.hoop(p, str(p.get("mat", "stone")), name)
-	return {}
+		"partition", "boards", "house_stair", "lining":
+			return Walls.make(kind, p, name)
+	return Rooms.make(kind, p, name)
 
 
 static func _done(kind: String, t: Tube, mat: String, name: String, b: StructureMeshBuilder = null) -> Dictionary:

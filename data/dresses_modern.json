@@ -1,0 +1,3767 @@
+{
+ "_comment": "W25-M. The modern wardrobe (tools/book_modern.py writes this file; tools/build_modern.py cuts the pieces; scripts/systems/modern_wear.gd wears them). In `parts` the word dye is the outfit's first colour, accent its second, 'dye dark' and 'dye pale' their shades. `dyes` and `accents`: colours that suit it. `bare`: the skin it shows, as the body's own pieces (`skin`: legs, arms, waist; breast and lap are in none). `under`: metres a piece stands back behind what is worn over it. `inside`: pieces whose inside is seen (skirts). `climate`: warm, mild, cold. `calm`: a cut for matrons and elders. `swim`: worn only where and when data/women_modern.json's rules allow. `petite: false`: not given to the petite build. pattern stripe with `second`: a piece of two colours in one draw (sole, side stripes).",
+ "bodies": [
+  "slim",
+  "round",
+  "hourglass",
+  "tall",
+  "smith",
+  "petite",
+  "matron",
+  "middle",
+  "elder",
+  "hunter"
+ ],
+ "model": "modern/%s.glb",
+ "under": {
+  "D_Ruffle": 0.0440001,
+  "D_Twotier": 0.0440001,
+  "D_Brief": 0.043,
+  "D_Runshorts": 0.043,
+  "D_Jerseyshorts": 0.043,
+  "D_Halter": 0.042,
+  "D_Tank": 0.042,
+  "D_Crop": 0.042,
+  "D_Scooptop": 0.042,
+  "D_Squaretop": 0.042,
+  "D_Bandtop": 0.042,
+  "M_Tights": 0.04,
+  "M_Anklesocks": 0.04,
+  "D_Socks": 0.038,
+  "D_Wrap": 0.0360001,
+  "D_Trainers": 0.036,
+  "M_Swim_one": 0.034,
+  "M_Swim_top": 0.034,
+  "M_Swim_bottom": 0.034,
+  "M_Bikini_top": 0.034,
+  "M_Bikini_bottom": 0.034,
+  "M_Trainers": 0.028,
+  "M_Sandals": 0.028,
+  "M_Tee": 0.024,
+  "M_Tank": 0.024,
+  "M_Blouse": 0.024,
+  "M_Offshoulder": 0.024,
+  "M_Crop": 0.024,
+  "M_Halter": 0.024,
+  "M_Tube": 0.024,
+  "M_Strappy": 0.024,
+  "M_Tiefront": 0.024,
+  "M_Trinkets": 0.022,
+  "M_Wide": 0.018,
+  "M_Gymshorts": 0.018,
+  "M_Sundress": 0.014,
+  "M_Shirtdress": 0.014,
+  "M_Knitdress": 0.014,
+  "M_Minidress": 0.014,
+  "M_Jumper": 0.012,
+  "M_Ribbed": 0.012,
+  "M_Rufflebow": 0.012,
+  "M_Wrapskirt": 0.012,
+  "M_Denimshorts": 0.008,
+  "M_Pleated": 0.008,
+  "M_Denimmini": 0.008,
+  "M_Skater": 0.008,
+  "M_Hoodie": 0.006,
+  "M_Belt": 0.004,
+  "M_Chain": 0.004,
+  "M_Jeans": 0.002,
+  "M_Cardigan": 0.0,
+  "M_Leatherjacket": 0.0,
+  "M_Openshirt": 0.0,
+  "M_Ankleboots": -0.002,
+  "M_Chunky": -0.002,
+  "M_Leggings": -0.004,
+  "M_Kneeskirt": -0.004
+ },
+ "inside": [
+  "M_Wrapskirt",
+  "M_Pleated",
+  "M_Denimmini",
+  "M_Skater",
+  "M_Rufflebow",
+  "M_Kneeskirt",
+  "M_Sundress",
+  "M_Shirtdress",
+  "M_Knitdress",
+  "M_Minidress"
+ ],
+ "figure": {
+  "aurora": "aurora",
+  "diya": "aurora",
+  "riya": "aurora",
+  "sophie": "aurora",
+  "maya": "aurora",
+  "elara": "aurora"
+ },
+ "surfaces": {},
+ "skin": {
+  "legs": "Legs",
+  "arms": "Arms",
+  "waist": "Waist"
+ },
+ "chest": [
+  "M_Crop",
+  "M_Halter",
+  "M_Tube",
+  "M_Strappy",
+  "M_Tiefront",
+  "M_Minidress",
+  "M_Tee",
+  "M_Tank",
+  "M_Ribbed",
+  "M_Blouse",
+  "M_Jumper",
+  "M_Hoodie",
+  "M_Offshoulder",
+  "M_Sundress",
+  "M_Shirtdress",
+  "M_Knitdress",
+  "M_Swim_one",
+  "M_Swim_top",
+  "D_Halter",
+  "D_Crop",
+  "D_Tank",
+  "D_Scooptop",
+  "D_Squaretop",
+  "D_Bandtop"
+ ],
+ "seat": [
+  "M_Rufflebow",
+  "M_Gymshorts",
+  "M_Kneeskirt",
+  "M_Minidress",
+  "M_Pleated",
+  "M_Denimmini",
+  "M_Skater",
+  "M_Denimshorts",
+  "M_Leggings",
+  "M_Jeans",
+  "M_Wide",
+  "M_Sundress",
+  "M_Shirtdress",
+  "M_Knitdress",
+  "M_Swim_one",
+  "M_Swim_bottom",
+  "D_Ruffle",
+  "D_Twotier",
+  "D_Brief",
+  "D_Runshorts",
+  "D_Jerseyshorts"
+ ],
+ "crop": [
+  "M_Crop",
+  "M_Halter",
+  "M_Tube",
+  "M_Strappy",
+  "M_Tiefront",
+  "M_Swim_top",
+  "M_Bikini_top"
+ ],
+ "dresses": {
+  "ruffle_tube": {
+   "name": "Tiered ruffle mini with a bow, strappy top, sandals",
+   "climate": "warm",
+   "dye": "#dd6f98",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#dd6f98",
+    "#6a2c5e",
+    "#f3f0ea",
+    "#1d1c21",
+    "#b497d6",
+    "#cf3a70",
+    "#7a55b5"
+   ],
+   "accents": [
+    "#f3f0ea",
+    "#1d1c21",
+    "#efb5c6",
+    "#6a2c5e",
+    "#dd6f98"
+   ],
+   "parts": {
+    "M_Rufflebow": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.22,
+     "gloss": 0.1,
+     "fine": 4.0
+    },
+    "M_Strappy": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.16,
+     "fuzz": 0.3,
+     "gloss": 0.14,
+     "fine": 4.0
+    },
+    "M_Sandals": {
+     "sheet": "Hide",
+     "tint": "#e6dfd0",
+     "pattern": "stripe",
+     "second": "#b8a88e",
+     "gloss": 0.4,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ]
+  },
+  "aurora_ruffle": {
+   "name": "Aurora's own: ribbed band top, tiered ruffle mini with a yoke band, ribbed socks, chunky trainers",
+   "climate": "warm",
+   "dye": "#7f4c8a",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#7f4c8a"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Ruffle": {
+     "weave": "cotton",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.88,
+     "gloss": 0.18,
+     "fuzz": 0.45
+    },
+    "D_Bandtop": {
+     "weave": "rib",
+     "tint": "accent",
+     "woven": 0.6,
+     "rough": 0.86,
+     "gloss": 0.18,
+     "fuzz": 0.35
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "aurora"
+  },
+  "diya_tank": {
+   "name": "Diya's own: ribbed crop tank on broad straps, two-tiered ruffle mini, ribbed socks, dark chunky trainers",
+   "climate": "warm",
+   "dye": "#6a2c5e",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#6a2c5e"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Twotier": {
+     "weave": "cotton",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.88,
+     "gloss": 0.18,
+     "fuzz": 0.45
+    },
+    "D_Tank": {
+     "weave": "rib",
+     "tint": "accent",
+     "woven": 0.8,
+     "rough": 0.86,
+     "gloss": 0.18,
+     "fuzz": 0.35
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#2b2931",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#f3f0ea",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "diya"
+  },
+  "riya_ruffle": {
+   "name": "Riya's own: ribbed crop tank, three-tiered ruffle mini with a bow, socks, white chunky trainers",
+   "climate": "warm",
+   "dye": "#dd6f98",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#dd6f98"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Ruffle": {
+     "weave": "cotton",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.88,
+     "gloss": 0.18,
+     "fuzz": 0.45
+    },
+    "D_Tank": {
+     "weave": "rib",
+     "tint": "accent",
+     "woven": 0.6,
+     "rough": 0.86,
+     "gloss": 0.18,
+     "fuzz": 0.35
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "riya"
+  },
+  "sophie_twotier": {
+   "name": "Sophie's own: ribbed band top, two-tiered mini, socks, white chunky trainers",
+   "climate": "warm",
+   "dye": "#e6dfd0",
+   "accent": "#efb5c6",
+   "dyes": [
+    "#e6dfd0"
+   ],
+   "accents": [
+    "#efb5c6"
+   ],
+   "parts": {
+    "D_Twotier": {
+     "weave": "cotton",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.88,
+     "gloss": 0.18,
+     "fuzz": 0.45
+    },
+    "D_Bandtop": {
+     "weave": "rib",
+     "tint": "accent",
+     "woven": 0.6,
+     "rough": 0.86,
+     "gloss": 0.18,
+     "fuzz": 0.35
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "sophie"
+  },
+  "maya_jersey": {
+   "name": "Maya's own: ribbed crop tank, soft jersey shorts with a drawstring, socks, white chunky trainers",
+   "climate": "warm",
+   "dye": "#8fa3bf",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#8fa3bf"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Jerseyshorts": {
+     "weave": "jersey",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.92,
+     "gloss": 0.1,
+     "fuzz": 0.55,
+     "second": "#f3f0ea",
+     "second_rough": 0.85
+    },
+    "D_Tank": {
+     "weave": "rib",
+     "tint": "accent",
+     "woven": 0.6,
+     "rough": 0.86,
+     "gloss": 0.18,
+     "fuzz": 0.35
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "maya"
+  },
+  "elara_twotier": {
+   "name": "Elara's own: black ribbed crop tank, two-tiered mini, black socks, dark chunky trainers",
+   "climate": "warm",
+   "dye": "#7b2c3c",
+   "accent": "#1d1c21",
+   "dyes": [
+    "#7b2c3c"
+   ],
+   "accents": [
+    "#1d1c21"
+   ],
+   "parts": {
+    "D_Twotier": {
+     "weave": "cotton",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.88,
+     "gloss": 0.18,
+     "fuzz": 0.45
+    },
+    "D_Tank": {
+     "weave": "rib",
+     "tint": "accent",
+     "woven": 0.6,
+     "rough": 0.86,
+     "gloss": 0.18,
+     "fuzz": 0.35
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#232127",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#2b2931",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#f3f0ea",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "elara"
+  },
+  "aurora_gym_run": {
+   "name": "Aurora's own, for running: plain halter crop, running shorts with white piping, socks, trainers",
+   "climate": "warm",
+   "dye": "#1d1c21",
+   "accent": "#1d1c21",
+   "dyes": [
+    "#1d1c21"
+   ],
+   "accents": [
+    "#1d1c21"
+   ],
+   "parts": {
+    "D_Crop": {
+     "weave": "swim",
+     "tint": "accent",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "accent",
+     "second_rough": 0.75
+    },
+    "D_Runshorts": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "#f3f0ea",
+     "second_rough": 0.75
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "aurora"
+  },
+  "aurora_gym_jersey": {
+   "name": "Aurora's own, for the gym: plain halter crop, jersey shorts with a drawstring, socks, trainers",
+   "climate": "warm",
+   "dye": "#b9b9bf",
+   "accent": "#dd6f98",
+   "dyes": [
+    "#b9b9bf"
+   ],
+   "accents": [
+    "#dd6f98"
+   ],
+   "parts": {
+    "D_Crop": {
+     "weave": "swim",
+     "tint": "accent",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "accent",
+     "second_rough": 0.75
+    },
+    "D_Jerseyshorts": {
+     "weave": "jersey",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.92,
+     "gloss": 0.1,
+     "fuzz": 0.55,
+     "second": "#f3f0ea",
+     "second_rough": 0.85
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "aurora"
+  },
+  "diya_gym_run": {
+   "name": "Diya's own, for running: crop tank, running shorts with white piping, socks, trainers",
+   "climate": "warm",
+   "dye": "#6a2c5e",
+   "accent": "#6a2c5e",
+   "dyes": [
+    "#6a2c5e"
+   ],
+   "accents": [
+    "#6a2c5e"
+   ],
+   "parts": {
+    "D_Tank": {
+     "weave": "swim",
+     "tint": "accent",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "accent",
+     "second_rough": 0.75
+    },
+    "D_Runshorts": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "#f3f0ea",
+     "second_rough": 0.75
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "diya"
+  },
+  "diya_gym_jersey": {
+   "name": "Diya's own, for the gym: crop tank, jersey shorts with a drawstring, socks, trainers",
+   "climate": "warm",
+   "dye": "#3b3a41",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#3b3a41"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Tank": {
+     "weave": "swim",
+     "tint": "accent",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "accent",
+     "second_rough": 0.75
+    },
+    "D_Jerseyshorts": {
+     "weave": "jersey",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.92,
+     "gloss": 0.1,
+     "fuzz": 0.55,
+     "second": "#f3f0ea",
+     "second_rough": 0.85
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "diya"
+  },
+  "riya_gym_run": {
+   "name": "Riya's own, for running: crop tank, running shorts with white piping, socks, trainers",
+   "climate": "warm",
+   "dye": "#cf3a70",
+   "accent": "#cf3a70",
+   "dyes": [
+    "#cf3a70"
+   ],
+   "accents": [
+    "#cf3a70"
+   ],
+   "parts": {
+    "D_Tank": {
+     "weave": "swim",
+     "tint": "accent",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "accent",
+     "second_rough": 0.75
+    },
+    "D_Runshorts": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "#f3f0ea",
+     "second_rough": 0.75
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "riya"
+  },
+  "riya_gym_jersey": {
+   "name": "Riya's own, for the gym: crop tank, jersey shorts with a drawstring, socks, trainers",
+   "climate": "warm",
+   "dye": "#b9b9bf",
+   "accent": "#1d1c21",
+   "dyes": [
+    "#b9b9bf"
+   ],
+   "accents": [
+    "#1d1c21"
+   ],
+   "parts": {
+    "D_Tank": {
+     "weave": "swim",
+     "tint": "accent",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "accent",
+     "second_rough": 0.75
+    },
+    "D_Jerseyshorts": {
+     "weave": "jersey",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.92,
+     "gloss": 0.1,
+     "fuzz": 0.55,
+     "second": "#f3f0ea",
+     "second_rough": 0.85
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "riya"
+  },
+  "sophie_gym_run": {
+   "name": "Sophie's own, for running: crop tank, running shorts with white piping, socks, trainers",
+   "climate": "warm",
+   "dye": "#27324d",
+   "accent": "#27324d",
+   "dyes": [
+    "#27324d"
+   ],
+   "accents": [
+    "#27324d"
+   ],
+   "parts": {
+    "D_Tank": {
+     "weave": "swim",
+     "tint": "accent",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "accent",
+     "second_rough": 0.75
+    },
+    "D_Runshorts": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "#f3f0ea",
+     "second_rough": 0.75
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "sophie"
+  },
+  "sophie_gym_jersey": {
+   "name": "Sophie's own, for the gym: crop tank, jersey shorts with a drawstring, socks, trainers",
+   "climate": "warm",
+   "dye": "#e6dfd0",
+   "accent": "#7f9170",
+   "dyes": [
+    "#e6dfd0"
+   ],
+   "accents": [
+    "#7f9170"
+   ],
+   "parts": {
+    "D_Tank": {
+     "weave": "swim",
+     "tint": "accent",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "accent",
+     "second_rough": 0.75
+    },
+    "D_Jerseyshorts": {
+     "weave": "jersey",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.92,
+     "gloss": 0.1,
+     "fuzz": 0.55,
+     "second": "#f3f0ea",
+     "second_rough": 0.85
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "sophie"
+  },
+  "maya_gym_run": {
+   "name": "Maya's own, for running: crop tank, running shorts with white piping, socks, trainers",
+   "climate": "warm",
+   "dye": "#3c7c86",
+   "accent": "#3c7c86",
+   "dyes": [
+    "#3c7c86"
+   ],
+   "accents": [
+    "#3c7c86"
+   ],
+   "parts": {
+    "D_Tank": {
+     "weave": "swim",
+     "tint": "accent",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "accent",
+     "second_rough": 0.75
+    },
+    "D_Runshorts": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "#f3f0ea",
+     "second_rough": 0.75
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "maya"
+  },
+  "maya_gym_jersey": {
+   "name": "Maya's own, for the gym: crop tank, jersey shorts with a drawstring, socks, trainers",
+   "climate": "warm",
+   "dye": "#3b3a41",
+   "accent": "#efb5c6",
+   "dyes": [
+    "#3b3a41"
+   ],
+   "accents": [
+    "#efb5c6"
+   ],
+   "parts": {
+    "D_Tank": {
+     "weave": "swim",
+     "tint": "accent",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "accent",
+     "second_rough": 0.75
+    },
+    "D_Jerseyshorts": {
+     "weave": "jersey",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.92,
+     "gloss": 0.1,
+     "fuzz": 0.55,
+     "second": "#f3f0ea",
+     "second_rough": 0.85
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "maya"
+  },
+  "elara_gym_run": {
+   "name": "Elara's own, for running: crop tank, running shorts with white piping, socks, trainers",
+   "climate": "warm",
+   "dye": "#7b2c3c",
+   "accent": "#7b2c3c",
+   "dyes": [
+    "#7b2c3c"
+   ],
+   "accents": [
+    "#7b2c3c"
+   ],
+   "parts": {
+    "D_Tank": {
+     "weave": "swim",
+     "tint": "accent",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "accent",
+     "second_rough": 0.75
+    },
+    "D_Runshorts": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "#f3f0ea",
+     "second_rough": 0.75
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "elara"
+  },
+  "elara_gym_jersey": {
+   "name": "Elara's own, for the gym: crop tank, jersey shorts with a drawstring, socks, trainers",
+   "climate": "warm",
+   "dye": "#1d1c21",
+   "accent": "#b497d6",
+   "dyes": [
+    "#1d1c21"
+   ],
+   "accents": [
+    "#b497d6"
+   ],
+   "parts": {
+    "D_Tank": {
+     "weave": "swim",
+     "tint": "accent",
+     "woven": 0.3,
+     "rough": 0.7,
+     "gloss": 0.28,
+     "fuzz": 0.1,
+     "second": "accent",
+     "second_rough": 0.75
+    },
+    "D_Jerseyshorts": {
+     "weave": "jersey",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.92,
+     "gloss": 0.1,
+     "fuzz": 0.55,
+     "second": "#f3f0ea",
+     "second_rough": 0.85
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "elara"
+  },
+  "ruffle_halter": {
+   "name": "Tiered ruffle mini with a bow, halter crop top, sandals",
+   "climate": "warm",
+   "dye": "#dd6f98",
+   "accent": "#dd6f98",
+   "dyes": [
+    "#dd6f98",
+    "#6a2c5e",
+    "#1d1c21",
+    "#f3f0ea",
+    "#7a55b5",
+    "#efb5c6",
+    "#cf3a70"
+   ],
+   "accents": [
+    "#dd6f98",
+    "#f3f0ea",
+    "#1d1c21",
+    "#6a2c5e",
+    "#b497d6"
+   ],
+   "parts": {
+    "M_Rufflebow": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.22,
+     "gloss": 0.1,
+     "fine": 4.0
+    },
+    "M_Halter": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.16,
+     "fuzz": 0.3,
+     "gloss": 0.14,
+     "fine": 4.0
+    },
+    "M_Sandals": {
+     "sheet": "Hide",
+     "tint": "#8a5a36",
+     "pattern": "stripe",
+     "second": "#3a2c22",
+     "gloss": 0.4,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ]
+  },
+  "ruffle_crop": {
+   "name": "Tiered ruffle mini with a bow, fitted crop top, trainers",
+   "climate": "warm",
+   "dye": "#dd6f98",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#dd6f98",
+    "#6a2c5e",
+    "#b497d6",
+    "#1d1c21",
+    "#f3f0ea",
+    "#7a55b5",
+    "#cf3a70"
+   ],
+   "accents": [
+    "#f3f0ea",
+    "#efb5c6",
+    "#1d1c21",
+    "#b497d6",
+    "#dd6f98"
+   ],
+   "parts": {
+    "M_Rufflebow": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.22,
+     "gloss": 0.1,
+     "fine": 4.0
+    },
+    "M_Crop": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.16,
+     "fuzz": 0.3,
+     "gloss": 0.14,
+     "fine": 4.0
+    },
+    "M_Trainers": {
+     "sheet": "Hide",
+     "tint": "#f3f0ea",
+     "pattern": "stripe",
+     "second": "accent",
+     "gloss": 0.35,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "waist"
+   ]
+  },
+  "tiefront_ruffle": {
+   "name": "Tie-front top, tiered ruffle mini, sandals",
+   "climate": "warm",
+   "dye": "#f3f0ea",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#f3f0ea",
+    "#efb5c6",
+    "#b497d6",
+    "#dd6f98",
+    "#1d1c21",
+    "#6a2c5e"
+   ],
+   "accents": [
+    "#f3f0ea",
+    "#efb5c6",
+    "#b497d6",
+    "#1d1c21"
+   ],
+   "parts": {
+    "M_Rufflebow": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.22,
+     "gloss": 0.1,
+     "fine": 4.0
+    },
+    "M_Tiefront": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.22,
+     "gloss": 0.1,
+     "fine": 4.0
+    },
+    "M_Sandals": {
+     "sheet": "Hide",
+     "tint": "#e6dfd0",
+     "pattern": "stripe",
+     "second": "#b8a88e",
+     "gloss": 0.4,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "waist"
+   ]
+  },
+  "strappy_pleated": {
+   "name": "Strappy top, pleated mini, trainers",
+   "climate": "warm",
+   "dye": "#1d1c21",
+   "accent": "#7a55b5",
+   "dyes": [
+    "#1d1c21",
+    "#3b3a41",
+    "#6a2c5e",
+    "#7b2c3c",
+    "#27324d",
+    "#7a55b5"
+   ],
+   "accents": [
+    "#7a55b5",
+    "#3b3a41",
+    "#dd6f98",
+    "#f3f0ea",
+    "#cf3a70",
+    "#b497d6"
+   ],
+   "parts": {
+    "M_Pleated": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.2
+    },
+    "M_Strappy": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.16,
+     "fuzz": 0.3,
+     "gloss": 0.14,
+     "fine": 4.0
+    },
+    "M_Trainers": {
+     "sheet": "Hide",
+     "tint": "#f3f0ea",
+     "pattern": "stripe",
+     "second": "accent",
+     "gloss": 0.35,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "petite": false
+  },
+  "tee_pleated": {
+   "name": "Fitted tee, pleated mini, tights, ankle boots",
+   "climate": "mild",
+   "dye": "#6a2c5e",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#6a2c5e",
+    "#1d1c21",
+    "#7b2c3c",
+    "#3b3a41",
+    "#7a55b5",
+    "#27324d"
+   ],
+   "accents": [
+    "#f3f0ea",
+    "#1d1c21",
+    "#efb5c6",
+    "#b497d6",
+    "#dd6f98"
+   ],
+   "parts": {
+    "M_Pleated": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.2
+    },
+    "M_Tee": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.16,
+     "fuzz": 0.3,
+     "gloss": 0.14,
+     "fine": 4.0
+    },
+    "M_Tights": {
+     "sheet": "Yarn",
+     "tint": "#1d1c21",
+     "bump": 0.3
+    },
+    "M_Ankleboots": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "pattern": "stripe",
+     "second": "#2c2a2c",
+     "gloss": 0.5,
+     "bump": 0.4
+    }
+   },
+   "bare": [],
+   "petite": false
+  },
+  "tube_denimmini": {
+   "name": "Strappy top, denim mini, trainers",
+   "climate": "warm",
+   "dye": "#4c6a92",
+   "accent": "#dd6f98",
+   "dyes": [
+    "#4c6a92",
+    "#27324d",
+    "#1d1c21",
+    "#3b3a41",
+    "#7f9cc0",
+    "#f3f0ea"
+   ],
+   "accents": [
+    "#dd6f98",
+    "#f3f0ea",
+    "#1d1c21",
+    "#7a55b5",
+    "#cf3a70",
+    "#b497d6"
+   ],
+   "parts": {
+    "M_Denimmini": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.12,
+     "bump": 0.7
+    },
+    "M_Strappy": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.16,
+     "fuzz": 0.3,
+     "gloss": 0.14,
+     "fine": 4.0
+    },
+    "M_Trainers": {
+     "sheet": "Hide",
+     "tint": "#f3f0ea",
+     "pattern": "stripe",
+     "second": "accent",
+     "gloss": 0.35,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ]
+  },
+  "offshoulder_skater": {
+   "name": "Off-shoulder top, skater skirt, sandals",
+   "climate": "warm",
+   "dye": "#1d1c21",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#1d1c21",
+    "#6a2c5e",
+    "#dd6f98",
+    "#7a55b5",
+    "#f3f0ea",
+    "#7b2c3c"
+   ],
+   "accents": [
+    "#f3f0ea",
+    "#efb5c6",
+    "#1d1c21",
+    "#b497d6",
+    "#dd6f98"
+   ],
+   "parts": {
+    "M_Skater": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.2
+    },
+    "M_Offshoulder": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.16,
+     "fuzz": 0.3,
+     "gloss": 0.14,
+     "fine": 4.0
+    },
+    "M_Sandals": {
+     "sheet": "Hide",
+     "tint": "#8a5a36",
+     "pattern": "stripe",
+     "second": "#3a2c22",
+     "gloss": 0.4,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms"
+   ]
+  },
+  "tank_skater": {
+   "name": "Tank top, skater skirt, waist chain, ankle boots",
+   "climate": "mild",
+   "dye": "#dd6f98",
+   "accent": "#1d1c21",
+   "dyes": [
+    "#dd6f98",
+    "#1d1c21",
+    "#b497d6",
+    "#6a2c5e",
+    "#f3f0ea",
+    "#cf3a70"
+   ],
+   "accents": [
+    "#1d1c21",
+    "#f3f0ea",
+    "#6a2c5e",
+    "#efb5c6",
+    "#3b3a41"
+   ],
+   "parts": {
+    "M_Skater": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.2
+    },
+    "M_Tank": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.16,
+     "fuzz": 0.3,
+     "gloss": 0.14,
+     "fine": 4.0
+    },
+    "M_Chain": {
+     "sheet": "Gold",
+     "tint": "#d9b45a"
+    },
+    "M_Ankleboots": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "pattern": "stripe",
+     "second": "#2c2a2c",
+     "gloss": 0.5,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms"
+   ]
+  },
+  "gym_set": {
+   "name": "Gym set: wide-strap crop top, fitted shorts with side stripes, trainers",
+   "climate": "warm",
+   "dye": "#dd6f98",
+   "accent": "#dd6f98",
+   "dyes": [
+    "#dd6f98",
+    "#7a55b5",
+    "#1d1c21",
+    "#6a2c5e",
+    "#cf3a70",
+    "#3b3a41",
+    "#b497d6"
+   ],
+   "accents": [
+    "#dd6f98",
+    "#7a55b5",
+    "#1d1c21",
+    "#cf3a70",
+    "#b497d6"
+   ],
+   "parts": {
+    "M_Gymshorts": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.1,
+     "fuzz": 0.2,
+     "gloss": 0.18,
+     "fine": 4.0,
+     "pattern": "stripe",
+     "second": "#f3f0ea"
+    },
+    "M_Strappy": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.1,
+     "fuzz": 0.2,
+     "gloss": 0.18,
+     "fine": 4.0
+    },
+    "M_Trainers": {
+     "sheet": "Hide",
+     "tint": "#f3f0ea",
+     "pattern": "stripe",
+     "second": "accent",
+     "gloss": 0.35,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ]
+  },
+  "gym_leggings": {
+   "name": "Gym set: halter crop top, leggings, trainers",
+   "climate": "mild",
+   "dye": "#1d1c21",
+   "accent": "#dd6f98",
+   "dyes": [
+    "#1d1c21",
+    "#6a2c5e",
+    "#3b3a41",
+    "#7a55b5",
+    "#27324d",
+    "#7b2c3c"
+   ],
+   "accents": [
+    "#dd6f98",
+    "#7a55b5",
+    "#f3f0ea",
+    "#cf3a70",
+    "#b497d6",
+    "#1d1c21"
+   ],
+   "parts": {
+    "M_Leggings": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.1,
+     "fuzz": 0.2,
+     "gloss": 0.18,
+     "fine": 4.0
+    },
+    "M_Halter": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.1,
+     "fuzz": 0.2,
+     "gloss": 0.18,
+     "fine": 4.0
+    },
+    "M_Trainers": {
+     "sheet": "Hide",
+     "tint": "#f3f0ea",
+     "pattern": "stripe",
+     "second": "accent",
+     "gloss": 0.35,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ]
+  },
+  "minidress": {
+   "name": "Fitted mini dress, waist chain, ankle boots",
+   "climate": "warm",
+   "dye": "#1d1c21",
+   "accent": "#1d1c21",
+   "dyes": [
+    "#1d1c21",
+    "#6a2c5e",
+    "#dd6f98",
+    "#7b2c3c",
+    "#7a55b5",
+    "#f3f0ea",
+    "#cf3a70"
+   ],
+   "accents": [
+    "#1d1c21"
+   ],
+   "parts": {
+    "M_Minidress": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.16,
+     "fuzz": 0.3,
+     "gloss": 0.14,
+     "fine": 4.0
+    },
+    "M_Chain": {
+     "sheet": "Gold",
+     "tint": "#d9b45a"
+    },
+    "M_Ankleboots": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "pattern": "stripe",
+     "second": "#2c2a2c",
+     "gloss": 0.5,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms"
+   ]
+  },
+  "skaterdress": {
+   "name": "Skater dress, bangles, sandals",
+   "climate": "warm",
+   "dye": "#dd6f98",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#dd6f98",
+    "#b497d6",
+    "#f3f0ea",
+    "#1d1c21",
+    "#6a2c5e",
+    "#efb5c6",
+    "#7a55b5"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "M_Sundress": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.22,
+     "gloss": 0.1,
+     "fine": 4.0
+    },
+    "M_Trinkets": {
+     "sheet": "Gold",
+     "tint": "#d9b45a"
+    },
+    "M_Sandals": {
+     "sheet": "Hide",
+     "tint": "#e6dfd0",
+     "pattern": "stripe",
+     "second": "#b8a88e",
+     "gloss": 0.4,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms"
+   ]
+  },
+  "shirtdress": {
+   "name": "Shirt dress, ankle boots",
+   "climate": "warm",
+   "dye": "#f3f0ea",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#f3f0ea",
+    "#efb5c6",
+    "#b497d6",
+    "#1d1c21",
+    "#dd6f98",
+    "#e6dfd0"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "M_Shirtdress": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.22,
+     "gloss": 0.1,
+     "fine": 4.0
+    },
+    "M_Ankleboots": {
+     "sheet": "Hide",
+     "tint": "#6a4a33",
+     "pattern": "stripe",
+     "second": "#2c2420",
+     "gloss": 0.45,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs"
+   ]
+  },
+  "knitdress": {
+   "name": "Knit dress, tights, chunky boots",
+   "climate": "cold",
+   "dye": "#6a2c5e",
+   "accent": "#1d1c21",
+   "dyes": [
+    "#6a2c5e",
+    "#1d1c21",
+    "#7b2c3c",
+    "#dd6f98",
+    "#3b3a41",
+    "#7a55b5",
+    "#e6dfd0"
+   ],
+   "accents": [
+    "#1d1c21"
+   ],
+   "parts": {
+    "M_Knitdress": {
+     "sheet": "Yarn",
+     "tint": "dye"
+    },
+    "M_Tights": {
+     "sheet": "Yarn",
+     "tint": "#1d1c21",
+     "bump": 0.3
+    },
+    "M_Chunky": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "pattern": "stripe",
+     "second": "#3a393c",
+     "gloss": 0.45,
+     "bump": 0.4
+    }
+   },
+   "bare": []
+  },
+  "crop_denimshorts": {
+   "name": "Fitted crop top, denim shorts, trainers",
+   "climate": "warm",
+   "dye": "#4c6a92",
+   "accent": "#dd6f98",
+   "dyes": [
+    "#4c6a92",
+    "#27324d",
+    "#1d1c21",
+    "#3b3a41",
+    "#7f9cc0",
+    "#f3f0ea"
+   ],
+   "accents": [
+    "#dd6f98",
+    "#f3f0ea",
+    "#1d1c21",
+    "#b497d6",
+    "#cf3a70",
+    "#7a55b5"
+   ],
+   "parts": {
+    "M_Denimshorts": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.12,
+     "bump": 0.7
+    },
+    "M_Crop": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.16,
+     "fuzz": 0.3,
+     "gloss": 0.14,
+     "fine": 4.0
+    },
+    "M_Trainers": {
+     "sheet": "Hide",
+     "tint": "#f3f0ea",
+     "pattern": "stripe",
+     "second": "accent",
+     "gloss": 0.35,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "waist"
+   ]
+  },
+  "halter_jeans": {
+   "name": "Halter crop top, high-waist jeans, belt, ankle boots",
+   "climate": "mild",
+   "dye": "#4c6a92",
+   "accent": "#1d1c21",
+   "dyes": [
+    "#4c6a92",
+    "#27324d",
+    "#1d1c21",
+    "#3b3a41",
+    "#7f9cc0",
+    "#f3f0ea"
+   ],
+   "accents": [
+    "#1d1c21",
+    "#f3f0ea",
+    "#dd6f98",
+    "#6a2c5e",
+    "#7a55b5",
+    "#cf3a70"
+   ],
+   "parts": {
+    "M_Jeans": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.12,
+     "bump": 0.7
+    },
+    "M_Halter": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.16,
+     "fuzz": 0.3,
+     "gloss": 0.14,
+     "fine": 4.0
+    },
+    "M_Belt": {
+     "sheet": "Hide",
+     "tint": "#2a2220",
+     "gloss": 0.45
+    },
+    "M_Ankleboots": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "pattern": "stripe",
+     "second": "#2c2a2c",
+     "gloss": 0.5,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "arms",
+    "waist"
+   ]
+  },
+  "leather_jeans": {
+   "name": "Tee, leather jacket, high-waist jeans, ankle boots",
+   "climate": "mild",
+   "dye": "#4c6a92",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#4c6a92",
+    "#27324d",
+    "#1d1c21",
+    "#3b3a41",
+    "#7f9cc0",
+    "#f3f0ea"
+   ],
+   "accents": [
+    "#f3f0ea",
+    "#dd6f98",
+    "#1d1c21",
+    "#b497d6",
+    "#efb5c6"
+   ],
+   "parts": {
+    "M_Jeans": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.12,
+     "bump": 0.7,
+     "under": 0.014
+    },
+    "M_Tee": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.16,
+     "fuzz": 0.3,
+     "gloss": 0.14,
+     "fine": 4.0
+    },
+    "M_Leatherjacket": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "gloss": 0.55
+    },
+    "M_Ankleboots": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "pattern": "stripe",
+     "second": "#2c2a2c",
+     "gloss": 0.5,
+     "bump": 0.4
+    }
+   },
+   "bare": []
+  },
+  "hoodie_leggings": {
+   "name": "Hooded jumper, leggings, trainers",
+   "climate": "mild",
+   "dye": "#1d1c21",
+   "accent": "#dd6f98",
+   "dyes": [
+    "#1d1c21",
+    "#3b3a41",
+    "#6a2c5e",
+    "#27324d",
+    "#7b2c3c"
+   ],
+   "accents": [
+    "#dd6f98",
+    "#b497d6",
+    "#f3f0ea",
+    "#efb5c6",
+    "#7a55b5",
+    "#3b3a41"
+   ],
+   "parts": {
+    "M_Leggings": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.1,
+     "fuzz": 0.2,
+     "gloss": 0.18,
+     "fine": 4.0
+    },
+    "M_Hoodie": {
+     "sheet": "Yarn",
+     "tint": "accent",
+     "under": -0.015
+    },
+    "M_Trainers": {
+     "sheet": "Hide",
+     "tint": "#f3f0ea",
+     "pattern": "stripe",
+     "second": "accent",
+     "gloss": 0.35,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs"
+   ]
+  },
+  "jumper_denimmini": {
+   "name": "Cropped jumper, denim mini, tights, ankle boots",
+   "climate": "cold",
+   "dye": "#4c6a92",
+   "accent": "#efb5c6",
+   "dyes": [
+    "#4c6a92",
+    "#27324d",
+    "#1d1c21",
+    "#3b3a41",
+    "#7f9cc0",
+    "#f3f0ea"
+   ],
+   "accents": [
+    "#efb5c6",
+    "#e6dfd0",
+    "#b497d6",
+    "#dd6f98",
+    "#1d1c21",
+    "#6a2c5e"
+   ],
+   "parts": {
+    "M_Denimmini": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.12,
+     "bump": 0.7
+    },
+    "M_Jumper": {
+     "sheet": "Yarn",
+     "tint": "accent"
+    },
+    "M_Tights": {
+     "sheet": "Yarn",
+     "tint": "#1d1c21",
+     "bump": 0.3
+    },
+    "M_Ankleboots": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "pattern": "stripe",
+     "second": "#2c2a2c",
+     "gloss": 0.5,
+     "bump": 0.4
+    }
+   },
+   "bare": []
+  },
+  "jumper_pleated": {
+   "name": "Jumper, pleated mini, tights, ankle boots",
+   "climate": "cold",
+   "dye": "#6a2c5e",
+   "accent": "#e6dfd0",
+   "dyes": [
+    "#6a2c5e",
+    "#1d1c21",
+    "#7b2c3c",
+    "#3b3a41",
+    "#27324d"
+   ],
+   "accents": [
+    "#e6dfd0",
+    "#efb5c6",
+    "#b497d6",
+    "#1d1c21",
+    "#dd6f98"
+   ],
+   "parts": {
+    "M_Pleated": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.2
+    },
+    "M_Jumper": {
+     "sheet": "Yarn",
+     "tint": "accent"
+    },
+    "M_Tights": {
+     "sheet": "Yarn",
+     "tint": "#1d1c21",
+     "bump": 0.3
+    },
+    "M_Ankleboots": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "pattern": "stripe",
+     "second": "#2c2a2c",
+     "gloss": 0.5,
+     "bump": 0.4
+    }
+   },
+   "bare": [],
+   "petite": false
+  },
+  "ribbed_skater": {
+   "name": "Ribbed long-sleeve, skater skirt, tights, chunky boots",
+   "climate": "cold",
+   "dye": "#7b2c3c",
+   "accent": "#1d1c21",
+   "dyes": [
+    "#7b2c3c",
+    "#6a2c5e",
+    "#1d1c21",
+    "#dd6f98",
+    "#7a55b5"
+   ],
+   "accents": [
+    "#1d1c21",
+    "#e6dfd0",
+    "#6a2c5e",
+    "#3b3a41"
+   ],
+   "parts": {
+    "M_Skater": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.2
+    },
+    "M_Ribbed": {
+     "sheet": "Yarn",
+     "tint": "accent"
+    },
+    "M_Tights": {
+     "sheet": "Yarn",
+     "tint": "#1d1c21",
+     "bump": 0.3
+    },
+    "M_Chunky": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "pattern": "stripe",
+     "second": "#3a393c",
+     "gloss": 0.45,
+     "bump": 0.4
+    }
+   },
+   "bare": []
+  },
+  "hoodie_shorts": {
+   "name": "Hooded jumper, denim shorts over tights, chunky boots",
+   "climate": "cold",
+   "dye": "#4c6a92",
+   "accent": "#dd6f98",
+   "dyes": [
+    "#4c6a92",
+    "#27324d",
+    "#1d1c21",
+    "#3b3a41",
+    "#7f9cc0",
+    "#f3f0ea"
+   ],
+   "accents": [
+    "#dd6f98",
+    "#b497d6",
+    "#e6dfd0",
+    "#6a2c5e",
+    "#3b3a41"
+   ],
+   "parts": {
+    "M_Denimshorts": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.12,
+     "bump": 0.7
+    },
+    "M_Hoodie": {
+     "sheet": "Yarn",
+     "tint": "accent",
+     "under": -0.015
+    },
+    "M_Tights": {
+     "sheet": "Yarn",
+     "tint": "#1d1c21",
+     "bump": 0.3
+    },
+    "M_Chunky": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "pattern": "stripe",
+     "second": "#3a393c",
+     "gloss": 0.45,
+     "bump": 0.4
+    }
+   },
+   "bare": []
+  },
+  "jumper_jeans": {
+   "name": "Thick jumper, jeans, chunky boots",
+   "climate": "cold",
+   "dye": "#4c6a92",
+   "accent": "#e6dfd0",
+   "dyes": [
+    "#4c6a92",
+    "#27324d",
+    "#1d1c21",
+    "#3b3a41",
+    "#7f9cc0",
+    "#f3f0ea"
+   ],
+   "accents": [
+    "#e6dfd0",
+    "#dd6f98",
+    "#b497d6",
+    "#6a2c5e",
+    "#1d1c21",
+    "#efb5c6"
+   ],
+   "parts": {
+    "M_Jeans": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.12,
+     "bump": 0.7
+    },
+    "M_Jumper": {
+     "sheet": "Yarn",
+     "tint": "accent"
+    },
+    "M_Chunky": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "pattern": "stripe",
+     "second": "#3a393c",
+     "gloss": 0.45,
+     "bump": 0.4
+    }
+   },
+   "bare": []
+  },
+  "blouse_kneeskirt": {
+   "name": "Blouse with rolled sleeves, knee skirt, ankle boots",
+   "climate": "mild",
+   "dye": "#6a2c5e",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#6a2c5e",
+    "#1d1c21",
+    "#7b2c3c",
+    "#3b3a41",
+    "#27324d",
+    "#7f9170",
+    "#c7a06a"
+   ],
+   "accents": [
+    "#f3f0ea",
+    "#efb5c6",
+    "#b497d6",
+    "#e6dfd0"
+   ],
+   "parts": {
+    "M_Kneeskirt": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.2
+    },
+    "M_Blouse": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.22,
+     "gloss": 0.1,
+     "fine": 4.0
+    },
+    "M_Ankleboots": {
+     "sheet": "Hide",
+     "tint": "#6a4a33",
+     "pattern": "stripe",
+     "second": "#2c2420",
+     "gloss": 0.45,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs"
+   ],
+   "calm": true
+  },
+  "cardigan_kneeskirt": {
+   "name": "Tank, open cardigan, knee skirt, ankle boots",
+   "climate": "mild",
+   "dye": "#1d1c21",
+   "accent": "#dd6f98",
+   "dyes": [
+    "#1d1c21",
+    "#6a2c5e",
+    "#3b3a41",
+    "#7b2c3c",
+    "#27324d",
+    "#c7a06a"
+   ],
+   "accents": [
+    "#dd6f98",
+    "#b497d6",
+    "#e6dfd0",
+    "#6a2c5e",
+    "#efb5c6",
+    "#7f9170"
+   ],
+   "parts": {
+    "M_Kneeskirt": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.2,
+     "under": 0.012
+    },
+    "M_Tank": {
+     "sheet": "Linen",
+     "tint": "#f3f0ea",
+     "bump": 0.16,
+     "fuzz": 0.3,
+     "gloss": 0.14,
+     "fine": 4.0
+    },
+    "M_Cardigan": {
+     "sheet": "Yarn",
+     "tint": "accent"
+    },
+    "M_Ankleboots": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "pattern": "stripe",
+     "second": "#2c2a2c",
+     "gloss": 0.5,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs"
+   ],
+   "calm": true
+  },
+  "blouse_wide": {
+   "name": "Blouse with rolled sleeves, wide trousers, sandals",
+   "climate": "warm",
+   "dye": "#1d1c21",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#1d1c21",
+    "#e6dfd0",
+    "#6a2c5e",
+    "#3b3a41",
+    "#c7a06a",
+    "#f3f0ea"
+   ],
+   "accents": [
+    "#f3f0ea",
+    "#efb5c6",
+    "#b497d6",
+    "#dd6f98",
+    "#1d1c21"
+   ],
+   "parts": {
+    "M_Wide": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.22,
+     "gloss": 0.1,
+     "fine": 4.0
+    },
+    "M_Blouse": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.22,
+     "gloss": 0.1,
+     "fine": 4.0
+    },
+    "M_Sandals": {
+     "sheet": "Hide",
+     "tint": "#8a5a36",
+     "pattern": "stripe",
+     "second": "#3a2c22",
+     "gloss": 0.4,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs"
+   ],
+   "calm": true
+  },
+  "cardigan_wide": {
+   "name": "Tank, open cardigan, wide trousers, trainers",
+   "climate": "mild",
+   "dye": "#1d1c21",
+   "accent": "#b497d6",
+   "dyes": [
+    "#1d1c21",
+    "#3b3a41",
+    "#6a2c5e",
+    "#27324d",
+    "#c7a06a"
+   ],
+   "accents": [
+    "#b497d6",
+    "#dd6f98",
+    "#e6dfd0",
+    "#efb5c6",
+    "#7f9170",
+    "#6a2c5e"
+   ],
+   "parts": {
+    "M_Wide": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.22,
+     "gloss": 0.1,
+     "fine": 4.0
+    },
+    "M_Tank": {
+     "sheet": "Linen",
+     "tint": "#f3f0ea",
+     "bump": 0.16,
+     "fuzz": 0.3,
+     "gloss": 0.14,
+     "fine": 4.0
+    },
+    "M_Cardigan": {
+     "sheet": "Yarn",
+     "tint": "accent"
+    },
+    "M_Trainers": {
+     "sheet": "Hide",
+     "tint": "#f3f0ea",
+     "pattern": "stripe",
+     "second": "#d9d5cc",
+     "gloss": 0.35,
+     "bump": 0.4
+    }
+   },
+   "bare": [],
+   "calm": true
+  },
+  "blouse_jeans": {
+   "name": "Blouse, jeans, belt, ankle boots",
+   "climate": "mild",
+   "dye": "#4c6a92",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#4c6a92",
+    "#27324d",
+    "#1d1c21",
+    "#3b3a41",
+    "#7f9cc0",
+    "#f3f0ea"
+   ],
+   "accents": [
+    "#f3f0ea",
+    "#efb5c6",
+    "#b497d6",
+    "#dd6f98",
+    "#6a2c5e",
+    "#1d1c21"
+   ],
+   "parts": {
+    "M_Jeans": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.12,
+     "bump": 0.7
+    },
+    "M_Blouse": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.22,
+     "gloss": 0.1,
+     "fine": 4.0
+    },
+    "M_Belt": {
+     "sheet": "Hide",
+     "tint": "#2a2220",
+     "gloss": 0.45
+    },
+    "M_Ankleboots": {
+     "sheet": "Hide",
+     "tint": "#6a4a33",
+     "pattern": "stripe",
+     "second": "#2c2420",
+     "gloss": 0.45,
+     "bump": 0.4
+    }
+   },
+   "bare": [],
+   "calm": true
+  },
+  "jumper_kneeskirt": {
+   "name": "Jumper, knee skirt, tights, ankle boots",
+   "climate": "cold",
+   "dye": "#6a2c5e",
+   "accent": "#e6dfd0",
+   "dyes": [
+    "#6a2c5e",
+    "#1d1c21",
+    "#7b2c3c",
+    "#3b3a41",
+    "#27324d"
+   ],
+   "accents": [
+    "#e6dfd0",
+    "#dd6f98",
+    "#b497d6",
+    "#efb5c6",
+    "#7f9170"
+   ],
+   "parts": {
+    "M_Kneeskirt": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.2
+    },
+    "M_Jumper": {
+     "sheet": "Yarn",
+     "tint": "accent"
+    },
+    "M_Tights": {
+     "sheet": "Yarn",
+     "tint": "#1d1c21",
+     "bump": 0.3
+    },
+    "M_Ankleboots": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "pattern": "stripe",
+     "second": "#2c2a2c",
+     "gloss": 0.5,
+     "bump": 0.4
+    }
+   },
+   "bare": [],
+   "calm": true
+  },
+  "cardigan_jeans": {
+   "name": "Ribbed top, open cardigan, jeans, chunky boots",
+   "climate": "cold",
+   "dye": "#4c6a92",
+   "accent": "#6a2c5e",
+   "dyes": [
+    "#4c6a92",
+    "#27324d",
+    "#1d1c21",
+    "#3b3a41",
+    "#7f9cc0",
+    "#f3f0ea"
+   ],
+   "accents": [
+    "#6a2c5e",
+    "#dd6f98",
+    "#b497d6",
+    "#7b2c3c",
+    "#3b3a41",
+    "#7f9170"
+   ],
+   "parts": {
+    "M_Jeans": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.12,
+     "bump": 0.7,
+     "under": 0.014
+    },
+    "M_Ribbed": {
+     "sheet": "Yarn",
+     "tint": "#e6dfd0",
+     "under": 0.024
+    },
+    "M_Cardigan": {
+     "sheet": "Yarn",
+     "tint": "accent"
+    },
+    "M_Chunky": {
+     "sheet": "Hide",
+     "tint": "#1d1c21",
+     "pattern": "stripe",
+     "second": "#3a393c",
+     "gloss": 0.45,
+     "bump": 0.4
+    }
+   },
+   "bare": [],
+   "calm": true
+  },
+  "aurora_bikini": {
+   "name": "Aurora's own, by the water: lined halter top with a broad band and a small bow, full brief under the navel, small white dots, white binding",
+   "climate": "warm",
+   "dye": "#8868b0",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#8868b0"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Halter": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale",
+     "printed": 4,
+     "print_tint": "#efe8f6"
+    },
+    "D_Brief": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale",
+     "printed": 4,
+     "print_tint": "#efe8f6"
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "aurora",
+   "swim": true
+  },
+  "aurora_bikini_wrap": {
+   "name": "Aurora's own, by the water: the same with a wrap skirt tied at the hip, sandals",
+   "climate": "warm",
+   "dye": "#8868b0",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#8868b0"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Halter": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale",
+     "printed": 4,
+     "print_tint": "#efe8f6"
+    },
+    "D_Brief": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale",
+     "printed": 4,
+     "print_tint": "#efe8f6"
+    },
+    "D_Wrap": {
+     "weave": "cotton",
+     "tint": "dye pale",
+     "woven": 0.55,
+     "rough": 0.88,
+     "gloss": 0.18,
+     "fuzz": 0.45
+    },
+    "M_Sandals": {
+     "sheet": "Hide",
+     "tint": "#e6dfd0",
+     "pattern": "stripe",
+     "second": "#b8a88e",
+     "gloss": 0.4,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "aurora",
+   "swim": true
+  },
+  "diya_swim": {
+   "name": "Diya's own, by the water: lined top on broad straps, full brief under the navel: aubergine edged in gold",
+   "climate": "warm",
+   "dye": "#5e2a58",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#5e2a58"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Scooptop": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#c79a3c",
+     "second_rough": 0.7,
+     "lining": "dye pale"
+    },
+    "D_Brief": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#c79a3c",
+     "second_rough": 0.7,
+     "lining": "dye pale"
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "diya",
+   "swim": true
+  },
+  "riya_swim": {
+   "name": "Riya's own, by the water: lined top on broad straps, full brief under the navel: dusty pink with small dots",
+   "climate": "warm",
+   "dye": "#c98592",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#c98592"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Squaretop": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale",
+     "printed": 1,
+     "print_tint": "#f0dcdc"
+    },
+    "D_Brief": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale",
+     "printed": 1,
+     "print_tint": "#f0dcdc"
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "riya",
+   "swim": true
+  },
+  "sophie_swim": {
+   "name": "Sophie's own, by the water: lined top on broad straps, full brief under the navel: butter yellow with white piping, wrap skirt, sandals",
+   "climate": "warm",
+   "dye": "#e8cd7c",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#e8cd7c"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Scooptop": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale"
+    },
+    "D_Brief": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale"
+    },
+    "D_Wrap": {
+     "weave": "cotton",
+     "tint": "dye pale",
+     "woven": 0.55,
+     "rough": 0.88,
+     "gloss": 0.18,
+     "fuzz": 0.45
+    },
+    "M_Sandals": {
+     "sheet": "Hide",
+     "tint": "#e6dfd0",
+     "pattern": "stripe",
+     "second": "#b8a88e",
+     "gloss": 0.4,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "sophie",
+   "swim": true
+  },
+  "maya_swim": {
+   "name": "Maya's own, by the water: lined top on broad straps, full brief under the navel: teal in two shades of stripe, wrap skirt, sandals",
+   "climate": "warm",
+   "dye": "#1f7a7c",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#1f7a7c"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Squaretop": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale",
+     "printed": 3,
+     "print_tint": "#2f9693"
+    },
+    "D_Brief": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale",
+     "printed": 3,
+     "print_tint": "#2f9693"
+    },
+    "D_Wrap": {
+     "weave": "cotton",
+     "tint": "dye pale",
+     "woven": 0.55,
+     "rough": 0.88,
+     "gloss": 0.18,
+     "fuzz": 0.45
+    },
+    "M_Sandals": {
+     "sheet": "Hide",
+     "tint": "#e6dfd0",
+     "pattern": "stripe",
+     "second": "#b8a88e",
+     "gloss": 0.4,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "maya",
+   "swim": true
+  },
+  "elara_swim": {
+   "name": "Elara's own, by the water: lined top on broad straps, full brief under the navel: wine red bound in cream",
+   "climate": "warm",
+   "dye": "#6d1f31",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#6d1f31"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Scooptop": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#efe3c8",
+     "second_rough": 0.7,
+     "lining": "dye pale"
+    },
+    "D_Brief": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#efe3c8",
+     "second_rough": 0.7,
+     "lining": "dye pale"
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "elara",
+   "swim": true
+  },
+  "aurora_band": {
+   "name": "Aurora's own: white ribbed band top, violet ruffle mini, trainers",
+   "climate": "warm",
+   "dye": "#7f4c8a",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#7f4c8a"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Bandtop": {
+     "weave": "rib",
+     "tint": "accent",
+     "woven": 0.6,
+     "rough": 0.84,
+     "gloss": 0.18,
+     "fuzz": 0.3
+    },
+    "D_Ruffle": {
+     "weave": "cotton",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.88,
+     "gloss": 0.18,
+     "fuzz": 0.45
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "aurora"
+  },
+  "aurora_band_swim": {
+   "name": "Aurora's own, by the water: lined band top, full brief under the navel",
+   "climate": "warm",
+   "dye": "#8868b0",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#8868b0"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Bandtop": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale",
+     "print_tint": "#efe8f6",
+     "printed": 4
+    },
+    "D_Brief": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale",
+     "print_tint": "#efe8f6",
+     "printed": 4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "aurora",
+   "swim": true
+  },
+  "diya_band": {
+   "name": "Diya's own: sand jersey band top, plum two-tiered mini, trainers",
+   "climate": "warm",
+   "dye": "#6a2c5e",
+   "accent": "#d9b98a",
+   "dyes": [
+    "#6a2c5e"
+   ],
+   "accents": [
+    "#d9b98a"
+   ],
+   "parts": {
+    "D_Bandtop": {
+     "weave": "jersey",
+     "tint": "accent",
+     "woven": 0.7,
+     "rough": 0.84,
+     "gloss": 0.18,
+     "fuzz": 0.3
+    },
+    "D_Twotier": {
+     "weave": "cotton",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.88,
+     "gloss": 0.18,
+     "fuzz": 0.45
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#2b2931",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#f3f0ea",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "diya"
+  },
+  "diya_band_swim": {
+   "name": "Diya's own, by the water: lined band top, full brief under the navel",
+   "climate": "warm",
+   "dye": "#5e2a58",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#5e2a58"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Bandtop": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale"
+    },
+    "D_Brief": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale"
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "diya",
+   "swim": true
+  },
+  "riya_band": {
+   "name": "Riya's own: blush striped band top, rose ruffle mini, trainers",
+   "climate": "warm",
+   "dye": "#dd6f98",
+   "accent": "#efc3cf",
+   "dyes": [
+    "#dd6f98"
+   ],
+   "accents": [
+    "#efc3cf"
+   ],
+   "parts": {
+    "D_Bandtop": {
+     "weave": "jersey",
+     "tint": "accent",
+     "woven": 0.5,
+     "rough": 0.84,
+     "gloss": 0.18,
+     "fuzz": 0.3,
+     "printed": 3,
+     "print_tint": "#f3f0ea"
+    },
+    "D_Ruffle": {
+     "weave": "cotton",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.88,
+     "gloss": 0.18,
+     "fuzz": 0.45
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "riya"
+  },
+  "riya_band_swim": {
+   "name": "Riya's own, by the water: lined band top, full brief under the navel",
+   "climate": "warm",
+   "dye": "#c98592",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#c98592"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Bandtop": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale",
+     "print_tint": "#f0dcdc",
+     "printed": 1
+    },
+    "D_Brief": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale",
+     "print_tint": "#f0dcdc",
+     "printed": 1
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "riya",
+   "swim": true
+  },
+  "sophie_band": {
+   "name": "Sophie's own: pale blue cotton band top, cream two-tiered mini, trainers",
+   "climate": "warm",
+   "dye": "#e6dfd0",
+   "accent": "#9db4c8",
+   "dyes": [
+    "#e6dfd0"
+   ],
+   "accents": [
+    "#9db4c8"
+   ],
+   "parts": {
+    "D_Bandtop": {
+     "weave": "cotton",
+     "tint": "accent",
+     "woven": 0.55,
+     "rough": 0.84,
+     "gloss": 0.18,
+     "fuzz": 0.3
+    },
+    "D_Twotier": {
+     "weave": "cotton",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.88,
+     "gloss": 0.18,
+     "fuzz": 0.45
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#f3f0ea",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#cfcac4",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "sophie"
+  },
+  "sophie_band_swim": {
+   "name": "Sophie's own, by the water: lined band top, full brief under the navel",
+   "climate": "warm",
+   "dye": "#e8cd7c",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#e8cd7c"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Bandtop": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale"
+    },
+    "D_Brief": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale"
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "sophie",
+   "swim": true
+  },
+  "maya_band": {
+   "name": "Maya's own: coral ribbed band top, jeans, trainers",
+   "climate": "warm",
+   "dye": "#4c6a92",
+   "accent": "#e39a7c",
+   "dyes": [
+    "#4c6a92"
+   ],
+   "accents": [
+    "#e39a7c"
+   ],
+   "parts": {
+    "D_Bandtop": {
+     "weave": "rib",
+     "tint": "accent",
+     "woven": 0.75,
+     "rough": 0.84,
+     "gloss": 0.18,
+     "fuzz": 0.3
+    },
+    "M_Jeans": {
+     "sheet": "Wool",
+     "tint": "dye",
+     "fuzz": 0.12,
+     "bump": 0.7
+    },
+    "M_Trainers": {
+     "sheet": "Hide",
+     "tint": "#f3f0ea",
+     "pattern": "stripe",
+     "second": "#d9d5cc",
+     "gloss": 0.35,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "arms",
+    "waist"
+   ],
+   "hero": "maya"
+  },
+  "maya_band_swim": {
+   "name": "Maya's own, by the water: lined band top, full brief under the navel",
+   "climate": "warm",
+   "dye": "#1f7a7c",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#1f7a7c"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Bandtop": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale",
+     "print_tint": "#2f9693",
+     "printed": 3
+    },
+    "D_Brief": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale",
+     "print_tint": "#2f9693",
+     "printed": 3
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "maya",
+   "swim": true
+  },
+  "elara_band": {
+   "name": "Elara's own: black cotton band top, wine two-tiered mini, trainers",
+   "climate": "warm",
+   "dye": "#7b2c3c",
+   "accent": "#1d1c21",
+   "dyes": [
+    "#7b2c3c"
+   ],
+   "accents": [
+    "#1d1c21"
+   ],
+   "parts": {
+    "D_Bandtop": {
+     "weave": "cotton",
+     "tint": "accent",
+     "woven": 0.4,
+     "rough": 0.84,
+     "gloss": 0.18,
+     "fuzz": 0.3
+    },
+    "D_Twotier": {
+     "weave": "cotton",
+     "tint": "dye",
+     "woven": 0.55,
+     "rough": 0.88,
+     "gloss": 0.18,
+     "fuzz": 0.45
+    },
+    "D_Socks": {
+     "weave": "jersey",
+     "tint": "#f3f0ea",
+     "woven": 0.3,
+     "rough": 0.92,
+     "gloss": 0.12,
+     "fuzz": 0.5
+    },
+    "D_Trainers": {
+     "weave": "leather",
+     "tint": "#2b2931",
+     "woven": 0.18,
+     "rough": 0.52,
+     "gloss": 0.42,
+     "fuzz": 0.0,
+     "second": "#f3f0ea",
+     "second_rough": 0.85
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "elara"
+  },
+  "elara_band_swim": {
+   "name": "Elara's own, by the water: lined band top, full brief under the navel",
+   "climate": "warm",
+   "dye": "#6d1f31",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#6d1f31"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "D_Bandtop": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale"
+    },
+    "D_Brief": {
+     "weave": "swim",
+     "tint": "dye",
+     "woven": 0.35,
+     "rough": 0.7,
+     "gloss": 0.16,
+     "fuzz": 0.15,
+     "second": "#f3f0ea",
+     "second_rough": 0.7,
+     "lining": "dye pale"
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "hero": "elara",
+   "swim": true
+  },
+  "swim_one": {
+   "name": "Sporty one-piece swimsuit, sandals",
+   "climate": "warm",
+   "dye": "#1d1c21",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#1d1c21",
+    "#6a2c5e",
+    "#27324d",
+    "#dd6f98",
+    "#7a55b5"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "M_Swim_one": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.1,
+     "fuzz": 0.2,
+     "gloss": 0.18,
+     "fine": 4.0
+    },
+    "M_Sandals": {
+     "sheet": "Hide",
+     "tint": "#8a5a36",
+     "pattern": "stripe",
+     "second": "#3a2c22",
+     "gloss": 0.4,
+     "bump": 0.4
+    }
+   },
+   "bare": [
+    "legs",
+    "arms"
+   ],
+   "swim": true
+  },
+  "swim_two": {
+   "name": "Two-piece swimsuit with full cover",
+   "climate": "warm",
+   "dye": "#6a2c5e",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#6a2c5e",
+    "#1d1c21",
+    "#dd6f98",
+    "#27324d",
+    "#7a55b5"
+   ],
+   "accents": [
+    "#f3f0ea"
+   ],
+   "parts": {
+    "M_Swim_top": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.1,
+     "fuzz": 0.2,
+     "gloss": 0.18,
+     "fine": 4.0
+    },
+    "M_Swim_bottom": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.1,
+     "fuzz": 0.2,
+     "gloss": 0.18,
+     "fine": 4.0
+    }
+   },
+   "bare": [
+    "legs",
+    "arms",
+    "waist"
+   ],
+   "swim": true
+  },
+  "swim_shirt": {
+   "name": "Two-piece swimsuit and open shirt",
+   "climate": "warm",
+   "dye": "#1d1c21",
+   "accent": "#f3f0ea",
+   "dyes": [
+    "#1d1c21",
+    "#dd6f98",
+    "#6a2c5e",
+    "#27324d"
+   ],
+   "accents": [
+    "#f3f0ea",
+    "#efb5c6",
+    "#b497d6"
+   ],
+   "parts": {
+    "M_Swim_top": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.1,
+     "fuzz": 0.2,
+     "gloss": 0.18,
+     "fine": 4.0
+    },
+    "M_Swim_bottom": {
+     "sheet": "Linen",
+     "tint": "dye",
+     "bump": 0.1,
+     "fuzz": 0.2,
+     "gloss": 0.18,
+     "fine": 4.0
+    },
+    "M_Openshirt": {
+     "sheet": "Linen",
+     "tint": "accent",
+     "bump": 0.22,
+     "gloss": 0.1,
+     "fine": 4.0
+    }
+   },
+   "bare": [
+    "legs",
+    "waist"
+   ],
+   "swim": true
+  }
+ }
+}

@@ -7,6 +7,7 @@ extends RefCounted
 ## Everything is authored in metres in the frame the hand uses (PlayerWeapons): the grip at the origin, the
 ## blade running down -Y, its width across X.
 
+const Knight := preload("res://scripts/systems/knight_kit.gd")
 const Arms := preload("res://scripts/systems/arms_look.gd")
 const Story := preload("res://scripts/systems/item_models_story.gd")
 const PROPS := "res://assets/models/props/"
@@ -61,6 +62,13 @@ static func build(id: StringName, definition: Dictionary) -> Node3D:
 	if arm != null:
 		root.add_child(arm)
 		return root
+	if definition.has("set"):
+		var suit: Node3D = Knight.thing(definition, str(definition.get("piece", "cape")))
+		if suit != null:
+			root.add_child(suit)
+			if str(definition.get("piece", "")) == "chest":
+				root.add_child(_armour_stand(bounds(suit)))
+			return root
 	if has_model(look):
 		var packed: PackedScene = load(model_path(str(look["model"]))) as PackedScene
 		if packed != null:
@@ -83,6 +91,32 @@ static func display(id: StringName, definition: Dictionary, size: float = 0.0) -
 	if size > 0.0 and longest > 0.001:
 		root.scale = Vector3.ONE * (size / longest)
 	return root
+
+
+## A breastplate does not lie in the grass: it hangs on a cross of wood on three feet, wherever it is shown.
+static func _armour_stand(box: AABB) -> Node3D:
+	var stand := Node3D.new()
+	stand.name = "Stand"
+	var timber: StandardMaterial3D = wood()
+	var foot: float = box.position.y - 0.42
+	var neck: float = box.end.y + 0.07
+	var bars: Array = [[Vector3(0, foot, 0), Vector3(0, neck, 0), 0.028], [Vector3(-0.20, box.end.y - 0.16, 0), Vector3(0.20, box.end.y - 0.16, 0), 0.024],
+			[Vector3(0, foot + 0.16, 0), Vector3(0.30, foot, 0.18), 0.020], [Vector3(0, foot + 0.16, 0), Vector3(-0.30, foot, 0.18), 0.020],
+			[Vector3(0, foot + 0.16, 0), Vector3(0, foot, -0.34), 0.020]]
+	for bar: Array in bars:
+		var along: Vector3 = bar[1] - bar[0]
+		var mesh := CylinderMesh.new()
+		mesh.top_radius = bar[2]
+		mesh.bottom_radius = bar[2] * 1.1
+		mesh.height = along.length()
+		mesh.radial_segments = 8
+		mesh.rings = 1
+		mesh.material = timber
+		var part := MeshInstance3D.new()
+		part.mesh = mesh
+		part.transform = Transform3D(Basis(Quaternion(Vector3.UP, along.normalized())), (bar[0] + bar[1]) * 0.5)
+		stand.add_child(part)
+	return stand
 
 
 static func bounds(node: Node3D, at: Transform3D = Transform3D.IDENTITY) -> AABB:

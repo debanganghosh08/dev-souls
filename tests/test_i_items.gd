@@ -10,6 +10,7 @@ const Stats := preload("res://scripts/systems/gear_stats.gd")
 const Thrown := preload("res://scripts/systems/thrown_item.gd")
 const Field := preload("res://scripts/systems/pickup_field.gd")
 const Reach := preload("res://tests/support_reach.gd")
+const Loadout := preload("res://scripts/systems/player_loadout.gd")
 const GEAR := "res://data/items_gear.json"
 const SLOT := "user://test_i_items_slot.json"
 const FRAME := 1.0 / 60.0
@@ -514,6 +515,10 @@ func test_the_vale_holds_every_new_thing_and_every_lock_a_key() -> void:
 		if (kinds[kind] as Dictionary).has("boss") and posted.contains("\"%s\"" % kind):
 			for item: String in (kinds[kind] as Dictionary).get("loot", {}):
 				found[item] = ""
+	# What is worn from the first step lies nowhere else.
+	for item: StringName in Loadout.FIRST_GEAR.values() + [Loadout.FIRST]:
+		assert_false(found.has(String(item)), "%s has one source, the start" % item)
+		found[String(item)] = ""
 	for item: String in _items:
 		assert_true(found.has(item), "%s can be found somewhere" % item)
 	for key: String in _of_kind("key"):

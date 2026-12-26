@@ -10,7 +10,11 @@ signal finished()
 const Models := preload("res://scripts/systems/item_models.gd")
 const Field := preload("res://scripts/systems/pickup_field.gd")
 const HitFeel := preload("res://scripts/systems/hit_feel.gd")
+const StarFall := preload("res://scripts/systems/star_fall.gd")
+const HorseLook := preload("res://scripts/systems/horse_look.gd")
 const FarWoods := preload("res://scripts/systems/forest_far.gd")
+const Worn := preload("res://scripts/systems/people/worn.gd")
+const Hero := preload("res://scripts/systems/hero.gd")
 ## Frame time spent on models and far trees while the screen is covered, and the longest the cover may stay.
 const WORK_MS := 30.0
 const LONGEST_SEC := 20.0
@@ -41,6 +45,12 @@ var _scale: float = 1.0
 ## Scene files read ahead of the walk that needs them, by path.
 var _held: Dictionary = {}
 var _grass_ms := Vector2.ZERO
+## Where the time went, for the line printed at the end: ms by kind of work, and when each part of the level was ready.
+var _spent: Dictionary = {}
+var _done: Dictionary = {}
+var _frames: int = 0
+## One of the main women, whole and close: her skin, eyes and hair are programs of their own.
+var _hero: Node3D
 
 
 func begin(level: Node) -> void:
@@ -63,10 +73,11 @@ func begin(level: Node) -> void:
 	if inventory != null:
 		var seen: Dictionary = {}
 		for entry: Dictionary in Field.load_entries("vale"):
-			var id := StringName(str(entry.get("item", "")))
-			if id != &"" and not seen.has(id):
-				seen[id] = true
-				_todo.append(_show_item.bind(id, inventory))
+			for held: Variant in [entry.get("item", "")] + (entry.get("chest", {}) as Dictionary).keys():
+				var id := StringName(str(held))
+				if id != &"" and not seen.has(id):
+					seen[id] = true
+					_todo.append(_show_item.bind(id, inventory))
 	var met: Dictionary = {}
 	var cast: CastDirector = _level.get_node_or_null(^"Cast") as CastDirector
 	for post: CastDirector.Post in cast.posts() if cast != null else ([] as Array[CastDirector.Post]):
@@ -76,10 +87,22 @@ func begin(level: Node) -> void:
 	var people: Dictionary = EnemyTable.read(CastDirector.PEOPLE).get("people", {})
 	for who: Variant in people:
 		_want(str((people[who] as Dictionary).get("seat", "")))
+	for kind: StringName in [&"bear", &"boar"]:
+		if not met.has(kind):
+			met[kind] = true
+			_todo.append(_show_enemy.bind(kind))
+	var beasts: Dictionary = _read("res://data/beasts.json").get("kinds", {})
+	for beast: String in beasts:
+		_todo.append(_show_beast.bind(beast, beasts[beast]))
+	_todo.append(_show_horse)
+	for file: String in ResourceLoader.list_directory("res://assets/models/children"):
+		if file.ends_with(".glb"):
+			_want("res://assets/models/children/" + file)
 	var sites: Settlements = _level.get_node_or_null(^"Settlements") as Settlements
 	for path: String in sites.prop_scenes() if sites != null else PackedStringArray():
 		_want(path)
 	_todo.append(_show_boat)
+	_todo.append(_show_hero)
 	_todo.append(_show_sparks)
 	for shot: String in [EnemyProjectile.ARROW_MODEL, ""]:
 		_todo.append(_show_shot.bind(shot))
@@ -127,6 +150,11 @@ func _show_scene(path: String) -> void:
 	whole.free()
 
 
+func _show_hero() -> void:
+	_hero = Hero.show_all()
+	_put(_hero)
+
+
 func _show_boat() -> void:
 	var boat := Boat.new()
 	boat.apply(Boat.load_tuning())
@@ -139,6 +167,7 @@ func _show_sparks() -> void:
 	sparks.process_mode = Node.PROCESS_MODE_ALWAYS
 	sparks.emitting = true
 	_put(sparks)
+	_put(StarFall.bar(0.5, 2.0))
 
 
 func _show_shot(model: String) -> void:
@@ -160,7 +189,31 @@ func _show_enemy(kind: String) -> void:
 # Skin lets light through, which is a program of its own for everything in sight: the first villager met cost a third of
 # a second. And a villager is a face, a garment and a coat of paint to work out, which the looks keep once done.
 func _show_person(who: String, look: Dictionary) -> void:
-	_put(CastLook.build(look, "npc_" + who, EnemyTable.gear()))
+	_put(Worn.build("npc_", who, Worn.look(who, {"look": look})))
+
+
+# The same key as beast_body.gd gives its first of a herd, so the look worked out here is the one it finds.
+func _show_beast(id: String, spec: Dictionary) -> void:
+	var looks: Array = spec.get("looks", [])
+	_put(CastLook.build(spec.get("look", {}) if looks.is_empty() else looks[0], "beast_%s_%d" % [id, -1 if looks.is_empty() else 0]))
+
+
+func _show_horse() -> void:
+	var said: Dictionary = _read("res://data/horses.json")
+	var path: String = "res://assets/models/animals/horse_coat.glb"
+	var coats: Dictionary = said.get("coats", {})
+	if coats.is_empty() or not ResourceLoader.exists(path):
+		return
+	var model: Node3D = (load(path) as PackedScene).instantiate() as Node3D
+	var key: String = coats.keys()[0]
+	model.scale = Vector3.ONE * HorseLook.SIZE
+	HorseLook.dress(model, coats[key], str((coats[key] as Dictionary).get("name", key)), {"Tack": true, "Bags": true, "Barding": true, "cloth": "#5a2a22"})
+	_put(model)
+
+
+static func _read(path: String) -> Dictionary:
+	var said: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
+	return said if said is Dictionary else {}
 
 
 # A loose grid in front of the camera: a thing out of sight is a thing not drawn.
@@ -176,13 +229,18 @@ func _process(_delta: float) -> void:
 	if _level == null:
 		return
 	var started: int = Time.get_ticks_msec()
+	_frames += 1
 	# the camera is still finding its place behind the player: what falls out of its sight warms nothing
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	if cam != null:
 		_shelf.global_transform = cam.global_transform.translated_local(Vector3(0.0, 0.0, -REACH))
 	while not _todo.is_empty() and Time.get_ticks_msec() - started < WORK_MS:
-		(_todo.pop_front() as Callable).call()
+		var next: Callable = _todo.pop_front()
+		var from: int = Time.get_ticks_usec()
+		next.call()
+		_spent[next.get_method()] = float(_spent.get(next.get_method(), 0.0)) + (Time.get_ticks_usec() - from) / 1000.0
 	var ready: bool = _todo.is_empty()
+	_note(&"models", ready)
 	# once among the lamps, once without them: a light more or less is another program
 	if ready and _alone < ALONE_FRAMES:
 		_shelf.visible = false
@@ -191,22 +249,28 @@ func _process(_delta: float) -> void:
 	_fade_player(0.0 if ready else 0.9)
 	var woods: Node = _level.get_node_or_null(^"FarWoods")
 	var sites: Settlements = _level.get_node_or_null(^"Settlements") as Settlements
-	if sites != null and not sites.prime(maxf(2.0, WORK_MS - float(Time.get_ticks_msec() - started))):
+	if sites != null and not _note(&"sites", sites.prime(maxf(2.0, WORK_MS - float(Time.get_ticks_msec() - started)))):
 		ready = false
-	if woods is FarWoods and not (woods as FarWoods).work(maxf(2.0, WORK_MS - float(Time.get_ticks_msec() - started))):
+	if woods is FarWoods and not _note(&"woods", (woods as FarWoods).work(maxf(2.0, WORK_MS - float(Time.get_ticks_msec() - started)))):
 		ready = false
 	var terrain: Terrain = _level.get_node_or_null(^"%Terrain") as Terrain
-	if terrain != null and not terrain.is_built():
+	if terrain != null and not _note(&"ground", terrain.is_built()):
 		ready = false
 	var grass: Grass = _level.get_node_or_null(^"%Grass") as Grass
-	if grass != null and int(grass.stats()["pending"]) > 0:
+	if grass != null and not _note(&"grass", int(grass.stats()["pending"]) == 0):
 		ready = false
-	ready = ready and _look_round()
+	ready = ready and _note(&"round", _look_round())
 	var pipes: int = pipelines()
 	_quiet = _quiet + 1 if pipes == _pipes and ready else 0
 	_pipes = pipes
 	if _quiet >= QUIET_FRAMES or Time.get_ticks_msec() - _began > LONGEST_SEC * 1000.0:
 		_end()
+
+
+func _note(what: StringName, ready: bool) -> bool:
+	if ready and not _done.has(what):
+		_done[what] = Time.get_ticks_msec() - _began
+	return ready
 
 
 ## Programs the renderer has cut so far: when this stops rising, everything in sight can be drawn without a pause.
@@ -257,6 +321,8 @@ func _end() -> void:
 		_own.queue_free()
 	# kept, unseen: a model file that nobody holds is read from the disk again when the first of its kind is met
 	_shelf.visible = false
+	Hero.put_away(_hero)
+	_hero = null
 	var cast: Node = _level.get_node_or_null(^"Cast")
 	var player: Node3D = get_tree().get_first_node_in_group(&"player") as Node3D
 	if cast is CastDirector and player != null:
@@ -264,5 +330,6 @@ func _end() -> void:
 	# the villagers just made and the picture at its full size are drawn a few times before anyone sees them
 	for _i: int in LAST_FRAMES:
 		await get_tree().process_frame
-	print("WARM ms=%d shelf=%d pipelines=%d" % [Time.get_ticks_msec() - _began, _shelf.get_child_count(), _pipes])
+	print("WARM ms=%d shelf=%d pipelines=%d frames=%d" % [Time.get_ticks_msec() - _began, _shelf.get_child_count(), _pipes, _frames])
+	print("WARM work ", _spent, " ready at ", _done)
 	finished.emit()

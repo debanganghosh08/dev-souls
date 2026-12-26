@@ -1,0 +1,641 @@
+{
+	"_comment": "W23-B. Written by tools/build_people.py from tools/people/*.txt and put on the ground by tools/place_people.gd; edit the roster, not this.",
+	"women": {
+		"sefa": {
+			"name": "Sefa Kohl",
+			"role": "Smith of the Forge-temple",
+			"trade": "smith",
+			"place": "The Cinder",
+			"home": "cinder",
+			"at": [
+				787.0,
+				-515.0
+			],
+			"look": {
+				"model": "characters/folk_w_smith.glb",
+				"body": "smith",
+				"skin": "w_amber",
+				"hair": "#17120f",
+				"hair_piece": "Curls",
+				"dress": "smith_apron",
+				"dye": "#5a4a3a",
+				"scale": 0.992,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"calm": 0.73,
+						"full": 0.26,
+						"aquiline": 0.11
+					}
+				}
+			},
+			"idle": [
+				"Fold_Arms",
+				"Stand"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							790.0,
+							-516.4,
+							"Chop",
+							9.0,
+							789.0,
+							-517.0
+						],
+						[
+							787.9,
+							-516.6,
+							"Stand",
+							3.0,
+							789.0,
+							-517.0
+						],
+						[
+							789.2,
+							-517.8,
+							"Chop",
+							7.0,
+							789.0,
+							-517.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							787.7,
+							-513.8,
+							"Stand",
+							7.0,
+							787.8,
+							-512.5
+						],
+						[
+							789.1,
+							-513.0,
+							"Talk",
+							6.0,
+							787.8,
+							-512.5
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							790.0,
+							-516.4,
+							"Chop",
+							9.0,
+							789.0,
+							-517.0
+						],
+						[
+							787.9,
+							-516.6,
+							"Stand",
+							3.0,
+							789.0,
+							-517.0
+						],
+						[
+							789.2,
+							-517.8,
+							"Chop",
+							7.0,
+							789.0,
+							-517.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							788.5,
+							-514.6,
+							"Stand",
+							20.0,
+							786.0,
+							-514.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							787.0,
+							-515.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"The forge has not been lit in my lifetime. It has not gone out, either. I work at what the ground gives off, and it is enough for nails."
+				],
+				"first": "Warm, is it not? Do not take your boots off. That is how we lost the last pilgrim. Well, his boots.",
+				"again": "You have been somewhere cold. I can hear it in how you walk. Stand by the anvil. It holds the heat like a grudge.",
+				"night": "The crater shows red at night. Not much. A coal under a blanket. I sleep facing it. Everyone does, here.",
+				"morning": "You did not melt. I looked in on you twice. The stone is warm under the bed and I have lost guests to worse."
+			},
+			"story": [
+				{
+					"line": "The Cinder never had a lamp of the nine. The Sisters would not bring one. Our fire is not the Hearth's. It is older, and it did not agree to be useful.",
+					"trust": 1.0
+				},
+				{
+					"line": "But the glass for all nine lamps was blown here. Black sand from the crater lip. It is the only glass that will hold a lent flame without cracking.",
+					"trust": 2.0,
+					"mark": "The Cinder"
+				},
+				{
+					"line": "My grandmother blew a tenth. Larger. Nobody ordered it. She said a woman in a plain cloak paid for it in advance, and for her silence, which you will notice the family has not kept.",
+					"trust": 3.0
+				},
+				{
+					"line": "The tenth glass is in the temple, under the cold forge, packed in ash. I shall not move it for anyone who cannot tell me what it is for. You could not tell me either. But you are it.",
+					"trust": 4.0,
+					"gives": "fire_pot"
+				}
+			],
+			"bed": true,
+			"companion": {
+				"hp": 150.0,
+				"walk": 1.5,
+				"run": 8.2,
+				"prefer": 1.9,
+				"clips": {
+					"idle": "Sword_Idle",
+					"guard": "Sword_Block"
+				},
+				"moves": [
+					{
+						"id": "cut",
+						"clip": "Sword_A",
+						"windup": 0.42,
+						"active": 0.16,
+						"recovery": 0.6,
+						"damage": 17.0,
+						"reach": 2.3,
+						"arc": 110.0,
+						"max": 2.4,
+						"weight": 5.0,
+						"lunge": 1.8,
+						"next": "back"
+					},
+					{
+						"id": "back",
+						"clip": "Sword_B",
+						"windup": 0.34,
+						"active": 0.16,
+						"recovery": 0.7,
+						"damage": 15.0,
+						"reach": 2.3,
+						"arc": 120.0,
+						"max": 0.0,
+						"weight": 0.0,
+						"lunge": 1.4
+					},
+					{
+						"id": "over",
+						"clip": "Sword_Over",
+						"windup": 0.7,
+						"active": 0.16,
+						"recovery": 0.9,
+						"damage": 26.0,
+						"reach": 2.4,
+						"arc": 60.0,
+						"max": 2.8,
+						"weight": 2.0,
+						"lunge": 2.2,
+						"cooldown": 5.0
+					}
+				],
+				"kind": "fighter",
+				"right": "hammer",
+				"remarks": {
+					"The Cinder": "My ground. If it creaks, stop. If it sighs, run.",
+					"Hollowmere": "A smithy with a cold hearth. Poor woman. I shall leave her a coal.",
+					"The Hoar": "I have never seen my breath before. I do not care for it."
+				}
+			}
+		},
+		"ember": {
+			"name": "Ember Maro",
+			"role": "Coal-tender",
+			"trade": "sweep",
+			"place": "The Cinder",
+			"home": "cinder",
+			"at": [
+				781.9,
+				-515.7
+			],
+			"look": {
+				"model": "characters/folk_w_elder.glb",
+				"body": "elder",
+				"skin": "w_umber_old",
+				"hair": "#8d8983",
+				"hair_piece": "Bun",
+				"dress": "widow",
+				"dye": "#2a2f2c",
+				"scale": 1.016,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"almond": 0.65,
+						"calm": 0.44
+					}
+				},
+				"jewels": [
+					"Bangles"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							787.8,
+							-513.8,
+							"Harvest",
+							7.0
+						],
+						[
+							782.4,
+							-507.1,
+							"Harvest",
+							6.0
+						],
+						[
+							782.2,
+							-515.5,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							788.8,
+							-511.1,
+							"Talk",
+							7.0,
+							787.8,
+							-512.5
+						],
+						[
+							790.6,
+							-513.0,
+							"Fold_Arms",
+							6.0,
+							787.8,
+							-512.5
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							787.8,
+							-513.8,
+							"Harvest",
+							7.0
+						],
+						[
+							782.4,
+							-507.1,
+							"Harvest",
+							6.0
+						],
+						[
+							782.2,
+							-515.5,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							786.5,
+							-514.7,
+							"Fold_Arms",
+							20.0,
+							786.0,
+							-514.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							781.9,
+							-515.7,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Sixty years with a rake. I know every crack on this island by its breath. That one is in a bad humour. Stand over here."
+				],
+				"first": "I rake the vents. If I stopped, the ground would say what it thinks all at once.",
+				"again": "Still raking. Still here. The two are connected.",
+				"boss": {
+					"boss_weaver_down": "Something died on the Spine. I felt it through the ground. The Cinder ticked, once, as a pot does when you take it off."
+				}
+			}
+		},
+		"kaede": {
+			"name": "Kaede Glass",
+			"role": "Glass-gatherer",
+			"trade": "craft",
+			"place": "The Cinder",
+			"home": "cinder",
+			"at": [
+				790.0,
+				-511.0
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_ivory",
+				"hair": "#17120f",
+				"hair_piece": "Waves",
+				"dress": "petal_gown",
+				"dye": "#5a4a7a",
+				"scale": 0.976,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"diamond": 0.95,
+						"aquiline": 0.48
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Anklet"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							789.8,
+							-512.7,
+							"Kneel_Work",
+							10.0,
+							790.0,
+							-511.0
+						],
+						[
+							791.5,
+							-510.2,
+							"Stand",
+							5.0,
+							790.0,
+							-511.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							781.3,
+							-514.5,
+							"Stand",
+							7.0,
+							781.1,
+							-513.8
+						],
+						[
+							779.3,
+							-514.0,
+							"Talk",
+							6.0,
+							781.1,
+							-513.8
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							789.8,
+							-512.7,
+							"Kneel_Work",
+							10.0,
+							790.0,
+							-511.0
+						],
+						[
+							791.5,
+							-510.2,
+							"Stand",
+							5.0,
+							790.0,
+							-511.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							785.6,
+							-516.6,
+							"Stand",
+							20.0,
+							786.0,
+							-514.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							790.0,
+							-511.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"The crater throws glass when it turns in its sleep. Black, mostly. Once, clear. I sold that one and I have regretted it every day."
+				],
+				"first": "Do not pick that up. It is sharper than it is beautiful, and it is very beautiful.",
+				"again": "All your fingers. You listened. Here, look at this one, it came up overnight.",
+				"rain": "Rain on hot ground. Stand back. No, further. It spits."
+			}
+		},
+		"ashild": {
+			"name": "Ashild Varr",
+			"role": "Ash-priestess",
+			"trade": "learned",
+			"place": "The Cinder",
+			"home": "cinder",
+			"at": [
+				784.4,
+				-516.8
+			],
+			"look": {
+				"model": "characters/folk_w_matron.glb",
+				"body": "matron",
+				"skin": "w_fair_mid",
+				"hair": "#6e3519",
+				"hair_piece": "Waves",
+				"dress": "silk_bell",
+				"dye": "#8a6f8f",
+				"scale": 0.99,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"soft_square": 0.94,
+						"long": 0.5,
+						"gamine": 0.15
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangles",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					14.6,
+					[
+						[
+							780.1,
+							-515.7,
+							"Stand",
+							8.0
+						],
+						[
+							785.0,
+							-517.0,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							780.0,
+							-514.1,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					17.6,
+					[
+						[
+							789.0,
+							-515.0,
+							"Fold_Arms",
+							20.0,
+							786.0,
+							-514.0
+						]
+					]
+				],
+				[
+					20.1,
+					[
+						[
+							780.1,
+							-515.7,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							785.0,
+							-517.0,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							780.0,
+							-514.1,
+							"Idle_Lantern",
+							2.0
+						]
+					]
+				],
+				[
+					5.6,
+					[
+						[
+							784.4,
+							-516.8,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"We do not pray to it. We keep it company. A fire left alone goes out or gets ideas."
+				],
+				"first": "You are not on fire. Then you are a guest. Those are the two kinds.",
+				"again": "Still not on fire. Still welcome.",
+				"night": "This is the office of the night. I sit and face the crater and say nothing. You may join me. It is harder than it looks."
+			}
+		}
+	}
+}

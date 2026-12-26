@@ -1,0 +1,995 @@
+{
+	"_comment": "W29, DRAFT lore for the owner. A long love story, read by scripts/systems/romance/tale_book.gd and told by heart_story.gd (the keys are explained in riya.json); the woman herself is in tools/people/09_hearts.txt. New keys: `hail_or` first words that remember a choice, `needs` a flag that must be there first (her short story in the roster), `back` what she says when the errand is done but it is too soon, `goal.stops` places to find in order before the last (each `note`, and `wait` what she says until it is found), `goal.run` a race to the last place (tale_run.gd). The tenth Sister (Isolde Marrable), what the eleven words were, the locked press and Sister Maud's letters are new here.",
+	"menu": {
+		"later": "Another time."
+	},
+	"greet": {
+		"": [
+			"You are late by a page and a half. I have been reading slowly, on purpose, and I shall thank you not to mention it.",
+			"Ah. The opposition. Do sit down. I have prepared a rebuttal to whatever you were about to say.",
+			"Wipe your hands. Not on that. Not on that either. Very well, on me, then, it is only a sleeve."
+		],
+		"together": [
+			"I had composed a greeting, in three clauses. I find that I should rather just look at you. Kindly do not cite me.",
+			"Item: you are home. Item: so am I. I can find no error in it, and I have been over it twice.",
+			"I wrote a page today, and it has a blot on it, and I left the blot. I am quite drunk with power."
+		],
+		"parted": [
+			"My fifth reader. Take the good chair. Everything is just where you left it, including the argument.",
+			"I have a new shelf-mark, and it is for things which I do not regret. There is one entry. Do sit down."
+		]
+	},
+	"says": {
+		"later": [
+			"As you please. I shall keep your place. I have a great many ribbons.",
+			"Certainly. An interrupted reader is a returning one. I have that on excellent authority. My own."
+		],
+		"parted": [
+			"No. That volume is closed, and we wrote it well, and I will not have a bad appendix. Argue with me instead.",
+			"Kindly do not. I should say yes, and it would be the wrong answer, and I am not used to those."
+		]
+	},
+	"scenes": [
+		{
+			"n": 1,
+			"title": "The Fifth Reader",
+			"level": 0,
+			"hail": "One moment. Before you touch anything, I shall need your name in the ledger, your hands where I can see them, and your honest opinion. I am rarely given the third, and I do miss it.",
+			"ask": "Sign the ledger.",
+			"wait": "The library is open to all, at every hour when I am awake. All, so far, has been four people. You might come back and be the fifth.",
+			"steps": {
+				"start": {
+					"say": "\"The Wick.\" Is that a name, or a job? You have put it under \"occupation\" as well. Never mind. This is the third Sister's book. Sixty years of weather, in brown ink. Read me the top line, and tell me what you make of it.",
+					"choices": [
+						{
+							"text": "\"Rain. Oil low. Lamp burned.\" She was bored.",
+							"to": "bored",
+							"sets": [
+								"argued"
+							]
+						},
+						{
+							"text": "\"Rain. Oil low. Lamp burned.\" It is beautiful.",
+							"to": "lovely"
+						},
+						{
+							"text": "I think that the date is wrong.",
+							"to": "date",
+							"sets": [
+								"found_error"
+							]
+						}
+					]
+				},
+				"bored": {
+					"say": "Bored! For sixty years? She was exact! She... Hm. Page forty: \"Rain. Again.\" There is a very hard full stop after \"again\". I took it for a fault in the nib. I have footnoted it as a fault in the nib.",
+					"choices": [
+						{
+							"text": "I think it was a sigh.",
+							"to": "end_sigh"
+						}
+					]
+				},
+				"lovely": {
+					"say": "Everyone says so. They say it in just that voice, and then they ask me where they can buy candles. What is beautiful about it? I am not being unkind. I should really like to know. I have only ever been able to prove it.",
+					"choices": [
+						{
+							"text": "It rained, and it was dull, and she lit it anyway.",
+							"to": "end_anyway"
+						}
+					]
+				},
+				"date": {
+					"say": "It is not. I have collated all nine. It is... Give me that. The Sister has written the ninth, and there was a full moon, and there was no full moon on the ninth. She was a day out. She was a day out, and so was I, in print.",
+					"choices": [
+						{
+							"text": "I only noticed the moon.",
+							"to": "end_moon"
+						}
+					]
+				},
+				"end_sigh": {
+					"say": "A sigh. In the third Sister's hand. Four years I have had that page, and I diagnosed the pen. Go away, please. Come back tomorrow. I have a footnote to strike out, and I do not care to be watched while I do it."
+				},
+				"end_anyway": {
+					"say": "Yes. That is it. That is it precisely, and you did it without a single subordinate clause. I am extremely annoyed. Do come back tomorrow. You may bring your own cushion."
+				},
+				"end_moon": {
+					"say": "\"Only the moon,\" the reader says. I shall be up all night. You have cost me an erratum, and I have not enjoyed anything so much since the damp got into the psalms. Come back tomorrow and find another. I dare you to."
+				}
+			}
+		},
+		{
+			"n": 2,
+			"title": "An Unsigned Correction",
+			"level": 0,
+			"hail_or": [
+				[
+					"found_error",
+					"The erratum has gone in. I put your name to it. And no sooner had I dried the ink than somebody else has written to me! \"Madam. Your third footnote is mistaken. A friend.\" Two of you! In one week! A FRIEND!"
+				],
+				[
+					"argued",
+					"I have struck out the nib. It says \"a sigh\" now, in the margin, with your name to it. And somebody has written to me. \"Madam. Your third footnote is mistaken. A friend.\" A FRIEND! Am I to be corrected from all sides?"
+				]
+			],
+			"hail": "Somebody has written to me. Read it. No, do not read it, I shall read it to you, you would do it with the wrong emphasis. \"Madam. Your third footnote is mistaken. A friend.\" A FRIEND!",
+			"ask": "Is it mistaken?",
+			"wait": "I am expecting the post. I have been expecting it since the spring. If you were to look in again, you might see somebody receive a letter. It is a stirring sight, I am told.",
+			"steps": {
+				"start": {
+					"say": "That is hardly the point. Yes. It is. I transposed two Sisters. But who writes to say so? Nobody reads the footnotes! I put a recipe for quince into the ninth one, to see, and not a soul has ever mentioned quince.",
+					"choices": [
+						{
+							"text": "It was not me.",
+							"to": "denied"
+						},
+						{
+							"text": "It was me.",
+							"to": "claimed"
+						},
+						{
+							"text": "You are smiling, Elara.",
+							"to": "smile"
+						}
+					]
+				},
+				"claimed": {
+					"say": "Was it? What was the third footnote about? You see. You have gone the colour of a person who has not read the third footnote. That was a lie, and a kind one, and it was badly prepared. I should mark it down for the preparation.",
+					"choices": [
+						{
+							"text": "You are smiling, Elara.",
+							"to": "smile"
+						}
+					]
+				},
+				"denied": {
+					"say": "No. I had thought of that. You would have signed it. You would have walked in here with mud on you and said it to my face. I find that a restful quality. It does leave me with a villain at large, however.",
+					"choices": [
+						{
+							"text": "You are smiling, Elara.",
+							"to": "smile"
+						}
+					]
+				},
+				"smile": {
+					"say": "I am not. This is indignation. It is only that I have not worn it for some time, and it pulls a little at the corners. Four hundred and seven! Do you know that it was four hundred and six for two whole years?",
+					"choices": [
+						{
+							"text": "Will you write back?",
+							"to": "reply"
+						},
+						{
+							"text": "Were you lonely, in the two years?",
+							"to": "lonely"
+						}
+					]
+				},
+				"lonely": {
+					"say": "I was accurate. She squares the letter to the edge of the desk, and then squares it again. \"The two are not incompatible,\" she says to the letter. \"Next question.\"",
+					"choices": [
+						{
+							"text": "Will you write back?",
+							"to": "reply"
+						}
+					]
+				},
+				"reply": {
+					"say": "To whom? \"Dear Friend, care of the weather\"? No. I shall put a second mistake in the next edition, a subtle one, and I shall wait. I am a spider. I am a spider with a catalogue. Would you say that quince was too obvious?"
+				}
+			}
+		},
+		{
+			"n": 3,
+			"title": "The Wager",
+			"level": 1,
+			"goal": {
+				"stops": [
+					{
+						"at": [
+							125.0,
+							186.0
+						],
+						"r": 12.0,
+						"note": "A lone grave on the hill, and a letter under the lamp. \"Well begun. Second: a man who fled from company, and built himself a door to shut on it. Look on the side where nobody would knock.\""
+					},
+					{
+						"at": [
+							113.0,
+							273.0
+						],
+						"r": 13.0,
+						"note": "Behind the hermit's shack, a letter pinned to the boards. \"You do persist. Third: it has watched for so long that it has forgotten for whom. It is called Still. Do not take that for a hint.\"",
+						"wait": "\"A man who fled from company, and built himself a door to shut on it.\" Really! I could not make it plainer without drawing you a hermit."
+					},
+					{
+						"at": [
+							37.0,
+							239.0
+						],
+						"r": 14.0,
+						"note": "At the foot of the Still Watch, a letter under a slate. \"Last. Where I first told you of nine women who wrote one sentence. If you were not listening, you may as well begin the dusting.\"",
+						"wait": "The third is a tower, to the west of the hermit. It is Still, and it Watches. I despair of you. I say it with some affection."
+					}
+				],
+				"at": [
+					-62.0,
+					270.0
+				],
+				"r": 15.0,
+				"note": "Between the Mere Graves, dry under a stone, the fourth letter. There is no riddle in it. \"So you were listening,\" it says. And then, smaller, as if by someone who had gone away and come back: \"Good.\"",
+				"wait": "The last one is where I first spoke to you of the Sisters' final week. I gave you the place. I said it to you quite distinctly. The graves, beside the Mere. Oh, now I have said it again."
+			},
+			"back": "All four. Hm. I am not ready to pay. I have looked up the penalties for default and there are none, I wrote the rules myself. Come and be civil to me for a day or two. I shall work up to it.",
+			"hail": "You have all four. In your hand. Out of order, and one of them has been sat upon, but all four. Do you know that nobody has ever... I had a speech prepared, for when you lost. I shall have to stand here without one.",
+			"ask": "I believe that I have won.",
+			"wait": "A wager. I have hidden four letters in the south, each leading to the next. If you fail, you dust. If you win, I answer one question, truthfully. The first: \"She lies alone on a hill, south-east of my door.\"",
+			"steps": {
+				"start": {
+					"say": "Evidently. Very well. I pay my debts. One question, and I shall answer it truly, and without notes. I would ask you to choose with some care. I should not like to be won for something trifling.",
+					"choices": [
+						{
+							"text": "What do you want, Elara? Not the library. You.",
+							"to": "want",
+							"sets": [
+								"asked_want"
+							]
+						},
+						{
+							"text": "Do you mind being taken for Aurora?",
+							"to": "aurora",
+							"sets": [
+								"asked_aurora"
+							]
+						},
+						{
+							"text": "Why did you make the last riddle so easy?",
+							"to": "easy",
+							"sets": [
+								"asked_easy"
+							]
+						}
+					]
+				},
+				"want": {
+					"say": "Not the library. I see. I want... How very strange. I have gone to the shelf, and there is a gap on it, and a slip which says \"out on loan\". May I have until the end of the month?",
+					"choices": [
+						{
+							"text": "You may have as long as you like.",
+							"to": "end"
+						}
+					]
+				},
+				"aurora": {
+					"say": "People run to me with such a glad face. And I watch it alter. It takes about a second. I say something witty during the second, so that we may both look at that instead. Yes. I mind it. Only the second. Not Aurora.",
+					"choices": [
+						{
+							"text": "When I ran up just now, I was looking for you.",
+							"to": "you"
+						},
+						{
+							"text": "It is her loss. You have better jokes.",
+							"to": "jokes"
+						}
+					]
+				},
+				"you": {
+					"say": "Yes. I observed that. It did not alter. I waited for it, and it went on being glad, right up to the desk. I dropped my pen. You will have thought that it was carelessness.",
+					"choices": [
+						{
+							"text": "Pick up the pen for her.",
+							"to": "end"
+						}
+					]
+				},
+				"jokes": {
+					"say": "I do, do I not? She is warmer. I have measured us. But she once told me, with every appearance of pride, a joke about a log. I shall put that in the ledger: \"better jokes\". I may have it framed.",
+					"choices": [
+						{
+							"text": "Your debt is paid.",
+							"to": "end"
+						}
+					]
+				},
+				"easy": {
+					"say": "It was not easy. It was... You will say that it was only \"where I first told you of the Sisters\". Anybody might have solved it. Anybody who had been listening to me. I see. Yes. I believe that I did want you to win.",
+					"choices": [
+						{
+							"text": "I was listening.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "Well. That was considerably worse than dusting. I should like my revenge, in due course. There is one thing here which I cannot read, and I have been putting off saying so to the only person who has ever beaten me at anything."
+				}
+			}
+		},
+		{
+			"n": 4,
+			"title": "Ten Words and a Blot",
+			"level": 2,
+			"needs": "story/elara/4",
+			"hail_or": [
+				[
+					"asked_aurora",
+					"You did not ask me about the kettle today. You came straight in and looked at me. I notice that sort of thing, now. So I shall show you what I show nobody. Nine books, open at the last night. And the tenth. Bring the candle."
+				],
+				[
+					"asked_easy",
+					"This one was not made easy for you. This one has beaten me, and I said that I should not enjoy telling you so. Here are the nine books, open at the last night. Here is the tenth. Bring the candle. Not that near."
+				]
+			],
+			"hail": "I said that I should not enjoy telling you this. I was right, and I take no pleasure in that either. Here are the nine books, open at the last night. Here is the tenth. Bring the candle. Not that near.",
+			"ask": "Show me the words.",
+			"wait": "There is a matter of eleven words, and a tenth book. I shall come to it. Ask me about myself, some time, and be persistent. I am told that I am like a jar.",
+			"steps": {
+				"start": {
+					"say": "\"If the lamp should fail, read her the letters at.\" That is ten. Then there is this. Nine women wrote it on the one night, nine miles apart. Two strokes, a hook, a numeral. It is no script. I have tried it upside down.",
+					"choices": [
+						{
+							"text": "I have seen that before. On your own shelves.",
+							"to": "shelf"
+						},
+						{
+							"text": "Read me the label on that press, behind you.",
+							"to": "label",
+							"sets": [
+								"led_her"
+							]
+						},
+						{
+							"text": "And the tenth book?",
+							"to": "tenth"
+						}
+					]
+				},
+				"tenth": {
+					"say": "The same ten, the same blot, and all in my hand. Look at the \"g\". Nobody makes a \"g\" like that. I have been told so by experts. I have gone into the question of whether I wrote it asleep. I found that I sleep very tidily.",
+					"choices": [
+						{
+							"text": "That mark. I have seen it on your own shelves.",
+							"to": "shelf"
+						},
+						{
+							"text": "Read me the label on that press, behind you.",
+							"to": "label",
+							"sets": [
+								"led_her"
+							]
+						}
+					]
+				},
+				"label": {
+					"say": "Why? It is only the old pressmark. Two strokes, a hook, and a numeral, it means the second case, the... She stops. She puts down the candle with great care, eleven inches from the page. \"Oh, no,\" says Elara Vesper.",
+					"choices": [
+						{
+							"text": "Say nothing whatever.",
+							"to": "nothing"
+						},
+						{
+							"text": "It is a shelf-mark.",
+							"to": "mark"
+						}
+					]
+				},
+				"shelf": {
+					"say": "On my... No. It is an unknown ideogram, of possibly pre-Morrow... It is a shelf-mark. It is a SHELF-MARK! I am a LIBRARIAN! I have had it for four years! I wrote to a man in Riverend, and he said that it might be a duck!",
+					"choices": [
+						{
+							"text": "Say nothing whatever.",
+							"to": "nothing"
+						},
+						{
+							"text": "I will never tell a soul.",
+							"to": "soul"
+						}
+					]
+				},
+				"mark": {
+					"say": "It is a shelf-mark. I have one above my own head. I have dusted it. I have spent four years, and a candle a night, and six languages, looking for a word for \"third shelf from the left\".",
+					"choices": [
+						{
+							"text": "Say nothing whatever.",
+							"to": "nothing"
+						},
+						{
+							"text": "I will never tell a soul.",
+							"to": "soul"
+						}
+					]
+				},
+				"soul": {
+					"say": "You will tell everyone. You will tell it at my funeral, and they will be quite right to laugh. She has both hands flat on the desk, and her shoulders are shaking, and it takes you a moment to see that she is laughing already.",
+					"choices": [
+						{
+							"text": "Laugh with her.",
+							"to": "end"
+						}
+					]
+				},
+				"nothing": {
+					"say": "Thank you. That was superb. I heard you not saying it. And then she makes a small noise like a kettle, and puts her forehead down upon the ninth Sister, and laughs until the candle gutters.",
+					"choices": [
+						{
+							"text": "Laugh with her.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "Would you hold this hand? It is the one which wrote to the man in Riverend. It ought not to be left on its own just now. Yes. Like that. You have ink on you. I do beg your pardon. No, I do not, really.",
+					"embrace": "hand"
+				}
+			}
+		},
+		{
+			"n": 5,
+			"title": "The Second Case",
+			"level": 2,
+			"hail_or": [
+				[
+					"led_her",
+					"\"Read me the label,\" you said. As one does for a person walking in her sleep. I noticed how gently that was done. And I have found the shelf. It is Maud's, behind the altar-cloth, and it has a door, and the door has a lock."
+				]
+			],
+			"hail": "I have found the shelf. It is not in my library. It is in Maud's, behind the altar-cloth, and it has a door on it, and the door has a lock. I have taken tea eight feet from it every day for four years.",
+			"ask": "Then we ask Sister Maud.",
+			"wait": "I have a conversation ahead of me, with a woman of great faith and very sound locks. Allow me a day to draft it.",
+			"steps": {
+				"start": {
+					"say": "I did ask. She said, \"No, dear,\" and passed me the scones. No reasons! I offered her eleven arguments. She said that they were very good, and that she could tell I had been up late, and had I tried the plum.",
+					"choices": [
+						{
+							"text": "What does she think is in it?",
+							"to": "think"
+						},
+						{
+							"text": "I could open that lock tonight.",
+							"to": "pick"
+						},
+						{
+							"text": "Perhaps she has a reason, Elara.",
+							"to": "reason",
+							"sets": [
+								"took_mauds_part"
+							]
+						}
+					]
+				},
+				"think": {
+					"say": "She does not think. She knows. She said, \"They are not evidence, dear. They are letters. Somebody meant them.\" And I said that everything is evidence. And she looked at me as if I had come in without my shoes.",
+					"choices": [
+						{
+							"text": "I could open that lock tonight.",
+							"to": "pick"
+						},
+						{
+							"text": "Perhaps she has a reason, Elara.",
+							"to": "reason",
+							"sets": [
+								"took_mauds_part"
+							]
+						}
+					]
+				},
+				"pick": {
+					"say": "I know that you could. I have thought about your hands on that lock since breakfast, with a warmth which I can only call unscholarly. No. If I take it like that, then I shall have it, and I shall not have been told it.",
+					"choices": [
+						{
+							"text": "Then what do we do?",
+							"to": "do"
+						}
+					]
+				},
+				"reason": {
+					"say": "That is an infuriating remark. You are meant to be upon my side. She walks as far as the third bucket and back. \"She does,\" says Elara. \"Naturally she does. I had wanted to be angry until at least four o'clock.\"",
+					"choices": [
+						{
+							"text": "Then what do we do?",
+							"to": "do"
+						}
+					]
+				},
+				"do": {
+					"say": "I asked her what would persuade her. She said it was only a question of who would be sitting beside me when I read them. Then she looked out of the window, at you. You were feeding my toast to a bird.",
+					"choices": [
+						{
+							"text": "What does she want of me?",
+							"to": "want"
+						}
+					]
+				},
+				"want": {
+					"say": "She wants to give you tea. At four. Without me. I am not to coach you. You are to wipe your feet, and you are not to be clever, and if she should offer you the plum, for all our sakes, take the plum."
+				}
+			}
+		},
+		{
+			"n": 6,
+			"title": "What Was Kept There",
+			"level": 2,
+			"hail_or": [
+				[
+					"took_mauds_part",
+					"You took her part, and she gave you the key. I ought to have seen that coming. In four years she has given me one hundred and nine scones and a cushion. I am not jealous. I am holding on to the desk because it is a good desk."
+				]
+			],
+			"goal": {
+				"stops": [
+					{
+						"at": [
+							84.0,
+							142.0
+						],
+						"r": 13.0,
+						"hours": [
+							15.0,
+							19.0
+						],
+						"note": "Tea with Sister Maud. You take the plum. \"She thinks that I keep it from her,\" says Maud. \"I was keeping it for her. You will find the key at the pond shrine. I go there to talk about her.\""
+					}
+				],
+				"at": [
+					-87.0,
+					112.0
+				],
+				"r": 13.0,
+				"note": "The pond shrine, on the west shore. Behind the candle is a key, tied to a bit of paper. \"She takes milk,\" it says, \"and she will not eat unless somebody else begins. God bless you both. M.\"",
+				"wait": "The pond shrine? She keeps it at the pond shrine? She told me that she went there to pray. West, on the far shore of the Mirror Pond. Well? Go! No, wait, your collar. There. Now go."
+			},
+			"back": "You have it. I can see the shape of it in your pocket. Not today. I find that I am afraid of a cupboard. Give me until I have run out of other things to read. It will not be long.",
+			"hail": "You have the key. She gave it to you. In four years she has given me one hundred and nine scones and a cushion. No. I am not jealous. I am holding on to the desk because it is a good desk. Bring it here.",
+			"ask": "Give her the key.",
+			"wait": "Maud will see you at the Sisters' hall, just south of here, toward four o'clock or after it. Go and be yourself at her. I understand that is the examination.",
+			"steps": {
+				"start": {
+					"say": "One bundle, and a slip on top. \"Isolde Marrable, tenth Sister. She had no lamp. She kept the nine.\" There was a tenth. She taught them their letters. She wrote out the copybooks for the entire Vale.",
+					"choices": [
+						{
+							"text": "Look at the \"g\", Elara.",
+							"to": "g"
+						},
+						{
+							"text": "How did you learn to write?",
+							"to": "learn"
+						}
+					]
+				},
+				"learn": {
+					"say": "From my mother's copybook, as she did from hers. She stops. She looks at the slip. She puts her own pen down on the desk, quite slowly, beside a word that was written two hundred years ago, and they are the same word.",
+					"choices": [
+						{
+							"text": "It is her hand. You have her hand.",
+							"to": "hers"
+						}
+					]
+				},
+				"g": {
+					"say": "It is mine. No. She was two hundred years before me. It is I who... Everybody learned from her books, and forgot it as fast as they could. I was praised for not forgetting. I was so very good at it. It was never my hand at all.",
+					"choices": [
+						{
+							"text": "It is a fine one to have been lent.",
+							"to": "hers"
+						}
+					]
+				},
+				"hers": {
+					"say": "So that is the tenth book. She wrote it to be found. \"If the lamp should fail, read her the letters.\" Whoever came next. Whoever was sitting here with the lamp out, being clever by herself. And here they are. They are sealed.",
+					"choices": [
+						{
+							"text": "Read them. They were left for you.",
+							"to": "read"
+						},
+						{
+							"text": "Who are they addressed to?",
+							"to": "who"
+						}
+					]
+				},
+				"who": {
+					"say": "There is one name on all of them, and it is a fisherman's. She never sent a single one. It would have been against her vow. So she locked them up, and gave out the shelf-mark nine times. One does not do that with a secret.",
+					"choices": [
+						{
+							"text": "Then read them. She wanted it.",
+							"to": "read"
+						},
+						{
+							"text": "Leave them sealed. We know what they say.",
+							"to": "leave",
+							"sets": [
+								"left_sealed"
+							]
+						}
+					]
+				},
+				"read": {
+					"say": "\"I saw your boat go out,\" she reads. \"I did not wave, for I had ink on my hand.\" She reads eleven of them, without one footnote. At the end she is holding your sleeve, and it is some time before either of you remarks on it.",
+					"choices": [
+						{
+							"text": "Take the hand, instead of the sleeve.",
+							"to": "end"
+						}
+					]
+				},
+				"leave": {
+					"say": "Do we? Yes. I suppose we do. \"I saw you go by. I said nothing.\" Four hundred times over. How strange. Yesterday I would have had these open before you had your hat off. She ties the ribbon again. It takes her two tries.",
+					"choices": [
+						{
+							"text": "Take her hand.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "She was the best-read woman in the Vale, and she never told him. She had every word there is, and she put them in a cupboard. Do hold on. I am drawing a conclusion, and I do not very much care for where it is going.",
+					"embrace": "hand"
+				}
+			}
+		},
+		{
+			"n": 7,
+			"title": "No Hand of Her Own",
+			"level": 3,
+			"hail": "Do not look at the floor. I am aware of the floor. It is all paper. I have been trying to write one sentence since the day before yesterday. I had thought that I might write it to somebody.",
+			"ask": "What does it say, so far?",
+			"wait": "I am engaged upon a sentence. It is giving me some trouble. If you hear anything tear, you need not come in.",
+			"steps": {
+				"start": {
+					"say": "It says \"Dear\". It says it forty-one times, very beautifully, in a dead woman's hand. The hand is Isolde's, the turns are the third Sister's, and the jokes are my aunt's. I looked for me. I was in none of them.",
+					"choices": [
+						{
+							"text": "You are in the footnotes. There was quince.",
+							"to": "quince"
+						},
+						{
+							"text": "Write with the other hand.",
+							"to": "left",
+							"sets": [
+								"other_hand"
+							]
+						},
+						{
+							"text": "Give me that pen.",
+							"to": "pen"
+						}
+					]
+				},
+				"quince": {
+					"say": "You have read all the way to the ninth footnote. You. She sits down on the floor, among the Dears, as if somebody had cut a string. \"Nobody has ever,\" says Elara, and then she cannot find the end of it.",
+					"choices": [
+						{
+							"text": "Now write that down. With the other hand.",
+							"to": "left",
+							"sets": [
+								"other_hand"
+							]
+						}
+					]
+				},
+				"left": {
+					"say": "But I cannot write with the left. It will be dreadful. It will be... Oh. She bends over it with her tongue between her teeth. The line goes downhill. The \"D\" has fallen on its face. She regards it with something like awe.",
+					"choices": [
+						{
+							"text": "Whose hand is that?",
+							"to": "mine"
+						}
+					]
+				},
+				"pen": {
+					"say": "You take the pen away, and she lets you, and you dip your own thumb and set it down in the middle of the page. A great black smear. \"There,\" you say. \"That is me.\" She looks at it for a while. She takes off her glove.",
+					"choices": [
+						{
+							"text": "Hold the ink for her.",
+							"to": "thumb"
+						}
+					]
+				},
+				"thumb": {
+					"say": "She puts her own thumb next to it. It comes out crooked, and has a scar across it from a bread-knife. \"I did that when I was cross about a sonnet,\" she says slowly. \"That is not in anybody's copybook. That one is only mine.\"",
+					"choices": [
+						{
+							"text": "It is a very good beginning.",
+							"to": "end"
+						}
+					]
+				},
+				"mine": {
+					"say": "It looks like nobody's. It looks like a spider that has had bad news. It is the worst \"D\" in this building, and nine women and a bishop have written here. Do you know, I believe that it is mine? I believe that is what I look like.",
+					"choices": [
+						{
+							"text": "I should know it anywhere.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "I have been so careful not to be wrong that I had not noticed there was nobody there to be right. Kindly come down here. There is room, between the Dears. I should like to be held on to by somebody who cannot spell \"catalogue\".",
+					"embrace": "hug"
+				}
+			}
+		},
+		{
+			"n": 8,
+			"title": "Letter Four Hundred and Seven and a Half",
+			"level": 3,
+			"goal": {
+				"at": [
+					68.0,
+					116.0
+				],
+				"r": 10.0,
+				"note": "A letter, under your door. The hand is terrible. It leans, and it blots, and it falls off the paper. It says: \"Dear, I am writing this with nobody's hand but\" and then a crossing-out, and then: \"I dare say the weather.\""
+			},
+			"back": "You found it. No. Do not say a word. I am not at home. I am standing in front of you, and I am not at home. Come back when I have had several cups of tea.",
+			"hail": "You have read it. Do not tell me what you thought. Tell me what you thought. No. Sit there, and nod if it was legible. I pushed it under your door, and ran. I RAN. I passed a cow.",
+			"ask": "It was legible. Mostly.",
+			"wait": "I have posted something. I do not say where. You might look at home, by your own door. If you should find it to be nonsense, then it was from somebody else.",
+			"steps": {
+				"start": {
+					"or": [
+						[
+							"other_hand",
+							"start_left"
+						]
+					],
+					"say": "I did it with my thumb on the paper, and whichever hand came first. I did not do a draft. There is a crossing-out in the second line, and I left it there, with the thing I had crossed out still showing.",
+					"choices": [
+						{
+							"text": "What was it, that you crossed out?",
+							"to": "crossed"
+						},
+						{
+							"text": "I have brought you an answer.",
+							"to": "answer",
+							"sets": [
+								"wrote_back"
+							]
+						},
+						{
+							"text": "\"I dare say the weather\"?",
+							"to": "weather"
+						}
+					]
+				},
+				"start_left": {
+					"say": "I did it with the left. I did not do a draft. There is a crossing-out in the second line, and I left it there, with the thing I had crossed out still showing. I want you to know that I have not slept.",
+					"choices": [
+						{
+							"text": "What was it, that you crossed out?",
+							"to": "crossed"
+						},
+						{
+							"text": "I have brought you an answer.",
+							"to": "answer",
+							"sets": [
+								"wrote_back"
+							]
+						},
+						{
+							"text": "\"I dare say the weather\"?",
+							"to": "weather"
+						}
+					]
+				},
+				"weather": {
+					"say": "I know. I know that it goes on to weather. I got as far as the edge of the thing, and I looked over, and I wrote about cloud. It is what the Sisters did for sixty years! I come of a long line of women who wrote about cloud.",
+					"choices": [
+						{
+							"text": "What was it, that you crossed out?",
+							"to": "crossed"
+						}
+					]
+				},
+				"crossed": {
+					"say": "\"I look up.\" That is all. Whenever the door goes, I look up. I never used to. I used to finish the line. I thought it was too plain to send, and it is the only true thing on the page, so I crossed it out where you could see it.",
+					"choices": [
+						{
+							"text": "I look up too.",
+							"to": "up"
+						},
+						{
+							"text": "I have brought you an answer.",
+							"to": "answer",
+							"sets": [
+								"wrote_back"
+							]
+						}
+					]
+				},
+				"answer": {
+					"say": "On paper? For me? You have spelled \"library\" with a second \"b\". She reads it twice. Then she enters it in the ledger, not at all steadily: \"Four hundred and seven and three quarters. From the reader. Not for loan.\"",
+					"choices": [
+						{
+							"text": "And your friend, with the third footnote?",
+							"to": "friend"
+						}
+					]
+				},
+				"up": {
+					"say": "Do you? Then we have both been looking up, for months, like two hens in the rain. She takes off her spectacles and cleans them, and puts them back on, and you are still there. She seems to have been checking.",
+					"choices": [
+						{
+							"text": "And your friend, with the third footnote?",
+							"to": "friend"
+						}
+					]
+				},
+				"friend": {
+					"say": "Ah. I caught my villain. It was the plum. There was a thumb-mark upon the second letter, in plum. She has been disguising her hand for a year. I asked her why. She said, \"You were always so pleased with the post, dear.\"",
+					"choices": [
+						{
+							"text": "What did you say to her?",
+							"to": "maud"
+						}
+					]
+				},
+				"maud": {
+					"say": "That her footnotes were a disgrace. Then we both had to look at the scones for a while. I have been so well looked after, and I catalogued it as coincidence. Come here. I should like to begin being less stupid at once.",
+					"embrace": "hug"
+				}
+			}
+		},
+		{
+			"n": 9,
+			"title": "The Eleventh Word",
+			"level": 4,
+			"hours": [
+				17.5,
+				22.4
+			],
+			"hail": "I should like you to sit just there, where Isolde would have sat. I have a clean book. It has no title. I have ten words for the first line, and I have left room for the eleventh. I am told that is traditional.",
+			"ask": "Read me the ten.",
+			"wait": "I am preparing a volume. It wants one word. Come in the evening, when Maud has gone across, and I have stopped sharpening things.",
+			"steps": {
+				"start": {
+					"say": "\"If the lamp should fail, I would find home by.\" There. It is ten. You may check. I have thought of three ways to finish it, and I can defend each of them. I find that I do not want to defend it. I want to be told.",
+					"choices": [
+						{
+							"text": "Write my name there. And come home with me.",
+							"to": "name"
+						},
+						{
+							"text": "Leave the room, and read it out to all of them.",
+							"to": "aloud"
+						},
+						{
+							"text": "Write \"these\". You are their keeper.",
+							"to": "these"
+						}
+					]
+				},
+				"name": {
+					"say": "Your name. You put it under \"occupation\". She dips the pen. She changes it over to the left hand, and it shakes, and she goes on. Four letters, downhill, the worst \"W\" in the Vale. She does not blot it. She lets you watch it dry.",
+					"choices": [
+						{
+							"text": "Is it exact?",
+							"to": "named"
+						},
+						{
+							"text": "Let me think again.",
+							"to": "start"
+						}
+					]
+				},
+				"named": {
+					"or": [
+						[
+							"asked_want",
+							"named_want"
+						],
+						[
+							"wrote_back",
+							"named_answer"
+						]
+					],
+					"say": "It is the most exact thing I have ever written. I shall not be needing the footnote. Isolde, my dear, do look the other way, or do not. I had a remark for this, and it was very good, and I am not going to make it.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_ink",
+					"sets": [
+						"wrote_name"
+					]
+				},
+				"named_answer": {
+					"say": "It is the most exact thing I have ever written. I keep yours in the ledger, you know, with both its \"b\"s, and I look at it when I ought to be working. I had a remark for this, and it was very good, and I am not going to make it.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_ink",
+					"sets": [
+						"wrote_name"
+					]
+				},
+				"named_want": {
+					"say": "It is the most exact thing I have ever written. You asked me once what I wanted, and I said that it was out on loan. It is back. It has mud on it. I had a remark for this, and it was very good, and I am not going to make it.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_ink",
+					"sets": [
+						"wrote_name"
+					]
+				},
+				"aloud": {
+					"or": [
+						[
+							"left_sealed",
+							"aloud_sealed"
+						]
+					],
+					"say": "All of them? The letters, the nights, the rain? To people? They will cough. They will ask me about candles. She stands up, and sits down. \"She had every word there is, and a cupboard,\" she says. \"Yes. Open the doors.\"",
+					"choices": [
+						{
+							"text": "I will sit in the front, and cough.",
+							"to": "opened"
+						},
+						{
+							"text": "Let me think again.",
+							"to": "start"
+						}
+					]
+				},
+				"aloud_sealed": {
+					"say": "Not hers. Those stay tied. But the nights, and the rain, and the moon a day out? To people? They will ask me about candles. She stands up, and sits down. \"Every word there is, and a cupboard,\" she says. \"Yes. Open the doors.\"",
+					"choices": [
+						{
+							"text": "I will sit in the front, and cough.",
+							"to": "opened"
+						},
+						{
+							"text": "Let me think again.",
+							"to": "start"
+						}
+					]
+				},
+				"opened": {
+					"say": "You will sit in the front and you will argue. I shall begin with Isolde, and at the end I shall say who taught me to read her. It will want rehearsing. No. This part will not. Do put out the candle.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_ink",
+					"sets": [
+						"open_library"
+					]
+				},
+				"these": {
+					"say": "\"These.\" Yes. That is the word which I should have written, if you had not been in the room. She looks along the shelves, and then at you, and it is the longest look you have ever had from her. She does not say one clever thing.",
+					"choices": [
+						{
+							"text": "Somebody has to be here, when the lamps fail.",
+							"to": "keeper"
+						},
+						{
+							"text": "I walk. You keep. I would only be weather to you.",
+							"to": "weather"
+						}
+					]
+				},
+				"weather": {
+					"say": "Sixty years of it, in brown ink. \"Rain. The Wick came by. Lamp burned.\" Do you know what I would give for one line of that from Isolde? You would never be only weather. But I know what you mean. I have read a great deal.",
+					"choices": [
+						{
+							"text": "Somebody has to be here, when the lamps fail.",
+							"to": "keeper"
+						}
+					]
+				},
+				"keeper": {
+					"say": "Then it had better be somebody who has been loved, and did not put it in a cupboard. That is where Isolde and I differ. I said it. I was heard. It is on the record, in a dreadful hand. I am quite all right. In a minute.",
+					"choices": [
+						{
+							"text": "Goodbye, Elara Vesper.",
+							"to": "parted"
+						}
+					]
+				},
+				"parted": {
+					"say": "Letter four hundred and eight. It is for you. You are not to open it until you have run out of everything else. I know quite well what is in it, and so do you. That is not the point of a letter. Now, come on Thursday, and argue.",
+					"end": "parted",
+					"gives": "heart_tale_letter",
+					"sets": [
+						"kept_library"
+					]
+				}
+			}
+		}
+	]
+}

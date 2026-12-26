@@ -1,0 +1,1121 @@
+{
+	"_comment": "W29, DRAFT lore for the owner. A long love story, read by scripts/systems/romance/tale_book.gd and told by heart_story.gd (the keys are explained in riya.json); the woman herself is in tools/people/09_hearts.txt. New keys: `hail_or` first words that remember a choice, `needs` a flag that must be there first (her short story in the roster), `back` what she says when the errand is done but it is too soon, `goal.stops` places to find in order before the last (each `note`, and `wait` what she says until it is found), `goal.run` a race to the last place (tale_run.gd). Barnaby Quayle, his ledger, the weeping man's errand and the grey picket who hangs the lamp are new here; Idris Sarhane is from riya.json.",
+	"menu": {
+		"later": "Another time."
+	},
+	"greet": {
+		"": [
+			"Shh! Good. Now act natural. No. More natural than that. Have you never met a person?",
+			"There's my alibi! I have been with you since noon, if anybody asks. We talked about cheese.",
+			"You did not see that sack. Which sack? Exactly. You are getting so good at this."
+		],
+		"together": [
+			"There you are! I was not worried. I have only counted the oars nine times, and there are two.",
+			"I told the boat a joke about you. It was a very nice one. The boat is on your side, I ought to warn you.",
+			"Come here, you great lantern. I had an entire sentence ready, and it had no joke in it. Quick, before I add one."
+		],
+		"parted": [
+			"My favourite honest citizen. No, sit up that end. It is all right. I have moved the buckets.",
+			"You are looking well. You are looking like a lighthouse, as it happens, but well."
+		]
+	},
+	"says": {
+		"later": [
+			"Quite right. Never agree to a thing the first time. It puts the price down.",
+			"Suit yourself! It was only the most exciting offer that you will get all week."
+		],
+		"parted": [
+			"No, my heart. I should only make a joke, and it would be a terrible one, and then where would we be?",
+			"Not that. Ask me for salt. Ask me for a cathedral. I could have it here by Thursday."
+		]
+	},
+	"scenes": [
+		{
+			"n": 1,
+			"title": "Nothing to Declare",
+			"level": 0,
+			"hail": "Good evening, officer! It is only turnips. They are not my turnips. I found them, and I was on my way to hand them in. Why are you glowing?",
+			"ask": "I am not an officer.",
+			"wait": "I would love to stop and chat, but I am extremely innocent just now and it takes up all my time.",
+			"steps": {
+				"start": {
+					"say": "Not an officer. Oh, thank goodness. Do you know, I have been polite for nearly a minute? I think that I have pulled something. Here, hold this sack. Do not ask me about the sack.",
+					"choices": [
+						{
+							"text": "Hold the sack.",
+							"to": "hold"
+						},
+						{
+							"text": "What is in the sack?",
+							"to": "ask"
+						},
+						{
+							"text": "It is moving.",
+							"to": "moving"
+						}
+					]
+				},
+				"ask": {
+					"say": "And I had such hopes of you. Turnips! I told you. Turnips are well known for it. You take a turnip away from its mother and it will kick like anything.",
+					"choices": [
+						{
+							"text": "It is moving.",
+							"to": "moving"
+						},
+						{
+							"text": "Hold the sack.",
+							"to": "hold"
+						}
+					]
+				},
+				"moving": {
+					"say": "It is a goose. It is a perfectly legal goose. It is only that I have told four people in Riverend that it is dead, for reasons of tax. If it should honk, would you mind coughing?",
+					"choices": [
+						{
+							"text": "Cough.",
+							"to": "cough",
+							"sets": [
+								"coughed"
+							]
+						},
+						{
+							"text": "Hold the sack.",
+							"to": "hold"
+						}
+					]
+				},
+				"cough": {
+					"say": "Oh, that was beautiful. That was a goose with a chest cold. People train for years. I take it all back about officers, you would be wasted as one.",
+					"choices": [
+						{
+							"text": "Who are you hiding from?",
+							"to": "who"
+						}
+					]
+				},
+				"hold": {
+					"say": "See? You have an honest pair of arms. You stand there like a church with a goose in it. I could take you past any gate in the country. Has nobody ever offered you a career?",
+					"choices": [
+						{
+							"text": "Who are you hiding from?",
+							"to": "who"
+						}
+					]
+				},
+				"who": {
+					"say": "At present? The grey gentlemen up on the wall, a bailiff who has been dead for some years and has not let it slow him down, and my own good sense. Two of those cannot swim. Nor can I, so it is quite an even contest.",
+					"choices": [
+						{
+							"text": "You run a boat, and you cannot swim?",
+							"to": "swim"
+						},
+						{
+							"text": "You make a great many jokes.",
+							"to": "jokes"
+						}
+					]
+				},
+				"swim": {
+					"say": "It keeps me out of the water. You ask the ones who can swim. They fall in all the time! It has made them careless. Now, give me back my turnip.",
+					"choices": [
+						{
+							"text": "Give her back her turnip.",
+							"to": "end"
+						}
+					]
+				},
+				"jokes": {
+					"say": "Do I? How awful. I had it looked at once, and they said that it was only nerves with a hat on. Now, give me back my turnip.",
+					"choices": [
+						{
+							"text": "Give her back her turnip.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "Maya Quayle. Ferries, sundries, no questions. You never saw me. If you should happen not to see me again tomorrow, at about this time, I would not see you either. I would like that."
+				}
+			}
+		},
+		{
+			"n": 2,
+			"title": "The Rules of the Trade",
+			"level": 0,
+			"hail_or": [
+				[
+					"coughed",
+					"It is my friend with the cough! The goose asks after you. I have been thinking about your future. I am going to teach you the trade. There are three rules, and you break the first one by standing there."
+				]
+			],
+			"hail": "I have been thinking about your future. I am going to teach you the trade. There are three rules, and you break the first one by standing there.",
+			"ask": "Teach me the trade.",
+			"wait": "I am looking for a new hand. Honest face, strong back, no curiosity at all. I will settle for two out of the three. Come back when I have thought up the rules.",
+			"steps": {
+				"start": {
+					"say": "Rule one: no light. Nothing. Not a pipe. And look at you! You have got one in your chest. You are a chandelier with boots on. How did you even get to be this age?",
+					"choices": [
+						{
+							"text": "I could hide under the tarpaulin.",
+							"to": "tarp"
+						},
+						{
+							"text": "Then I will row, and you can sit in front of me.",
+							"to": "row"
+						},
+						{
+							"text": "What is rule two?",
+							"to": "two"
+						}
+					]
+				},
+				"tarp": {
+					"say": "Go on, then. Right under. Tuck your feet in. Hm. No. Now it is a tarpaulin with a sunrise in it. It is very pretty. We should be hanged from here to Riverend, but people would come out to look.",
+					"choices": [
+						{
+							"text": "What is rule two?",
+							"to": "two"
+						}
+					]
+				},
+				"row": {
+					"say": "You sit there. I will sit here, and keep you off the skyline. Closer. I am a professional screen. I have screened a great many things, and none of them was warm. Ha! What is rule two, you ask me? Go on. Ask me quickly.",
+					"choices": [
+						{
+							"text": "What is rule two?",
+							"to": "two"
+						}
+					]
+				},
+				"two": {
+					"say": "No names. Everyone in this boat is called Mister Pottle. If they catch us, then they have caught two Mister Pottles, and the paperwork alone will buy us a week.",
+					"choices": [
+						{
+							"text": "And rule three, Mister Pottle?",
+							"to": "three"
+						},
+						{
+							"text": "My name is not much use anyway. They call me the Wick.",
+							"to": "wick"
+						}
+					]
+				},
+				"wick": {
+					"say": "That is not a name, that is a part! Has nobody ever given you a proper one? No. Do not look at me like that. Mister Pottle is a very old and respected family, and we are glad to have you.",
+					"choices": [
+						{
+							"text": "And rule three, Mister Pottle?",
+							"to": "three"
+						}
+					]
+				},
+				"three": {
+					"say": "Nobody laughs. It carries, over water. That one is the hardest. I have had to stop myself with my own scarf. My uncle Barnaby used to... Well. He laughed like a door falling down a well. He was no good at rule three.",
+					"choices": [
+						{
+							"text": "Where is he now?",
+							"to": "where"
+						},
+						{
+							"text": "Try me. Make me laugh.",
+							"to": "try"
+						}
+					]
+				},
+				"where": {
+					"say": "Oh, downriver. Look at the time! Is that the moon? I think that it is coming to arrest us.",
+					"choices": [
+						{
+							"text": "Let it go by.",
+							"to": "end"
+						},
+						{
+							"text": "You looked behind you, just then.",
+							"to": "saw",
+							"sets": [
+								"saw_through"
+							]
+						}
+					]
+				},
+				"try": {
+					"say": "A bailiff, a bishop and a goose get into a boat. No? The goose says, I will row, you two have already done enough. Not a twitch! Look at you, like a cliff. I am in the presence of a great natural gift.",
+					"choices": [
+						{
+							"text": "You have not said where he is now.",
+							"to": "where"
+						}
+					]
+				},
+				"saw": {
+					"say": "Did I? You are quick. I do not know that I like quick. I like a nice slow honest citizen, with a wide back. Go home, Mister Pottle. You start on Thursday."
+				},
+				"end": {
+					"say": "That was kindly done, whatever it was you just did. I noticed. Go home, Mister Pottle. You start on Thursday. Bring sandwiches, and do not bring that light."
+				}
+			}
+		},
+		{
+			"n": 3,
+			"title": "A Lamp at His Hour",
+			"level": 1,
+			"hail_or": [
+				[
+					"saw_through",
+					"You went and looked. I shall not ask how I can tell, because then you would say something quick. Wait. Let me guess. It was a moth. A very large moth, holding a candle. No?"
+				]
+			],
+			"goal": {
+				"at": [
+					-92.0,
+					-288.0
+				],
+				"r": 16.0,
+				"hours": [
+					18.5,
+					23.5
+				],
+				"note": "Across the river, a long way west, one low lamp. It swings three times, the third time wide, and hangs still. There are grey shapes on the bank beside it, facing the water, like people who wait for a ferry."
+			},
+			"hail": "You went and looked! I can tell. You have got a face like a letter with a black edge. Wait. Let me guess. It was a moth. A very large moth, holding a candle. No?",
+			"ask": "There is a lamp, Maya.",
+			"wait": "Do me a favour? Go and stand on the bank at Riverend, where the bridge starts, after lamp-lighting, and look over at the far side, to the west. I would go myself, only I have been busy not going.",
+			"steps": {
+				"start": {
+					"say": "Is it low down? Near the water? And would you say that it swung at all? I am only asking. I collect them. Some people have spoons.",
+					"choices": [
+						{
+							"text": "Three times. Then it hung still.",
+							"to": "three"
+						},
+						{
+							"text": "There were grey soldiers near it.",
+							"to": "grey"
+						},
+						{
+							"text": "You are making jokes. Shall I look behind me?",
+							"to": "behind",
+							"sets": [
+								"called_joke"
+							]
+						}
+					]
+				},
+				"behind": {
+					"say": "Ah. I told you about that, did I not? That was stupid of me. No. There is nothing behind you. It is in front of you. It is me. Go on, how many times did it swing?",
+					"choices": [
+						{
+							"text": "Three times. Then it hung still.",
+							"to": "three"
+						}
+					]
+				},
+				"grey": {
+					"say": "Waiting for the boat, are they? They will be there a good while. I hope that they have brought a book. How many times did it swing?",
+					"choices": [
+						{
+							"text": "Three times. Then it hung still.",
+							"to": "three"
+						}
+					]
+				},
+				"three": {
+					"say": "Three means \"the landing is clear\". One means \"stay out\". Two means \"bring cheese\". That was not a joke, by the way. It was a code, and it was three nights before anybody noticed that he only wanted cheese.",
+					"choices": [
+						{
+							"text": "It was your uncle's signal.",
+							"to": "uncle"
+						}
+					]
+				},
+				"uncle": {
+					"say": "It was his signal, and his hour, and his way of doing it. He used to let the third one go wide, so that you would know it was him. He has been at the bottom of the Morrow Race since the siege. So. What do you think? Moth?",
+					"choices": [
+						{
+							"text": "I think that somebody wants you to come.",
+							"to": "come"
+						},
+						{
+							"text": "I think you should not go alone.",
+							"to": "alone",
+							"sets": [
+								"not_alone"
+							]
+						},
+						{
+							"text": "Yes. A very large moth.",
+							"to": "moth",
+							"sets": [
+								"said_moth"
+							]
+						}
+					]
+				},
+				"come": {
+					"say": "That is what I think. I have thought it for some time, in different hats. You will notice that my boat is tied up with three separate knots. I did not do that to keep the boat in.",
+					"choices": [
+						{
+							"text": "When you want to go, I will be here.",
+							"to": "end"
+						}
+					]
+				},
+				"alone": {
+					"say": "Say that again? No, do not. I heard it. I only wanted to hear whether you would do it in the same voice. You did. How dreadful.",
+					"choices": [
+						{
+							"text": "When you want to go, I will be here.",
+							"to": "end"
+						}
+					]
+				},
+				"moth": {
+					"say": "She looks at you for a long moment. \"With a candle,\" she says. \"Yes.\" You see her decide to be grateful. You see her put it away inside her coat, with whatever else she has in there.",
+					"choices": [
+						{
+							"text": "When you want to go, I will be here.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "I will bear that in mind. I have a drawer for it. Now go away, please, I have to untie a knot and look at it and tie it up again, and it is not a thing that a person does in company."
+				}
+			}
+		},
+		{
+			"n": 4,
+			"title": "Fourteen Buttons",
+			"level": 2,
+			"needs": "story/maya/4",
+			"hail_or": [
+				[
+					"said_moth",
+					"You told me that it was a moth, when I needed it to be. I have not forgotten. So I am going to show you something that I do not show. Hold out your hands. Both. There! The entire Quayle fortune. A weeping man paid me in those."
+				],
+				[
+					"called_joke",
+					"No jokes, look. Well. A few, for balance. You told me to say when I was frightened, so hold out your hands. Both. There! That is the entire Quayle fortune. The weeping man paid me in those. I said, sir, the fare is not that bad!"
+				]
+			],
+			"hail": "Hold out your hands. Both. There! That is the entire Quayle fortune, and I would like it back in a minute. A man paid me in those. I told you about him, he wept all the way over. I said, sir, the fare is not that bad!",
+			"ask": "Count the buttons.",
+			"wait": "I have a small box of buttons, and I am in a mood about it. Ask me about myself, now and then, and be patient. I shall get round to the river in the end. I go the long way.",
+			"steps": {
+				"start": {
+					"say": "Fourteen. All horn, all off the one coat. There is a little fish cut on the back of each. She is talking very fast. She says that horn is up this year, and that a person could retire on fourteen.",
+					"choices": [
+						{
+							"text": "Maya. Whose coat was it?",
+							"to": "whose"
+						},
+						{
+							"text": "How many buttons are there on a boatman's coat?",
+							"to": "fifteen"
+						}
+					]
+				},
+				"fifteen": {
+					"say": "Fifteen. There are fifteen. You can count, can you? What a horrible habit. There were fourteen nights that went right. And there was one that did not. I never noticed that until just now. I did notice it. I noticed it at once.",
+					"choices": [
+						{
+							"text": "Whose coat was it?",
+							"to": "whose"
+						}
+					]
+				},
+				"whose": {
+					"say": "I had them for two years before I turned one over. I had been playing draughts with them! I cut those fish, every one, with a bread-knife, for his name-day. And that man stood there, and wept, and paid me, and I made a joke.",
+					"choices": [
+						{
+							"text": "He was trying to tell you.",
+							"to": "tell"
+						},
+						{
+							"text": "What was the joke?",
+							"to": "joke"
+						}
+					]
+				},
+				"joke": {
+					"say": "I said, \"Cheer up, it may never happen.\"",
+					"choices": [
+						{
+							"text": "Sit down beside her.",
+							"to": "sit"
+						},
+						{
+							"text": "He was trying to tell you.",
+							"to": "tell"
+						}
+					]
+				},
+				"tell": {
+					"say": "I know. I know that he was. He had come all that way with it in his mouth. And I was so funny at him that he could not find the place to put it down. I do that. I do it to you. You must have noticed.",
+					"choices": [
+						{
+							"text": "I noticed. I came back.",
+							"to": "back"
+						},
+						{
+							"text": "Say it to me now, then. No hurry.",
+							"to": "say"
+						}
+					]
+				},
+				"sit": {
+					"say": "She does not make room, and she does not move away. After a time she puts the buttons back into the box, one after another, as if each of them were asleep.",
+					"choices": [
+						{
+							"text": "Say it to me now, if you like. No hurry.",
+							"to": "say"
+						}
+					]
+				},
+				"back": {
+					"say": "You did. Yes. I have been trying to work out what you are after. I went right through your pockets on Tuesday. There was a heel of bread and a bit of string. I put back the string.",
+					"choices": [
+						{
+							"text": "Say it to me now, then. No hurry.",
+							"to": "say"
+						}
+					]
+				},
+				"say": {
+					"say": "I said the water looked wrong. It did look wrong. It was too flat. And I said it in my funny voice, so he laughed, and he got into the boat. If I had said it in this one, he would be sixty. There. That is all. It is quite short.",
+					"choices": [
+						{
+							"text": "Take her hand.",
+							"to": "hand"
+						},
+						{
+							"text": "You were frightened. It was the only voice you had.",
+							"to": "voice"
+						}
+					]
+				},
+				"voice": {
+					"say": "It was, you know. It was the only one I had with me. She wipes her nose on her wrist and looks at the river as if it had said something about her family. \"Right,\" she says. \"Give me a hand up. No. Do not pull. Only the hand.\"",
+					"embrace": "hand"
+				},
+				"hand": {
+					"say": "Do not say anything nice. I will never get the box shut. You have got very sensible hands. It is a scandal that nobody has ever put you to work with them.",
+					"embrace": "hand"
+				}
+			}
+		},
+		{
+			"n": 5,
+			"title": "A Perfectly Good Plan",
+			"level": 2,
+			"hail_or": [
+				[
+					"not_alone",
+					"You said \"not alone\", so I have gone and made a plan with two people in it. I had to rub out quite a lot. Here is the river, that is a bit of sausage. Here is his second landing. Here are you, you are the egg."
+				]
+			],
+			"hail": "I have a plan! It is a very good one. It has a diagram. Here is the river, that is a bit of sausage. Here is his second landing. Here are you, you are the egg. Pay attention, because I am going to eat it afterward.",
+			"ask": "Why am I the egg?",
+			"wait": "I am nearly ready to do something extremely stupid, and I should like it to be planned properly. Give me another day. Have you got any sausage?",
+			"steps": {
+				"start": {
+					"say": "Because you light up! Listen. The lamp hangs on the landing. Under the landing he had a box. The grey ones follow a light, they always have. So we do not hide the light. For once in my life! We let them chase it. You are the plan.",
+					"choices": [
+						{
+							"text": "And where are you, while I am being chased?",
+							"to": "you"
+						},
+						{
+							"text": "What is in the box?",
+							"to": "box"
+						},
+						{
+							"text": "I like the plan.",
+							"to": "like"
+						}
+					]
+				},
+				"box": {
+					"say": "I do not know. Fifteen nights of accounts. A cheese. He told me I would only be clever about it. I want to know what was so stupid that he would not say it to me.",
+					"choices": [
+						{
+							"text": "And where are you, while I am being chased?",
+							"to": "you"
+						},
+						{
+							"text": "I like the plan.",
+							"to": "like"
+						}
+					]
+				},
+				"you": {
+					"say": "Here! At my own fire, with the boat, being a landmark. I cannot swim, and I run like a wardrobe. And I should make a joke at exactly the wrong moment. I know what I am. I am the pickle.",
+					"choices": [
+						{
+							"text": "I like the plan.",
+							"to": "like"
+						},
+						{
+							"text": "You are frightened that I will not come back.",
+							"to": "fear"
+						}
+					]
+				},
+				"fear": {
+					"say": "I have only one egg! She has gone rather pink. \"Yes. All right. Yes. The last person I waited for on this bank was very good at it as well. Just run. Do not be clever, and do not look at the view.\"",
+					"choices": [
+						{
+							"text": "I will run. How do we do it?",
+							"to": "how"
+						}
+					]
+				},
+				"like": {
+					"say": "Do you? You are supposed to say that it is madness. That is your part. I have got a whole answer ready, with a bow at the end. Well. Then it is only a matter of how.",
+					"choices": [
+						{
+							"text": "How do we do it?",
+							"to": "how"
+						}
+					]
+				},
+				"how": {
+					"say": "In at lamp-lighting. Take the box, and the lamp too, he would want it back. They will all turn round. Then along the bank to the Riverend bridge, over, and west to me. What do you want for a diversion?",
+					"choices": [
+						{
+							"text": "Noise. Bang every pan you own.",
+							"to": "pans",
+							"sets": [
+								"plan_pans"
+							]
+						},
+						{
+							"text": "Nothing. Quiet, all the way.",
+							"to": "quiet",
+							"sets": [
+								"plan_quiet"
+							]
+						},
+						{
+							"text": "The goose.",
+							"to": "goose",
+							"sets": [
+								"plan_goose"
+							]
+						}
+					]
+				},
+				"pans": {
+					"say": "I own eleven pans, and nine of them are evidence. Done. When you see the second lamp on this side, that is me, and I am making a noise like the end of the world in a kitchen."
+				},
+				"quiet": {
+					"say": "Quiet. You will have to breathe through your nose. All right, Mister Pottle. I shall sit on my hands. I shall put the scarf in my mouth. If I hear so much as one shout, though, I am coming over in the boat, and I will be livid."
+				},
+				"goose": {
+					"say": "The goose! Oh, you are wasted on virtue. She has been waiting for this. She hates everybody. I shall put her out on the shingle at the stroke of eight, and may heaven have mercy on the Morrow Guard."
+				}
+			}
+		},
+		{
+			"n": 6,
+			"title": "The Second Landing",
+			"level": 2,
+			"goal": {
+				"at": [
+					-140.0,
+					-262.0
+				],
+				"r": 13.0,
+				"note": "Her fire, and her own two hands pulling you in behind it. Out at the edge of the light the grey ones slow, and stand, and forget what they were running for. The box is still under your arm.",
+				"run": {
+					"from": [
+						-170.0,
+						-365.0
+					],
+					"r": 9.0,
+					"hours": [
+						18.5,
+						20.5
+					],
+					"seconds": 80,
+					"start": "A lamp on a hook, and a grey man beside it with his hand out, as if for a loaf. Under the boards, a box. As you lift them both, every grey head on the bank turns round. Run!",
+					"half": "The lamp swings and throws your shadow out over the water. They do not tire, and they do not shout. Over the bridge, then west to her fire. And there are two more of them on that side!",
+					"late": "You are too slow, and the lamp is too bright. You throw it down, and the box with it, and the grey ones close round them and carry them back. Before long, it hangs there again.",
+					"chase": {
+						"kind": "ruined_soldier",
+						"pace": 4.3,
+						"sight": 40.0,
+						"at": [
+							[
+								-187.0,
+								-371.0
+							],
+							[
+								-182.0,
+								-360.0
+							],
+							[
+								-176.0,
+								-374.0
+							],
+							[
+								-114.0,
+								-270.0
+							],
+							[
+								-117.0,
+								-275.0
+							]
+						]
+					}
+				}
+			},
+			"hail_or": [
+				[
+					"plan_pans",
+					"You ran! I saw it! I hit every pan I own! I have broken a ladle, and a man in Riverend has confessed to something! Are you whole? Have you got all your legs? Count them. Give me that box before I say something."
+				],
+				[
+					"plan_goose",
+					"You ran! And did you see her? She bit a sergeant! He has been dead for eleven years, and he said \"ow\"! Are you whole? Have you got all your legs? Count them. Give me that box before I say something."
+				],
+				[
+					"plan_quiet",
+					"I did not make a sound. I have eaten most of a scarf. I saw the light coming along the bank like a comet with somebody after its purse, and I did not make one sound. Are you whole? Give me that box before I start."
+				]
+			],
+			"back": "You did it. You mad candle, you did it. I have the box here, under my coat. I cannot open it today. I have made fourteen jokes about it since breakfast. Come and sit with me a day or two first.",
+			"hail": "You ran! I saw it! I saw the light coming along the bank like a comet with somebody after its purse! Are you whole? Have you got all your legs? Count them. Give me that box before I say something.",
+			"ask": "Give her the box.",
+			"wait": "Tonight, at lamp-lighting. Go over by the Riverend bridge and west along the far bank, to where the lamp hangs. Touch it, and run. Back by the same way, to my fire. Do not stop for anything. Do not stop for me.",
+			"steps": {
+				"start": {
+					"say": "It is not locked. He never locked a thing in his life, he used to say that it was rude. There is a tally in it. Fourteen nights. Flour, and to whom, and how much. All of them say \"paid\", and I happen to know that nobody ever did.",
+					"choices": [
+						{
+							"text": "There is a fifteenth page.",
+							"to": "page"
+						},
+						{
+							"text": "Who has been hanging the lamp, Maya?",
+							"to": "who"
+						}
+					]
+				},
+				"who": {
+					"say": "Did you see him? The grey one with the hook. That is old Perrin, he was on the picket. Barnaby gave him a loaf a night to hang the lamp and look at the moon. He is dead, and still earning it. I should like to shake his hand.",
+					"choices": [
+						{
+							"text": "There is a fifteenth page.",
+							"to": "page"
+						}
+					]
+				},
+				"page": {
+					"say": "You read it. My eyes have gone funny, it is the smoke. There is no smoke. Read it in an ordinary voice.",
+					"choices": [
+						{
+							"text": "\"M. says that the water is wrong.\"",
+							"to": "read"
+						},
+						{
+							"text": "Give it to her. It is hers.",
+							"to": "give"
+						}
+					]
+				},
+				"give": {
+					"say": "No. You are quite right. Hold the lamp, then. She puts one finger under the first word, as one does with a hard book. \"M. says that the water is wrong,\" she reads. And there she stops.",
+					"choices": [
+						{
+							"text": "Hold the lamp still.",
+							"to": "rest"
+						}
+					]
+				},
+				"read": {
+					"say": "\"She made a joke of it,\" you read, \"so it is very wrong indeed. She only jokes when she is frightened. But there are forty loaves short below the wall. Going. Have left her the boat.\" The lamp is quite steady. She is not.",
+					"choices": [
+						{
+							"text": "He knew.",
+							"to": "knew"
+						}
+					]
+				},
+				"rest": {
+					"say": "\"She made a joke of it, so it is very wrong indeed. She only jokes when she is frightened. But there are forty loaves short below the wall. Going. Have left her the boat.\" She reads all of it aloud. She does not do any voices.",
+					"choices": [
+						{
+							"text": "He knew.",
+							"to": "knew"
+						}
+					]
+				},
+				"knew": {
+					"say": "He knew. He heard me. He heard me perfectly well! He laughed, the old fool, so that I should not know that he had. We were both being funny. We stood there on the bank, being funny at one another. And he went for the bread.",
+					"choices": [
+						{
+							"text": "It was never your joke that did it.",
+							"to": "never"
+						},
+						{
+							"text": "Say nothing at all.",
+							"to": "quiet"
+						}
+					]
+				},
+				"never": {
+					"say": "No. No, it was a sensible man, who counted loaves. All this time I have been thinking that I killed him with my mouth. Would you hold on to me for a minute? By the hand will do. I think that I may be about to float off.",
+					"embrace": "hand"
+				},
+				"quiet": {
+					"say": "And you, you say nothing, and it is exactly the right thing, and I could hit you. Give me your hand. There is a button in here. Look. Right down in the corner. There is the fifteenth. He took it off, and he left it for me.",
+					"embrace": "hand"
+				}
+			}
+		},
+		{
+			"n": 7,
+			"title": "Without Any Voices",
+			"level": 3,
+			"hail": "Sit down. No, there, where I can see you. I am going to try and say a thing with no joke in it. I have never done it before in daylight. If I start on about a bishop, you are to hit me with that oar.",
+			"ask": "Sit down, and wait.",
+			"wait": "I am practising something. I do it out loud, to the boat. It is going very badly. Give me a day or so.",
+			"steps": {
+				"start": {
+					"say": "Right. I. When you went off along that bank. No. There was this bishop...",
+					"choices": [
+						{
+							"text": "Reach for the oar.",
+							"to": "oar",
+							"sets": [
+								"fetched_oar"
+							]
+						},
+						{
+							"text": "Wait.",
+							"to": "wait"
+						}
+					]
+				},
+				"oar": {
+					"say": "All right! All right. I am very glad that you are a person who listens to instructions. I am terrified. That is what I was going to say. I found it under the bishop.",
+					"choices": [
+						{
+							"text": "Of what?",
+							"to": "what"
+						}
+					]
+				},
+				"wait": {
+					"say": "She looks at you, waiting. She looks at the oar. She looks for some time at the bishop, and you see her let him go by on the current with his hat on. \"I am terrified,\" says Maya, in quite an ordinary voice.",
+					"choices": [
+						{
+							"text": "Of what?",
+							"to": "what"
+						}
+					]
+				},
+				"what": {
+					"say": "Of that light going out, you great lamp! I stood here with a goose under each arm and watched it run along the bank. I have done that before. And I had no jokes. I looked. There was not one in the house.",
+					"choices": [
+						{
+							"text": "I came back.",
+							"to": "back"
+						},
+						{
+							"text": "What did you do, with no jokes?",
+							"to": "did"
+						}
+					]
+				},
+				"did": {
+					"say": "I said your name. Then I remembered that you have not got one. So I stood there and I shouted \"Mister Pottle!\" at the whole of the Morrow Race, at the top of my voice. I broke every rule we have. I broke all three of them at once.",
+					"choices": [
+						{
+							"text": "I came back.",
+							"to": "back"
+						}
+					]
+				},
+				"back": {
+					"say": "You did. You came in with your hair on end and a dead man's lamp in your fist, laughing. I thought, oh no. I would know that laugh across any water there is. I am done for. That is it. That is all there is. No bishop.",
+					"choices": [
+						{
+							"text": "No bishop.",
+							"to": "none"
+						},
+						{
+							"text": "It was very well said, Maya.",
+							"to": "well"
+						}
+					]
+				},
+				"well": {
+					"say": "Was it? I have gone cold all down my back. Do people do this every day? It is barbaric. How do they ever get the shopping in?",
+					"choices": [
+						{
+							"text": "Come here.",
+							"to": "end"
+						}
+					]
+				},
+				"none": {
+					"say": "Not so much as a verger. I feel as if I had come out with no hat on. Say something, for pity's sake. No, do not. You will only be nice, and I have nothing left to hide behind but a goose.",
+					"choices": [
+						{
+							"text": "Come here.",
+							"to": "end"
+						}
+					]
+				},
+				"end": {
+					"say": "Yes, please. Oh, thank goodness. I could not have kept standing up on my own for much longer. Do not laugh. All right, you may laugh. Do it quietly. It carries, over water.",
+					"embrace": "hug"
+				}
+			}
+		},
+		{
+			"n": 8,
+			"title": "Broad Daylight",
+			"level": 3,
+			"goal": {
+				"at": [
+					-172.0,
+					-364.0
+				],
+				"r": 12.0,
+				"hours": [
+					10.5,
+					15.0
+				],
+				"note": "You stand on the old landing in the noon light. Over the water comes a bell, badly rung, and then a small boat with a lamp lit in broad day. She rows with her back to where she is going, and keeps looking round at you."
+			},
+			"back": "I did it, and you were there! I am still shaking. Look at that, like a leaf in a hat. I want to tell you about it properly, but let me calm down first. Come and be ordinary with me for a day.",
+			"hail": "Did you see me? Were you looking? In the middle of the day! In the middle of the river! With a BELL on! I waved at a bailiff! I have never been so frightened in my life, and there was not one thing to be frightened of!",
+			"ask": "I saw you. The whole way over.",
+			"wait": "I want to cross in broad daylight. With a lamp lit, and a bell on. I have never once done it. Would you go and stand on his landing, over on the far bank, about noon, so that I have something to steer for?",
+			"steps": {
+				"start": {
+					"say": "And there you stood on his landing, like a post with a sun in it. I kept my eyes on you and I rowed. I did not tell the boat a single story. I think that she was quite hurt.",
+					"choices": [
+						{
+							"text": "What did you say to it, out in the middle?",
+							"to": "middle"
+						},
+						{
+							"text": "You were looking at me. You rowed in a curve.",
+							"to": "curve",
+							"sets": [
+								"teased_curve"
+							]
+						}
+					]
+				},
+				"curve": {
+					"say": "I did, did I not? I shall have to give it a name, and tell people that it is the channel. Quayle's Bend. \"Why does the ferry go that way?\" \"Oh, there used to be somebody very nice standing over there.\"",
+					"choices": [
+						{
+							"text": "What did you say, out in the middle?",
+							"to": "middle"
+						}
+					]
+				},
+				"middle": {
+					"say": "I said, \"Barnaby, I got your note.\" It was very quiet. I put the lamp over the side, his lamp, the one you stole. It went down burning. I watched it for a long way. It did not look wrong at all, the water. It was just deep.",
+					"choices": [
+						{
+							"text": "Were you frightened, over deep water?",
+							"to": "deep"
+						},
+						{
+							"text": "He would have laughed.",
+							"to": "laughed"
+						}
+					]
+				},
+				"deep": {
+					"say": "I was. And I said so! Out loud, in my own voice, to nobody. \"I am frightened, and I am going on to that landing.\" It turns out that you can do both. All these years, and nobody tells you! It ought to be painted on the boat.",
+					"choices": [
+						{
+							"text": "What will you do now?",
+							"to": "now"
+						}
+					]
+				},
+				"laughed": {
+					"say": "Like a door falling down a well. I heard it. I know that I did not, but I heard it. She rubs at her face with both hands, and what comes out from behind them is a grin, and it has nothing at all behind it.",
+					"choices": [
+						{
+							"text": "What will you do now?",
+							"to": "now"
+						}
+					]
+				},
+				"now": {
+					"say": "Now? I have a boat that has been seen in public. I have waved at a bailiff. My reputation is in ruins! I shall have to think who I am. Give me a day or two. It might be nobody. It might be somebody with a bell.",
+					"choices": [
+						{
+							"text": "I should like to meet her.",
+							"to": "meet"
+						},
+						{
+							"text": "I was fond of the last one.",
+							"to": "fond",
+							"sets": [
+								"fond_of_crook"
+							]
+						}
+					]
+				},
+				"meet": {
+					"say": "She would like to meet you. She has heard such things. Come here, honest citizen, I am all over river, and I have never been so clean.",
+					"embrace": "hug"
+				},
+				"fond": {
+					"say": "Were you? The one with the goose? You never told me. You just stood there coughing for her. Come here. She is still in there somewhere, she sends her love. She would like her string back.",
+					"embrace": "hug"
+				}
+			}
+		},
+		{
+			"n": 9,
+			"title": "Quiet Oar, Lit Lamp",
+			"level": 4,
+			"hours": [
+				17.5,
+				22.5
+			],
+			"hail_or": [
+				[
+					"fetched_oar",
+					"I have made up my mind. I have made up three, and I want you to help me put two back. Sit in the boat. The oar is there beside you, in case I start about the bishop."
+				],
+				[
+					"fond_of_crook",
+					"You said that you were fond of the old one, with the goose. I have been turning that over. I have made up three minds since, and I want you to help me put two back. Sit in the boat. She is tied up. I checked it only the once."
+				]
+			],
+			"hail": "I have made up my mind. No, I have made up three of them, and I want you to help me put two back. Sit in the boat. She is tied up. I checked. I checked it only the once.",
+			"ask": "Sit in the boat with her.",
+			"wait": "I am going to ask you something, some evening, in the boat. I am getting a lamp ready for it, and I am getting my own face ready. The lamp is coming along nicely.",
+			"steps": {
+				"start": {
+					"say": "It is like this. You are a light. I am a quiet oar. We are the two worst people in the Vale to put in one boat, and I have thought about hardly anything else. So. What does a smuggler do with a lamp?",
+					"choices": [
+						{
+							"text": "She hangs it on the bow, and rings a bell.",
+							"to": "honest"
+						},
+						{
+							"text": "She uses it for a diversion. Partners.",
+							"to": "crooked"
+						},
+						{
+							"text": "She sets it down, so that others can cross.",
+							"to": "part"
+						}
+					]
+				},
+				"honest": {
+					"say": "Go straight? Me? With a licence? Odalys would fall in the river. She would have to teach me the bell. A fair price! I should have to find out what one is.",
+					"choices": [
+						{
+							"text": "I will stand on the landing. Every time.",
+							"to": "honested"
+						},
+						{
+							"text": "Let me think again.",
+							"to": "start"
+						}
+					]
+				},
+				"honested": {
+					"or": [
+						[
+							"teased_curve",
+							"honested_bend"
+						]
+					],
+					"say": "Every time? Then I will always know where to steer. Listen. There is a button I have been keeping. I came by it honestly. I did, I came by it honestly! And I am going to stop talking now. You watch. I can do it. I am doing it.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_button",
+					"sets": [
+						"went_straight"
+					]
+				},
+				"honested_bend": {
+					"say": "Every time? Then it stays on the chart. Quayle's Bend, by order. Listen. There is a button I have been keeping, and I came by it honestly. I did! And I am going to stop talking now. You watch. I can do it. I am doing it.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_button",
+					"sets": [
+						"went_straight"
+					]
+				},
+				"crooked": {
+					"say": "Partners! They chase you, and I go round behind them with the flour. There are people below that wall who still go short, and no gate has ever stopped a Quayle. Half and half. You will get the half with the running.",
+					"choices": [
+						{
+							"text": "Rule one, then?",
+							"to": "rule"
+						},
+						{
+							"text": "Let me think again.",
+							"to": "start"
+						}
+					]
+				},
+				"rule": {
+					"say": "Struck out. Rule one: bring a light. Rule two: no names, except to me, in my ear. Rule three, nobody laughs. We shall never keep rule three. Come here, Mister Pottle, and I will show you where I have hidden the last button.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_button",
+					"sets": [
+						"partners"
+					]
+				},
+				"part": {
+					"say": "She does not answer with anything funny. You wait for it, and it does not come. \"There are eleven people under that wall,\" she says, \"who want taking over, on a black night. And every grey head on the river turns round for you.\"",
+					"choices": [
+						{
+							"text": "They would follow me. Away from you.",
+							"to": "away"
+						},
+						{
+							"text": "I would put it out for you, if I could.",
+							"to": "out"
+						}
+					]
+				},
+				"out": {
+					"say": "Do not you dare. Do not you ever. I have seen one light go out on that river, and I will not have it. You are to go on burning, a good long way from my boat. That is not a joke. I would give the boat if it were.",
+					"choices": [
+						{
+							"text": "Then I will go where they can see me.",
+							"to": "away"
+						}
+					]
+				},
+				"away": {
+					"say": "Yes. You will be up on some hill, showing like a house on fire, and they will all be staring. And I shall slip by underneath, and look up every time. That is a kind of being together. It is a rotten kind. But it gets the bread in.",
+					"choices": [
+						{
+							"text": "Goodbye, Mister Pottle.",
+							"to": "parted"
+						}
+					]
+				},
+				"parted": {
+					"say": "Goodbye, Mister Pottle. Here. It is one oarlock. I have the other. It makes no sound at all, so if you listen and hear nothing, that is me, and I am quite safe. There. No voices. I did it without any voices.",
+					"end": "parted",
+					"gives": "heart_tale_oarlock",
+					"sets": [
+						"dark_water"
+					]
+				}
+			}
+		}
+	]
+}

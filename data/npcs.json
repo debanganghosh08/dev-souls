@@ -517,7 +517,7 @@
 					"Trousers": "#45443d",
 					"Boots": "#33291f",
 					"Belt": "#3b2d22",
-					"Crop": "",
+					"Bob": "",
 					"Stubble": ""
 				},
 				"grime": 0.4
@@ -955,7 +955,7 @@
 					"Trousers": "#403d36",
 					"Boots": "#33291f",
 					"Belt": "#3b2d22",
-					"Crop": "",
+					"Braid": "",
 					"Beard": ""
 				},
 				"grime": 0.7

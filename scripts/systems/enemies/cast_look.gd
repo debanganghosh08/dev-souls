@@ -18,6 +18,7 @@ extends RefCounted
 const SHADER := preload("res://scripts/systems/enemies/cast.gdshader")
 const GHOST := preload("res://scripts/systems/enemies/cast_ghost.gdshader")
 const CoatLook := preload("res://scripts/systems/coat_look.gd")
+const DressBook := preload("res://scripts/systems/dress_book.gd")
 const MODELS := "res://assets/models/"
 const CLOTH := 0.0
 const SKIN := 0.25
@@ -69,7 +70,7 @@ static func _scene(path: String) -> PackedScene:
 
 ## Instances and dresses the model of `look`; null when the asset is not on this machine.
 static func build(look: Dictionary, key: String, gear: Dictionary = {}) -> Node3D:
-	var path: String = MODELS + str(look.get("model", ""))
+	var path: String = MODELS + DressBook.model_path(str(look.get("model", "")))
 	if not ResourceLoader.exists(path):
 		push_warning("CastLook: %s is missing; run tools/fetch-assets.mjs" % path)
 		return null

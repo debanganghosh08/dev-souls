@@ -5,7 +5,7 @@
     python -I tools/build_arms.py --pack              and Godot once more with --import
 
 Writes assets/models/arms/<name>.glb: one mesh, one material, point up, grip centre at the origin, metres. The shapes
-are in tools/arms/catalogue.py, what they are made of in tools/arms/skins.py. The second pass sets VRAM compression on
+are in tools/arms/catalogue.py and armoury.py (the knights' arms, W23-D, which go to assets/models/armoury/), what they are made of in tools/arms/skins.py. The second pass sets VRAM compression on
 the pictures Godot took out of the glb files, whose .import files are git-ignored. `--check` prints without writing.
 Needs numpy, scipy and Pillow.
 """
@@ -27,12 +27,14 @@ sys.path.append(site.getusersitepackages())
 
 import numpy as np  # noqa: E402
 
+import armoury  # noqa: E402, F401  adds its own to catalogue.ARMS
 import bake  # noqa: E402
 import catalogue  # noqa: E402
 import glb  # noqa: E402
 import skins  # noqa: E402
 
-OUT = os.path.join(ROOT, "assets", "models", "arms")
+MODELS = os.path.join(ROOT, "assets", "models")
+OUT = os.path.join(MODELS, "arms")
 SCANS = ["Metal062C", "Metal052C", "Metal046B", "Metal025", "Rust007", "Leather033C", "Wood060", "Wood062", "Wood049"]
 
 
@@ -50,6 +52,8 @@ def paint(sheet, scan, seed):
         spot = skins.Spot(sheet, k, on, {n: d[mine] for n, d in near.items()}, light[mine], seed)
         skin = piece.skin if callable(piece.skin) else skins.SKINS[piece.skin]
         col[on], height[on], rough[on], metal[on] = skin(scan, spot)
+        if "fire" in piece.look:
+            spot.glow = piece.look["fire"](spot)
         if hasattr(spot, "glow"):
             glow[on] = spot.glow
     shade = np.ones(shape)
@@ -76,13 +80,14 @@ def build(name, spec, scan, write=True):
     im = bake.picture
     maps = [w.image(bake.crisp(im(col)), "albedo", 94), w.image(im(normal), "normal"), w.image(im(orm), "orm", 93)]
     mat = w.material("Arms", *maps)
-    if spec.get("glow"):
+    if spec.get("glow") or any("fire" in p.look for p in parts):
         w.materials[mat]["emissiveTexture"] = {"index": w.image(im(np.repeat(glow[..., None], 3, 2)), "glow", 92)}
         w.materials[mat]["emissiveFactor"] = [1, 1, 1]
     w.materials[mat]["pbrMetallicRoughness"].update({"metallicFactor": 1.0, "roughnessFactor": 1.0})
     mesh = w.mesh("Arm", [(sheet.verts, sheet.normals, sheet.uv, None, None, sheet.tris, mat, None, None)])
-    os.makedirs(OUT, exist_ok=True)
-    save(w, os.path.join(OUT, name + ".glb"), [{"name": "Arm", "mesh": mesh}])
+    out = os.path.join(MODELS, spec.get("to", "arms"))
+    os.makedirs(out, exist_ok=True)
+    save(w, os.path.join(out, name + ".glb"), [{"name": "Arm", "mesh": mesh}])
     print(f"; {time.time() - t0:.0f} s", flush=True)
     return len(sheet.tris)
 
@@ -96,7 +101,7 @@ def credit(names):
     path = os.path.join(HERE, "assets-manifest.json")
     rows = []
     for name in names:
-        dest = f"assets/models/arms/{name}.glb"
+        dest = f"assets/models/{catalogue.ARMS[name].get('to', 'arms')}/{name}.glb"
         blob = open(os.path.join(ROOT, dest), "rb").read()
         rows.append({"id": "arms-" + name, "source": "ambientcg", "name": f"{name.replace('_', ' ').capitalize()} (built here, painted with ambientCG scans)",
                      "author": "Dev Souls (shape, painting); Lennart Demes, ambientCG (" + ", ".join(SCANS) + ")", "source_url": "https://ambientcg.com and https://docs.ambientcg.com/license/",
@@ -115,7 +120,7 @@ def credit(names):
 def pack():
     """Block compression in the .import files of every sheet built here."""
     changed = 0
-    for path in sorted(glob.glob(os.path.join(OUT, "*.import"))):
+    for path in sorted(glob.glob(os.path.join(MODELS, "arm[so]*", "*.import"))):
         sheet = os.path.basename(path).split(".")[0]
         text = open(path, encoding="utf8").read()
         if 'importer="texture"' not in text:

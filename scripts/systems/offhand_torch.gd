@@ -48,6 +48,8 @@ var _flags: Node = null
 var _game: Node = null
 var _arm: ArmModifier = null
 var _weight: float = 0.0
+var _weapons: Node = null
+var _both: bool = false
 var _swing_hold: float = 0.0
 var _time: float = 0.0
 var _prop: Node3D
@@ -64,6 +66,7 @@ func _ready() -> void:
 	_game = get_node_or_null(^"/root/Game")
 	if _light == null:
 		_inject(get_parent(), get_node_or_null(^"../Melee"), get_node_or_null(^"/root/Flags"))
+	_weapons = get_node_or_null(^"../Weapons")
 	var skeleton: Skeleton3D = get_node_or_null(skeleton_path) as Skeleton3D
 	if skeleton != null and _arm == null:
 		_arm = ArmModifier.new()
@@ -176,15 +179,33 @@ func _is_two_handed() -> bool:
 	return _melee.has_method(&"weapon_stat") and float(_melee.weapon_stat(&"two_handed", 0.0)) > 0.0
 
 
+## Both hands are on the weapon: the shield goes on the back for it.
+func holds_haft() -> bool:
+	return _both
+
+
+# While a two-handed weapon is swung, and between blows for as long as the player watches a foe.
+func _wants_both() -> bool:
+	if _weapons == null or _melee == null or not _is_two_handed() or not _weapons.has_method(&"haft_hold"):
+		return false
+	if _player.has_method(&"is_riding") and _player.is_riding():
+		return false
+	return _swing_hold > 0.0 or (_player.has_method(&"is_locked") and _player.is_locked())
+
+
 # The guard pose shares the arm: PlayerGear asks for it through is_guarding().
 func _drive_arm(up: bool, why: String, delta: float) -> void:
 	var guarding: bool = why == "shield"
 	if _arm != null and _arm.is_bound():
-		_arm.wanted = 1.0 if up or guarding else 0.0
-		if up or guarding:
-			_arm.pose_name = ArmModifier.GUARD if guarding else ArmModifier.TORCH
-		_weight = 0.0 if guarding else _arm.weight
-		if _arm.weight > 0.01 and not guarding:
+		_both = not up and (why == "swing" or why == "") and _wants_both()
+		if _both:
+			_arm.haft = _weapons.haft_hold()
+		_arm.wanted = 1.0 if up or guarding or _both else 0.0
+		if up or guarding or _both:
+			_arm.pose_name = ArmModifier.GUARD if guarding else (ArmModifier.HAFT if _both else ArmModifier.TORCH)
+		var torch: bool = _arm.pose_name == ArmModifier.TORCH
+		_weight = _arm.weight if torch and not guarding else 0.0
+		if _arm.weight > 0.01 and torch and not guarding:
 			transform = _arm.grip
 	else:
 		_weight = move_toward(_weight, 1.0 if up else 0.0, delta * ArmModifier.BLEND_PER_SEC)

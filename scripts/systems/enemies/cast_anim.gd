@@ -13,6 +13,9 @@ const GROUPS: Dictionary = {"wick": "a", "woman_ranger": "a", "woman_dress": "a"
 		"knight_crowned": "b", "farmer": "b", "man_tunic": "b", "man_barechest": "b", "youth_hood": "b"}
 ## The last moment of a wind-up, in which the arm comes down.
 const SWING_SEC := 0.13
+## The share of a round at which the women's walks (tools/ual_walk.py) begin: one foot stands, the other has just
+## passed it. A round itself starts at the widest step, and from standing still both feet slid into that.
+const WALK_FROM := 7.0 / 24.0
 
 static var _libraries: Dictionary = {}
 
@@ -38,6 +41,8 @@ static func of(model: Node3D, model_path: String) -> CastAnim:
 	var base: String = model_path.get_file().get_basename()
 	# the textured people have a library each: their legs are of different lengths
 	var group: String = str(GROUPS.get(base, base if FolkLook.is_folk(model_path) else ""))
+	if group.begins_with("folk_w_") and not ResourceLoader.exists(LIBRARY % group):
+		group = "folk_woman" # a woman of the Vale whose own clips are not built yet
 	var library: String = LIBRARY % group
 	if group != "" and ResourceLoader.exists(library) and not found.has_animation_library(&"ual"):
 		if not _libraries.has(library):
@@ -73,7 +78,7 @@ func play(name: String, rate: float = 1.0, blend: float = 0.22, loop: bool = tru
 	_rate = rate
 	if name == _asked:
 		return _clip != &""
-	return _start(name, blend, loop, 0.0)
+	return _start(name, blend, loop, length_of(name) * WALK_FROM if own_pace(name) > 0.0 and own_pace(_asked) <= 0.0 else 0.0)
 
 
 ## A clip begun again from its first frame even when it is already the current one.
@@ -90,12 +95,26 @@ func advance(delta: float) -> void:
 	_show(delta)
 
 
-## Pace that keeps feet from sliding: metres a second over what the clip strides at this size.
+## Metres a second at which the feet of the clip stand still, where it was measured as the clip was made: the walks of the
+## women. 0 for every other.
+func own_pace(name: String) -> float:
+	return float(player.get_animation(_names[name]).get_meta(&"mps", 0.0)) if _names.has(name) else 0.0
+
+
+## Goes on from the place in its clip at which `other` is in its own.
+func keep_step(other: CastAnim) -> void:
+	_pos = other._pos / other._length * _length
+
+
+## Pace that keeps feet from sliding: metres a second over what the clip strides at this size. A walk of the women
+## carries its own speed, measured on each body when it was made (tools/ual_walk.py); all others are in data/enemies.json.
 func stride_rate(name: String, ground_speed: float, size: float) -> float:
 	var spec: Dictionary = EnemyTable.clip(name)
 	if not _names.has(name):
 		spec = EnemyTable.clip(str(spec.get("native", "")))
-	return clampf(ground_speed / maxf(float(spec.get("mps", 1.2)) * size, 0.05), 0.35, 2.4)
+	var mps: float = float(spec.get("mps", 1.2))
+	mps = own_pace(name) if own_pace(name) > 0.0 else mps
+	return clampf(ground_speed / maxf(mps * size, 0.05), 0.35, 2.4)
 
 
 ## Lays the clip of `move` over its parts. `part` as in EnemyBrain.Part, `t` seconds into it.

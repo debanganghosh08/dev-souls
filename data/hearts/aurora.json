@@ -1,0 +1,813 @@
+{
+	"_comment": "W27-B, DRAFT lore for the owner. A long love story, read by scripts/systems/romance/tale_book.gd and told by heart_story.gd; the woman herself is in tools/people/09_hearts.txt. A scene: `level` how fond she must be, `hours`, `goal` a place to have been, `hail` how she begins, `ask` the player's way in, `wait` what she says while it is not time; `steps` from `start`, each with `say` and `choices` (`to` the next, `sets` what is remembered) or, without choices, the end of the scene (`gives`, `mark`, `embrace`, `end`). `or`: [a remembered thing or a flag, the step told instead].",
+	"menu": {
+		"later": "Another time."
+	},
+	"bond": {
+		"from": 2,
+		"mends": 25.0
+	},
+	"bond_says": {
+		"yours": [
+			"A long way off, Aurora puts a hand to her side and sits down on an upturned pail.",
+			"In the south meadow somebody drops a ladle and says a word her aunt did not teach her.",
+			"You were struck. Under the pain, quite clearly, comes somebody else's crossness."
+		],
+		"hers": [
+			"Your fingertips sting. Somebody in the south meadow has picked up a pot without a cloth again.",
+			"Your back aches in a place you have not hurt. She has been carrying wood.",
+			"For no reason at all you are pleased. It passes. Somewhere a loaf has come out right."
+		],
+		"mends": [
+			"Not yet, says something under your ribs that is not you. A strength comes that smells of woodsmoke."
+		]
+	},
+	"greet": {
+		"together": [
+			"Come and sit. You take that side. I have been saving you the end of the loaf and defending it from myself.",
+			"There you are! I looked up a moment before you topped the rise. I always do. Never mind how.",
+			"The four fires are all alight tonight. First time since my aunt's aunt. I should like to say it was skill."
+		],
+		"parted": [
+			"It is good to see your face. I mean that all the way down, and it does not ask anything of you.",
+			"Look, still red. I bank it alone and it does very well. So do I, most days. Sit, tell me about the road."
+		]
+	},
+	"says": {
+		"later": [
+			"Later, then. It will keep. I am good at keeping things.",
+			"Whenever you like. I shall be here, being rained on."
+		],
+		"parted": [
+			"No, love. We put that down, and we put it down kindly. Let us not trip over it.",
+			"Not that, now. But sit a while. There is still tea."
+		]
+	},
+	"scenes": [
+		{
+			"n": 1,
+			"title": "A Coal in the Rain",
+			"level": 0,
+			"hail": "Quick, you, with the hands. Kneel there and keep the wind off this. One coal, that is all there is left of her, and it has come on to blow.",
+			"ask": "Kneel, and cup the coal.",
+			"wait": "Come by when the wind is up. I can always use a windbreak.",
+			"steps": {
+				"start": {
+					"say": "Closer. There. I carried it from the last warm stone in this meadow, and it was the size of a plum when I set out. Do not breathe on it. Well. Breathe on it a little.",
+					"choices": [
+						{
+							"text": "Breathe on it a little.",
+							"to": "took"
+						},
+						{
+							"text": "Put your cloak round the both of you.",
+							"to": "cloak"
+						},
+						{
+							"text": "Ask what a dead hearth is for.",
+							"to": "why"
+						}
+					]
+				},
+				"why": {
+					"say": "For? For sitting at! The Sisters of the Hearth kept one in every village, before anybody thought of lamps. No door shut to cold, no fire let die out of pride. This one died of nobody coming.",
+					"choices": [
+						{
+							"text": "Then somebody has come.",
+							"to": "took"
+						},
+						{
+							"text": "Breathe on the coal.",
+							"to": "took"
+						}
+					]
+				},
+				"cloak": {
+					"say": "Oh, that is clever. That is warm. You smell of candle, did you know? Now both of us, together, slowly, as if it were asleep and we did not want to startle it.",
+					"choices": [
+						{
+							"text": "Breathe together.",
+							"to": "took"
+						}
+					]
+				},
+				"took": {
+					"say": "It has taken. Did you see? It leaned toward you! I have lit a thousand fires and never had one lean. Come back tomorrow and see if she lived. I am Aurora. I forgot to say."
+				}
+			}
+		},
+		{
+			"n": 2,
+			"title": "Both Palms",
+			"level": 0,
+			"hail": "She lived! Red as a robin. Now show me your left hand. No, do not ask me why. Show me yours, and I will show you mine.",
+			"ask": "Hold out your left hand.",
+			"wait": "Come tomorrow. Something is the matter with my hand and I want to look at yours.",
+			"steps": {
+				"start": {
+					"say": "There. The same mark. I picked up a hot stone at dawn like a fool, and you have the burn. And last evening I was cutting bread, and something hit me in the ribs that was not there.",
+					"choices": [
+						{
+							"text": "Something did hit me last evening.",
+							"to": "knew"
+						},
+						{
+							"text": "Does it hurt?",
+							"to": "hurt"
+						},
+						{
+							"text": "How can that be?",
+							"to": "how"
+						}
+					]
+				},
+				"hurt": {
+					"say": "You are the one with ribs like a dropped basket, and you ask me. A bit. Less since you came up the path, which I am choosing not to think about.",
+					"choices": [
+						{
+							"text": "How can it be?",
+							"to": "how"
+						}
+					]
+				},
+				"knew": {
+					"say": "I know it did. I dropped the loaf. I stood in a meadow holding my side and said a word my aunt did not teach me.",
+					"choices": [
+						{
+							"text": "How can it be?",
+							"to": "how"
+						}
+					]
+				},
+				"how": {
+					"say": "There is an old way two people bind a hearth. No priest. They bank one fire together at night and find it alive in the morning. That is all of it. That is what we did. By accident. In a gale.",
+					"choices": [
+						{
+							"text": "I am sorry. I did not know.",
+							"to": "sorry"
+						},
+						{
+							"text": "Then I shall take better care of my ribs.",
+							"to": "care",
+							"sets": [
+								"careful"
+							]
+						},
+						{
+							"text": "I have had worse accidents.",
+							"to": "worse"
+						}
+					]
+				},
+				"sorry": {
+					"say": "Do not be! You knelt down in the wet for a stranger's coal. If I drew up a list of all the ways to be tied to somebody, that would not be at the bottom."
+				},
+				"care": {
+					"say": "Would you? Nobody has ever offered me that as such. I will mind my fingers, then, and you mind everything else. It is not a fair division, but you do have more edges."
+				},
+				"worse": {
+					"say": "Ha! So have I. I am thirty-one and I was married to a cooper for six weeks, on paper. This is already going better, and all we have done is bruise at each other."
+				}
+			}
+		},
+		{
+			"n": 3,
+			"title": "The Rule of the Thing",
+			"level": 1,
+			"hail": "I have been running trials. At noon yesterday I bit my lip on purpose. At one I trod on a thistle. Tell me truly what you had, and when.",
+			"ask": "Tell her truly.",
+			"wait": "I am running some trials. Ask me when I know you well enough to say what they were.",
+			"steps": {
+				"start": {
+					"say": "I kept a tally on the hearthstone. Lip, thistle, a stubbed toe, and one more at dusk that I am not going to name until you have.",
+					"choices": [
+						{
+							"text": "A thistle. I hopped on the open road.",
+							"to": "hop"
+						},
+						{
+							"text": "At dusk I was glad, and could not think why.",
+							"to": "glad",
+							"sets": [
+								"felt_glad"
+							]
+						},
+						{
+							"text": "Nothing but the lip.",
+							"to": "lip"
+						}
+					]
+				},
+				"hop": {
+					"say": "You hopped! In front of people? Oh, I am so sorry. I am not at all sorry. I am going to have that with my supper for a week.",
+					"choices": [
+						{
+							"text": "And what was the one at dusk?",
+							"to": "dusk"
+						}
+					]
+				},
+				"lip": {
+					"say": "Only the lip? Then it is the sharp things that carry best. That is a pity. Or a mercy. I had wondered whether the other kind did.",
+					"choices": [
+						{
+							"text": "What other kind?",
+							"to": "dusk"
+						}
+					]
+				},
+				"glad": {
+					"say": "Ah. So it does carry. I had hoped it did not, and I had hoped it did, and I spent the evening going from one to the other like a woman with two pots on.",
+					"choices": [
+						{
+							"text": "What was it?",
+							"to": "dusk"
+						}
+					]
+				},
+				"dusk": {
+					"say": "I saw somebody on the ridge with your walk. It was not you. It was a man with a goat. But for as long as it took to see the goat I was very happy, and I suppose you had that too, wherever you were.",
+					"choices": [
+						{
+							"text": "I did. Thank the goat for me.",
+							"to": "end_goat"
+						},
+						{
+							"text": "Next time let it be me.",
+							"to": "end_me"
+						}
+					]
+				},
+				"end_goat": {
+					"say": "I shall take it a turnip. Go on, now. And if you feel somebody laughing this afternoon, up under the breastbone, that will be mine. You may keep it."
+				},
+				"end_me": {
+					"say": "Then come by the ridge. I look that way at dusk in any case. For the weather, you understand."
+				}
+			}
+		},
+		{
+			"n": 4,
+			"title": "The Second Fire",
+			"level": 1,
+			"goal": {
+				"at": [
+					118.0,
+					44.0
+				],
+				"r": 14.0,
+				"note": "The old stones by the pond are warm under the ash. Somewhere to the south, a pair of hands that are not yours grow still."
+			},
+			"hail": "You found it! No, do not tell me. I was shelling beans and my hands went warm to the wrist. You were at the stones by the pond, and you put your palm flat on them.",
+			"ask": "Tell her what you saw there.",
+			"wait": "There is a second hearth, on the shore of the pond, north and east of here. I cannot leave this one yet. Would you go and lay a hand on it for me?",
+			"steps": {
+				"start": {
+					"say": "Four of them are lost. This one, the pond's, one drowned in an orchard, one in a field to the west. The Sisters kept a woman at each. Do you know how they sent word from one to the next? They did not. They did not have to.",
+					"choices": [
+						{
+							"text": "They were bound. As we are.",
+							"to": "bound"
+						},
+						{
+							"text": "They felt each other's fires?",
+							"to": "bound"
+						}
+					]
+				},
+				"bound": {
+					"say": "All of them, to all of them. A dozen women and one skin. If one was cold, somebody four miles off got up in the night and put on a shawl. I used to think that was the loveliest thing I had ever heard.",
+					"choices": [
+						{
+							"text": "Used to?",
+							"to": "used"
+						},
+						{
+							"text": "It is lovely.",
+							"to": "lovely"
+						}
+					]
+				},
+				"lovely": {
+					"say": "It is. Hold on to that for me. There is a second half to the story, and I shall want somebody by who remembers liking the first.",
+					"choices": [
+						{
+							"text": "Tell me when you are ready.",
+							"to": "last"
+						}
+					]
+				},
+				"used": {
+					"say": "You listen too well. It is a fault, you should have it seen to. Yes. Used to. There is a second half, and I do not tell it while the light is good.",
+					"choices": [
+						{
+							"text": "Then I shall come back for it.",
+							"to": "last"
+						}
+					]
+				},
+				"last": {
+					"say": "Do. Here, take this, I have been waving it at you all morning. And there is a lady at the chapel who gets called by my name and corrects people's grammar for it. Go and be mistaken at her. It cheers us both up.",
+					"gives": "heel_of_bread",
+					"mark": "The Quiet Bell"
+				}
+			}
+		},
+		{
+			"n": 5,
+			"title": "The Second Half",
+			"level": 2,
+			"hail": "I said I would tell you the rest of it. I have raked the ash twice and there is nothing left to tidy, so I suppose it is now.",
+			"ask": "Sit down by her.",
+			"wait": "There is the other half of that story. Give me a little while. I am walking round it.",
+			"steps": {
+				"start": {
+					"say": "There was a winter fever. It took the Sister at the western field first. And they were bound, all to all. So the next one felt it. My aunt said the fires went out in a line, like somebody walking along snuffing candles.",
+					"choices": [
+						{
+							"text": "All of them?",
+							"to": "all"
+						},
+						{
+							"text": "Say nothing, and stay close.",
+							"to": "all",
+							"sets": [
+								"stayed_close"
+							]
+						}
+					]
+				},
+				"all": {
+					"say": "All but the one who had not been tied in yet. She lived to be ninety and cross, and taught my aunt, and my aunt taught me: bank it alone, Aurora. Whatever you do, bank it alone. And then you came by, with your hands.",
+					"choices": [
+						{
+							"text": "If I fall, do you fall?",
+							"to": "fall"
+						},
+						{
+							"text": "Then we must undo it.",
+							"to": "undo",
+							"sets": [
+								"would_free"
+							]
+						},
+						{
+							"text": "I am not easy to kill.",
+							"to": "hard"
+						}
+					]
+				},
+				"hard": {
+					"say": "I know. I have been present. Every time you do not die I have to sit down for a quarter of an hour.",
+					"choices": [
+						{
+							"text": "But if I did, would you?",
+							"to": "fall"
+						}
+					]
+				},
+				"undo": {
+					"say": "That is the first thing you say. You did not ask what it would cost you. You said it as if it were my coat on fire. Do you know how long it is since anybody was frightened on my account?",
+					"choices": [
+						{
+							"text": "Is there a way?",
+							"to": "way"
+						}
+					]
+				},
+				"fall": {
+					"say": "I do not know. Nobody has written it down, because of who would have had to. I think I might get up again. I think I might not much want to, and that is not the bond talking. I should like to be clear about that.",
+					"choices": [
+						{
+							"text": "Is there a way to undo it?",
+							"to": "way"
+						}
+					]
+				},
+				"way": {
+					"say": "There is. It is called the kind unbinding, and it wants a coal from a hearth that neither of us has lit. I have known since the second day. I kept meaning to mention it."
+				}
+			}
+		},
+		{
+			"n": 6,
+			"title": "The Ash Rule",
+			"level": 2,
+			"hours": [
+				17.0,
+				22.5
+			],
+			"hail": "No. Do not you smile at me. I was on that hillside with a pail of water when you walked into whatever it was, and I went down on my knees in the mud. Twice.",
+			"ask": "Let her be angry.",
+			"wait": "Come toward dark, when the fire wants banking. I have something to say to you and I want to say it to your face.",
+			"steps": {
+				"start": {
+					"or": [
+						[
+							"careful",
+							"start2"
+						]
+					],
+					"say": "You go out there as if you were the only one inside your skin! You are not. I am in here as well, shelling peas, and nobody asked me whether I wanted to fight a drowned man on a Tuesday.",
+					"choices": [
+						{
+							"text": "You are right.",
+							"to": "right"
+						},
+						{
+							"text": "I cannot stop. You know what I am for.",
+							"to": "cannot"
+						},
+						{
+							"text": "I thought of you before the blow fell.",
+							"to": "thought"
+						}
+					]
+				},
+				"start2": {
+					"say": "You said you would take care of your ribs! I remember it, I was charmed. I have been in here with those ribs ever since, and I would like to know which part of today was the care.",
+					"choices": [
+						{
+							"text": "You are right.",
+							"to": "right"
+						},
+						{
+							"text": "I cannot stop. You know what I am for.",
+							"to": "cannot"
+						},
+						{
+							"text": "I thought of you before the blow fell.",
+							"to": "thought"
+						}
+					]
+				},
+				"right": {
+					"say": "Do not agree with me! I had a great deal more prepared.",
+					"choices": [
+						{
+							"text": "Take up the ash rake.",
+							"to": "rake"
+						},
+						{
+							"text": "Hold out the rake to her.",
+							"to": "give"
+						}
+					]
+				},
+				"cannot": {
+					"say": "I do know. I hate that I do. You are the only light left walking, and I am a woman with a shovel telling it to stay in.",
+					"choices": [
+						{
+							"text": "Take up the ash rake.",
+							"to": "rake"
+						},
+						{
+							"text": "Hold out the rake to her.",
+							"to": "give"
+						}
+					]
+				},
+				"thought": {
+					"say": "I know you did. That was the worst of it. It was like being called by name from the bottom of a well.",
+					"choices": [
+						{
+							"text": "Take up the ash rake.",
+							"to": "rake"
+						},
+						{
+							"text": "Hold out the rake to her.",
+							"to": "give"
+						}
+					]
+				},
+				"rake": {
+					"say": "You know the rule, then. Two who share a fire do not sleep on a quarrel, and whoever rakes the ash speaks first. Go on. It is your turn to say something. Mind it is good.",
+					"choices": [
+						{
+							"text": "I am sorry I frightened you.",
+							"to": "end_sorry"
+						},
+						{
+							"text": "I should be sorry to be alone in here again.",
+							"to": "end_alone",
+							"sets": [
+								"not_alone"
+							]
+						}
+					]
+				},
+				"give": {
+					"say": "Me? Oh, that is low. That is very fair, and it is low. If I rake, I must speak first. All right. All right! I was not angry. I was so frightened that it came out with its hat on backward.",
+					"choices": [
+						{
+							"text": "I am sorry I frightened you.",
+							"to": "end_sorry"
+						},
+						{
+							"text": "Offer her your hand.",
+							"to": "end_alone"
+						}
+					]
+				},
+				"end_sorry": {
+					"say": "There. That is all I wanted, and I did not know it until I had it. Give me your hand, the sore one. We may as well both have the good of it.",
+					"embrace": "hand"
+				},
+				"end_alone": {
+					"say": "Yes. So should I. That is the whole trouble, is it not? Give me your hand. No, stay. The fire is all right. It is only us that want seeing to.",
+					"embrace": "hand"
+				}
+			}
+		},
+		{
+			"n": 7,
+			"title": "Whose Heart It Is",
+			"level": 3,
+			"hail": "May I ask you a thing, and will you not be kind about it? I have been carrying it about since Tuesday and it has worn a hole in my apron.",
+			"ask": "Ask me.",
+			"wait": "There is a question I want to put to you. I have not found the handle of it yet.",
+			"steps": {
+				"start": {
+					"say": "When you come over the rise, my heart goes like a dropped tray. What I want to know is whose heart it is. Mine, or yours, or the fire's. I have only felt this since the night we banked it. How would I ever tell?",
+					"choices": [
+						{
+							"text": "I have wondered that too.",
+							"to": "both"
+						},
+						{
+							"text": "I liked you before it caught. You were rude and soaked.",
+							"to": "before"
+						},
+						{
+							"text": "Then let us undo it, and see what is left.",
+							"to": "free",
+							"sets": [
+								"would_free"
+							]
+						}
+					]
+				},
+				"both": {
+					"say": "Have you? You great candle, why did you not say so? I have been lying awake in half a meadow, being wondered at from the other half.",
+					"choices": [
+						{
+							"text": "What frightens you more, that it is, or it is not?",
+							"to": "fear"
+						}
+					]
+				},
+				"before": {
+					"say": "I was not rude. I was brief. But you did kneel down, before there was any bond to make you. I have gone back to that so often that I have worn a path to it.",
+					"choices": [
+						{
+							"text": "What are you afraid of?",
+							"to": "fear"
+						}
+					]
+				},
+				"free": {
+					"say": "You would do that. You would cut the one rope in the world that is tied to you, so that I could be sure of my own mind. And you wonder that I drop things.",
+					"choices": [
+						{
+							"text": "What are you afraid of?",
+							"to": "fear"
+						}
+					]
+				},
+				"fear": {
+					"say": "I am not afraid of wolves. I hit one with a broom. I am afraid that we undo it, and you look at me, and there is only a woman with ash on her nose. And I would not even feel you think it. I should have to guess, like anybody.",
+					"choices": [
+						{
+							"text": "I should like to be guessed at by you.",
+							"to": "end"
+						},
+						{
+							"text": "There is ash on your nose. I had noticed.",
+							"to": "nose"
+						}
+					]
+				},
+				"nose": {
+					"say": "There is always ash on my nose. You are supposed to pretend! Come here. Whoever this heart belongs to, for this minute it is cold, and it wants holding.",
+					"embrace": "hug"
+				},
+				"end": {
+					"say": "Then I want it done. Not because I want rid of you. Because I want to find out with my own two eyes, like anybody. Come here a moment first. While I can still feel you smile.",
+					"embrace": "hug"
+				}
+			}
+		},
+		{
+			"n": 8,
+			"title": "The Drowned Orchard's Coal",
+			"level": 3,
+			"goal": {
+				"at": [
+					-45.6,
+					-182.8
+				],
+				"r": 14.0,
+				"note": "Under a foot of black water the hearth in the orchard is still alight. The coal comes up in your hand and does not hiss. A long way south, somebody laughs and does not know why."
+			},
+			"hail": "You have it! I had gone to fetch water and I tasted pears. Show me. Oh, look at it, blue at the heart. That one has been burning under a flood since before my aunt was born.",
+			"ask": "Give her the coal.",
+			"wait": "It wants a coal from a fire neither of us lit. There is a hearth in the drowned orchard, far to the north, past the Mirror Pond. Will you go? I shall feel every wet step of it.",
+			"steps": {
+				"start": {
+					"say": "Two pots, do you see? I threw them myself, they are both crooked. Yours leans left. One evening soon we lay this coal on ours, take a half each, and carry them apart. People think it is a curse being lifted. It is two pots.",
+					"choices": [
+						{
+							"text": "Is it a shame, to part a fire?",
+							"to": "shame"
+						},
+						{
+							"text": "What will you miss?",
+							"to": "miss"
+						},
+						{
+							"text": "What do you hope?",
+							"to": "hope"
+						}
+					]
+				},
+				"shame": {
+					"say": "The old Houses said it was a shame to part in anger, and no shame at all to part. They were wise about everything but drains.",
+					"choices": [
+						{
+							"text": "What do you hope, Aurora?",
+							"to": "hope"
+						}
+					]
+				},
+				"miss": {
+					"say": "Your left knee when it is going to rain. And mornings. You wake up glad, did you know? Every day. For about a breath, before you remember. I have been living on that.",
+					"choices": [
+						{
+							"text": "What do you hope?",
+							"to": "hope"
+						}
+					]
+				},
+				"hope": {
+					"say": "I hope that I shall look up with nothing in my chest but me. And that it goes like a dropped tray.",
+					"choices": [
+						{
+							"text": "And if it does not?",
+							"to": "ifnot"
+						},
+						{
+							"text": "Then I shall come over the rise slowly, so you can be sure.",
+							"to": "slow",
+							"sets": [
+								"slowly"
+							]
+						}
+					]
+				},
+				"ifnot": {
+					"say": "Then I shall tell you so to your face, and give you your crooked pot, and cry about it for a year. You would do the same for me. That is why I am not more afraid than I am."
+				},
+				"slow": {
+					"say": "Yes. Do that. Do it exactly so. And wear a ridiculous hat, if you have one. I want no advantages given."
+				}
+			}
+		},
+		{
+			"n": 9,
+			"title": "Two Coals",
+			"level": 4,
+			"hours": [
+				17.0,
+				22.5
+			],
+			"hail": "It is laid. Your pot, my pot, and the one fire. I have swept the whole meadow, I think. I could not find anything else to do with my hands.",
+			"ask": "Stand across the fire from her.",
+			"wait": "When we are both quite sure, and not before. Come at dusk. I shall have the pots ready.",
+			"steps": {
+				"start": {
+					"or": [
+						[
+							"slowly",
+							"start2"
+						]
+					],
+					"say": "Here is how it stands. We each take a coal and walk ten steps, and we are two people. Or we put them both back. On purpose, this time. Dry, and awake, and knowing what it costs. I know what I want. I want to hear you first.",
+					"choices": [
+						{
+							"text": "I want to feel it when you burn your fingers.",
+							"to": "keep"
+						},
+						{
+							"text": "Let us be free of it. Then ask me to stay.",
+							"to": "free"
+						},
+						{
+							"text": "Take your coal, and go free. I will not be your death.",
+							"to": "part"
+						}
+					]
+				},
+				"start2": {
+					"say": "You came over the rise slowly. I saw. I have never been so fond of anybody for walking badly. So. A coal each and ten steps, and we are two people. Or we put them back, on purpose this time. You first. I know mine.",
+					"choices": [
+						{
+							"text": "I want to feel it when you burn your fingers.",
+							"to": "keep"
+						},
+						{
+							"text": "Let us be free of it. Then ask me to stay.",
+							"to": "free"
+						},
+						{
+							"text": "Take your coal, and go free. I will not be your death.",
+							"to": "part"
+						}
+					]
+				},
+				"keep": {
+					"say": "You know what you are saying? Every bruise. Every winter. If I go first it will go through you like a door slamming. And you will have my bad back, and it is a very bad back.",
+					"choices": [
+						{
+							"text": "My fire is yours to sit at.",
+							"to": "kept"
+						},
+						{
+							"text": "Let me think again.",
+							"to": "start"
+						}
+					]
+				},
+				"kept": {
+					"say": "And yours is mine to mend. That is the whole of it, there are no more words. Oh, it goes in deeper when you mean it. Is that you? Is that how you have felt all this while? You might have said! Come round this side of the fire.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_amber",
+					"sets": [
+						"bound_by_choice"
+					]
+				},
+				"free": {
+					"say": "Ten steps, then. Do not look round until you hear me stop. Seven. Eight. It is so quiet. There is nobody in here but me. I had forgotten how much room there is.",
+					"choices": [
+						{
+							"text": "Turn round.",
+							"to": "turn"
+						}
+					]
+				},
+				"turn": {
+					"say": "Wait. Let me look at you. No fire, no rope, no aunt. Only you, with that face, in wet grass, holding a crooked pot. Oh. There goes the whole tray. It was mine! It was mine all along. Will you stay?",
+					"choices": [
+						{
+							"text": "I will stay.",
+							"to": "stayed"
+						},
+						{
+							"text": "I am glad of you. But the road has me, Aurora.",
+							"to": "part"
+						}
+					]
+				},
+				"stayed": {
+					"say": "Then come here where I can see you, since I shall have to do it with my eyes from now on. How did anybody ever stand it? You have to guess, every time! Let me guess. I think you are about to kiss me.",
+					"end": "together",
+					"embrace": "kiss",
+					"gives": "heart_ring_amber",
+					"sets": [
+						"unbound"
+					]
+				},
+				"part": {
+					"say": "I thought you might. You have had that look since the orchard, the one you wear when you are being good at somebody. I am not angry. It is counted no shame. I looked it up twice.",
+					"choices": [
+						{
+							"text": "I loved every day of it.",
+							"to": "parted"
+						},
+						{
+							"text": "Will you be all right?",
+							"to": "right"
+						}
+					]
+				},
+				"right": {
+					"say": "I shall be a woman with four fires and her own ribs. Yes. Not tomorrow. But I have some experience with things that look dead and have a coal in them.",
+					"choices": [
+						{
+							"text": "I loved every day of it.",
+							"to": "parted"
+						}
+					]
+				},
+				"parted": {
+					"say": "So did I. All of yours and all of mine. Take your pot. It still leans. If ever you are so cold that nothing helps, lift the lid. I will not feel it, now. But I shall have thought of you that day. I can promise that without a fire.",
+					"end": "parted",
+					"gives": "heart_tale_pot",
+					"sets": [
+						"unbound"
+					]
+				}
+			}
+		}
+	]
+}

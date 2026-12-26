@@ -9,9 +9,13 @@ extends Node
 ## screen and HUD never touch the mouse or the state; Main owns the MENU <-> PLAYING transitions.
 
 const WarmUp := preload("res://scripts/systems/warm_up.gd")
+const TitleWork := preload("res://scripts/systems/title_work.gd")
+const Reading := preload("res://scripts/systems/reading.gd")
 const HitFeel := preload("res://scripts/systems/hit_feel.gd")
+const WorldEvents := preload("res://scripts/systems/world_events.gd")
 const LEVEL_PATH := "res://scenes/levels/vale.tscn"
 const FIRST_FRAMES := 20
+const QUIT_WAIT_MSEC := 10000
 const PROBE_SLOT := "user://probe_ui_slot.json"
 const HUD_SCENE := preload("res://scenes/ui/hud.tscn")
 const DEATH_SCENE := preload("res://scenes/ui/death_screen.tscn")
@@ -27,6 +31,7 @@ const ENDING_SCENE := preload("res://scenes/ui/ending_card.tscn")
 @onready var _overlays: Node = %Overlays
 @onready var _item_card_layer: CanvasLayer = %ItemCardLayer
 
+var _quitting: bool = false
 var _settings: GameSettings
 var _game: Node
 var _save: Node
@@ -42,6 +47,7 @@ var _loading_path: String = ""
 var _continue_after_load: bool = false
 var _probe: MainProbe
 var _ahead: bool = false
+var _title_work: TitleWork = TitleWork.new()
 
 
 func _ready() -> void:
@@ -60,16 +66,34 @@ func _ready() -> void:
 	_menu.settings = _settings
 	_menu.continue_requested.connect(func() -> void: _begin_level(LEVEL_PATH, true))
 	_menu.new_journey_requested.connect(func() -> void: _begin_level(LEVEL_PATH, false))
-	_menu.quit_requested.connect(func() -> void: get_tree().quit())
+	_menu.quit_requested.connect(_quit)
 	_menu.get_node(^"%SettingsPanel").changed.connect(_push_settings_to_player)
+	get_tree().auto_accept_quit = false
 	_show_title()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_quit()
+
+
 func _process(_delta: float) -> void:
-	if _loading_path != "":
+	if _loading_path != "" and not _quitting:
 		_poll_level_load()
 	if _probe != null:
 		_probe.step()
+
+
+## The workers go first: a thread still running when the engine closes brings it down or leaves it hanging.
+func _quit() -> void:
+	if _quitting:
+		return
+	_quitting = true
+	Reading.close()
+	var until: int = Time.get_ticks_msec() + QUIT_WAIT_MSEC
+	while (not _title_work.finish() or Reading.busy()) and Time.get_ticks_msec() < until:
+		await get_tree().process_frame
+	get_tree().quit()
 
 
 # --- flow ------------------------------------------------------------------------------------------------
@@ -85,7 +109,8 @@ func _show_title() -> void:
 ## The level's files are read while the player looks at the title: ten seconds of the wait that nobody sees.
 func _read_ahead() -> void:
 	if _probe == null and not _ahead and DisplayServer.get_name() != "headless":
-		_ahead = ResourceLoader.load_threaded_request(LEVEL_PATH, "", true) == OK
+		_ahead = Reading.request(LEVEL_PATH, true) == OK
+		_title_work.begin()
 
 
 ## The one place a level is loaded. Threaded so a large area shows "Awakening..." instead of a hang.
@@ -99,7 +124,7 @@ func _begin_level(path: String, continue_save: bool) -> void:
 	_loading.visible = true
 	var err: Error = OK
 	if not (_ahead and path == LEVEL_PATH):
-		err = ResourceLoader.load_threaded_request(path, "", true)
+		err = Reading.request(path, true)
 	_ahead = false
 	if err != OK:
 		push_error("Main: cannot load %s (%s)" % [path, error_string(err)])
@@ -111,7 +136,7 @@ func _begin_level(path: String, continue_save: bool) -> void:
 
 func _poll_level_load() -> void:
 	var status: ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(_loading_path)
-	if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+	if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS or not _title_work.finish():
 		return
 	var path: String = _loading_path
 	_loading_path = ""
@@ -168,12 +193,19 @@ func _enter_level(scene: PackedScene) -> void:
 		WaygateTravel.make_ready(player as Node3D, (player as Node3D).global_position)
 	var armed: bool = PlayerLoadout.arm(get_node_or_null(^"/root/Inventory"))
 	if player != null:
+		# The suit of the first step goes into the bag after PlayerGear has read what is worn: it reads once more.
+		var gear: Node = player.get_node_or_null(^"Gear")
+		if gear != null and gear.has_method(&"sync"):
+			gear.call_deferred(&"sync")
 		if player.has_method(&"take_up_arms"):
 			# after PlayerGear has read back what was in the hand, which waits for the end of the frame too
 			player.call_deferred(&"take_up_arms", armed)
 		var feel: HitFeel = HitFeel.new()
 		_level.add_child(feel)
 		feel.bind(player)
+		var events: WorldEvents = WorldEvents.new()
+		events.name = "WorldEvents"
+		_level.add_child(events)
 	_push_settings_to_player()
 	if _probe != null or DisplayServer.get_name() == "headless":
 		_open_level(player)

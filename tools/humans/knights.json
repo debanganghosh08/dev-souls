@@ -1,0 +1,77 @@
+{
+	"_comment": "The seven suits of tools/build_armour.py. A stuff is \"sheet #colour\"; sheets are those of humans/armour_sheets.py. Shapes and what their numbers do: humans/knights.py and humans/capes.py.",
+	"wayfarer": {
+		"plate": "steel #b4b0a6", "trim": "steel #a87c3e", "coat": "quilt #8a7450", "skirt": "quilt #6d2119", "skirt_trim": "stitch #3a2416", "skirt_low": 0.62, "skirt_flare": 0.055,
+		"breast": {"ridge": 0.012, "belly": 0.018, "plackart": "steel #a09c92", "rise": 0.12},
+		"faulds": {"hoops": 2, "tassets": [{"at": 36, "wide": 0.150, "long": 0.185, "kind": "round"}]},
+		"gorget": {"hoops": 2}, "left": {"kind": "round", "lames": 5, "size": 1.12, "guard": 0.062, "second": "steel #a09c92"}, "right": {"kind": "round", "lames": 3, "size": 0.98},
+		"sleeve": "straps", "arm": {"fan": true, "cuff": 0.034, "glove": "#4a3220"}, "leg": {"straps": [0.17, 0.31]},
+		"belt": "stitch #4a2e1a", "pouches": [-112, 128], "crest": {"kind": "star", "stuff": "steel #b98a44", "size": 0.040, "y": 1.405, "lift": 0.046},
+		"cross_straps": [],
+		"helm": {"kind": "barbute", "neck": "mail #9a968c"},
+		"cape": {"cloth": "wool #6e1512", "trim": "stitch #5c100c", "length": 1.06, "wide": 0.46, "torn": 0.16, "collar": "cowl", "folds": 7, "clasp": "disc"}
+	},
+	"royal": {
+		"plate": "steel #cdd2da", "trim": "steel #c79a3e", "coat": "quilt #1f2c55", "skirt": "damask #22366f", "skirt_trim": "rope #c79a3e", "skirt_low": 0.60, "skirt_flare": 0.045, "skirt_folds": 11,
+		"breast": {"ridge": 0.010, "belly": 0.020, "flutes": 13, "plackart": "engraved #cdd2da", "rise": 0.17},
+		"faulds": {"hoops": 4, "deep": 0.036, "tassets": [{"at": 33, "wide": 0.165, "long": 0.215, "kind": "point", "lames": 3, "ridge": 0.009}, {"at": 88, "wide": 0.115, "long": 0.15, "kind": "point"}]},
+		"gorget": {"hoops": 3, "high": 1.642}, "shoulder": {"kind": "flute", "lames": 5, "size": 1.16, "guard": 0.050, "second": "engraved #c79a3e"},
+		"arm": {"fan": true, "flutes": 12, "cop_flutes": 8, "cuff": 0.040, "cuff_point": 0.02, "glove": "#2a3040"}, "leg": {"flutes": 12, "knee": {"flutes": 8}, "toe": 0.055},
+		"tabard": {"cloth": "damask #22366f", "trim": "rope #c79a3e", "wide": 0.17, "low": 0.55, "point": 0.05, "front_only": true},
+		"belt": "engraved #c79a3e", "belt_boss": 0.034, "crest": {"kind": "sun", "stuff": "steel #d2a548", "size": 0.052, "y": 1.375, "lift": 0.046},
+		"helm": {"kind": "armet", "neck": "mail #b9bdc4", "wings": "trim", "plume": "#2c4a9c"},
+		"cape": {"cloth": "damask #1c3478", "trim": "rope #c79a3e", "length": 1.27, "wide": 0.52, "torn": 0.0, "band": 0.055, "collar": "rolled", "folds": 9, "clasp": "chain", "sign": true}
+	},
+	"ash": {
+		"plate": "iron #4a4543", "trim": "iron #6f5a48", "coat": "mail #4d4843", "skirt": "hide #2c2320", "skirt_trim": "stitch #1b1512", "skirt_low": 0.56, "skirt_flare": 0.06, "skirt_folds": 7, "skirt_deep": 0.018,
+		"breast": {"ridge": 0.022, "belly": 0.014, "plackart": "ember #57504c", "rise": 0.16, "bands": []},
+		"faulds": {"hoops": 3, "arch": 0.02, "tassets": [{"at": 30, "wide": 0.140, "long": 0.22, "kind": "point", "ridge": 0.012}, {"at": 74, "wide": 0.120, "long": 0.19, "kind": "point", "ridge": 0.012}]},
+		"gorget": {"hoops": 2, "high": 1.648, "flare": 0.004}, "shoulder": {"kind": "thorn", "lames": 4, "size": 1.10, "spikes": [[-0.02, 62, 0.075], [-0.02, 118, 0.075], [-0.045, 90, 0.095]]},
+		"arm": {"spike": 0.05, "cuff": 0.036, "cuff_point": 0.035, "cop": 0.016, "glove": "#1d1816", "knuckles": true}, "leg": {"ridge": 0.011, "knee": {"spike": 0.045, "ridge": 0.016, "lobes": 2}, "toe": 0.05},
+		"belt": "stitch #241a15", "crest": {"kind": "coal", "stuff": "ember #ff8a3a", "size": 0.050, "y": 1.385, "lift": 0.045},
+		"helm": {"kind": "ashen", "neck": "mail #45403c", "glow": "#ff7a2a"},
+		"cape": {"cloth": "wool #2b2624", "trim": "ember #ff7a2a", "length": 1.18, "wide": 0.50, "torn": 0.22, "band": 0.0, "collar": "high", "folds": 8, "clasp": "disc", "embers": true}
+	},
+	"raven": {
+		"plate": "iron #52545c", "trim": "steel #7c8088", "coat": "mail #6a6d74", "skirt": "hide #26222a", "skirt_trim": "stitch #17141a", "skirt_low": 0.52, "skirt_flare": 0.07, "skirt_folds": 6, "skirt_deep": 0.016, "skirt_gap": 9,
+		"brigandine": {"stuff": "hide #2e2932"}, "gorget": {"plate": "hide #2a2530", "hoops": 1, "high": 1.628},
+		"shoulder": {"kind": "point", "lames": 3, "size": 0.98, "plate": "hide #322c37"}, "sleeve": "none",
+		"faulds": {"hoops": 0, "plate": "hide #322c37", "tassets": [{"at": 50, "wide": 0.150, "long": 0.17, "kind": "point"}]},
+		"arm": {"plate": "hide #322c37", "vambrace": "laced", "elbow": true, "cop": 0.012, "cuff": 0.022, "glove": "#1b181d", "hand": "iron #52545c"}, "leg": {"plate": "iron #52545c", "cuisse": false, "knee": {"fan": false, "ridge": 0.016}, "straps": [0.13, 0.21, 0.29], "sabaton": true, "toe": 0.045},
+		"belt": "stitch #1a161c", "pouches": [-70, 100, 138], "crest": null,
+		"cross_straps": [{"from": [-62, 1.46], "to": [58, 1.12], "lift": 0.042}, {"from": [-46, 1.47], "to": [70, 1.17], "lift": 0.040, "wide": 0.024}],
+		"helm": {"kind": "raven", "cowl": "hide #26222a", "neck": "hide #221e26", "feathers": "#23252f", "eyes": "#b9452a"},
+		"cape": {"cloth": "wool #1c1c24", "trim": "stitch #121118", "length": 1.10, "wide": 0.44, "torn": 0.10, "collar": "feathers", "feathers": "#2a2d3a", "folds": 6, "tail": "swallow"}
+	},
+	"hoar": {
+		"plate": "hammered #ccd6de", "trim": "engraved #93a9bd", "coat": "quilt #59646f", "skirt": "wool #7d8b98", "skirt_trim": "stitch #46525e", "skirt_low": 0.58, "skirt_flare": 0.055, "skirt_folds": 8, "skirt_deep": 0.016,
+		"breast": {"ridge": 0.004, "belly": 0.024, "bands": [1.225, 1.300], "roll": 0.006},
+		"faulds": {"hoops": 3, "deep": 0.050, "flare": 0.003, "tassets": [{"at": 38, "wide": 0.185, "long": 0.17, "kind": "square", "lames": 2}]},
+		"gorget": {"hoops": 2, "high": 1.640}, "shoulder": {"kind": "round", "lames": 4, "size": 1.20, "step": 0.034, "second": "engraved #93a9bd"},
+		"arm": {"fan": true, "lobes": 5, "cuff": 0.042, "glove": "#5a5348"}, "leg": {"fur": "#d9dde0", "knee": {"lobes": 5}, "toe": 0.02},
+		"belt": "stitch #4a3a2c", "belt_boss": 0.040, "crest": {"kind": "rime", "stuff": "steel #e2ecf4", "size": 0.052, "y": 1.385, "lift": 0.050},
+		"helm": {"kind": "greathelm", "neck": "mail #aab4bc", "fur": "#dfe3e6", "tines": "#cfc6b4"},
+		"cape": {"cloth": "wool #8fa0b0", "trim": "stitch #56687a", "length": 1.20, "wide": 0.50, "torn": 0.05, "collar": "fur", "fur": "#e6eaec", "folds": 7, "hem_fur": true}
+	},
+	"keel": {
+		"plate": "hammered #6f8f88", "trim": "steel #b07a46", "coat": "scale #7fa89c", "skirt": "scale #7fa89c", "skirt_trim": "rope #a8895a", "skirt_low": 0.64, "skirt_flare": 0.045, "skirt_folds": 5, "skirt_deep": 0.006, "coat_tris": 2400,
+		"gorget": {"hoops": 1, "high": 1.625, "dip": 0.055}, "shoulder": {"kind": "shell", "lames": 3, "size": 1.12, "plate": "hammered #8fb0a4"}, "sleeve": "straps",
+		"faulds": {"hoops": 0, "plate": "hammered #6f8f88", "tassets": [{"at": 34, "wide": 0.130, "long": 0.16, "kind": "round"}, {"at": 78, "wide": 0.120, "long": 0.14, "kind": "round"}]},
+		"arm": {"fan": true, "lobes": 7, "cuff": 0.030, "glove": "#3a2c20", "vambrace": "laced"}, "leg": {"cuisse": false, "knee": {"lobes": 7, "flutes": 9}, "straps": [0.18, 0.30]},
+		"belt": "stitch #5a3a22", "belt_boss": 0.038, "pouches": [120], "crest": {"kind": "hook", "stuff": "steel #b9854c", "size": 0.050, "y": 1.33, "lift": 0.038},
+		"cross_straps": [{"from": [64, 1.45], "to": [-60, 1.14], "lift": 0.034, "wide": 0.044, "colour": "#5a3a22"}],
+		"helm": {"kind": "finned", "neck": "mail #8f9a94", "fin": "hide #3f7f78", "horns": "#d8c9a4"},
+		"cape": {"cloth": "wool #1f6a62", "trim": "rope #a8895a", "length": 0.92, "wide": 0.46, "torn": 0.07, "half": true, "band": 0.030, "collar": "rolled", "folds": 6, "clasp": "disc"}
+	},
+	"saint": {
+		"plate": "gilt #d9ac52", "trim": "steel #f0cd78", "coat": "quilt #cfc4a6", "skirt": "damask #e2d8bd", "skirt_trim": "rope #d9ac52", "skirt_low": 0.50, "skirt_flare": 0.07, "skirt_folds": 13, "skirt_deep": 0.014,
+		"breast": {"ridge": 0.006, "belly": 0.018, "plackart": "engraved #f0cd78", "rise": 0.08},
+		"faulds": {"hoops": 3, "deep": 0.034, "arch": 0.022, "tassets": [{"at": 34, "wide": 0.150, "long": 0.23, "kind": "round", "lames": 2}]},
+		"gorget": {"hoops": 3, "high": 1.646}, "shoulder": {"kind": "flute", "lames": 6, "size": 1.10, "step": 0.024, "guard": 0.072, "second": "engraved #f0cd78"},
+		"arm": {"fan": true, "lobes": 9, "cop_flutes": 9, "cuff": 0.038, "cuff_point": 0.03, "glove": "#d8ccb0"}, "leg": {"flutes": 10, "knee": {"lobes": 9, "flutes": 9}, "toe": 0.045},
+		"tabard": {"cloth": "damask #e8dfc6", "trim": "rope #d9ac52", "wide": 0.15, "low": 0.42, "point": 0.09},
+		"belt": "engraved #f0cd78", "belt_boss": 0.044, "crest": {"kind": "glory", "stuff": "steel #ffe19a", "size": 0.056, "y": 1.385, "lift": 0.046},
+		"helm": {"kind": "saint", "neck": "mail #d6b15c", "mask": "damask #efe4cc"},
+		"cape": {"cloth": "damask #ded3b6", "trim": "rope #d9ac52", "length": 1.32, "wide": 0.56, "torn": 0.0, "band": 0.07, "collar": "high", "folds": 11, "clasp": "chain", "sign": true}
+	}
+}

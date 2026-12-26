@@ -4,7 +4,7 @@ class_name ItemCard
 ## detail pane (no dim, no input, never touches Game.state), or standalone as the "item acquired" beat: the
 ## first time an id lands in the Inventory the card pauses the game, holds until `interact` or `pause`, and
 ## never returns for that id. It only takes the screen while Game.state == PLAYING; anything that arrives
-## while another overlay holds PAUSED (or while DEAD / MENU) queues and shows once the state is PLAYING again.
+## while another overlay holds PAUSED (or while DEAD / MENU, or in the middle of a fight) queues and shows once the state is PLAYING again.
 
 signal opened()
 signal closed()
@@ -12,6 +12,8 @@ signal closed()
 # "Seen" lives in Flags, not a runtime set: Flags is what SaveGame serialises, so a journey continued on
 # another day still knows which cards it has shown, and New Journey (fresh flags) shows them all again.
 const SEEN_FLAG_PREFIX := "seen_item_"
+## Seconds between two looks at whether the fight is over.
+const QUIET_SEC := 1.0
 
 @export var embedded: bool = false
 @export var fade_in_sec: float = 0.25
@@ -31,6 +33,7 @@ var _open: bool = false
 var _shown_id: StringName = &""
 var _pending: Array[StringName] = []
 var _tween: Tween
+var _waiting: bool = false
 
 
 func _ready() -> void:
@@ -129,6 +132,13 @@ func _on_state_changed(_old: int, new: int) -> void:
 func _try_present() -> void:
 	if _open or _pending.is_empty() or _game == null or _game.state != _game.State.PLAYING:
 		return
+	if _in_a_fight():
+		if not _waiting:
+			_waiting = true
+			get_tree().create_timer(QUIET_SEC).timeout.connect(func() -> void:
+				_waiting = false
+				_try_present())
+		return
 	var id: StringName = _pending.pop_front()
 	if _flags != null:
 		if _flags.has(seen_flag(id)):
@@ -149,6 +159,16 @@ func _try_present() -> void:
 	visible = true
 	_fade_to(1.0, fade_in_sec)
 	opened.emit()
+
+
+# What a fallen enemy leaves is read about when the last one near is down, not with a blade in the air.
+func _in_a_fight() -> bool:
+	if not is_inside_tree():
+		return false
+	for foe: Node in get_tree().get_nodes_in_group(Enemy.GROUP):
+		if foe is Enemy and (foe as Enemy).is_engaged() and not (foe as Enemy).is_dead():
+			return true
+	return false
 
 
 # Outside a tree (the test runner) there is nothing to tween, so the alpha is set directly.

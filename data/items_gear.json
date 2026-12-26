@@ -1127,5 +1127,996 @@
 			"width": 0.05,
 			"curve": 0.2
 		}
+	},
+	"wayfarer_helm": {
+		"name": "Wayfarer's Barbute",
+		"kind": "armour",
+		"lore": "The nose guard has been straightened twice. The nose was straightened once.",
+		"effect": "Defence 3: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 20,
+		"listed": false,
+		"piece": "head",
+		"defence": 3,
+		"colour": "#8f8a80",
+		"cloth": "iron",
+		"set": "wayfarer",
+		"hides": [
+			"Hood",
+			"Hair"
+		],
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"wayfarer_plate": {
+		"name": "Wayfarer's Half Plate",
+		"kind": "armour",
+		"lore": "Half of a suit. The other half paid for the road.",
+		"effect": "Defence 7: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 21,
+		"listed": false,
+		"piece": "chest",
+		"defence": 7,
+		"colour": "#8f8a80",
+		"cloth": "iron",
+		"set": "wayfarer",
+		"hides": [
+			"Robe",
+			"Hood",
+			"Straps"
+		],
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"wayfarer_gauntlets": {
+		"name": "Wayfarer's Gauntlets",
+		"kind": "armour",
+		"lore": "The left palm is worn through to the wool. It carried a lantern for somebody.",
+		"effect": "Defence 2: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 22,
+		"listed": false,
+		"piece": "hands",
+		"defence": 2,
+		"colour": "#8f8a80",
+		"cloth": "iron",
+		"set": "wayfarer",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"wayfarer_greaves": {
+		"name": "Wayfarer's Greaves",
+		"kind": "armour",
+		"lore": "Resoled in four towns. Three of them are still there.",
+		"effect": "Defence 3: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 23,
+		"listed": false,
+		"piece": "legs",
+		"defence": 3,
+		"colour": "#8f8a80",
+		"cloth": "iron",
+		"set": "wayfarer",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"wayfarer_cape": {
+		"name": "Red Wayfarer's Cape",
+		"kind": "garment",
+		"lore": "Dyed for a wedding, worn to a war, torn on the way home.",
+		"effect": "Defence 1: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 24,
+		"listed": false,
+		"set": "wayfarer",
+		"look": {
+			"shape": "story",
+			"form": "folded",
+			"colour": "#8f8a80"
+		}
+	},
+	"raven_mask": {
+		"name": "Raven Order Mask",
+		"kind": "armour",
+		"lore": "The order wore beaks so that the dying would not learn their faces.",
+		"effect": "Defence 5: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 25,
+		"listed": false,
+		"piece": "head",
+		"defence": 5,
+		"colour": "#2e2932",
+		"cloth": "leather",
+		"set": "raven",
+		"hides": [
+			"Hood",
+			"Hair",
+			"Beard",
+			"Brows",
+			"Lashes",
+			"Eyes"
+		],
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"raven_jack": {
+		"name": "Raven Order Jack",
+		"kind": "armour",
+		"lore": "Plates sewn on the inside. The order did not like to boast.",
+		"effect": "Defence 12: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 26,
+		"listed": false,
+		"piece": "chest",
+		"defence": 12,
+		"colour": "#2e2932",
+		"cloth": "leather",
+		"set": "raven",
+		"hides": [
+			"Robe",
+			"Hood",
+			"Straps"
+		],
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"raven_gloves": {
+		"name": "Raven Order Gloves",
+		"kind": "armour",
+		"lore": "Soft at the fingertips, for closing eyes.",
+		"effect": "Defence 3: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 27,
+		"listed": false,
+		"piece": "hands",
+		"defence": 3,
+		"colour": "#2e2932",
+		"cloth": "leather",
+		"set": "raven",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"raven_boots": {
+		"name": "Raven Order Greaves",
+		"kind": "armour",
+		"lore": "They make no sound on gravel. They were tried on graves.",
+		"effect": "Defence 4: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 28,
+		"listed": false,
+		"piece": "legs",
+		"defence": 4,
+		"colour": "#2e2932",
+		"cloth": "leather",
+		"set": "raven",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"raven_mantle": {
+		"name": "Raven Mantle",
+		"kind": "garment",
+		"lore": "One feather for each name carried home. There was not room for all of them.",
+		"effect": "Defence 3: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 29,
+		"listed": false,
+		"set": "raven",
+		"look": {
+			"shape": "story",
+			"form": "folded",
+			"colour": "#2e2932"
+		}
+	},
+	"reaver_helm": {
+		"name": "Keel Reaver's Fin Helm",
+		"kind": "armour",
+		"lore": "It was made to be seen from the shore, by people who then ran.",
+		"effect": "Defence 6: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 30,
+		"listed": false,
+		"piece": "head",
+		"defence": 6,
+		"colour": "#6f8f88",
+		"cloth": "iron",
+		"set": "keel",
+		"hides": [
+			"Hood",
+			"Hair"
+		],
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"reaver_scales": {
+		"name": "Keel Reaver's Scales",
+		"kind": "armour",
+		"lore": "Sewn like a net, mended like a net, and it smells like one.",
+		"effect": "Defence 15: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 31,
+		"listed": false,
+		"piece": "chest",
+		"defence": 15,
+		"colour": "#6f8f88",
+		"cloth": "iron",
+		"set": "keel",
+		"hides": [
+			"Robe",
+			"Hood",
+			"Straps"
+		],
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"reaver_grips": {
+		"name": "Keel Reaver's Grips",
+		"kind": "armour",
+		"lore": "Tarred. They hold a wet rope, or a wet anything.",
+		"effect": "Defence 4: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 32,
+		"listed": false,
+		"piece": "hands",
+		"defence": 4,
+		"colour": "#6f8f88",
+		"cloth": "iron",
+		"set": "keel",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"reaver_greaves": {
+		"name": "Keel Reaver's Greaves",
+		"kind": "armour",
+		"lore": "Barnacles have been scraped off below the knee, and not lately.",
+		"effect": "Defence 5: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 33,
+		"listed": false,
+		"piece": "legs",
+		"defence": 5,
+		"colour": "#6f8f88",
+		"cloth": "iron",
+		"set": "keel",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"sea_half_cape": {
+		"name": "Sea-Green Half Cape",
+		"kind": "garment",
+		"lore": "Cut short on the sword side. The sea took the rest of the pattern.",
+		"effect": "Defence 3: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 34,
+		"listed": false,
+		"set": "keel",
+		"look": {
+			"shape": "story",
+			"form": "folded",
+			"colour": "#6f8f88"
+		}
+	},
+	"hoar_helm": {
+		"name": "Hoar Knight's Great Helm",
+		"kind": "armour",
+		"lore": "Breath freezes in the holes of it. The last wearer's has not thawed.",
+		"effect": "Defence 8: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 35,
+		"listed": false,
+		"piece": "head",
+		"defence": 8,
+		"colour": "#c3ced8",
+		"cloth": "iron",
+		"set": "hoar",
+		"hides": [
+			"Hood",
+			"Hair",
+			"Beard",
+			"Brows",
+			"Lashes",
+			"Eyes"
+		],
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"hoar_plate": {
+		"name": "Hoar Knight's Plate",
+		"kind": "armour",
+		"lore": "Hammered cold, because there was no wood left to burn.",
+		"effect": "Defence 18: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 36,
+		"listed": false,
+		"piece": "chest",
+		"defence": 18,
+		"colour": "#c3ced8",
+		"cloth": "iron",
+		"set": "hoar",
+		"hides": [
+			"Robe",
+			"Hood",
+			"Straps"
+		],
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"hoar_gauntlets": {
+		"name": "Hoar Knight's Gauntlets",
+		"kind": "armour",
+		"lore": "Lined with hare. The hares were thanked.",
+		"effect": "Defence 5: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 37,
+		"listed": false,
+		"piece": "hands",
+		"defence": 5,
+		"colour": "#c3ced8",
+		"cloth": "iron",
+		"set": "hoar",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"hoar_greaves": {
+		"name": "Hoar Knight's Greaves",
+		"kind": "armour",
+		"lore": "Trimmed with fur, against drifts that came to the thigh.",
+		"effect": "Defence 6: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 38,
+		"listed": false,
+		"piece": "legs",
+		"defence": 6,
+		"colour": "#c3ced8",
+		"cloth": "iron",
+		"set": "hoar",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"hoar_mantle": {
+		"name": "White Fur Mantle",
+		"kind": "garment",
+		"lore": "Nobody has seen the beast it came from. The knights called that a success.",
+		"effect": "Defence 5: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 39,
+		"listed": false,
+		"set": "hoar",
+		"look": {
+			"shape": "story",
+			"form": "folded",
+			"colour": "#c3ced8"
+		}
+	},
+	"morrow_helm": {
+		"name": "Morrow Guard Armet",
+		"kind": "armour",
+		"lore": "Wings for speed, a crown for the king, and a very small window for the guard.",
+		"effect": "Defence 9: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 40,
+		"listed": false,
+		"piece": "head",
+		"defence": 9,
+		"colour": "#cdd2da",
+		"cloth": "iron",
+		"set": "royal",
+		"hides": [
+			"Hood",
+			"Hair",
+			"Beard",
+			"Brows",
+			"Lashes",
+			"Eyes"
+		],
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"morrow_plate": {
+		"name": "Morrow Guard Plate",
+		"kind": "armour",
+		"lore": "Fluted like a shell, so that a blow slides off and finds somebody else.",
+		"effect": "Defence 20: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 41,
+		"listed": false,
+		"piece": "chest",
+		"defence": 20,
+		"colour": "#cdd2da",
+		"cloth": "iron",
+		"set": "royal",
+		"hides": [
+			"Robe",
+			"Hood",
+			"Straps"
+		],
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"morrow_gauntlets": {
+		"name": "Morrow Guard Gauntlets",
+		"kind": "armour",
+		"lore": "They have opened one door, ten thousand times, for the same person.",
+		"effect": "Defence 6: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 42,
+		"listed": false,
+		"piece": "hands",
+		"defence": 6,
+		"colour": "#cdd2da",
+		"cloth": "iron",
+		"set": "royal",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"morrow_greaves": {
+		"name": "Morrow Guard Greaves",
+		"kind": "armour",
+		"lore": "Polished behind as well. The guard was not permitted to turn round.",
+		"effect": "Defence 7: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 43,
+		"listed": false,
+		"piece": "legs",
+		"defence": 7,
+		"colour": "#cdd2da",
+		"cloth": "iron",
+		"set": "royal",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"morrow_cape": {
+		"name": "Cape of the Morrow Guard",
+		"kind": "garment",
+		"lore": "The half sun is sewn to rise. Hung the wrong way up it was treason.",
+		"effect": "Defence 4: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 44,
+		"listed": false,
+		"set": "royal",
+		"look": {
+			"shape": "story",
+			"form": "folded",
+			"colour": "#cdd2da"
+		}
+	},
+	"ash_helm": {
+		"name": "Ash Warden's Crown Helm",
+		"kind": "armour",
+		"lore": "The points were straight until the fire. The Warden says they are straight now.",
+		"effect": "Defence 9: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 45,
+		"listed": false,
+		"piece": "head",
+		"defence": 9,
+		"colour": "#4a4543",
+		"cloth": "iron",
+		"set": "ash",
+		"hides": [
+			"Hood",
+			"Hair",
+			"Beard",
+			"Brows",
+			"Lashes",
+			"Eyes"
+		],
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"ash_plate": {
+		"name": "Ash Warden's Plate",
+		"kind": "armour",
+		"lore": "It has never been cold, and nobody has been able to say why.",
+		"effect": "Defence 21: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 46,
+		"listed": false,
+		"piece": "chest",
+		"defence": 21,
+		"colour": "#4a4543",
+		"cloth": "iron",
+		"set": "ash",
+		"hides": [
+			"Robe",
+			"Hood",
+			"Straps"
+		],
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"ash_gauntlets": {
+		"name": "Ash Warden's Gauntlets",
+		"kind": "armour",
+		"lore": "For taking hold of what must not be put out.",
+		"effect": "Defence 6: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 47,
+		"listed": false,
+		"piece": "hands",
+		"defence": 6,
+		"colour": "#4a4543",
+		"cloth": "iron",
+		"set": "ash",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"ash_greaves": {
+		"name": "Ash Warden's Greaves",
+		"kind": "armour",
+		"lore": "The soles are glass. They walked over the hearth to find out.",
+		"effect": "Defence 7: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 48,
+		"listed": false,
+		"piece": "legs",
+		"defence": 7,
+		"colour": "#4a4543",
+		"cloth": "iron",
+		"set": "ash",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"ember_cloak": {
+		"name": "Ember-Stitched Cloak",
+		"kind": "garment",
+		"lore": "Mended with the only thread that was left, which was still alight.",
+		"effect": "Defence 4: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 49,
+		"listed": false,
+		"set": "ash",
+		"look": {
+			"shape": "story",
+			"form": "folded",
+			"colour": "#4a4543"
+		}
+	},
+	"saint_helm": {
+		"name": "Golden Saint's Face",
+		"kind": "armour",
+		"lore": "It is calm in all weathers. The person inside was not asked.",
+		"effect": "Defence 10: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 50,
+		"listed": false,
+		"piece": "head",
+		"defence": 10,
+		"colour": "#d9ac52",
+		"cloth": "iron",
+		"set": "saint",
+		"hides": [
+			"Hood",
+			"Hair",
+			"Beard",
+			"Brows",
+			"Lashes",
+			"Eyes"
+		],
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"saint_plate": {
+		"name": "Golden Saint's Plate",
+		"kind": "armour",
+		"lore": "Gilded by people who had no bread, and who did not mention it.",
+		"effect": "Defence 22: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 51,
+		"listed": false,
+		"piece": "chest",
+		"defence": 22,
+		"colour": "#d9ac52",
+		"cloth": "iron",
+		"set": "saint",
+		"hides": [
+			"Robe",
+			"Hood",
+			"Straps"
+		],
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"saint_gauntlets": {
+		"name": "Golden Saint's Hands",
+		"kind": "armour",
+		"lore": "Kissed until the chasing wore away at the knuckles.",
+		"effect": "Defence 7: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 52,
+		"listed": false,
+		"piece": "hands",
+		"defence": 7,
+		"colour": "#d9ac52",
+		"cloth": "iron",
+		"set": "saint",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"saint_greaves": {
+		"name": "Golden Saint's Greaves",
+		"kind": "armour",
+		"lore": "Carried in procession. They had never walked before you.",
+		"effect": "Defence 8: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 53,
+		"listed": false,
+		"piece": "legs",
+		"defence": 8,
+		"colour": "#d9ac52",
+		"cloth": "iron",
+		"set": "saint",
+		"look": {
+			"shape": "armour"
+		}
+	},
+	"saints_cape": {
+		"name": "Ivory Processional Cape",
+		"kind": "garment",
+		"lore": "Four children used to hold the hem. It has been let down since.",
+		"effect": "Defence 5: that much per cent off every blow.",
+		"slot": "wear",
+		"order": 54,
+		"listed": false,
+		"set": "saint",
+		"look": {
+			"shape": "story",
+			"form": "folded",
+			"colour": "#d9ac52"
+		}
+	},
+	"wayfarer_longsword": {
+		"name": "Wayfarer's Longsword",
+		"kind": "weapon",
+		"lore": "The star on the hilt points at whoever is holding it. That was the whole of the instruction.",
+		"effect": "Damage 100%, speed 102%, reach 2.3 m, stagger 0.24 s.",
+		"slot": "weapon",
+		"order": 30,
+		"listed": false,
+		"look": {
+			"shape": "sword",
+			"blade": 0.86,
+			"width": 0.054,
+			"grip": 0.17
+		}
+	},
+	"lamplighters_sabre": {
+		"name": "Lamplighter's Sabre",
+		"kind": "weapon",
+		"lore": "It was for the wicks on the high brackets. Then the roads got worse.",
+		"effect": "Damage 104%, speed 118%, reach 2.3 m, stagger 0.18 s.",
+		"slot": "weapon",
+		"order": 31,
+		"listed": false,
+		"look": {
+			"shape": "sabre",
+			"blade": 0.84,
+			"width": 0.036,
+			"curve": 0.15
+		}
+	},
+	"morning_star": {
+		"name": "Morning Star",
+		"kind": "weapon",
+		"lore": "Named by somebody who was up early and had something to do.",
+		"effect": "Damage 148%, speed 84%, reach 2.1 m, stagger 0.78 s.",
+		"slot": "weapon",
+		"order": 32,
+		"listed": false,
+		"look": {
+			"shape": "mace",
+			"haft": 0.72,
+			"head": 0.075
+		}
+	},
+	"ravens_beak": {
+		"name": "Raven's Beak",
+		"kind": "weapon",
+		"lore": "The order carried it to open what had been shut on people.",
+		"effect": "Damage 134%, speed 94%, reach 2.1 m, stagger 0.52 s.",
+		"slot": "weapon",
+		"order": 33,
+		"listed": false,
+		"look": {
+			"shape": "hammer",
+			"haft": 0.78,
+			"head": 0.24
+		}
+	},
+	"court_rapier": {
+		"name": "Court Rapier",
+		"kind": "weapon",
+		"lore": "It won eleven arguments and was not once raised in a fight.",
+		"effect": "Damage 92%, speed 132%, reach 2.6 m, stagger 0.12 s.",
+		"slot": "weapon",
+		"order": 34,
+		"listed": false,
+		"look": {
+			"shape": "sword",
+			"blade": 1.0,
+			"width": 0.022,
+			"grip": 0.14
+		}
+	},
+	"morrow_battle_axe": {
+		"name": "Morrow Battle Axe",
+		"kind": "weapon",
+		"lore": "The brass sun is worn flat where a thumb went, before each gate.",
+		"effect": "Damage 146%, speed 88%, reach 2.2 m, stagger 0.50 s.",
+		"slot": "weapon",
+		"order": 35,
+		"listed": false,
+		"look": {
+			"shape": "axe",
+			"haft": 0.86,
+			"head": 0.17
+		}
+	},
+	"mourners_glaive": {
+		"name": "Mourner's Glaive",
+		"kind": "weapon",
+		"lore": "The ribbons are for the ones it was late for.",
+		"effect": "Damage 142%, speed 80%, reach 3.3 m, stagger 0.36 s. Two hands.",
+		"slot": "weapon",
+		"order": 36,
+		"listed": false,
+		"look": {
+			"shape": "spear",
+			"haft": 1.72,
+			"blade": 0.68
+		}
+	},
+	"tidebeard_axe": {
+		"name": "Tidebeard",
+		"kind": "weapon",
+		"lore": "The cuts along the beard shine before a spring tide. The crew stopped finding it useful.",
+		"effect": "Damage 156%, speed 80%, reach 2.3 m, stagger 0.56 s.",
+		"slot": "weapon",
+		"order": 37,
+		"listed": false,
+		"look": {
+			"shape": "axe",
+			"haft": 0.8,
+			"head": 0.2,
+			"beard": 0.14
+		}
+	},
+	"gatewardens_halberd": {
+		"name": "Gate-Warden's Halberd",
+		"kind": "weapon",
+		"lore": "Three ways of saying no, on one pole.",
+		"effect": "Damage 172%, speed 66%, reach 3.4 m, stagger 0.62 s. Two hands.",
+		"slot": "weapon",
+		"order": 38,
+		"listed": false,
+		"look": {
+			"shape": "spear",
+			"haft": 1.86,
+			"blade": 0.4
+		}
+	},
+	"crescent_hymn": {
+		"name": "Crescent Hymn",
+		"kind": "weapon",
+		"lore": "The verse runs down the blade and stops one word short. It has been trying to end ever since.",
+		"effect": "Damage 130%, speed 112%, reach 2.5 m, stagger 0.26 s.",
+		"slot": "weapon",
+		"order": 39,
+		"listed": false,
+		"look": {
+			"shape": "sabre",
+			"blade": 0.92,
+			"width": 0.05,
+			"curve": -0.1
+		}
+	},
+	"hoar_longsword": {
+		"name": "Hoar Longsword",
+		"kind": "weapon",
+		"lore": "Left in a drift for a winter to see what would happen. The drift is still there.",
+		"effect": "Damage 138%, speed 94%, reach 2.5 m, stagger 0.38 s.",
+		"slot": "weapon",
+		"order": 40,
+		"listed": false,
+		"look": {
+			"shape": "sword",
+			"blade": 0.92,
+			"width": 0.058,
+			"grip": 0.18
+		}
+	},
+	"cinder_fang": {
+		"name": "Cinder Fang",
+		"kind": "weapon",
+		"lore": "The seam of fire in it has been going out for three hundred years.",
+		"effect": "Damage 74%, speed 162%, reach 1.8 m, stagger 0.10 s.",
+		"slot": "weapon",
+		"order": 41,
+		"listed": false,
+		"look": {
+			"shape": "sword",
+			"blade": 0.3,
+			"width": 0.04,
+			"grip": 0.11,
+			"guard": 0.13
+		}
+	},
+	"morrow_claymore": {
+		"name": "Morrow Claymore",
+		"kind": "weapon",
+		"lore": "A head taller than the recruits. They were made to grow into it.",
+		"effect": "Damage 194%, speed 68%, reach 3.0 m, stagger 0.76 s. Two hands.",
+		"slot": "weapon",
+		"order": 42,
+		"listed": false,
+		"look": {
+			"shape": "sword",
+			"blade": 1.24,
+			"width": 0.064,
+			"grip": 0.34
+		}
+	},
+	"twin_moon_axe": {
+		"name": "Twin-Moon Axe",
+		"kind": "weapon",
+		"lore": "It was forged with two edges so that nobody would have to be told which.",
+		"effect": "Damage 228%, speed 54%, reach 2.8 m, stagger 1.02 s. Two hands.",
+		"slot": "weapon",
+		"order": 43,
+		"listed": false,
+		"look": {
+			"shape": "axe",
+			"haft": 1.46,
+			"head": 0.25
+		}
+	},
+	"kiln_tongue": {
+		"name": "Kiln Tongue",
+		"kind": "weapon",
+		"lore": "The smith never quenched it. He said it was not finished talking.",
+		"effect": "Damage 208%, speed 63%, reach 3.1 m, stagger 0.82 s. Two hands.",
+		"slot": "weapon",
+		"order": 44,
+		"listed": false,
+		"look": {
+			"shape": "sword",
+			"blade": 1.2,
+			"width": 0.06,
+			"grip": 0.36
+		}
+	},
+	"twin_vigil": {
+		"name": "Twin Vigil",
+		"kind": "weapon",
+		"lore": "Two edges that never meet, and what they were set to guard still lit between them.",
+		"effect": "Damage 144%, speed 106%, reach 2.4 m, stagger 0.33 s.",
+		"slot": "weapon",
+		"order": 45,
+		"listed": false,
+		"look": {
+			"shape": "sword",
+			"blade": 0.8,
+			"width": 0.076,
+			"grip": 0.18
+		}
+	},
+	"wayfarer_shield": {
+		"name": "Wayfarer's Star Shield",
+		"kind": "shield",
+		"lore": "Repainted by each owner from memory. The star has gained a point since the first.",
+		"effect": "Hold guard: stops 62% of a blow from the front. You walk at 74% pace behind it.",
+		"slot": "shield",
+		"order": 10,
+		"listed": false,
+		"block": 0.62,
+		"pace": 0.74,
+		"look": {
+			"shape": "kite_shield",
+			"model": "kite_shield",
+			"fit": {
+				"at": [
+					0,
+					0.05,
+					0
+				],
+				"scale": 0.72
+			}
+		}
+	},
+	"scallop_shield": {
+		"name": "Scallop Shield",
+		"kind": "shield",
+		"lore": "Beaten to the shape of a shell by somebody who missed the sea.",
+		"effect": "Hold guard: stops 66% of a blow from the front. You walk at 72% pace behind it.",
+		"slot": "shield",
+		"order": 11,
+		"listed": false,
+		"block": 0.66,
+		"pace": 0.72,
+		"look": {
+			"shape": "kite_shield",
+			"model": "kite_shield",
+			"fit": {
+				"at": [
+					0,
+					0.05,
+					0
+				],
+				"scale": 0.66
+			}
+		}
+	},
+	"morrow_sunshield": {
+		"name": "Sunshield of the Morrow",
+		"kind": "shield",
+		"lore": "The half sun was to rise with the king. It is still half.",
+		"effect": "Hold guard: stops 78% of a blow from the front. You walk at 58% pace behind it.",
+		"slot": "shield",
+		"order": 12,
+		"listed": false,
+		"block": 0.78,
+		"pace": 0.58,
+		"look": {
+			"shape": "kite_shield",
+			"model": "kite_shield",
+			"fit": {
+				"at": [
+					0,
+					0.05,
+					0
+				],
+				"scale": 0.86
+			}
+		}
+	},
+	"saints_mirror": {
+		"name": "Saint's Mirror",
+		"kind": "shield",
+		"lore": "Hold it up and it shows what is coming. It has never shown it going away.",
+		"effect": "Hold guard: stops 82% of a blow from the front. You walk at 60% pace behind it.",
+		"slot": "shield",
+		"order": 13,
+		"listed": false,
+		"block": 0.82,
+		"pace": 0.6,
+		"look": {
+			"shape": "kite_shield",
+			"model": "kite_shield",
+			"fit": {
+				"at": [
+					0,
+					0.05,
+					0
+				],
+				"scale": 0.68
+			}
+		}
 	}
 }

@@ -1,0 +1,1473 @@
+{
+	"_comment": "W23-B. Written by tools/build_people.py from tools/people/*.txt and put on the ground by tools/place_people.gd; edit the roster, not this.",
+	"women": {
+		"amara": {
+			"name": "Amara Oyelaran",
+			"role": "Healer",
+			"trade": "herb",
+			"place": "Wyrdhollow",
+			"home": "wyrdhollow_00",
+			"at": [
+				252.4,
+				171.2
+			],
+			"look": {
+				"model": "characters/folk_w_round.glb",
+				"body": "round",
+				"skin": "w_umber",
+				"hair": "#1f1814",
+				"hair_piece": "Short",
+				"dress": "priestess",
+				"dye": "#c9c0aa",
+				"scale": 0.999,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"gamine": 0.66,
+						"diamond": 0.43,
+						"calm": 0.27
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Nod"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							253.6,
+							172.4,
+							"Kneel_Work",
+							9.0
+						],
+						[
+							248.6,
+							179.3,
+							"Harvest",
+							6.0
+						],
+						[
+							249.0,
+							168.2,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							226.6,
+							175.0,
+							"Stand",
+							7.0,
+							227.8,
+							175.5
+						],
+						[
+							225.1,
+							176.0,
+							"Talk",
+							6.0,
+							227.8,
+							175.5
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							253.6,
+							172.4,
+							"Kneel_Work",
+							9.0
+						],
+						[
+							248.6,
+							179.3,
+							"Harvest",
+							6.0
+						],
+						[
+							249.0,
+							168.2,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							215.3,
+							175.7,
+							"Stand",
+							20.0,
+							217.0,
+							172.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							252.4,
+							171.2,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I mend what comes through the gap. Shepherds, mostly. One knight. And once a woman made of wax, though that has only just happened."
+				],
+				"first": "Sit down before you tell me you are well. People who are well do not walk into Wyrdhollow. It is not on the way to anything.",
+				"again": "Let me look at you. No new cracks. One old one has closed. I shall take the credit.",
+				"rain": "Rain on the stones. Listen. Each one takes it differently. I use it to keep time while I stitch.",
+				"morning": "You slept nine hours and did not turn once. I checked twice that you were still lit."
+			},
+			"story": [
+				{
+					"line": "The Sisters of the Lamp sent their sick to me, and I sent them back. That was the whole treaty between Wyrdhollow and the world.",
+					"trust": 1.0
+				},
+				{
+					"line": "The last one I treated was not sick. She was tired. I do not have a tincture for tired. I gave her honey and a bed, and in the morning she had gone to the row at the Mere Graves.",
+					"trust": 2.0
+				},
+				{
+					"line": "All nine went the same week. Not a fever. Not a blade. The Hearth guttered, and a lamp lit from it guttered, and a woman who had tended that lamp for forty years... sat down.",
+					"trust": 3.0
+				},
+				{
+					"line": "So I do not think you can be hurt quite as other people are. I think you can only be put out. Take this. It is the honey I gave her. It is the only thing that worked for an hour.",
+					"trust": 3.0,
+					"gives": "heather_honey"
+				},
+				{
+					"line": "Take me with you, some day you go somewhere bad. I am tired of meeting people at the end. I should like to see one through the middle.",
+					"trust": 4.0,
+					"gives": "red_tincture"
+				}
+			],
+			"bed": true,
+			"companion": {
+				"hp": 100.0,
+				"walk": 1.5,
+				"run": 8.2,
+				"prefer": 2.0,
+				"heals": 22.0,
+				"clips": {
+					"idle": "Stand"
+				},
+				"moves": [
+					{
+						"id": "strike",
+						"clip": "Sword_A",
+						"windup": 0.5,
+						"active": 0.16,
+						"recovery": 0.9,
+						"damage": 10.0,
+						"reach": 2.3,
+						"arc": 100.0,
+						"max": 2.4,
+						"weight": 5.0,
+						"lunge": 1.2
+					}
+				],
+				"kind": "healer",
+				"right": "staff",
+				"remarks": {
+					"The Sallow": "Marsh air. Breathe through your scarf. You have no scarf. Breathe less.",
+					"The Mere Graves": "I knew two of the nine. Both terrible patients. I miss them every day.",
+					"The Quiet Bell": "I come here to wash my hands. Do not laugh. It is the cleanest water in the Vale."
+				}
+			}
+		},
+		"yseult": {
+			"name": "Yseult Wyrd",
+			"role": "Keeper of the Stones",
+			"trade": "learned",
+			"place": "Wyrdhollow",
+			"home": "wyrdhollow_stones",
+			"at": [
+				223.3,
+				175.4
+			],
+			"look": {
+				"model": "characters/folk_w_middle.glb",
+				"body": "middle",
+				"skin": "w_brown_mid",
+				"hair": "#4b3322",
+				"hair_piece": "Crownbraid",
+				"dress": "star_robe",
+				"dye": "#23284a",
+				"scale": 1.021,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"long": 0.57,
+						"almond": 0.23,
+						"heart": 0.24
+					}
+				},
+				"jewels": [
+					"Drops"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					14.8,
+					[
+						[
+							214.9,
+							174.4,
+							"Stand",
+							8.0
+						],
+						[
+							217.4,
+							164.1,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							226.2,
+							168.2,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					17.8,
+					[
+						[
+							212.6,
+							168.7,
+							"Fold_Arms",
+							20.0,
+							217.0,
+							172.0
+						]
+					]
+				],
+				[
+					20.3,
+					[
+						[
+							214.9,
+							174.4,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							217.4,
+							164.1,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							226.2,
+							168.2,
+							"Idle_Lantern",
+							2.0
+						]
+					]
+				],
+				[
+					5.8,
+					[
+						[
+							223.3,
+							175.4,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"Seven stones, one fallen. I stand them a candle each at dusk. The fallen one gets two. It has more to bear."
+				],
+				"first": "You came through the gap on the left foot. The stones mind that. I do not. I only mention it.",
+				"again": "Right foot, this time. They told you, or you are lucky. Both are welcome here.",
+				"night": "Now you may count them. By day there are seven. Count again. I shall wait.",
+				"boss": {
+					"boss_unlaid_down": "The fallen stone is warm this morning. On the underside. I had to lie down in the grass to be sure."
+				}
+			}
+		},
+		"ngozi": {
+			"name": "Ngozi Fenn",
+			"role": "Potter",
+			"trade": "craft",
+			"place": "Wyrdhollow",
+			"home": "wyrdhollow_01",
+			"at": [
+				232.8,
+				197.5
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_umber",
+				"hair": "#1f1814",
+				"hair_piece": "Curls",
+				"dress": "orchard_wrap",
+				"dye": "#7a3f5a",
+				"scale": 0.983,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"diamond": 0.66,
+						"long": 0.34,
+						"calm": 0.28
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangle"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							226.8,
+							202.5,
+							"Kneel_Work",
+							10.0,
+							228.6,
+							198.0
+						],
+						[
+							232.8,
+							196.3,
+							"Stand",
+							5.0,
+							228.6,
+							198.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							228.0,
+							172.8,
+							"Talk",
+							7.0,
+							227.8,
+							175.5
+						],
+						[
+							227.9,
+							170.7,
+							"Fold_Arms",
+							6.0,
+							227.8,
+							175.5
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							226.8,
+							202.5,
+							"Kneel_Work",
+							10.0,
+							228.6,
+							198.0
+						],
+						[
+							232.8,
+							196.3,
+							"Stand",
+							5.0,
+							228.6,
+							198.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							223.7,
+							175.7,
+							"Stand",
+							20.0,
+							217.0,
+							172.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							232.8,
+							197.5,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Ash glaze. It is the only glaze left, and I have more of it each morning than I can use. The pots come out the colour of the sky. Nobody likes them."
+				],
+				"first": "Do not lean on that shelf. Nor that one. You may lean on me. I am fired harder.",
+				"again": "Nothing broken while you were gone. I half missed it.",
+				"rain": "Rain. So nothing dries and nothing fires and I may sit. Do not tell the kiln."
+			}
+		},
+		"hoshi": {
+			"name": "Hoshi Wren",
+			"role": "Paper-maker",
+			"trade": "craft",
+			"place": "Wyrdhollow",
+			"home": "wyrdhollow_04",
+			"at": [
+				230.5,
+				146.9
+			],
+			"look": {
+				"model": "characters/folk_w_slim.glb",
+				"body": "slim",
+				"skin": "w_gold",
+				"hair": "#3a2618",
+				"hair_piece": "Wavy",
+				"dress": "wrap_dress",
+				"dye": "#8a5a24",
+				"scale": 1.005,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"full": 0.63,
+						"soft_square": 0.4,
+						"aquiline": 0.3
+					}
+				},
+				"jewels": [
+					"Necklace",
+					"Bangle"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							236.6,
+							146.2,
+							"Kneel_Work",
+							10.0,
+							233.2,
+							147.5
+						],
+						[
+							235.9,
+							148.3,
+							"Stand",
+							5.0,
+							233.2,
+							147.5
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							222.6,
+							176.0,
+							"Stand",
+							7.0,
+							221.1,
+							174.2
+						],
+						[
+							221.1,
+							176.3,
+							"Talk",
+							6.0,
+							221.1,
+							174.2
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							236.6,
+							146.2,
+							"Kneel_Work",
+							10.0,
+							233.2,
+							147.5
+						],
+						[
+							235.9,
+							148.3,
+							"Stand",
+							5.0,
+							233.2,
+							147.5
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							214.3,
+							173.4,
+							"Fold_Arms",
+							20.0,
+							217.0,
+							172.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							230.5,
+							146.9,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Rag and nettle, beaten in the stream. The scholar at the castle road takes all I make. She says it holds a ghost well."
+				],
+				"first": "Careful. That is tomorrow's paper. It is asleep.",
+				"again": "You are back. I pressed a sheet for you. I do not know what you would write. That is your affair.",
+				"night": "I couch the sheets at night. Moonlight shows the thin places. There is less moon than there was."
+			}
+		},
+		"anwen": {
+			"name": "Anwen Rhee",
+			"role": "Goatherd",
+			"trade": "field",
+			"place": "Wyrdhollow",
+			"home": "wyrdhollow_02",
+			"at": [
+				196.7,
+				163.7
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_ivory",
+				"hair": "#17120f",
+				"hair_piece": "Waves",
+				"dress": "shepherdess",
+				"dye": "#8f8062",
+				"scale": 1.028,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"calm": 0.76,
+						"soft_square": 0.27,
+						"almond": 0.22
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Bangles"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							213.5,
+							180.2,
+							"Plant",
+							8.0
+						],
+						[
+							211.8,
+							182.5,
+							"Harvest",
+							8.0
+						],
+						[
+							208.5,
+							177.0,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							215.3,
+							175.5,
+							"Talk",
+							7.0,
+							221.1,
+							174.2
+						],
+						[
+							214.7,
+							174.0,
+							"Fold_Arms",
+							6.0,
+							221.1,
+							174.2
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							213.5,
+							180.2,
+							"Plant",
+							8.0
+						],
+						[
+							211.8,
+							182.5,
+							"Harvest",
+							8.0
+						],
+						[
+							208.5,
+							177.0,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							216.5,
+							164.1,
+							"Stand",
+							20.0,
+							217.0,
+							172.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							196.7,
+							163.7,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Goats do not go into the mist. They have more sense than sheep and less than me. I stay here too."
+				],
+				"first": "They will eat your sleeve. Do not look at me, I warned you. That counts as warning.",
+				"again": "The brown one remembers you. It is not affection. It is appetite with a good memory.",
+				"rain": "Under the ledge with the goats, then. Mind the brown one."
+			}
+		},
+		"calla": {
+			"name": "Calla Dray",
+			"role": "Charcoal-burner",
+			"trade": "craft",
+			"place": "Wyrdhollow",
+			"home": "wyrdhollow_03",
+			"at": [
+				202.5,
+				140.3
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_fair",
+				"hair": "#a5502a",
+				"hair_piece": "Page",
+				"dress": "fur_coat",
+				"dye": "#50505a",
+				"scale": 0.986,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"almond": 0.59,
+						"diamond": 0.36,
+						"gamine": 0.28
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							202.5,
+							140.6,
+							"Kneel_Work",
+							10.0,
+							204.6,
+							144.0
+						],
+						[
+							207.8,
+							145.9,
+							"Stand",
+							5.0,
+							204.6,
+							144.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							227.5,
+							169.1,
+							"Stand",
+							7.0,
+							230.2,
+							169.8
+						],
+						[
+							228.4,
+							167.8,
+							"Talk",
+							6.0,
+							230.2,
+							169.8
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							202.5,
+							140.6,
+							"Kneel_Work",
+							10.0,
+							204.6,
+							144.0
+						],
+						[
+							207.8,
+							145.9,
+							"Stand",
+							5.0,
+							204.6,
+							144.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							219.4,
+							177.3,
+							"Fold_Arms",
+							20.0,
+							217.0,
+							172.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							202.5,
+							140.3,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Three days to burn a clamp and I do not sleep for two of them. If it flames, I have lost it. Everything I make is a fire that was told no."
+				],
+				"first": "Stand upwind. No, the other upwind.",
+				"again": "You smell of fire again. Good fire, this time. I can tell them apart.",
+				"boss": {
+					"boss_weaver_down": "Something on the reef burned, did it? Not burned. Well. It is all one in the end. I should know."
+				}
+			}
+		},
+		"mirela": {
+			"name": "Mirela Stroud",
+			"role": "Innkeeper",
+			"trade": "stall",
+			"place": "Wyrdhollow",
+			"home": "wyrdhollow_g00",
+			"at": [
+				203.0,
+				201.1
+			],
+			"look": {
+				"model": "characters/folk_w_petite.glb",
+				"body": "petite",
+				"skin": "w_rose",
+				"hair": "#4b3322",
+				"hair_piece": "Bun",
+				"dress": "tavern_dress",
+				"dye": "#2f5a58",
+				"scale": 1.019,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"diamond": 0.66,
+						"soft_square": 0.36,
+						"heart": 0.29
+					}
+				},
+				"jewels": [
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							226.4,
+							174.1,
+							"Stand",
+							9.0,
+							226.0,
+							174.0
+						],
+						[
+							225.6,
+							175.5,
+							"Talk",
+							6.0,
+							226.0,
+							174.0
+						],
+						[
+							223.8,
+							176.0,
+							"Fold_Arms",
+							6.0,
+							226.0,
+							174.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							226.3,
+							168.2,
+							"Talk",
+							7.0,
+							230.2,
+							169.8
+						],
+						[
+							227.2,
+							166.9,
+							"Fold_Arms",
+							6.0,
+							230.2,
+							169.8
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							226.4,
+							174.1,
+							"Stand",
+							9.0,
+							226.0,
+							174.0
+						],
+						[
+							225.6,
+							175.5,
+							"Talk",
+							6.0,
+							226.0,
+							174.0
+						],
+						[
+							223.8,
+							176.0,
+							"Fold_Arms",
+							6.0,
+							226.0,
+							174.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							212.9,
+							170.1,
+							"Stand",
+							20.0,
+							217.0,
+							172.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							203.0,
+							201.1,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"The Gap Inn. Four beds, one guest, and that is you. I have started charging the swallows."
+				],
+				"first": "A guest. Do not move. I want to remember what one looks like.",
+				"again": "Your bed is as you left it. I have not let anybody else have it. There has been nobody else. Even so.",
+				"night": "I bar the door at dark, but I know your knock. Everybody's is different. Yours is very polite.",
+				"morning": "Good morning. You are the first guest ever to make the bed. I have stood here admiring it."
+			},
+			"bed": true
+		},
+		"tsering": {
+			"name": "Tsering Holm",
+			"role": "Bell-wether Woman",
+			"trade": "field",
+			"place": "Wyrdhollow",
+			"home": "wyrdhollow_02",
+			"at": [
+				196.5,
+				165.3
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_gold",
+				"hair": "#17120f",
+				"hair_piece": "Bob",
+				"dress": "winter_fur",
+				"dye": "#3f4d3a",
+				"scale": 0.974,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"almond": 0.67,
+						"gamine": 0.3,
+						"long": 0.24
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Anklet"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							213.8,
+							182.0,
+							"Plant",
+							8.0
+						],
+						[
+							207.1,
+							179.2,
+							"Harvest",
+							8.0
+						],
+						[
+							215.6,
+							176.8,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							225.6,
+							181.6,
+							"Stand",
+							7.0,
+							225.7,
+							180.7
+						],
+						[
+							223.9,
+							181.8,
+							"Talk",
+							6.0,
+							225.7,
+							180.7
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							213.8,
+							182.0,
+							"Plant",
+							8.0
+						],
+						[
+							207.1,
+							179.2,
+							"Harvest",
+							8.0
+						],
+						[
+							215.6,
+							176.8,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							221.3,
+							176.5,
+							"Fold_Arms",
+							20.0,
+							217.0,
+							172.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							196.5,
+							165.3,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I come from over the western water, where the snow is. I walked here to be warm. You may laugh. I do."
+				],
+				"first": "I hang the bells on the lead goats. If you hear one where no goat should be, walk the other way.",
+				"again": "You walked the right way, I see. Or you would not be here to be told so.",
+				"rain": "This is not rain. Where I was born, rain has edges."
+			}
+		},
+		"ffion": {
+			"name": "Ffion Gale",
+			"role": "Stone-reader's Daughter",
+			"trade": "learned",
+			"place": "Wyrdhollow",
+			"home": "wyrdhollow_04",
+			"at": [
+				231.3,
+				145.5
+			],
+			"look": {
+				"model": "characters/folk_w_round.glb",
+				"body": "round",
+				"skin": "w_fair",
+				"hair": "#b8863a",
+				"hair_piece": "Wavy",
+				"dress": "petal_gown",
+				"dye": "#7a5a2c",
+				"scale": 0.996,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"long": 0.94,
+						"full": 0.23,
+						"soft_square": 0.27
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangles",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							229.7,
+							148.7,
+							"Stand",
+							8.0
+						],
+						[
+							231.3,
+							144.9,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							238.3,
+							147.5,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							228.7,
+							181.7,
+							"Talk",
+							7.0,
+							225.7,
+							180.7
+						],
+						[
+							227.6,
+							182.8,
+							"Fold_Arms",
+							6.0,
+							225.7,
+							180.7
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							229.7,
+							148.7,
+							"Stand",
+							8.0
+						],
+						[
+							231.3,
+							144.9,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							238.3,
+							147.5,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							213.7,
+							174.9,
+							"Stand",
+							20.0,
+							217.0,
+							172.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							231.3,
+							145.5,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"There are marks on the seventh stone that are not weather. A lamp, and a hand under it. I keep the moss off that one."
+				],
+				"first": "My mother read the stones. I only dust them. I am told it is the same work, done more often.",
+				"again": "The stones asked after you. That is a joke. I have very few.",
+				"boss": {
+					"boss_unlaid_down": "There is a new mark on the seventh. A line, laid flat. I did not cut it. I asked everyone."
+				}
+			}
+		},
+		"oyin": {
+			"name": "Oyin Marsh",
+			"role": "Brewster",
+			"trade": "craft",
+			"place": "Wyrdhollow",
+			"home": "wyrdhollow_01",
+			"at": [
+				232.6,
+				199.1
+			],
+			"look": {
+				"model": "characters/folk_w_hunter.glb",
+				"body": "hunter",
+				"skin": "w_ebony",
+				"hair": "#1f1814",
+				"hair_piece": "Curly",
+				"dress": "tiered_skirt",
+				"dye": "#2f5a58",
+				"scale": 1.02,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"calm": 0.58,
+						"long": 0.44,
+						"almond": 0.29
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							224.1,
+							199.5,
+							"Kneel_Work",
+							10.0,
+							228.6,
+							198.0
+						],
+						[
+							224.9,
+							195.2,
+							"Stand",
+							5.0,
+							228.6,
+							198.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							224.8,
+							165.5,
+							"Stand",
+							7.0,
+							221.3,
+							168.3
+						],
+						[
+							217.6,
+							164.2,
+							"Talk",
+							6.0,
+							221.3,
+							168.3
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							224.1,
+							199.5,
+							"Kneel_Work",
+							10.0,
+							228.6,
+							198.0
+						],
+						[
+							224.9,
+							195.2,
+							"Stand",
+							5.0,
+							228.6,
+							198.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							214.3,
+							165.4,
+							"Fold_Arms",
+							20.0,
+							217.0,
+							172.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							232.6,
+							199.1,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I brew for six houses and an inn with one guest. I have beer older than some marriages."
+				],
+				"first": "Heather beer. It is better than it sounds. It would have to be.",
+				"again": "You look dry. I can mend that at once, or slowly. Slowly is dearer.",
+				"night": "I listen to the barrels at night. A good one ticks. A bad one sighs. I have a cellar full of sighs."
+			}
+		}
+	}
+}

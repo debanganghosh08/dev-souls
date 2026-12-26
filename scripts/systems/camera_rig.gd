@@ -23,6 +23,11 @@ class_name CameraRig
 ## pitch above zero puts the camera below its pivot, and the pivot sits a hand over the water then, so the
 ## camera would look up from under the surface. INF means no cap. Re-applied every frame with the tuning.
 var pitch_ceiling_deg: float = INF
+## W23-E: in the saddle the camera stands further back and higher, eased in and out.
+var riding: bool = false
+var ride_distance: float = 2.4
+var ride_height: float = 0.75
+var _ride: float = 0.0
 
 ## Half the width kept free round the point the arm hangs from.
 const SIDE_ROOM := 0.22
@@ -78,6 +83,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	_ride = move_toward(_ride, 1.0 if riding else 0.0, delta * 1.6)
 	_apply_tuning()
 	if _target != null:
 		global_position = global_position.lerp(_target.global_position, minf(follow_lag * delta, 1.0))
@@ -110,7 +116,7 @@ static func side_step(now: float, free: float, delta: float) -> float:
 
 ## Where the arm hangs with nothing in the way, in the rig's own space.
 func _arm_rest() -> Vector3:
-	return Vector3(lerpf(shoulder, held_shoulder, smoothstep(0.0, 1.0, _hold)), height, 0.0)
+	return Vector3(lerpf(shoulder, held_shoulder, smoothstep(0.0, 1.0, _hold)), height + ride_height * smoothstep(0.0, 1.0, _ride), 0.0)
 
 
 ## Keeps `target` in the picture until told to hold null. `height` is that of its chest over its feet.
@@ -162,7 +168,7 @@ func add_shake(strength: float, duration: float) -> void:
 # Re-applied every frame so the owner can tune distance/height live in the remote inspector.
 func _apply_tuning() -> void:
 	var by: float = smoothstep(0.0, 1.0, _hold)
-	_arm.spring_length = lerpf(distance, held_distance, by)
+	_arm.spring_length = lerpf(distance, held_distance, by) + ride_distance * smoothstep(0.0, 1.0, _ride)
 	_arm.position = _arm_rest()
 	if _side < 1.0 and _target != null:
 		var head: Vector3 = to_local(_target.global_position + Vector3.UP * height)

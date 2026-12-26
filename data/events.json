@@ -1,0 +1,26 @@
+{
+	"_comment": "What happens in the Vale by itself (scripts/systems/world_events.gd). One thing at a time, never in the middle of a fight. every: seconds of play between two of them [least, most]. A row: kind of event, hours it may happen in [from, to], weight, enemies {kind: [least, most]}, near/far: metres from the player, say: the line that tells of it (%s is the direction, %n the woman's name), done: the line when it is over. `rise`: they come up out of the ground. `village`: only this near one, in metres. rest: hours of game time before the same thing may happen again.",
+	"every": [100, 210],
+	"events": [
+		{"id": "road", "kind": "rescue", "hours": [6, 21], "weight": 5, "rest": 4, "near": 42, "far": 70,
+			"enemies": {"ruined_soldier": [1, 2], "hunter": [1, 1]},
+			"say": ["A cry on the path, to the %s. Somebody is not alone, and wishes she were.", "Steel on the path to the %s, and a woman's voice telling it no."],
+			"done": ["You came. Most people hear it and remember an errand. I am %n. I will not forget this.", "They wanted my shoes. My shoes! I am %n, and I still have them, thanks to you.",
+				"I had one of them by the ear, you know. But I will not pretend I had the other two. %n. Remember the name, I shall remember yours."]},
+		{"id": "rising", "kind": "hunt", "hours": [21.5, 4], "weight": 4, "rest": 5, "near": 16, "far": 30, "rise": true,
+			"enemies": {"skeleton": [2, 3], "drowned": [0, 1]},
+			"say": ["The ground to the %s is not lying still.", "Something to the %s is digging. Upwards."],
+			"done": ["The earth settles. For tonight."]},
+		{"id": "wolves", "kind": "hunt", "hours": [18.5, 6], "weight": 3, "rest": 5, "near": 45, "far": 70,
+			"enemies": {"wolf": [2, 4]},
+			"say": ["Wolves, to the %s. They have your scent.", "One howl to the %s, and then the others answer it."],
+			"done": ["The rest of the pack thinks better of it."]},
+		{"id": "raid", "kind": "raid", "hours": [17.5, 23], "weight": 4, "rest": 9, "near": 38, "far": 62, "village": 75,
+			"enemies": {"ruined_soldier": [2, 3], "hunter": [1, 2]},
+			"say": ["Doors are being barred. Men with torches, coming in from the %s."],
+			"done": ["One shutter opens, then all of them. %n is the first to come out and take your hand."]},
+		{"id": "star", "kind": "star", "hours": [21, 4.5], "weight": 3, "rest": 8, "near": 60, "far": 95,
+			"gifts": ["ember_ring", "slate_ring", "tide_glass", "eel_ring", "hush_ring", "hearth_draught", "ash_ward"],
+			"say": ["A star comes down to the %s. It takes its time about it."]}
+	]
+}

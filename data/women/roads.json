@@ -1,0 +1,2890 @@
+{
+	"_comment": "W23-B. Written by tools/build_people.py from tools/people/*.txt and put on the ground by tools/place_people.gd; edit the roster, not this.",
+	"women": {
+		"maud": {
+			"name": "Sister Maud Harrowgate",
+			"role": "Last Sister of the Lamp",
+			"trade": "learned",
+			"place": "The Quiet Bell",
+			"home": "sisters_hall",
+			"at": [
+				81.2,
+				135.6
+			],
+			"look": {
+				"model": "characters/folk_w_elder.glb",
+				"body": "elder",
+				"skin": "w_fair_old",
+				"hair": "#b3aea6",
+				"hair_piece": "Crownbraid",
+				"dress": "priestess",
+				"dye": "#a34a3a",
+				"scale": 1.017,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"round": 0.72,
+						"full": 0.42
+					}
+				},
+				"jewels": [
+					"Necklace",
+					"Bangle"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					14.6,
+					[
+						[
+							81.4,
+							135.3,
+							"Stand",
+							8.0
+						],
+						[
+							87.3,
+							135.0,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							84.9,
+							149.6,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					17.6,
+					[
+						[
+							83.8,
+							111.4,
+							"Stand",
+							20.0,
+							84.0,
+							114.0
+						]
+					]
+				],
+				[
+					20.1,
+					[
+						[
+							81.4,
+							135.3,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							87.3,
+							135.0,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							84.9,
+							149.6,
+							"Idle_Lantern",
+							2.0
+						]
+					]
+				],
+				[
+					5.6,
+					[
+						[
+							81.2,
+							135.6,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I was the tenth of nine. A novice. I carried oil and was told I would have a lamp when one of them died. Then they all did, in a week, and nobody was left to say which."
+				],
+				"first": "Come in out of the grey. Oh. You are of the grey. Come in anyway, it is a chapel, we take all materials.",
+				"again": "The wax pilgrim. I kept a candle for you. Do not look at it like that, it is not a relative.",
+				"night": "I sit up with the altar light. It is not a lamp. It is only a candle that I am stubborn about.",
+				"boss": {
+					"boss_unlaid_down": "I felt it. In the knees, as one does at my age. Something that had been standing a long time, sitting down. God rest her. I shall say the name aloud tonight."
+				},
+				"morning": "I prayed over you a little in the night. It did no harm. You glowed slightly. Have some broth."
+			},
+			"story": [
+				{
+					"line": "The rule of the Sisterhood was three lines. Keep the glass clean. Never light one lamp from another. Ask nobody's name on the road. I have broken the third one for you.",
+					"trust": 1.0
+				},
+				{
+					"line": "Never light one lamp from another. Each was lit from the Hearth under the pond and from nothing else, so that if one failed it failed alone. They failed together anyway. So much for rules.",
+					"trust": 2.0
+				},
+				{
+					"line": "The bell above us is the ninth. When it rings again, the rule says, \"the wick has come\". It does not say what the wick is to do. I think they ran out of slate.",
+					"trust": 3.0,
+					"mark": "The Quiet Bell"
+				},
+				{
+					"line": "She came to me the night she left the keep. The Queen. She asked to be sworn as a Sister. I said, I am a novice, I cannot. She said, \"then we are two of nothing\", and laughed, and went south.",
+					"trust": 4.0
+				},
+				{
+					"line": "Here is my oil flask. A novice's. I never earned the lamp to pour it in. You are the lamp, child. Pour it wherever you are going.",
+					"trust": 5.0,
+					"gives": "hearth_draught"
+				}
+			],
+			"bed": true
+		},
+		"lin": {
+			"name": "Lin Shu",
+			"role": "Map-maker",
+			"trade": "learned",
+			"place": "The Overlook",
+			"home": "overlook",
+			"at": [
+				-235.0,
+				12.0
+			],
+			"look": {
+				"model": "characters/folk_w_round.glb",
+				"body": "round",
+				"skin": "w_gold",
+				"hair": "#17120f",
+				"hair_piece": "Braid",
+				"dress": "scholar",
+				"dye": "#4a2f3a",
+				"scale": 1.008,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"almond": 0.57,
+						"long": 0.47,
+						"diamond": 0.26
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Bangles"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							-235.9,
+							10.7,
+							"Stand",
+							8.0
+						],
+						[
+							-233.7,
+							12.0,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							-236.2,
+							13.7,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							-233.7,
+							14.2,
+							"Stand",
+							7.0,
+							-236.0,
+							12.0
+						],
+						[
+							-234.8,
+							16.0,
+							"Talk",
+							6.0,
+							-236.0,
+							12.0
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							-235.9,
+							10.7,
+							"Stand",
+							8.0
+						],
+						[
+							-233.7,
+							12.0,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							-236.2,
+							13.7,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							-234.1,
+							13.8,
+							"Fold_Arms",
+							20.0,
+							-236.0,
+							12.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							-235.0,
+							12.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Twenty-two metres up, and the whole Vale from one place. I have drawn it forty times. It will not hold still. I blame the mist. The mist blames me."
+				],
+				"first": "Stand there. A little left. Good. You are now the only thing on my map that moves, and I should like you to stop.",
+				"again": "You have been to places I have not drawn. Do not describe them. I shall only have to go and check.",
+				"rain": "The ink runs. Good. The rivers come out truer when I am not the one drawing them.",
+				"boss": {
+					"boss_keel_down": "The Keel is passable? Then my southern sheet is wrong. Wonderful. I have been right about it for far too long."
+				}
+			},
+			"story": [
+				{
+					"line": "Old maps of the Vale show nine small flames. Lamps. I thought they were decoration until I measured. Each stands exactly one night's oil from the next.",
+					"trust": 1.0
+				},
+				{
+					"line": "Draw a line from each lamp to the Mirror Pond and they are the same length, to a pace. Nobody builds like that by accident. Somebody walked it nine times with a rope.",
+					"trust": 2.0,
+					"mark": "Mirror Pond"
+				},
+				{
+					"line": "The oldest sheet I own is signed in the corner. Not by a map-maker. A crowned A, and \"walked this herself\". A queen surveying roads. I should have liked her.",
+					"trust": 3.0
+				},
+				{
+					"line": "I have put the nine back on my fair copy, in red. And a tenth mark, at the pond, in wax. It is the only place the wax would take. Here, a keepsake of a morning's work.",
+					"trust": 4.0,
+					"gives": "thistledown"
+				}
+			]
+		},
+		"ingrith": {
+			"name": "Ingrith Stane",
+			"role": "Shieldmaiden of the Cold Watch",
+			"trade": "watch",
+			"place": "The Cold Watch",
+			"home": "cold_watch",
+			"at": [
+				-155.7,
+				-82.6
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_fair",
+				"hair": "#3a2618",
+				"hair_piece": "Curly",
+				"dress": "mail_surcoat",
+				"dye": "#3f4d3a",
+				"scale": 0.971,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"calm": 0.87,
+						"diamond": 0.48,
+						"aquiline": 0.3
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					15.0,
+					[
+						[
+							-141.8,
+							-83.3,
+							"Stand",
+							9.0
+						],
+						[
+							-161.9,
+							-86.7,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							-166.3,
+							-94.9,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					18.0,
+					[
+						[
+							-164.9,
+							-91.0,
+							"Stand",
+							20.0,
+							-150.0,
+							-99.0
+						]
+					]
+				],
+				[
+					20.5,
+					[
+						[
+							-141.8,
+							-83.3,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							-161.9,
+							-86.7,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-166.3,
+							-94.9,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					6.0,
+					[
+						[
+							-155.7,
+							-82.6,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"Stane women have held this tower since it had a roof. I am told the roof was fine. I prefer to see what is coming."
+				],
+				"first": "Shield side to me, stranger. That is manners, here. Good. Now you may speak.",
+				"again": "Wick. Shield side. Good. You learn faster than my brothers did.",
+				"night": "This is the watch that gave the tower its name. Stamp your feet. No. You have no need. I envy that.",
+				"boss": {
+					"boss_keel_down": "Hadrec fell with his shield up or down? Up. Good. Then he fell as he taught. I shall drink to that and to you."
+				}
+			},
+			"story": [
+				{
+					"line": "The Stanes were sworn to the Keel, once, and the Keel to the Queen. Hadrec held it for her. That is the song. It is a good song.",
+					"trust": 1.0
+				},
+				{
+					"line": "The truth is shorter. When the King filed her name off the stones, Hadrec was ordered to put out the Keel lamp. He did. Then he held the rock so that no one could come and see he had.",
+					"trust": 2.0,
+					"mark": "The Keel"
+				},
+				{
+					"line": "My grandmother sailed to relight it. Three ships of shieldmaidens. He broke them on his own harbour. He wept, they say, and did not stop swinging.",
+					"trust": 3.0
+				},
+				{
+					"line": "I do not want him dead for her. I want the lamp lit. If you go, I go. A Stane should be on the rock when it happens.",
+					"trust": 3.0,
+					"gives": "throwing_knife"
+				}
+			],
+			"companion": {
+				"hp": 150.0,
+				"walk": 1.5,
+				"run": 8.2,
+				"prefer": 1.9,
+				"clips": {
+					"idle": "Sword_Idle",
+					"guard": "Sword_Block"
+				},
+				"moves": [
+					{
+						"id": "cut",
+						"clip": "Sword_A",
+						"windup": 0.42,
+						"active": 0.16,
+						"recovery": 0.6,
+						"damage": 17.0,
+						"reach": 2.3,
+						"arc": 110.0,
+						"max": 2.4,
+						"weight": 5.0,
+						"lunge": 1.8,
+						"next": "back"
+					},
+					{
+						"id": "back",
+						"clip": "Sword_B",
+						"windup": 0.34,
+						"active": 0.16,
+						"recovery": 0.7,
+						"damage": 15.0,
+						"reach": 2.3,
+						"arc": 120.0,
+						"max": 0.0,
+						"weight": 0.0,
+						"lunge": 1.4
+					},
+					{
+						"id": "over",
+						"clip": "Sword_Over",
+						"windup": 0.7,
+						"active": 0.16,
+						"recovery": 0.9,
+						"damage": 26.0,
+						"reach": 2.4,
+						"arc": 60.0,
+						"max": 2.8,
+						"weight": 2.0,
+						"lunge": 2.2,
+						"cooldown": 5.0
+					}
+				],
+				"kind": "fighter",
+				"right": "axe",
+				"left": "round_shield",
+				"remarks": {
+					"The Keel": "My grandmother's ship is under that rock somewhere. Walk softly. She was a light sleeper.",
+					"The Hoar": "Cold. Real cold. I feel at home, and I want to leave.",
+					"The Overlook": "Look at it all. I have fought for most of that, a field at a time. It looks smaller from up here."
+				}
+			}
+		},
+		"wren": {
+			"name": "Wren Hallowell",
+			"role": "Huntress of the Holt",
+			"trade": "watch",
+			"place": "Greenwatch Holt",
+			"home": "greenwatch",
+			"at": [
+				178.2,
+				17.4
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_brown",
+				"hair": "#4b3322",
+				"hair_piece": "Curls",
+				"dress": "bow_maiden",
+				"dye": "#4a5238",
+				"scale": 0.989,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"long": 0.68,
+						"diamond": 0.5,
+						"aquiline": 0.28
+					}
+				},
+				"jewels": [
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					15.2,
+					[
+						[
+							178.7,
+							11.9,
+							"Stand",
+							9.0
+						],
+						[
+							184.9,
+							14.4,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							178.9,
+							16.9,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					18.2,
+					[
+						[
+							178.4,
+							16.8,
+							"Fold_Arms",
+							20.0,
+							176.0,
+							18.0
+						]
+					]
+				],
+				[
+					20.7,
+					[
+						[
+							178.7,
+							11.9,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							184.9,
+							14.4,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							178.9,
+							16.9,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					6.2,
+					[
+						[
+							178.2,
+							17.4,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I hunt for three villages and a camp of knights. Deer, when the wood allows. The wood has been in a mood for years."
+				],
+				"first": "You walk like someone who has never been hunted. Enjoy it. It does not last in the Holt.",
+				"again": "Louder than last time. You are getting comfortable. Do not.",
+				"rain": "Rain kills scent and sound. It is the one time the Holt and I are evenly matched.",
+				"night": "Everything that hunts me is awake now. Stay by the fire. I mean that kindly, and I mean it."
+			},
+			"story": [
+				{
+					"line": "There are hunters in the Holt who are not hunting deer. Men, once. They forgot the way home and kept the axe. I knew two of them by name.",
+					"trust": 1.0
+				},
+				{
+					"line": "The Sisters' lamp on the forest road kept them off. Not the light. Something in the light. The night it went out, the Holt took eleven people before morning.",
+					"trust": 2.0,
+					"mark": "Greenwatch Holt"
+				},
+				{
+					"line": "I found the lamp. The glass is whole. I carry it wrapped in my bedroll, and I cannot light it. It will not take from flint, nor from my fire. It is waiting for its own.",
+					"trust": 3.0
+				},
+				{
+					"line": "When you have been under the pond, come and find me. If you come back carrying what I think, I will hold the glass and you will be the rest.",
+					"trust": 4.0,
+					"gives": "pine_resin"
+				}
+			],
+			"companion": {
+				"hp": 110.0,
+				"walk": 1.6,
+				"run": 8.6,
+				"prefer": 1.8,
+				"clips": {
+					"idle": "Stand"
+				},
+				"moves": [
+					{
+						"id": "chop",
+						"clip": "Chop",
+						"windup": 0.36,
+						"active": 0.14,
+						"recovery": 0.5,
+						"damage": 13.0,
+						"reach": 2.0,
+						"arc": 95.0,
+						"max": 2.1,
+						"weight": 5.0,
+						"lunge": 2.0,
+						"next": "again"
+					},
+					{
+						"id": "again",
+						"clip": "Sword_B",
+						"windup": 0.3,
+						"active": 0.14,
+						"recovery": 0.7,
+						"damage": 12.0,
+						"reach": 2.0,
+						"arc": 100.0,
+						"max": 0.0,
+						"weight": 0.0,
+						"lunge": 2.4
+					},
+					{
+						"id": "leap",
+						"clip": "Sword_Over",
+						"windup": 0.55,
+						"active": 0.18,
+						"recovery": 0.9,
+						"damage": 20.0,
+						"reach": 2.1,
+						"arc": 70.0,
+						"min": 2.8,
+						"max": 5.5,
+						"weight": 4.0,
+						"lunge": 9.0,
+						"cooldown": 5.0
+					}
+				],
+				"kind": "scout",
+				"right": "axe",
+				"remarks": {
+					"Greenwatch Holt": "My wood. Keep off the moss, it holds a print for a week.",
+					"The Sunken Wheel": "I do not hunt near the Wheel. Nothing I shot there ever fell the right way.",
+					"Wyrm's Rest": "Whatever fell here, the crows will not land on it. I trust crows."
+				}
+			}
+		},
+		"blanche": {
+			"name": "Blanche Odell",
+			"role": "Road-warden",
+			"trade": "watch",
+			"place": "Greenwatch Holt",
+			"home": "greenwatch",
+			"at": [
+				173.5,
+				20.5
+			],
+			"look": {
+				"model": "characters/folk_w_matron.glb",
+				"body": "matron",
+				"skin": "w_fair_mid",
+				"hair": "#b8863a",
+				"hair_piece": "Curly",
+				"dress": "falconer",
+				"dye": "#5a3a2a",
+				"scale": 1.015,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"heart": 0.68,
+						"long": 0.44,
+						"round": 0.26
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Anklet"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					15.4,
+					[
+						[
+							180.2,
+							10.3,
+							"Stand",
+							9.0
+						],
+						[
+							182.9,
+							16.4,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							176.8,
+							18.4,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					18.4,
+					[
+						[
+							175.7,
+							20.6,
+							"Stand",
+							20.0,
+							176.0,
+							18.0
+						]
+					]
+				],
+				[
+					20.9,
+					[
+						[
+							180.2,
+							10.3,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							182.9,
+							16.4,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							176.8,
+							18.4,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					6.4,
+					[
+						[
+							173.5,
+							20.5,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I walk from the castle foot to the shrine and back each day. Nine miles. I have never met myself coming the other way, but the wood would like me to."
+				],
+				"first": "Keep to the crown of the road. The verges belong to the wood, and the wood collects.",
+				"again": "On the crown. Good. I had a wager with Wren about you. I shall not say which way.",
+				"rain": "Mud to the ankle, and I still walk it. A road nobody walks is only a long field."
+			}
+		},
+		"tamsin": {
+			"name": "Tamsin Rook",
+			"role": "Beekeeper",
+			"trade": "herb",
+			"place": "The Orchard Shack",
+			"home": "orchard_shack",
+			"at": [
+				-48.0,
+				-194.0
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_fair",
+				"hair": "#8a3a16",
+				"hair_piece": "Braid",
+				"dress": "orchard_wrap",
+				"dye": "#3f6b78",
+				"scale": 0.977,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"calm": 0.89,
+						"aquiline": 0.45,
+						"round": 0.3
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangles",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Nod"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							-46.0,
+							-191.6,
+							"Kneel_Work",
+							9.0
+						],
+						[
+							-51.3,
+							-193.2,
+							"Harvest",
+							6.0
+						],
+						[
+							-46.6,
+							-196.2,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							-48.7,
+							-194.2,
+							"Stand",
+							7.0,
+							-47.0,
+							-193.0
+						],
+						[
+							-48.3,
+							-196.9,
+							"Talk",
+							6.0,
+							-47.0,
+							-193.0
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							-46.0,
+							-191.6,
+							"Kneel_Work",
+							9.0
+						],
+						[
+							-51.3,
+							-193.2,
+							"Harvest",
+							6.0
+						],
+						[
+							-46.6,
+							-196.2,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							-48.1,
+							-194.6,
+							"Fold_Arms",
+							20.0,
+							-47.0,
+							-193.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							-48.0,
+							-194.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"The last hive in the Vale. Eleven hundred bees, on a good day. I count by the weight of the sound."
+				],
+				"first": "Slowly. They do not know you. Neither do I, but I shall not sting.",
+				"again": "They did not rise. They have you down as furniture. From bees that is very nearly love.",
+				"rain": "They stay in when it rains and tell each other about the sun. I listen at the skep. They get it nearly right.",
+				"boss": {
+					"boss_unlaid_down": "They swarmed this morning. In this cold. Went up, went round the orchard once, came home. I have no idea what they were celebrating."
+				},
+				"morning": "You slept with a hive at your head and they sang to you all night. You would not have heard. I did."
+			},
+			"story": [
+				{
+					"line": "Bees do not fly from a cold hive. Mine fly. So something under this orchard is warm, and it is not me.",
+					"trust": 1.0
+				},
+				{
+					"line": "They all go the same way. South and a little east. Straight to the Mirror Pond, and they come back with nothing on their legs. There are no flowers at the pond.",
+					"trust": 2.0,
+					"mark": "Mirror Pond"
+				},
+				{
+					"line": "I followed them. They hang over the water in a ring and hum, as they do round a queen. Then home. I think they are keeping something company.",
+					"trust": 3.0
+				},
+				{
+					"line": "This is this year's honey. It tastes of nothing that grows here. It tastes warm. I do not sell it. I give it to people who are going toward the pond.",
+					"trust": 3.0,
+					"gives": "heather_honey"
+				}
+			],
+			"bed": true
+		},
+		"yrsa": {
+			"name": "Yrsa Holm",
+			"role": "Horse-breeder",
+			"trade": "field",
+			"place": "Ashfarm",
+			"home": "ashfarm",
+			"at": [
+				-199.5,
+				-103.8
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_rose",
+				"hair": "#94683c",
+				"hair_piece": "Waves",
+				"dress": "falconer",
+				"dye": "#33485a",
+				"scale": 0.999,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"calm": 0.92,
+						"gamine": 0.48,
+						"aquiline": 0.26
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							-194.6,
+							-110.4,
+							"Plant",
+							8.0
+						],
+						[
+							-201.1,
+							-102.0,
+							"Harvest",
+							8.0
+						],
+						[
+							-197.9,
+							-105.5,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							-199.6,
+							-103.8,
+							"Stand",
+							7.0,
+							-211.0,
+							-113.0
+						],
+						[
+							-200.9,
+							-102.8,
+							"Talk",
+							6.0,
+							-211.0,
+							-113.0
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							-194.6,
+							-110.4,
+							"Plant",
+							8.0
+						],
+						[
+							-201.1,
+							-102.0,
+							"Harvest",
+							8.0
+						],
+						[
+							-197.9,
+							-105.5,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							-198.5,
+							-104.8,
+							"Stand",
+							20.0,
+							-211.0,
+							-113.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							-199.5,
+							-103.8,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Holm horses carried the Queen's riders. Grey, sixteen hands, no white on them. I have one mare left and she is the best of the line."
+				],
+				"first": "Do not walk behind her. Nor in front. Stand at her shoulder and let her decide.",
+				"again": "She remembers you. Ears forward. You have been voted for.",
+				"night": "I sleep in the loose-box. She frets otherwise. So do I, to be honest.",
+				"morning": "Up. She wants her oats and she will not eat while a stranger sleeps in the straw. You are holding up a queen's horse."
+			},
+			"story": [
+				{
+					"line": "The Sisterhood walked. The Wardens rode, and what they rode came from this yard. Twelve greys a generation. We were paid in lamp-oil and thought it a fine joke.",
+					"trust": 1.0
+				},
+				{
+					"line": "The night the keep fell, a woman came for a horse. No escort. She had a crown in a saddlebag as if it were a loaf. I gave her the mare's dam and did not ask.",
+					"trust": 2.0
+				},
+				{
+					"line": "The horse came home alone, nine days on, from the south. Marsh to the hocks. There is only one marsh.",
+					"trust": 3.0,
+					"mark": "The Sallow"
+				},
+				{
+					"line": "The saddlebag was still on. Empty but for this. I think it was meant as the fee. I have never been able to spend it.",
+					"trust": 4.0,
+					"gives": "hearth_draught"
+				}
+			],
+			"bed": true,
+			"companion": {
+				"hp": 150.0,
+				"walk": 1.5,
+				"run": 8.2,
+				"prefer": 1.9,
+				"clips": {
+					"idle": "Sword_Idle",
+					"guard": "Sword_Block"
+				},
+				"moves": [
+					{
+						"id": "cut",
+						"clip": "Sword_A",
+						"windup": 0.42,
+						"active": 0.16,
+						"recovery": 0.6,
+						"damage": 17.0,
+						"reach": 2.3,
+						"arc": 110.0,
+						"max": 2.4,
+						"weight": 5.0,
+						"lunge": 1.8,
+						"next": "back"
+					},
+					{
+						"id": "back",
+						"clip": "Sword_B",
+						"windup": 0.34,
+						"active": 0.16,
+						"recovery": 0.7,
+						"damage": 15.0,
+						"reach": 2.3,
+						"arc": 120.0,
+						"max": 0.0,
+						"weight": 0.0,
+						"lunge": 1.4
+					},
+					{
+						"id": "over",
+						"clip": "Sword_Over",
+						"windup": 0.7,
+						"active": 0.16,
+						"recovery": 0.9,
+						"damage": 26.0,
+						"reach": 2.4,
+						"arc": 60.0,
+						"max": 2.8,
+						"weight": 2.0,
+						"lunge": 2.2,
+						"cooldown": 5.0
+					}
+				],
+				"kind": "fighter",
+				"right": "spear",
+				"remarks": {
+					"Ashfarm": "Home. Mind the third board on the bridge.",
+					"The Long Hedge": "I rode this hedge every morning as a girl. I could jump it then. The mare still thinks she can.",
+					"Mirror Pond": "The lame grey by the water is hers. The mare's colt. He will not come home and I will not make him."
+				}
+			}
+		},
+		"rosalind": {
+			"name": "Dame Rosalind Ferrar",
+			"role": "Knight-errant",
+			"trade": "watch",
+			"place": "The Castle Foot",
+			"home": "castle_foot",
+			"at": [
+				135.0,
+				-5.0
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_brown",
+				"hair": "#6e3519",
+				"hair_piece": "Waves",
+				"dress": "lady_knight",
+				"dye": "#1f3a5f",
+				"scale": 1.013,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"aquiline": 0.57,
+						"calm": 0.45,
+						"gamine": 0.3
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Necklace"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					15.0,
+					[
+						[
+							134.2,
+							-7.4,
+							"Stand",
+							9.0
+						],
+						[
+							140.5,
+							-3.4,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							134.2,
+							-2.1,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					18.0,
+					[
+						[
+							131.8,
+							-4.6,
+							"Fold_Arms",
+							20.0,
+							134.0,
+							-6.0
+						]
+					]
+				],
+				[
+					20.5,
+					[
+						[
+							134.2,
+							-7.4,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							140.5,
+							-3.4,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							134.2,
+							-2.1,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					6.0,
+					[
+						[
+							135.0,
+							-5.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I came to Morrow to swear to its Queen. I was eleven years late. I have been deciding ever since whom the oath falls to."
+				],
+				"first": "I am not of the Wardens. I am of nobody. It gives one a great deal of freedom and very poor lodgings.",
+				"again": "The pilgrim. Still errant. So am I. We should compare blisters.",
+				"night": "I keep my own watch. It is short. I trust my horse for the rest, and I have no horse."
+			},
+			"companion": {
+				"hp": 150.0,
+				"walk": 1.5,
+				"run": 8.2,
+				"prefer": 1.9,
+				"clips": {
+					"idle": "Sword_Idle",
+					"guard": "Sword_Block"
+				},
+				"moves": [
+					{
+						"id": "cut",
+						"clip": "Sword_A",
+						"windup": 0.42,
+						"active": 0.16,
+						"recovery": 0.6,
+						"damage": 17.0,
+						"reach": 2.3,
+						"arc": 110.0,
+						"max": 2.4,
+						"weight": 5.0,
+						"lunge": 1.8,
+						"next": "back"
+					},
+					{
+						"id": "back",
+						"clip": "Sword_B",
+						"windup": 0.34,
+						"active": 0.16,
+						"recovery": 0.7,
+						"damage": 15.0,
+						"reach": 2.3,
+						"arc": 120.0,
+						"max": 0.0,
+						"weight": 0.0,
+						"lunge": 1.4
+					},
+					{
+						"id": "over",
+						"clip": "Sword_Over",
+						"windup": 0.7,
+						"active": 0.16,
+						"recovery": 0.9,
+						"damage": 26.0,
+						"reach": 2.4,
+						"arc": 60.0,
+						"max": 2.8,
+						"weight": 2.0,
+						"lunge": 2.2,
+						"cooldown": 5.0
+					}
+				],
+				"kind": "fighter",
+				"right": "sword",
+				"remarks": {
+					"Castle Morrow": "So that is it. I rode two hundred leagues for a staircase with a view.",
+					"Hollowmere": "A whole village and not one of them asked my name. I could live here."
+				}
+			}
+		},
+		"ragnild": {
+			"name": "Ragnild Sorrel",
+			"role": "Watch-woman",
+			"trade": "watch",
+			"place": "The Still Watch",
+			"home": "still_watch",
+			"at": [
+				40.4,
+				243.2
+			],
+			"look": {
+				"model": "characters/folk_w_middle.glb",
+				"body": "middle",
+				"skin": "w_fair_mid",
+				"hair": "#4b3322",
+				"hair_piece": "Braid",
+				"dress": "winter_fur",
+				"dye": "#3f4d3a",
+				"scale": 0.984,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"full": 0.84,
+						"diamond": 0.36,
+						"gamine": 0.27
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					15.2,
+					[
+						[
+							41.7,
+							238.7,
+							"Stand",
+							9.0
+						],
+						[
+							42.5,
+							242.9,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							39.7,
+							242.5,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					18.2,
+					[
+						[
+							41.3,
+							239.2,
+							"Stand",
+							20.0,
+							40.0,
+							243.0
+						]
+					]
+				],
+				[
+					20.7,
+					[
+						[
+							41.7,
+							238.7,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							42.5,
+							242.9,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							39.7,
+							242.5,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					6.2,
+					[
+						[
+							40.4,
+							243.2,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"Three graves and a ring of stones, and me. I have watched them for nineteen years. The stones have not moved. I check."
+				],
+				"first": "Nothing happens here. That is not a complaint. I am paid by the nothing.",
+				"again": "You again. That is the most that has occurred since you left.",
+				"night": "At night I count the meadow. One tower, three graves, nine stones. If I ever get ten, I shall come and find you.",
+				"boss": {
+					"boss_unlaid_down": "I got ten. Three nights ago. I counted again, and it was nine. I have not slept well."
+				}
+			}
+		},
+		"imani": {
+			"name": "Imani Thrale",
+			"role": "Beacon-keeper",
+			"trade": "lamp",
+			"place": "The Green Watch",
+			"home": "green_watch",
+			"at": [
+				257.9,
+				89.9
+			],
+			"look": {
+				"model": "characters/folk_w_round.glb",
+				"body": "round",
+				"skin": "w_ebony",
+				"hair": "#1f1814",
+				"hair_piece": "Afro",
+				"dress": "travel_hood",
+				"dye": "#3c3a48",
+				"scale": 1.006,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"aquiline": 0.56,
+						"round": 0.25
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Idle_Lantern",
+				"Stand"
+			],
+			"day": [
+				[
+					15.4,
+					[
+						[
+							236.8,
+							63.2,
+							"Idle_Lantern",
+							7.0
+						],
+						[
+							258.2,
+							89.9,
+							"Stand",
+							3.0
+						]
+					]
+				],
+				[
+					18.4,
+					[
+						[
+							257.0,
+							90.3,
+							"Fold_Arms",
+							20.0,
+							249.0,
+							82.0
+						]
+					]
+				],
+				[
+					20.9,
+					[
+						[
+							236.8,
+							63.2,
+							"Idle_Lantern",
+							7.0
+						],
+						[
+							258.2,
+							89.9,
+							"Idle_Lantern",
+							3.0
+						]
+					]
+				],
+				[
+					6.4,
+					[
+						[
+							257.9,
+							89.9,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"One fire, to be lit once, if the Holt ever comes out of the wood. I have the driest kindling in the Vale and I am not allowed to enjoy it."
+				],
+				"first": "The beacon is laid. It has been laid for nine years. I am waiting for a reason.",
+				"again": "Are you the reason? No. Not yet. I can wait.",
+				"night": "I do not light so much as a pipe up here. If this hill shows a spark, three villages bar their doors."
+			}
+		},
+		"clemence": {
+			"name": "Sister Clemence",
+			"role": "Shrine-tender",
+			"trade": "sweep",
+			"place": "The Forest Road Shrine",
+			"home": "road_shrine",
+			"at": [
+				234.0,
+				6.0
+			],
+			"look": {
+				"model": "characters/folk_w_matron.glb",
+				"body": "matron",
+				"skin": "w_brown_mid",
+				"hair": "#1f1814",
+				"hair_piece": "Long",
+				"dress": "widow",
+				"dye": "#2a2f2c",
+				"scale": 1.028,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"full": 0.59,
+						"calm": 0.33,
+						"soft_square": 0.29
+					}
+				},
+				"jewels": [
+					"Drops"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							232.1,
+							6.6,
+							"Harvest",
+							7.0
+						],
+						[
+							235.3,
+							3.7,
+							"Harvest",
+							6.0
+						],
+						[
+							235.7,
+							10.8,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							232.0,
+							6.9,
+							"Stand",
+							7.0,
+							235.0,
+							8.0
+						],
+						[
+							230.9,
+							8.7,
+							"Talk",
+							6.0,
+							235.0,
+							8.0
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							232.1,
+							6.6,
+							"Harvest",
+							7.0
+						],
+						[
+							235.3,
+							3.7,
+							"Harvest",
+							6.0
+						],
+						[
+							235.7,
+							10.8,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							232.6,
+							7.1,
+							"Stand",
+							20.0,
+							235.0,
+							8.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							234.0,
+							6.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I am not of the Lamp. A plainer order. We sweep. But I swept for the Lamp-sister of this road, and I know where she hid her spare glass."
+				],
+				"first": "Leave something or take something. Everybody does one. The shrine does not mind which, and I only keep the count.",
+				"again": "You left nothing and took nothing. That is a third thing. I have had to start a new column.",
+				"rain": "The offerings get wet. I dry the ones that mattered to somebody. You can tell which."
+			}
+		},
+		"niamh": {
+			"name": "Niamh Corr",
+			"role": "Keeper of the Drowned Light",
+			"trade": "lamp",
+			"place": "The Pond Shore",
+			"home": "east_shore",
+			"at": [
+				115.0,
+				47.0
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_fair",
+				"hair": "#8a3a16",
+				"hair_piece": "Curls",
+				"dress": "silk_bell",
+				"dye": "#6f8a9a",
+				"scale": 0.99,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"aquiline": 0.95,
+						"almond": 0.36,
+						"heart": 0.22
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangle"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Idle_Lantern",
+				"Stand"
+			],
+			"day": [
+				[
+					14.8,
+					[
+						[
+							116.7,
+							42.7,
+							"Idle_Lantern",
+							7.0
+						],
+						[
+							116.5,
+							53.3,
+							"Stand",
+							3.0
+						]
+					]
+				],
+				[
+					17.8,
+					[
+						[
+							120.4,
+							43.0,
+							"Fold_Arms",
+							20.0,
+							118.0,
+							44.0
+						]
+					]
+				],
+				[
+					20.3,
+					[
+						[
+							116.7,
+							42.7,
+							"Idle_Lantern",
+							7.0
+						],
+						[
+							116.5,
+							53.3,
+							"Idle_Lantern",
+							3.0
+						]
+					]
+				],
+				[
+					5.8,
+					[
+						[
+							115.0,
+							47.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"The Drowned Light is the first lamp. The one the other nine were copied from. It was never lit from the Hearth. It sits on top of it."
+				],
+				"first": "You are looking at the light on the islet. Do not ask how I get out to it. I have been asked by better swimmers.",
+				"again": "Wick. It burned all night again. I was only a little surprised.",
+				"night": "Watch the top of the tower. There. Did it dip? It dips when something under the water turns over.",
+				"boss": {
+					"boss_unlaid_down": "It burned blue for an hour. I have the tending-book back to my great-grandmother. Blue is in it once. The day a queen was crowned."
+				},
+				"morning": "You slept the way the pond does. Flat, and listening. There is fish. Do not ask where from."
+			},
+			"story": [
+				{
+					"line": "I do not light it. Understand that first. I row out, I trim it, I wipe the glass. The flame was there before my family and it has never once gone out.",
+					"trust": 1.0,
+					"mark": "The Drowned Light"
+				},
+				{
+					"line": "When the Hearth was well the flame stood a hand high and white. Now it is a thumbnail, and grey. I measure it against my thumb. I have had to start using the smaller nail.",
+					"trust": 2.0
+				},
+				{
+					"line": "The nine Sisters came here to die. Did they tell you? Not to the graves. Here. They sat on this shore in a row and watched the light, and one by one they did not get up.",
+					"trust": 3.0
+				},
+				{
+					"line": "There is a stair inside the islet. It goes down. I have never taken it. My family keeps the top. Whoever keeps the bottom has not called for us. Yet.",
+					"trust": 4.0,
+					"gives": "lamp_oil"
+				}
+			],
+			"bed": true
+		},
+		"beatrix": {
+			"name": "Beatrix Lorn",
+			"role": "Leave-taker",
+			"trade": "learned",
+			"place": "The Edge Shrine",
+			"home": "edge_shrine",
+			"at": [
+				-247.0,
+				-229.0
+			],
+			"look": {
+				"model": "characters/folk_w_elder.glb",
+				"body": "elder",
+				"skin": "w_fair_old",
+				"hair": "#8d8983",
+				"hair_piece": "Bun",
+				"dress": "noble_trailing",
+				"dye": "#7a5a1e",
+				"scale": 1.009,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"round": 0.78,
+						"almond": 0.44
+					}
+				},
+				"jewels": [
+					"Necklace",
+					"Bangle"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							-247.5,
+							-231.4,
+							"Stand",
+							8.0
+						],
+						[
+							-244.8,
+							-228.0,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							-247.5,
+							-227.9,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							-248.4,
+							-225.1,
+							"Stand",
+							7.0,
+							-247.0,
+							-228.0
+						],
+						[
+							-249.5,
+							-223.3,
+							"Talk",
+							6.0,
+							-247.0,
+							-228.0
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							-247.5,
+							-231.4,
+							"Stand",
+							8.0
+						],
+						[
+							-244.8,
+							-228.0,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							-247.5,
+							-227.9,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							-248.1,
+							-225.7,
+							"Stand",
+							20.0,
+							-247.0,
+							-228.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							-247.0,
+							-229.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Everyone who quit the Vale came past this stone and left something. I have four hundred and six keys. None of them are to anything now."
+				],
+				"first": "Are you leaving? This is where it is done. I say a few words. They are not good words, but they are the usual ones.",
+				"again": "Not leaving yet. Good. I have run out of people to say them to.",
+				"boss": {
+					"boss_keel_down": "A way out by the south, is there? Nobody will take it. People only ever leave by the way they have seen others go."
+				}
+			}
+		},
+		"hild": {
+			"name": "Hild Garrow",
+			"role": "Shepherd",
+			"trade": "field",
+			"place": "The Shepherd's Shack",
+			"home": "shepherd_shack",
+			"at": [
+				-106.5,
+				-230.5
+			],
+			"look": {
+				"model": "characters/folk_w_slim.glb",
+				"body": "slim",
+				"skin": "w_olive",
+				"hair": "#3a2618",
+				"hair_piece": "Long",
+				"dress": "shepherdess",
+				"dye": "#8a5a44",
+				"scale": 0.975,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"almond": 0.58,
+						"aquiline": 0.17,
+						"round": 0.21
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Bangles"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							-104.0,
+							-224.6,
+							"Plant",
+							8.0
+						],
+						[
+							-103.1,
+							-231.1,
+							"Harvest",
+							8.0
+						],
+						[
+							-96.4,
+							-224.9,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							-106.4,
+							-232.6,
+							"Stand",
+							7.0,
+							-106.0,
+							-230.0
+						],
+						[
+							-106.3,
+							-234.4,
+							"Talk",
+							6.0,
+							-106.0,
+							-230.0
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							-104.0,
+							-224.6,
+							"Plant",
+							8.0
+						],
+						[
+							-103.1,
+							-231.1,
+							"Harvest",
+							8.0
+						],
+						[
+							-96.4,
+							-224.9,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							-106.7,
+							-232.5,
+							"Fold_Arms",
+							20.0,
+							-106.0,
+							-230.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							-106.5,
+							-230.5,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I lamb alone, shear alone and bury alone. I talk to the dog. The dog died in spring. I have not got out of the habit."
+				],
+				"first": "If you have come about the wolves, I know. If you have come about the sheep, so do the wolves.",
+				"again": "Still walking about with all your limbs. The wolves must find you dry eating.",
+				"night": "I sit in the door with the crook across my knees. It is not much. The wolves do not know that."
+			}
+		},
+		"zofia": {
+			"name": "Zofia Wend",
+			"role": "Wheel-watcher",
+			"trade": "learned",
+			"place": "The Sunken Wheel",
+			"home": "sunken_wheel",
+			"at": [
+				296.0,
+				-41.3
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_ivory",
+				"hair": "#17120f",
+				"hair_piece": "Curls",
+				"dress": "dancer",
+				"dye": "#a03a2c",
+				"scale": 1.016,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"calm": 0.57,
+						"diamond": 0.32,
+						"gamine": 0.29
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							296.6,
+							-41.1,
+							"Stand",
+							8.0
+						],
+						[
+							293.0,
+							-41.9,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							295.0,
+							-42.3,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							307.5,
+							-19.5,
+							"Stand",
+							7.0,
+							298.0,
+							-30.0
+						],
+						[
+							307.1,
+							-17.5,
+							"Talk",
+							6.0,
+							298.0,
+							-30.0
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							296.6,
+							-41.1,
+							"Stand",
+							8.0
+						],
+						[
+							293.0,
+							-41.9,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							295.0,
+							-42.3,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							307.9,
+							-18.7,
+							"Stand",
+							20.0,
+							298.0,
+							-30.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							296.0,
+							-41.3,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I danced for my living, in a town that is under water now. Then I found a wheel that keeps better time than any drum, and I stayed to learn the step."
+				],
+				"first": "It turns. Do not look at me so. A finger's width a year. I have a mark on it, and a mark on the ground.",
+				"again": "You are back. It has not moved since. I asked it to wait for you.",
+				"rain": "When it rains the Wheel hums. Low. You feel it in the heel. Take off a boot. No? Your loss."
+			}
+		},
+		"marit": {
+			"name": "Marit Dace",
+			"role": "Ford-guide",
+			"trade": "water_edge",
+			"place": "The Wide Water Camp",
+			"home": "wide_water",
+			"at": [
+				94.9,
+				-251.1
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_rose",
+				"hair": "#b98d5a",
+				"hair_piece": "Wavy",
+				"dress": "fur_coat",
+				"dye": "#4a4f3a",
+				"scale": 1.011,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"full": 0.93,
+						"heart": 0.38,
+						"almond": 0.28
+					}
+				},
+				"jewels": [
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Lean_Rail",
+				"Stand"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							97.4,
+							-253.7,
+							"Lean_Rail",
+							9.0
+						],
+						[
+							96.1,
+							-251.7,
+							"Throw",
+							3.0
+						],
+						[
+							99.6,
+							-254.1,
+							"Stand",
+							6.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							94.9,
+							-250.9,
+							"Stand",
+							7.0,
+							93.0,
+							-254.0
+						],
+						[
+							94.0,
+							-249.6,
+							"Talk",
+							6.0,
+							93.0,
+							-254.0
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							97.4,
+							-253.7,
+							"Lean_Rail",
+							9.0
+						],
+						[
+							96.1,
+							-251.7,
+							"Throw",
+							3.0
+						],
+						[
+							99.6,
+							-254.1,
+							"Stand",
+							6.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							97.6,
+							-253.7,
+							"Fold_Arms",
+							20.0,
+							96.0,
+							-258.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							94.9,
+							-251.1,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I take people over on a rope, one at a time, and I bring the rope back. Some days that is the only part that comes back."
+				],
+				"first": "You want to cross. Everyone wants to cross. Sit down and want it for an hour, then ask me again.",
+				"again": "You crossed somewhere, I can smell the river on you. Not at my ford. I should have felt it.",
+				"rain": "Not today. Not tomorrow either, by the colour of it. Ask the ferrywoman at Riverend. She is braver, and she has a boat."
+			}
+		},
+		"solveig": {
+			"name": "Solveig Ash",
+			"role": "Shrine-keeper",
+			"trade": "sweep",
+			"place": "The Pond Shrine",
+			"home": "pond_shrine",
+			"at": [
+				-84.0,
+				115.0
+			],
+			"look": {
+				"model": "characters/folk_w_petite.glb",
+				"body": "petite",
+				"skin": "w_olive",
+				"hair": "#a5502a",
+				"hair_piece": "Bob",
+				"dress": "noble_trailing",
+				"dye": "#24503f",
+				"scale": 0.983,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"full": 0.94,
+						"aquiline": 0.42,
+						"long": 0.29
+					}
+				},
+				"jewels": [
+					"Hoops"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							-80.5,
+							114.8,
+							"Harvest",
+							7.0
+						],
+						[
+							-85.8,
+							117.8,
+							"Harvest",
+							6.0
+						],
+						[
+							-84.5,
+							114.6,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							-81.1,
+							112.4,
+							"Stand",
+							7.0,
+							-83.0,
+							115.0
+						],
+						[
+							-82.2,
+							114.2,
+							"Talk",
+							6.0,
+							-83.0,
+							115.0
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							-80.5,
+							114.8,
+							"Harvest",
+							7.0
+						],
+						[
+							-85.8,
+							117.8,
+							"Harvest",
+							6.0
+						],
+						[
+							-84.5,
+							114.6,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							-81.5,
+							112.9,
+							"Stand",
+							20.0,
+							-83.0,
+							115.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							-84.0,
+							115.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"This shrine faces the pond, not the east. Every other shrine faces east. The woman who built it said she knew where the warmth was, thank you."
+				],
+				"first": "Shoes off. No. You have none worth the name. Come as you are.",
+				"again": "Barefoot in spirit. Come.",
+				"boss": {
+					"boss_unlaid_down": "I found the altar cloth folded this morning. I do not fold it. I have never once folded it."
+				}
+			}
+		},
+		"ottoline": {
+			"name": "Ottoline Pike",
+			"role": "Road-mender",
+			"trade": "craft",
+			"place": "The Cutting",
+			"home": "the_cutting",
+			"at": [
+				-126.7,
+				-9.1
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_fair",
+				"hair": "#4b3322",
+				"hair_piece": "Waves",
+				"dress": "summer_kirtle",
+				"dye": "#8a5a7a",
+				"scale": 1.004,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"soft_square": 0.63,
+						"heart": 0.16
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangles",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							-128.8,
+							-6.9,
+							"Kneel_Work",
+							10.0,
+							-142.0,
+							-19.0
+						],
+						[
+							-123.9,
+							-14.1,
+							"Stand",
+							5.0,
+							-142.0,
+							-19.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							-139.7,
+							-0.9,
+							"Stand",
+							7.0,
+							-142.0,
+							-18.0
+						],
+						[
+							-141.3,
+							-0.8,
+							"Talk",
+							6.0,
+							-142.0,
+							-18.0
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							-128.8,
+							-6.9,
+							"Kneel_Work",
+							10.0,
+							-142.0,
+							-19.0
+						],
+						[
+							-123.9,
+							-14.1,
+							"Stand",
+							5.0,
+							-142.0,
+							-19.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							-138.8,
+							-1.0,
+							"Fold_Arms",
+							20.0,
+							-142.0,
+							-18.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							-126.7,
+							-9.1,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"One woman, one barrow, eleven miles of road. I shall never finish. That is the comfort of it."
+				],
+				"first": "Do not kick that stone. It took me a morning to decide where it goes.",
+				"again": "You walked round it. You have no idea how rarely that happens.",
+				"rain": "Now you can see where the road is wrong. Water finds every mistake I ever made, and stands in it."
+			}
+		},
+		"una": {
+			"name": "Una Farside",
+			"role": "Hearth-watcher",
+			"trade": "lamp",
+			"place": "The Far Bank Hearth",
+			"home": "far_bank",
+			"at": [
+				11.0,
+				-375.0
+			],
+			"look": {
+				"model": "characters/folk_w_middle.glb",
+				"body": "middle",
+				"skin": "w_fair_mid",
+				"hair": "#b8863a",
+				"hair_piece": "Wavy",
+				"dress": "plaid_shawl",
+				"dye": "#4d5a3c",
+				"scale": 0.973,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"soft_square": 0.94,
+						"gamine": 0.44,
+						"calm": 0.25
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Necklace"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Idle_Lantern",
+				"Stand"
+			],
+			"day": [
+				[
+					15.2,
+					[
+						[
+							16.0,
+							-375.7,
+							"Idle_Lantern",
+							7.0
+						],
+						[
+							8.6,
+							-372.7,
+							"Stand",
+							3.0
+						]
+					]
+				],
+				[
+					18.2,
+					[
+						[
+							12.0,
+							-379.7,
+							"Stand",
+							20.0,
+							14.0,
+							-378.0
+						]
+					]
+				],
+				[
+					20.7,
+					[
+						[
+							16.0,
+							-375.7,
+							"Idle_Lantern",
+							7.0
+						],
+						[
+							8.6,
+							-372.7,
+							"Idle_Lantern",
+							3.0
+						]
+					]
+				],
+				[
+					6.2,
+					[
+						[
+							11.0,
+							-375.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"This hearth is for those who make the crossing. I keep it in. In eleven years I have had four guests, and two of them were the same man."
+				],
+				"first": "You came over the river. Then you are either dead or stubborn. Sit down. I welcome both.",
+				"again": "Over again. Stubborn, then. I had wondered.",
+				"night": "A fire on the far bank at night. Do you know what that is to somebody in the water? I do. I was in the water."
+			}
+		}
+	}
+}

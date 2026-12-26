@@ -1,0 +1,22 @@
+{
+	"_comment": "W23-D. `capes`: what a cape of a suit of armour is to Wardrobe, beside data/garments.json (its item is in items_gear.json); without the built model it falls back to the plain cloak in this colour and length. `looks`: numbers for knight.gdshader (plate) and cape.gdshader (cape), by set; `all` comes first.",
+	"capes": {
+		"wayfarer_cape": {"set": "wayfarer", "colour": "#7d1c18", "length": 1.06, "fray": 0.12, "defence": 1},
+		"morrow_cape": {"set": "royal", "colour": "#1f3470", "length": 1.24, "defence": 4},
+		"ember_cloak": {"set": "ash", "colour": "#2b2624", "length": 1.18, "fray": 0.16, "defence": 4},
+		"raven_mantle": {"set": "raven", "colour": "#1c1c24", "length": 1.10, "defence": 3},
+		"hoar_mantle": {"set": "hoar", "colour": "#8fa0b0", "length": 1.20, "defence": 5},
+		"sea_half_cape": {"set": "keel", "colour": "#1f6a62", "length": 0.92, "defence": 3},
+		"saints_cape": {"set": "saint", "colour": "#ded3b6", "length": 1.24, "defence": 5}
+	},
+	"looks": {
+		"all": {"grime": 0.32, "mud_line": 0.42, "shade": 0.8, "bump": 0.85},
+		"wayfarer": {"plate": {"grime": 0.36, "mud_line": 0.5}, "cape": {"torn": 0.20, "band": 0.0, "grime": 0.34, "mud_line": 0.62, "lining": "#d8b0a8"}},
+		"royal": {"plate": {"grime": 0.14, "mud_line": 0.3, "polish": 0.7}, "cape": {"band": 0.052, "band_colour": "#c79a3e", "grime": 0.12, "mud_line": 0.3}},
+		"ash": {"plate": {"grime": 0.42, "glowing": 3.4}, "cape": {"torn": 0.30, "embers": 0.42, "glowing": 3.0, "grime": 0.3}},
+		"raven": {"plate": {"grime": 0.28}, "cape": {"torn": 0.13, "band": 0.0, "grime": 0.25}},
+		"hoar": {"plate": {"grime": 0.16, "mud_line": 0.3, "grime_colour": "#6b7480"}, "cape": {"torn": 0.05, "grime": 0.2, "grime_colour": "#c8d2da", "mud_line": 0.8}},
+		"keel": {"plate": {"grime": 0.34, "grime_colour": "#2c4a40", "damp": 0.35}, "cape": {"torn": 0.09, "band": 0.032, "band_colour": "#a8895a", "band_sheet": 3.0, "damp": 0.3, "grime": 0.25}},
+		"saint": {"plate": {"grime": 0.14, "mud_line": 0.25, "polish": 0.6}, "cape": {"band": 0.066, "band_colour": "#d9ac52", "grime": 0.12, "mud_line": 0.3}}
+	}
+}

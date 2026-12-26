@@ -1,0 +1,1622 @@
+{
+	"_comment": "W23-B. Written by tools/build_people.py from tools/people/*.txt and put on the ground by tools/place_people.gd; edit the roster, not this.",
+	"women": {
+		"ceridwen": {
+			"name": "Dame Ceridwen Vale",
+			"role": "Knight of the Lamp",
+			"trade": "watch",
+			"place": "The Castle Road",
+			"home": "morrow_camp",
+			"at": [
+				155.5,
+				-102.0
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_fair",
+				"hair": "#b8863a",
+				"hair_piece": "Wavy",
+				"dress": "lady_knight",
+				"dye": "#24503f",
+				"scale": 0.977,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"calm": 0.85,
+						"long": 0.48,
+						"gamine": 0.23
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Anklet"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					14.6,
+					[
+						[
+							159.8,
+							-105.9,
+							"Stand",
+							9.0
+						],
+						[
+							158.2,
+							-102.7,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							155.7,
+							-105.0,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					17.6,
+					[
+						[
+							145.2,
+							-98.2,
+							"Stand",
+							20.0,
+							150.0,
+							-97.0
+						]
+					]
+				],
+				[
+					20.1,
+					[
+						[
+							159.8,
+							-105.9,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							158.2,
+							-102.7,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							155.7,
+							-105.0,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					5.6,
+					[
+						[
+							155.5,
+							-102.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"The Sisters kept the lamps. We kept the Sisters. Twelve knights, sworn to nine women. I am what the arithmetic left."
+				],
+				"first": "Halt. No. Walk on, slowly. I want to see whether you cast a shadow. Good. Welcome to what is left of the Wardens.",
+				"again": "Wick. The watch is quiet, which means it is listening.",
+				"night": "I take the dark hours. A lamp-knight who sleeps at night has misunderstood the work.",
+				"boss": {
+					"boss_unlaid_down": "You put her down. Do not tell me how. Tell me whether she stood straight. She always stood straight."
+				},
+				"morning": "You slept under a Warden's cloak. Nobody has in eleven years. It is yours to borrow again."
+			},
+			"story": [
+				{
+					"line": "Our oath was short. \"Where the lamp goes, I go. Where it stops, I stand.\" We said it to the Queen, not the King. He noticed.",
+					"trust": 1.0
+				},
+				{
+					"line": "Queen Aldreth. Say it quietly. She founded the Sisterhood out of her own purse, and when the siege came she ordered the lamps kept lit and the gates opened to the villages.",
+					"trust": 2.0
+				},
+				{
+					"line": "The King shut the gates again. Then he had her name cut out of every stone in the keep. Go and look at the lintels. There is a smooth place over each door.",
+					"trust": 2.0,
+					"mark": "Castle Morrow"
+				},
+				{
+					"line": "A queen with no stone has no grave. She walked out by the sluice, and south, and under the chapel on the Sallow. We call what she became the Unlaid. We do not say it to her face.",
+					"trust": 3.0,
+					"mark": "The Sallow"
+				},
+				{
+					"line": "If you go down to her, go as a guest. She was a guest in her own house for thirty years. And take this. It was issued to me to give to the last lamp. I think it meant you.",
+					"trust": 4.0,
+					"gives": "ash_ward"
+				}
+			],
+			"bed": true,
+			"companion": {
+				"hp": 150.0,
+				"walk": 1.5,
+				"run": 8.2,
+				"prefer": 1.9,
+				"clips": {
+					"idle": "Sword_Idle",
+					"guard": "Sword_Block"
+				},
+				"moves": [
+					{
+						"id": "cut",
+						"clip": "Sword_A",
+						"windup": 0.42,
+						"active": 0.16,
+						"recovery": 0.6,
+						"damage": 17.0,
+						"reach": 2.3,
+						"arc": 110.0,
+						"max": 2.4,
+						"weight": 5.0,
+						"lunge": 1.8,
+						"next": "back"
+					},
+					{
+						"id": "back",
+						"clip": "Sword_B",
+						"windup": 0.34,
+						"active": 0.16,
+						"recovery": 0.7,
+						"damage": 15.0,
+						"reach": 2.3,
+						"arc": 120.0,
+						"max": 0.0,
+						"weight": 0.0,
+						"lunge": 1.4
+					},
+					{
+						"id": "over",
+						"clip": "Sword_Over",
+						"windup": 0.7,
+						"active": 0.16,
+						"recovery": 0.9,
+						"damage": 26.0,
+						"reach": 2.4,
+						"arc": 60.0,
+						"max": 2.8,
+						"weight": 2.0,
+						"lunge": 2.2,
+						"cooldown": 5.0
+					}
+				],
+				"kind": "fighter",
+				"right": "sword",
+				"left": "shield",
+				"remarks": {
+					"The Mere Graves": "Nine of mine to guard, and I guard them lying down. Stand a moment. Thank you.",
+					"The Sallow": "She is under that hill. I was not let in to stand her vigil. I have stood it out here instead.",
+					"The Keel": "Hadrec's rock. He taught me the shield. I shall not thank him for it today."
+				}
+			}
+		},
+		"hesper": {
+			"name": "Hesper Quillon",
+			"role": "Scholar of the Lintels",
+			"trade": "learned",
+			"place": "The Castle Road",
+			"home": "morrow_camp",
+			"at": [
+				146.0,
+				-103.0
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_gold",
+				"hair": "#1f1814",
+				"hair_piece": "Long",
+				"dress": "scholar",
+				"dye": "#3a3f4a",
+				"scale": 0.984,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"heart": 0.59,
+						"soft_square": 0.44,
+						"long": 0.22
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangles",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							145.0,
+							-102.5,
+							"Stand",
+							8.0
+						],
+						[
+							146.3,
+							-105.0,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							147.2,
+							-101.8,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							147.1,
+							-100.5,
+							"Stand",
+							7.0,
+							147.8,
+							-100.5
+						],
+						[
+							145.1,
+							-100.0,
+							"Talk",
+							6.0,
+							147.8,
+							-100.5
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							145.0,
+							-102.5,
+							"Stand",
+							8.0
+						],
+						[
+							146.3,
+							-105.0,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							147.2,
+							-101.8,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							149.8,
+							-100.6,
+							"Fold_Arms",
+							20.0,
+							150.0,
+							-97.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							146.0,
+							-103.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I copy what the keep's stones say before they finish falling. One hundred and twelve inscriptions. In every one, the same gap."
+				],
+				"first": "Do you read? Do not be modest, it wastes my day. Good. Then you are the second person within a mile.",
+				"again": "I have a new rubbing. Sit. You will not understand it. Neither do I. It is more companionable with two.",
+				"rain": "Rain. Paper weather, the bad kind. I shall talk instead of write. You have been warned."
+			},
+			"story": [
+				{
+					"line": "Kings of Morrow, listed over the great door. Fourteen names. Between the ninth and the tenth the mason left a hand's width. Masons do not leave a hand's width.",
+					"trust": 1.0
+				},
+				{
+					"line": "I took a rubbing with charcoal and a wet thumb. What is cut away leaves a ghost. A crowned A, and seven letters.",
+					"trust": 2.0,
+					"mark": "Castle Morrow"
+				},
+				{
+					"line": "She reigned eleven years between two men, and the stones were made to say the men touched. The siege tally in the camp still counts her bread ration. Nobody remembered to erase the bread.",
+					"trust": 3.0,
+					"mark": "The Siege Ground"
+				},
+				{
+					"line": "Here. My fair copy of the great lintel, with the gap filled in. If the keep comes down, this is the keep. Do not get it wet. You are wax, you will manage.",
+					"trust": 4.0,
+					"gives": "bitterroot_tonic"
+				}
+			]
+		},
+		"isaura": {
+			"name": "Lady Isaura Dellamere",
+			"role": "Queen's Envoy",
+			"trade": "noble",
+			"place": "The Castle Road",
+			"home": "morrow_camp",
+			"at": [
+				145.2,
+				-98.0
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_olive",
+				"hair": "#a5502a",
+				"hair_piece": "Waves",
+				"dress": "noble_mantle",
+				"dye": "#7a5a1e",
+				"scale": 1.011,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"gamine": 0.57,
+						"almond": 0.49,
+						"soft_square": 0.27
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							155.4,
+							-103.3,
+							"Stand",
+							8.0
+						],
+						[
+							160.4,
+							-104.4,
+							"Walk_Formal",
+							1.0
+						],
+						[
+							157.6,
+							-104.4,
+							"Fold_Arms",
+							7.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							148.6,
+							-100.5,
+							"Talk",
+							7.0,
+							147.8,
+							-100.5
+						],
+						[
+							148.1,
+							-102.5,
+							"Fold_Arms",
+							6.0,
+							147.8,
+							-100.5
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							155.4,
+							-103.3,
+							"Stand",
+							8.0
+						],
+						[
+							160.4,
+							-104.4,
+							"Walk_Formal",
+							1.0
+						],
+						[
+							157.6,
+							-104.4,
+							"Fold_Arms",
+							7.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							145.4,
+							-98.1,
+							"Stand",
+							20.0,
+							150.0,
+							-97.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							145.2,
+							-98.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I carry a sealed letter. I was to deliver it \"when the lamps are relit\". The instruction did not allow for their going out."
+				],
+				"first": "I am an envoy. Kindly do not ask whose. It has been some time, and the answer has become awkward.",
+				"again": "You return. I have nothing new to report. I say so to everyone, it is the profession.",
+				"night": "An envoy does not sleep on the road. An envoy rests her eyes, upright, and denies it.",
+				"boss": {
+					"boss_unlaid_down": "Then I may break the seal. I find I am in no hurry. I have carried it longer than I knew her."
+				}
+			},
+			"story": [
+				{
+					"line": "The seal is a crowned A in black wax. Thirty years unbroken. I have re-warmed the edges twice. That is permitted. I looked it up.",
+					"trust": 1.0
+				},
+				{
+					"line": "It is addressed \"To whoever carries the flame back\". Not to a king. Not to a sister. To whoever. She had a low opinion of prophecy and a high one of walking.",
+					"trust": 2.0
+				},
+				{
+					"line": "I was told the first line, in case the letter was lost. \"You owe this country nothing. Light it anyway.\" I have never decided whether that is an order.",
+					"trust": 3.0
+				},
+				{
+					"line": "I shall not open it for you. But I shall walk as far as the pond the day you go down, and read it to the water. An envoy delivers.",
+					"trust": 4.0,
+					"gives": "heather_honey"
+				}
+			]
+		},
+		"maelis": {
+			"name": "Dame Maelis Thorne",
+			"role": "Knight of the Lamp",
+			"trade": "watch",
+			"place": "The Castle Road",
+			"home": "morrow_camp",
+			"at": [
+				158.7,
+				-102.9
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_ebony",
+				"hair": "#17120f",
+				"hair_piece": "Curly",
+				"dress": "harness_gown",
+				"dye": "#1f3a5f",
+				"scale": 1.019,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"diamond": 0.84,
+						"long": 0.48,
+						"soft_square": 0.27
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Necklace"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					15.2,
+					[
+						[
+							162.6,
+							-102.9,
+							"Stand",
+							9.0
+						],
+						[
+							153.8,
+							-102.2,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							158.8,
+							-107.4,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					18.2,
+					[
+						[
+							146.5,
+							-102.1,
+							"Fold_Arms",
+							20.0,
+							150.0,
+							-97.0
+						]
+					]
+				],
+				[
+					20.7,
+					[
+						[
+							162.6,
+							-102.9,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							153.8,
+							-102.2,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							158.8,
+							-107.4,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					6.2,
+					[
+						[
+							158.7,
+							-102.9,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I was a squire when the lamps went out. I was knighted in the dark, by a woman who could not find my shoulder."
+				],
+				"first": "Ceridwen talks. I do not. Between us you will get a fair account.",
+				"again": "Wick. Good.",
+				"rain": "Rain rusts. Rust teaches. I have learned a great deal."
+			},
+			"companion": {
+				"hp": 150.0,
+				"walk": 1.5,
+				"run": 8.2,
+				"prefer": 1.9,
+				"clips": {
+					"idle": "Sword_Idle",
+					"guard": "Sword_Block"
+				},
+				"moves": [
+					{
+						"id": "cut",
+						"clip": "Sword_A",
+						"windup": 0.42,
+						"active": 0.16,
+						"recovery": 0.6,
+						"damage": 17.0,
+						"reach": 2.3,
+						"arc": 110.0,
+						"max": 2.4,
+						"weight": 5.0,
+						"lunge": 1.8,
+						"next": "back"
+					},
+					{
+						"id": "back",
+						"clip": "Sword_B",
+						"windup": 0.34,
+						"active": 0.16,
+						"recovery": 0.7,
+						"damage": 15.0,
+						"reach": 2.3,
+						"arc": 120.0,
+						"max": 0.0,
+						"weight": 0.0,
+						"lunge": 1.4
+					},
+					{
+						"id": "over",
+						"clip": "Sword_Over",
+						"windup": 0.7,
+						"active": 0.16,
+						"recovery": 0.9,
+						"damage": 26.0,
+						"reach": 2.4,
+						"arc": 60.0,
+						"max": 2.8,
+						"weight": 2.0,
+						"lunge": 2.2,
+						"cooldown": 5.0
+					}
+				],
+				"kind": "fighter",
+				"right": "greatsword",
+				"remarks": {
+					"Castle Morrow": "I have not been through that gate since it shut on her. After you.",
+					"The Cinder": "Warm ground. My feet do not trust it."
+				}
+			}
+		},
+		"rohese": {
+			"name": "Rohese Barrow",
+			"role": "Camp Cook",
+			"trade": "craft",
+			"place": "The Castle Road",
+			"home": "morrow_camp",
+			"at": [
+				143.7,
+				-96.6
+			],
+			"look": {
+				"model": "characters/folk_w_round.glb",
+				"body": "round",
+				"skin": "w_rose",
+				"hair": "#17120f",
+				"hair_piece": "Pixie",
+				"dress": "orchard_wrap",
+				"dye": "#6b7a3a",
+				"scale": 1.017,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"soft_square": 0.89,
+						"aquiline": 0.48,
+						"calm": 0.3
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							144.4,
+							-97.4,
+							"Kneel_Work",
+							10.0,
+							147.0,
+							-94.0
+						],
+						[
+							143.1,
+							-96.3,
+							"Stand",
+							5.0,
+							147.0,
+							-94.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							141.3,
+							-102.5,
+							"Stand",
+							7.0,
+							141.1,
+							-101.8
+						],
+						[
+							140.2,
+							-100.7,
+							"Talk",
+							6.0,
+							141.1,
+							-101.8
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							144.4,
+							-97.4,
+							"Kneel_Work",
+							10.0,
+							147.0,
+							-94.0
+						],
+						[
+							143.1,
+							-96.3,
+							"Stand",
+							5.0,
+							147.0,
+							-94.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							152.5,
+							-101.4,
+							"Stand",
+							20.0,
+							150.0,
+							-97.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							143.7,
+							-96.6,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I fed the siege. Both sides, near the end. Nobody noticed. Hungry men do not look up at the ladle."
+				],
+				"first": "One pot, one ladle, no choice. You will find it simplifies the evening.",
+				"again": "You have the look of somebody who walked past three meals. Bowl.",
+				"night": "The pot stays on all night. The watch eats when it can. So may you.",
+				"morning": "You were out like a pinched wick. There is barley. It is yesterday's and none the worse."
+			},
+			"bed": true
+		},
+		"avice": {
+			"name": "Avice Marsh",
+			"role": "Laundress",
+			"trade": "sweep",
+			"place": "The Castle Road",
+			"home": "morrow_camp",
+			"at": [
+				144.0,
+				-99.0
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_olive",
+				"hair": "#3a2618",
+				"hair_piece": "Curls",
+				"dress": "summer_kirtle",
+				"dye": "#a8583a",
+				"scale": 1.013,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"long": 0.92,
+						"gamine": 0.42,
+						"soft_square": 0.27
+					}
+				},
+				"jewels": [
+					"Drops"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							142.1,
+							-97.6,
+							"Harvest",
+							7.0
+						],
+						[
+							142.8,
+							-102.7,
+							"Harvest",
+							6.0
+						],
+						[
+							145.8,
+							-98.8,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							142.3,
+							-100.9,
+							"Talk",
+							7.0,
+							141.1,
+							-101.8
+						],
+						[
+							139.1,
+							-102.2,
+							"Fold_Arms",
+							6.0,
+							141.1,
+							-101.8
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							142.1,
+							-97.6,
+							"Harvest",
+							7.0
+						],
+						[
+							142.8,
+							-102.7,
+							"Harvest",
+							6.0
+						],
+						[
+							145.8,
+							-98.8,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							142.5,
+							-95.8,
+							"Fold_Arms",
+							20.0,
+							150.0,
+							-97.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							144.0,
+							-99.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I wash for two knights and an envoy. The envoy's linen has a crown stitched in the hem. I wash it face down."
+				],
+				"first": "If it is blood, cold water. If it is ash, do not bother. If it is wax, I have no idea, you are my first.",
+				"again": "Still clean, more or less. You walk carefully. I approve of it in a customer.",
+				"rain": "The sky rinses, I wring. We have an arrangement."
+			}
+		},
+		"sabine": {
+			"name": "Sabine Okoro",
+			"role": "Field Surgeon",
+			"trade": "herb",
+			"place": "The Castle Road",
+			"home": "morrow_camp",
+			"at": [
+				154.0,
+				-106.0
+			],
+			"look": {
+				"model": "characters/folk_w_slim.glb",
+				"body": "slim",
+				"skin": "w_umber",
+				"hair": "#1f1814",
+				"hair_piece": "Waves",
+				"dress": "orchard_wrap",
+				"dye": "#a8583a",
+				"scale": 0.975,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"full": 0.86,
+						"long": 0.41,
+						"gamine": 0.3
+					}
+				},
+				"jewels": [
+					"Drops"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Nod"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							151.3,
+							-104.5,
+							"Kneel_Work",
+							9.0
+						],
+						[
+							154.3,
+							-108.4,
+							"Harvest",
+							6.0
+						],
+						[
+							154.1,
+							-105.3,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							150.8,
+							-105.7,
+							"Stand",
+							7.0,
+							150.2,
+							-106.2
+						],
+						[
+							149.7,
+							-103.9,
+							"Talk",
+							6.0,
+							150.2,
+							-106.2
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							151.3,
+							-104.5,
+							"Kneel_Work",
+							9.0
+						],
+						[
+							154.3,
+							-108.4,
+							"Harvest",
+							6.0
+						],
+						[
+							154.1,
+							-105.3,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							148.2,
+							-101.1,
+							"Stand",
+							20.0,
+							150.0,
+							-97.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							154.0,
+							-106.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I learned on the siege lines. I can take off a leg in a minute and I have never once been thanked in under a month."
+				],
+				"first": "Anything broken? Bleeding? Loose? No? Then you are the healthiest thing I have examined this year.",
+				"again": "Turn round. Walk. Good. Whatever you are doing, keep doing it in that direction.",
+				"boss": {
+					"boss_keel_down": "Hadrec. I set his arm once. He did not make a sound. I thought well of him for a week."
+				}
+			}
+		},
+		"kestrel": {
+			"name": "Kestrel Ashby",
+			"role": "Archer of the Wall-walk",
+			"trade": "watch",
+			"place": "The Castle Road",
+			"home": "morrow_camp",
+			"at": [
+				162.0,
+				-106.0
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_rose",
+				"hair": "#b98d5a",
+				"hair_piece": "Waves",
+				"dress": "bow_maiden",
+				"dye": "#4a5238",
+				"scale": 0.998,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"aquiline": 0.85,
+						"long": 0.38,
+						"full": 0.22
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangle"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					15.0,
+					[
+						[
+							157.1,
+							-106.0,
+							"Stand",
+							9.0
+						],
+						[
+							155.2,
+							-106.9,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							161.0,
+							-103.0,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					18.0,
+					[
+						[
+							150.3,
+							-100.9,
+							"Fold_Arms",
+							20.0,
+							150.0,
+							-97.0
+						]
+					]
+				],
+				[
+					20.5,
+					[
+						[
+							157.1,
+							-106.0,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							155.2,
+							-106.9,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							161.0,
+							-103.0,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					6.0,
+					[
+						[
+							162.0,
+							-106.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I kept the wall-walk until there was no wall under it. Now I keep the road. A road is a wall lying down."
+				],
+				"first": "I saw you from the ridge an hour ago. You scuff your left foot. It carries.",
+				"again": "Left foot. Still. I heard you before I saw you, and I see everything.",
+				"night": "Night shooting is listening. Stand still and I will show you. Stiller."
+			},
+			"companion": {
+				"hp": 95.0,
+				"walk": 1.5,
+				"run": 8.4,
+				"prefer": 11.0,
+				"clips": {
+					"idle": "Stand"
+				},
+				"moves": [
+					{
+						"id": "loose",
+						"clip": "Idle_Gun_Pointing",
+						"windup": 0.9,
+						"active": 0.1,
+						"recovery": 0.8,
+						"damage": 15.0,
+						"reach": 0.0,
+						"arc": 0.0,
+						"min": 4.5,
+						"max": 22.0,
+						"weight": 5.0,
+						"lunge": 0.0,
+						"shot": {
+							"speed": 24.0,
+							"drop": 2.0,
+							"model": "items/arrow.glb"
+						},
+						"cooldown": 1.2
+					},
+					{
+						"id": "kick",
+						"clip": "Kick_Right",
+						"windup": 0.4,
+						"active": 0.14,
+						"recovery": 0.8,
+						"damage": 8.0,
+						"reach": 1.8,
+						"arc": 80.0,
+						"max": 1.8,
+						"weight": 5.0,
+						"lunge": 1.0
+					}
+				],
+				"kind": "archer",
+				"right": "bow",
+				"remarks": {
+					"The Green Watch": "Good tower. Nobody on it. I should like that fixed.",
+					"The Spine": "I could put an arrow across that water, if there were anything on the far side worth it."
+				}
+			}
+		},
+		"petronel": {
+			"name": "Petronel Gray",
+			"role": "Armourer",
+			"trade": "smith",
+			"place": "The Castle Road",
+			"home": "morrow_camp",
+			"at": [
+				140.6,
+				-92.5
+			],
+			"look": {
+				"model": "characters/folk_w_matron.glb",
+				"body": "matron",
+				"skin": "w_fair_mid",
+				"hair": "#6e3519",
+				"hair_piece": "Wavy",
+				"dress": "smith_apron",
+				"dye": "#4a4e50",
+				"scale": 1.02,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"almond": 0.94,
+						"long": 0.38,
+						"heart": 0.28
+					}
+				},
+				"jewels": [
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Fold_Arms",
+				"Stand"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							141.2,
+							-93.3,
+							"Chop",
+							9.0,
+							143.0,
+							-90.0
+						],
+						[
+							141.4,
+							-95.2,
+							"Stand",
+							3.0,
+							143.0,
+							-90.0
+						],
+						[
+							139.0,
+							-95.8,
+							"Chop",
+							7.0,
+							143.0,
+							-90.0
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							149.1,
+							-107.1,
+							"Talk",
+							7.0,
+							150.2,
+							-106.2
+						],
+						[
+							147.6,
+							-106.1,
+							"Fold_Arms",
+							6.0,
+							150.2,
+							-106.2
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							141.2,
+							-93.3,
+							"Chop",
+							9.0,
+							143.0,
+							-90.0
+						],
+						[
+							141.4,
+							-95.2,
+							"Stand",
+							3.0,
+							143.0,
+							-90.0
+						],
+						[
+							139.0,
+							-95.8,
+							"Chop",
+							7.0,
+							143.0,
+							-90.0
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							143.7,
+							-98.5,
+							"Stand",
+							20.0,
+							150.0,
+							-97.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							140.6,
+							-92.5,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I keep two harnesses bright for two knights. Twelve stands in the shed. Ten of them I oil for nobody."
+				],
+				"first": "That is not armour, that is an opinion. Stand still, let me see what can be done.",
+				"again": "You came back with the same dents. Sensible. New ones are how I earn.",
+				"rain": "Oil day, then. Everything gets oil. You, if you stand there long enough."
+			}
+		},
+		"elowen": {
+			"name": "Lady Elowen Morrow",
+			"role": "Last of the Name",
+			"trade": "noble",
+			"place": "The Castle Road",
+			"home": "morrow_camp",
+			"at": [
+				150.0,
+				-104.0
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_fair",
+				"hair": "#94683c",
+				"hair_piece": "Long",
+				"dress": "court_brocade",
+				"dye": "#6b1f2a",
+				"scale": 0.98,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"soft_square": 0.62,
+						"round": 0.43,
+						"almond": 0.27
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Bangles"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							152.8,
+							-103.8,
+							"Stand",
+							8.0
+						],
+						[
+							156.7,
+							-108.1,
+							"Walk_Formal",
+							1.0
+						],
+						[
+							162.9,
+							-104.5,
+							"Fold_Arms",
+							7.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							142.4,
+							-95.5,
+							"Stand",
+							7.0,
+							145.7,
+							-95.3
+						],
+						[
+							143.2,
+							-96.9,
+							"Talk",
+							6.0,
+							145.7,
+							-95.3
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							152.8,
+							-103.8,
+							"Stand",
+							8.0
+						],
+						[
+							156.7,
+							-108.1,
+							"Walk_Formal",
+							1.0
+						],
+						[
+							162.9,
+							-104.5,
+							"Fold_Arms",
+							7.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							154.3,
+							-101.7,
+							"Fold_Arms",
+							20.0,
+							150.0,
+							-97.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							150.0,
+							-104.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"My great-uncle was the King who shut the gates. I was raised to be proud of him. Then I learned to read, and that was that."
+				],
+				"first": "Yes, that Morrow. No, I do not want it back. Have you seen it? It is mostly staircase.",
+				"again": "The pilgrim. I was told you had gone up to the castle. And here you are, not ennobled. Wise.",
+				"boss": {
+					"boss_unlaid_down": "My great-aunt, then, by marriage. At rest. I shall wear black. I have, as it happens, nothing else left."
+				}
+			}
+		}
+	}
+}

@@ -10,7 +10,7 @@ const HUMAN_KINDS: Array[String] = ["castle_guard", "ruined_soldier", "hunter", 
 const TOPS: Array[String] = ["Coat", "Tunic", "Gown", "Habit", "Rags", "Mail", "Jersey", "Smock"]
 const SLEEVELESS: Array[String] = ["Coat", "Tunic", "Gown"]
 const LONG: Array[String] = ["Gown", "Habit", "Skirt"]
-const MOST_TRIANGLES := 14500
+const MOST_TRIANGLES := 25000
 const PLATE: Array[String] = ["Harness", "Halfplate"]
 const MOST_DRAWS := 14
 

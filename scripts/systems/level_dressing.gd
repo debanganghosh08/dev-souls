@@ -37,6 +37,7 @@ class_name LevelDressing
 ##   levels cast) · rock {tint, saturation, moss} (opaque scans greyed and mossed on top,
 ##   dressing_rock.gdshader) · tint [r, g, b] (plant cards). scripts/systems/dressing_materials.gd wires both.
 
+const Reading := preload("res://scripts/systems/reading.gd")
 const WORLD_LAYER := 1
 const DEFAULT_RANGE_END := 90.0
 const COLLIDER_SHRINK := 0.85
@@ -310,7 +311,7 @@ func build(data: Dictionary) -> void:
 	for set: Variant in data.get("sets", []):
 		var model: String = str((set as Dictionary).get("model", "")) if set is Dictionary else ""
 		if threaded and model != "" and not _requested.has(model) and not ResourceLoader.has_cached(model) and ResourceLoader.exists(model):
-			if ResourceLoader.load_threaded_request(model, "", true) == OK:
+			if Reading.request(model, true) == OK:
 				_requested[model] = true
 	# Meshes first (a rule set needs its piece's size), then the old sets in file order on the one shared
 	# RNG, then the rule sets on the worker threads, then everything registered in file order.

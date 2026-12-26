@@ -4,7 +4,7 @@
 - **Double-click `play.bat`** in the project root — finds Godot and runs the game. Nothing else needed.
 - To tune values live, double-click **`project.godot`** to open the editor, then press **▶ Play** (F5).
 - Controls: WASD move · mouse look · Shift sprint · Space dodge · E interact · LMB/RMB light/heavy attack ·
-  Tab inventory · T torch up/down in the left hand · hold Ctrl guard (with a shield) · Q use the ready item · R next ready item · Esc pause · F3 debug readout. Title screen → **New Journey**.
+  Tab inventory · T torch up/down in the left hand · hold Ctrl guard (with a shield) · Q use the ready item · R next ready item · K (pad X) kiss a beloved beside you, held an embrace · N (pad LB) a kind no · Esc pause · F3 debug readout. Horses: E mount / dismount · WASD ride (canter) · Shift gallop · Ctrl walk · F jump · LMB a blow to the side · H whistle for your horse. Title screen → **New Journey**.
 - **If models are missing** (errors about `res://assets/...` not found), the git-ignored art is absent or
   incomplete: run `node tools/fetch-assets.mjs` to restore it from the tracked manifest (~267 MB), then
   `--headless --import` once.

@@ -6,6 +6,7 @@ extends RefCounted
 ## The boxes are in the character mesh's bind pose, in metres: arms out along X, height up, -front to the
 ## front (the glb's own axes: x, front-is-minus-y, z up, all in hundredths of a metre).
 
+const Knight := preload("res://scripts/systems/knight_kit.gd")
 const METRE := 0.01
 ## piece -> {"from": mesh node, "boxes": [[min, max]], "grow": metres}; min and max are (|x|, y, z).
 const CUTS := {
@@ -21,6 +22,13 @@ const CUTS := {
 ## model is not there.
 static func make(skeleton: Skeleton3D, piece: String, definition: Dictionary, material: Material) -> Array[MeshInstance3D]:
 	var out: Array[MeshInstance3D] = []
+	# a suit of its own (W23-D), when it was built and the body is the one it was built on
+	if definition.has("set") and HumanLook.is_human(skeleton):
+		var suit: MeshInstance3D = Knight.worn(definition, piece)
+		if suit != null:
+			suit.name = "Armour_" + piece
+			out.append(suit)
+			return out
 	var key: String = piece
 	if piece == "head" and str(definition.get("cloth", "")) == "iron":
 		key = "head_iron"

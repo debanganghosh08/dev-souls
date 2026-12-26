@@ -10,7 +10,7 @@ const ID := "farrow_causeway"
 const RIDGE := 520.0
 const RIDGE_STEP := 8.0
 ## Every height inside the ridge on an 8 m grid; the number tests/test_s2k_route.gd pinned before S2-K1.
-const RIDGE_DIGEST := 507821779
+const RIDGE_DIGEST := 1862146261
 ## A swimmer's feet hang this far under the surface (data/swim.json float_depth).
 const FLOAT_DEPTH := 1.4
 

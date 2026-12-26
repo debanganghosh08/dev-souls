@@ -1,0 +1,17 @@
+{
+	"_comment": "W30: the skins and eyes of the men (scripts/systems/men_look.gd). paint: numbers and colours of men_skin.gdshader; brows: 0 worn, 1 heavy, 2 thin, 3 bushy (without it each man has his own).",
+	"skins": {
+		"man_worn": {"paint": {"skin": "#c4967c", "flush": "#a3563f", "blush": 0.28, "lips": "#83503f", "age": 0.35, "shaved": 0.24}},
+		"lad": {"paint": {"skin": "#d2a48b", "flush": "#b86a55", "blush": 0.31, "lips": "#985c4a", "age": 0.0, "shaved": 0.1, "freckles": 0.35}},
+		"man_burnt": {"paint": {"skin": "#a97355", "flush": "#8a4230", "blush": 0.31, "lips": "#6c3c2f", "age": 0.45, "shaved": 0.26}},
+		"man_old": {"brows": 3, "paint": {"skin": "#c79c86", "flush": "#ab5f4d", "blush": 0.37, "lips": "#845445", "age": 1.0, "shaved": 0.16, "unevenness": 1.5}},
+		"traveller": {"brows": 1, "paint": {"skin": "#b98a6e", "flush": "#9a4c38", "blush": 0.30, "lips": "#7a4838", "age": 0.45, "shaved": 0.2}},
+		"corpse": {"paint": {"skin": "#8a8c7e", "flush": "#5d4a4c", "blush": 0.22, "lips": "#5f5358", "age": 0.7, "shaved": 0.2, "unevenness": 1.7, "scatter": 0.05, "lid_much": 0.9}}
+	},
+	"eyes": {
+		"": [{"iris": "#6c8088", "iris_inner": "#8d8a70"}, {"iris": "#5d7a8e", "iris_inner": "#7f8f94"}, {"iris": "#6d7a5a", "iris_inner": "#8a7748"}],
+		"brown": [{"iris": "#5a3a22", "iris_inner": "#7a5230", "white": "#b9aea6"}, {"iris": "#4a2e1c", "iris_inner": "#664022"}, {"iris": "#6a4c2a", "iris_inner": "#86653a"}],
+		"traveller": [{"iris": "#5d7a8e", "iris_inner": "#7f8f94"}],
+		"dead": [{"iris": "#a3a79f", "iris_inner": "#b9bbb0", "white": "#a9a698", "pupil": 0.15}]
+	}
+}

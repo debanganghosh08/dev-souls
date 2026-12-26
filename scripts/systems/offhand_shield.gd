@@ -17,9 +17,12 @@ const STRAP_TURN := -0.6
 const GRIP_OFF := 0.02
 const FIST_AHEAD := 0.085
 ## From the middle of the board to the middle of the fist behind it.
-const DEPTH := {"barrel_lid": 0.060, "round_shield": 0.040, "sluice_door": 0.068, "keel_kite": 0.060}
+const DEPTH := {"barrel_lid": 0.060, "round_shield": 0.040, "sluice_door": 0.068, "keel_kite": 0.060,
+		"wayfarer_shield": 0.012, "scallop_shield": 0.008, "morrow_sunshield": 0.006, "saints_mirror": 0.022}
 ## A lowered arm is drawn by the weight of the shield to the outer side of its straps.
 const SAG := 0.02
+## A raised shield stands this much farther off an arm in gauntlets: elbow wings and cuffs would come through its face.
+const PLATED := 0.036
 ## Slung: centre between the shoulder blades, face to the rear, tipped as a strap would tip it.
 const SLUNG := Vector3(0.02, 1.13, 0.2)
 const SLUNG_TIP_DEG := 24.0
@@ -37,6 +40,7 @@ var _model: Node3D = null
 var _round: bool = false
 var _depth: float = 0.06
 var _guard: float = 0.0
+var _plated: float = 0.0
 var _slung: float = 0.0
 
 
@@ -73,7 +77,10 @@ func show_item(id: StringName, definition: Dictionary) -> void:
 func _process(delta: float) -> void:
 	var guards: bool = _player != null and _player.has_method(&"is_guarding") and _player.is_guarding()
 	var climbs: bool = _player != null and _player.has_method(&"get_climb") and _player.get_climb() != null and _player.get_climb().active
-	var carries: bool = not guards and (climbs or (_torch != null and _torch.is_raised()))
+	var carries: bool = not guards and (climbs or (_torch != null and (_torch.is_raised() or _torch.holds_haft())))
+	if guards and _guard <= 0.0:
+		var clothes: Node = get_node_or_null(^"../Wardrobe")
+		_plated = PLATED if clothes != null and clothes.armour_pieces().has("hands") else 0.0
 	_guard = move_toward(_guard, 1.0 if guards else 0.0, delta * EASE_PER_SEC)
 	_slung = move_toward(_slung, 1.0 if carries else 0.0, delta * EASE_PER_SEC)
 	transform = strapped(smoothstep(0.0, 1.0, _guard)).interpolate_with(_on_back(), smoothstep(0.0, 1.0, _slung))
@@ -97,7 +104,7 @@ static func slung() -> Transform3D:
 func strapped(guard: float) -> Transform3D:
 	var arm: Array[Vector3] = _forearm()
 	var face: Vector3 = FACE_DOWN.lerp(FACE_GUARD, guard)
-	return seat(arm[0], arm[1], face, Vector3.UP.lerp((arm[0] - arm[1]).normalized(), 1.0 - guard), _depth - SAG * (1.0 - guard), _round)
+	return seat(arm[0], arm[1], face, Vector3.UP.lerp((arm[0] - arm[1]).normalized(), 1.0 - guard), _depth - SAG * (1.0 - guard) + _plated * guard, _round)
 
 
 ## Where a shield sits whose straps are on the forearm from `elbow` to `fist`: its board lies along that arm, facing as

@@ -11,7 +11,7 @@ const MAX_WALK_DEG := 45.0
 const RIDGE := 520.0
 const RIDGE_STEP := 8.0
 ## Every height inside the ridge on an 8 m grid; the number tests/test_s2k_route.gd pinned before S2-K1.
-const RIDGE_DIGEST := 507821779
+const RIDGE_DIGEST := 1862146261
 
 var _hf: Heightfield
 var _water: Water

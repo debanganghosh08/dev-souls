@@ -102,9 +102,15 @@ func setup(id: String, seed_value: int = 0) -> bool:
 	if kind.is_empty():
 		push_warning("Enemy: no kind '%s' in %s" % [id, EnemyTable.PATH])
 		return false
+	fit(EnemyTable.moves(id), seed_value)
+	return true
+
+
+## Takes its measure from `kind`: setup's second half, for a body whose kind is not in the table (romance/duellist.gd).
+func fit(moves: Array[EnemyMove], seed_value: int = 0) -> void:
 	max_health = float(kind.get("hp", 50.0))
 	sync_health()
-	brain.setup(kind, EnemyTable.moves(id), seed_value if seed_value != 0 else randi())
+	brain.setup(kind, moves, seed_value if seed_value != 0 else randi())
 	_radius = float(kind.get("radius", 0.4))
 	girth = maxf(_radius - 0.45, 0.0)
 	_tall = float(kind.get("height", 1.8))
@@ -113,7 +119,6 @@ func setup(id: String, seed_value: int = 0) -> bool:
 	_turn = float(kind.get("turn", 5.0))
 	_clips = kind.get("clips", {})
 	_size = float((kind.get("look", {}) as Dictionary).get("scale", 1.0))
-	return true
 
 
 func _ready() -> void:

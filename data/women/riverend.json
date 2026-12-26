@@ -1,0 +1,1442 @@
+{
+	"_comment": "W23-B. Written by tools/build_people.py from tools/people/*.txt and put on the ground by tools/place_people.gd; edit the roster, not this.",
+	"women": {
+		"odalys": {
+			"name": "Odalys Ferren",
+			"role": "Ferrywoman",
+			"trade": "water_edge",
+			"place": "Riverend",
+			"home": "riverside_07",
+			"at": [
+				-76.2,
+				-279.1
+			],
+			"look": {
+				"model": "characters/folk_w_petite.glb",
+				"body": "petite",
+				"skin": "w_amber",
+				"hair": "#1f1814",
+				"hair_piece": "Curls",
+				"dress": "travel_hood",
+				"dye": "#44505a",
+				"scale": 1.01,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"calm": 0.92,
+						"almond": 0.4,
+						"heart": 0.3
+					}
+				}
+			},
+			"idle": [
+				"Lean_Rail",
+				"Stand"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							-70.1,
+							-289.5,
+							"Lean_Rail",
+							9.0
+						],
+						[
+							-68.0,
+							-285.7,
+							"Throw",
+							3.0
+						],
+						[
+							-71.6,
+							-286.4,
+							"Stand",
+							6.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							-70.3,
+							-273.8,
+							"Stand",
+							7.0,
+							-70.2,
+							-272.5
+						],
+						[
+							-68.9,
+							-273.0,
+							"Talk",
+							6.0,
+							-70.2,
+							-272.5
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							-70.1,
+							-289.5,
+							"Lean_Rail",
+							9.0
+						],
+						[
+							-68.0,
+							-285.7,
+							"Throw",
+							3.0
+						],
+						[
+							-71.6,
+							-286.4,
+							"Stand",
+							6.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							-77.4,
+							-268.5,
+							"Stand",
+							20.0,
+							-80.0,
+							-267.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							-76.2,
+							-279.1,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"My mother poled this ferry, and hers. We do not own it. A ferry is owned by the bank it is going to."
+				],
+				"first": "The river takes whoever tries the crossing. I am the exception. You may be another. We shall see what the river thinks.",
+				"again": "Wick. The river has not had you yet. It asked.",
+				"rain": "Rain on the river is the river talking to itself. I do not interrupt. Nor should you, in a small boat.",
+				"night": "I do not cross at night. I did once. I brought back one more than I took.",
+				"boss": {
+					"boss_keel_down": "The Keel is open water again? Then I could take the long way, by the sea. I shall not. But I could, and I shall think about it all winter."
+				},
+				"morning": "Awake? The mist is on, so nobody is going anywhere. Eat. The river will keep."
+			},
+			"story": [
+				{
+					"line": "I carried the nine. Not together. One a season, each to her lamp. They paid in lamp-oil, and I still have every jar. I never opened one. It seemed like spending a person.",
+					"trust": 1.0
+				},
+				{
+					"line": "The last crossing I made for them was the other way. All nine, one boat, lying down. I have never had the ferry sit so level.",
+					"trust": 2.0,
+					"mark": "Riverend"
+				},
+				{
+					"line": "A tenth came down to the bank that same night. A woman, alone, no lamp. She had no coin, so she paid with a ring. Then she walked into the reeds, going south.",
+					"trust": 3.0
+				},
+				{
+					"line": "The ring has a crowned A inside the band. I keep it on the pole, under the leather. Every crossing since, it has gone over with me. I think that was her fare for all of you.",
+					"trust": 4.0,
+					"gives": "lamp_oil"
+				}
+			],
+			"bed": true
+		},
+		"runa": {
+			"name": "Runa Eelwright",
+			"role": "Eel-smoker",
+			"trade": "craft",
+			"place": "Riverend",
+			"home": "riverside_03",
+			"at": [
+				-69.0,
+				-290.8
+			],
+			"look": {
+				"model": "characters/folk_w_middle.glb",
+				"body": "middle",
+				"skin": "w_fair_mid",
+				"hair": "#5e4128",
+				"hair_piece": "Tail",
+				"dress": "orchard_wrap",
+				"dye": "#3f6b78",
+				"scale": 1.026,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"long": 0.56,
+						"soft_square": 0.4,
+						"almond": 0.18
+					}
+				},
+				"jewels": [
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							-69.1,
+							-290.7,
+							"Kneel_Work",
+							10.0,
+							-65.7,
+							-289.6
+						],
+						[
+							-61.5,
+							-290.2,
+							"Stand",
+							5.0,
+							-65.7,
+							-289.6
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							-67.4,
+							-273.0,
+							"Talk",
+							7.0,
+							-70.2,
+							-272.5
+						],
+						[
+							-67.6,
+							-271.4,
+							"Fold_Arms",
+							6.0,
+							-70.2,
+							-272.5
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							-69.1,
+							-290.7,
+							"Kneel_Work",
+							10.0,
+							-65.7,
+							-289.6
+						],
+						[
+							-61.5,
+							-290.2,
+							"Stand",
+							5.0,
+							-65.7,
+							-289.6
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							-81.4,
+							-262.7,
+							"Fold_Arms",
+							20.0,
+							-80.0,
+							-267.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							-69.0,
+							-290.8,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"The eels still come. I do not ask what they are eating down there. I smoke them a day longer than my mother did."
+				],
+				"first": "Smoked or not at all. I will not sell a raw eel to a stranger. It reflects on the house.",
+				"again": "You kept it down, then. Some do not. Have another.",
+				"night": "The smokehouse wants feeding every two hours. I have not slept a night through since I was married. I blame the eels, to be polite."
+			}
+		},
+		"pernille": {
+			"name": "Pernille Skov",
+			"role": "Net-wife",
+			"trade": "water_edge",
+			"place": "Riverend",
+			"home": "riverside_05",
+			"at": [
+				-74.3,
+				-273.7
+			],
+			"look": {
+				"model": "characters/folk_w_matron.glb",
+				"body": "matron",
+				"skin": "w_fair_mid",
+				"hair": "#8a3a16",
+				"hair_piece": "Bun",
+				"dress": "plaid_shawl",
+				"dye": "#4d5a3c",
+				"scale": 0.989,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"calm": 0.95,
+						"soft_square": 0.47,
+						"diamond": 0.29
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Anklet"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Lean_Rail",
+				"Stand"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							-72.4,
+							-288.4,
+							"Lean_Rail",
+							9.0
+						],
+						[
+							-70.1,
+							-286.0,
+							"Throw",
+							3.0
+						],
+						[
+							-69.4,
+							-284.5,
+							"Stand",
+							6.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							-76.7,
+							-274.5,
+							"Stand",
+							7.0,
+							-76.9,
+							-273.8
+						],
+						[
+							-77.8,
+							-272.7,
+							"Talk",
+							6.0,
+							-76.9,
+							-273.8
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							-72.4,
+							-288.4,
+							"Lean_Rail",
+							9.0
+						],
+						[
+							-70.1,
+							-286.0,
+							"Throw",
+							3.0
+						],
+						[
+							-69.4,
+							-284.5,
+							"Stand",
+							6.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							-80.7,
+							-269.2,
+							"Stand",
+							20.0,
+							-80.0,
+							-267.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							-74.3,
+							-273.7,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I knot for six boats. Four of them do not go out. I knot for them all the same, or they would know."
+				],
+				"first": "Step over, not on. A net remembers a boot.",
+				"again": "You stepped over. I shall tell the others you can be taught.",
+				"rain": "Wet hemp swells and holds. This is good weather for a net and for nothing else alive."
+			}
+		},
+		"ayo": {
+			"name": "Ayo Brandon",
+			"role": "Boat-builder",
+			"trade": "smith",
+			"place": "Riverend",
+			"home": "riverside_04",
+			"at": [
+				-88.3,
+				-279.1
+			],
+			"look": {
+				"model": "characters/folk_w_smith.glb",
+				"body": "smith",
+				"skin": "w_ebony",
+				"hair": "#17120f",
+				"hair_piece": "Curls",
+				"dress": "smith_apron",
+				"dye": "#5a4a3a",
+				"scale": 0.987,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"diamond": 0.61,
+						"round": 0.17
+					}
+				},
+				"jewels": [
+					"Jhumkas"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Fold_Arms",
+				"Stand"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							-93.9,
+							-277.9,
+							"Chop",
+							9.0,
+							-90.0,
+							-276.0
+						],
+						[
+							-86.5,
+							-277.7,
+							"Stand",
+							3.0,
+							-90.0,
+							-276.0
+						],
+						[
+							-91.8,
+							-273.1,
+							"Chop",
+							7.0,
+							-90.0,
+							-276.0
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							-75.7,
+							-272.9,
+							"Talk",
+							7.0,
+							-76.9,
+							-273.8
+						],
+						[
+							-78.9,
+							-274.2,
+							"Fold_Arms",
+							6.0,
+							-76.9,
+							-273.8
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							-93.9,
+							-277.9,
+							"Chop",
+							9.0,
+							-90.0,
+							-276.0
+						],
+						[
+							-86.5,
+							-277.7,
+							"Stand",
+							3.0,
+							-90.0,
+							-276.0
+						],
+						[
+							-91.8,
+							-273.1,
+							"Chop",
+							7.0,
+							-90.0,
+							-276.0
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							-75.9,
+							-265.2,
+							"Fold_Arms",
+							20.0,
+							-80.0,
+							-267.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							-88.3,
+							-279.1,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Clinker-built, oak on oak. I have one plank a month to work with. This hull is four years old and has never been wet. She is my best."
+				],
+				"first": "Do not sit on that. It is a boat. It only looks like firewood because it is not finished.",
+				"again": "Still not finished. Thank you for not asking.",
+				"boss": {
+					"boss_keel_down": "The Keel? I built three of the boats that went out to it. Tell me whether you saw a blue one. No. Do not tell me."
+				}
+			}
+		},
+		"signy": {
+			"name": "Signy Tollan",
+			"role": "Toll-keeper",
+			"trade": "stall",
+			"place": "Riverend",
+			"home": "riverside_00",
+			"at": [
+				-41.6,
+				-275.2
+			],
+			"look": {
+				"model": "characters/folk_w_round.glb",
+				"body": "round",
+				"skin": "w_rose",
+				"hair": "#d0ae78",
+				"hair_piece": "Curls",
+				"dress": "tavern_dress",
+				"dye": "#2f5a58",
+				"scale": 0.973,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"full": 0.94,
+						"round": 0.44,
+						"heart": 0.25
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							-73.8,
+							-275.2,
+							"Stand",
+							9.0,
+							-72.0,
+							-274.0
+						],
+						[
+							-71.3,
+							-274.6,
+							"Talk",
+							6.0,
+							-72.0,
+							-274.0
+						],
+						[
+							-69.8,
+							-273.0,
+							"Fold_Arms",
+							6.0,
+							-72.0,
+							-274.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							-67.2,
+							-277.7,
+							"Stand",
+							7.0,
+							-67.8,
+							-278.2
+						],
+						[
+							-68.3,
+							-275.9,
+							"Talk",
+							6.0,
+							-67.8,
+							-278.2
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							-73.8,
+							-275.2,
+							"Stand",
+							9.0,
+							-72.0,
+							-274.0
+						],
+						[
+							-71.3,
+							-274.6,
+							"Talk",
+							6.0,
+							-72.0,
+							-274.0
+						],
+						[
+							-69.8,
+							-273.0,
+							"Fold_Arms",
+							6.0,
+							-72.0,
+							-274.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							-82.8,
+							-266.0,
+							"Stand",
+							20.0,
+							-80.0,
+							-267.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							-41.6,
+							-275.2,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"The toll ledger went missing years back. I keep a new one. It is very clean."
+				],
+				"first": "A penny to land, a penny to leave. You have no pennies. Then you must simply stay, or never have come.",
+				"again": "I have you in the book as \"owing, pleasant\". It is a short column.",
+				"night": "No toll after dark. Nobody should be paying to be out in this."
+			}
+		},
+		"ilse": {
+			"name": "Ilse Marr",
+			"role": "Reed-cutter",
+			"trade": "field",
+			"place": "Riverend",
+			"home": "riverside_06",
+			"at": [
+				-20.9,
+				-264.1
+			],
+			"look": {
+				"model": "characters/folk_w_hunter.glb",
+				"body": "hunter",
+				"skin": "w_olive",
+				"hair": "#3a2618",
+				"hair_piece": "Wavy",
+				"dress": "summer_kirtle",
+				"dye": "#3f6b78",
+				"scale": 0.993,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"almond": 0.9,
+						"aquiline": 0.49,
+						"heart": 0.25
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Necklace"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							-90.9,
+							-265.9,
+							"Plant",
+							8.0
+						],
+						[
+							-93.4,
+							-273.8,
+							"Harvest",
+							8.0
+						],
+						[
+							-84.8,
+							-270.5,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							-68.4,
+							-278.6,
+							"Talk",
+							7.0,
+							-67.8,
+							-278.2
+						],
+						[
+							-69.5,
+							-276.8,
+							"Fold_Arms",
+							6.0,
+							-67.8,
+							-278.2
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							-90.9,
+							-265.9,
+							"Plant",
+							8.0
+						],
+						[
+							-93.4,
+							-273.8,
+							"Harvest",
+							8.0
+						],
+						[
+							-84.8,
+							-270.5,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							-77.9,
+							-271.0,
+							"Fold_Arms",
+							20.0,
+							-80.0,
+							-267.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							-20.9,
+							-264.1,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I cut reed for thatch and for baskets and, once, for a queen's bed. That was my grandmother. She said the woman slept like a soldier, boots on."
+				],
+				"first": "Stay on the planks. The bank is not the bank any more. It only looks like it from habit.",
+				"again": "You kept to the planks. Thessaly up at the graves is my cousin. I should have hated to send her the business.",
+				"rain": "The reed-bed rises with the rain. I shall be up to my knees by evening and in a temper by night."
+			}
+		},
+		"kamala": {
+			"name": "Kamala Reeve",
+			"role": "River-pilot",
+			"trade": "water_edge",
+			"place": "Riverend",
+			"home": "riverside_05",
+			"at": [
+				-69.6,
+				-273.3
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_amber",
+				"hair": "#6e3519",
+				"hair_piece": "Wavy",
+				"dress": "falconer",
+				"dye": "#5a3a2a",
+				"scale": 1.01,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"heart": 0.68,
+						"diamond": 0.43,
+						"aquiline": 0.26
+					}
+				}
+			},
+			"idle": [
+				"Lean_Rail",
+				"Stand"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							-67.7,
+							-284.0,
+							"Lean_Rail",
+							9.0
+						],
+						[
+							-71.0,
+							-284.6,
+							"Throw",
+							3.0
+						],
+						[
+							-72.2,
+							-289.9,
+							"Stand",
+							6.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							-74.1,
+							-266.2,
+							"Stand",
+							7.0,
+							-72.3,
+							-267.3
+						],
+						[
+							-75.6,
+							-267.5,
+							"Talk",
+							6.0,
+							-72.3,
+							-267.3
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							-67.7,
+							-284.0,
+							"Lean_Rail",
+							9.0
+						],
+						[
+							-71.0,
+							-284.6,
+							"Throw",
+							3.0
+						],
+						[
+							-72.2,
+							-289.9,
+							"Stand",
+							6.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							-79.3,
+							-264.1,
+							"Stand",
+							20.0,
+							-80.0,
+							-267.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							-69.6,
+							-273.3,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I read water. A crease here, a boil there. It is a letter written by something that does not like you."
+				],
+				"first": "The channel moves. I know where it was this morning. This afternoon I shall have an opinion.",
+				"again": "You crossed without me and lived. Do not let it go to your head. The river is saving you for something.",
+				"boss": {
+					"boss_weaver_down": "The Spine is quiet? Ships could come round by the east again. I know that water. I knew it. I shall have to be introduced."
+				}
+			}
+		},
+		"hedda": {
+			"name": "Hedda Quist",
+			"role": "Lamp-keeper of the Landing",
+			"trade": "lamp",
+			"place": "Riverend",
+			"home": "riverside_00",
+			"at": [
+				-39.0,
+				-274.5
+			],
+			"look": {
+				"model": "characters/folk_w_elder.glb",
+				"body": "elder",
+				"skin": "w_fair_old",
+				"hair": "#8d8983",
+				"hair_piece": "Waves",
+				"dress": "winter_fur",
+				"dye": "#3f4d3a",
+				"scale": 1.014,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"round": 0.95,
+						"soft_square": 0.38
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Idle_Lantern",
+				"Stand"
+			],
+			"day": [
+				[
+					15.0,
+					[
+						[
+							-65.8,
+							-273.0,
+							"Idle_Lantern",
+							7.0
+						],
+						[
+							-78.7,
+							-279.2,
+							"Stand",
+							3.0
+						]
+					]
+				],
+				[
+					18.0,
+					[
+						[
+							-83.8,
+							-269.5,
+							"Fold_Arms",
+							20.0,
+							-80.0,
+							-267.0
+						]
+					]
+				],
+				[
+					20.5,
+					[
+						[
+							-65.8,
+							-273.0,
+							"Idle_Lantern",
+							7.0
+						],
+						[
+							-78.7,
+							-279.2,
+							"Idle_Lantern",
+							3.0
+						]
+					]
+				],
+				[
+					6.0,
+					[
+						[
+							-39.0,
+							-274.5,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I was a girl when the Sister who kept the river lamp died. Nobody came for it. I had a tinderbox. That is the whole of how I was chosen."
+				],
+				"first": "This is the ferry lamp. It is not one of the nine. It is the tenth, if anyone asks, and nobody does.",
+				"again": "Lit again, you see. Every night. It is not much of a boast, but it is all of mine.",
+				"night": "Stand in it a moment. There. You are not so pale in a proper light.",
+				"boss": {
+					"boss_unlaid_down": "I trimmed the wick tonight and it did not need it. First time in thirty years. I stood and looked at it like a fool."
+				}
+			}
+		},
+		"temperance": {
+			"name": "Temperance Dunn",
+			"role": "Washer at the Ford",
+			"trade": "sweep",
+			"place": "Riverend",
+			"home": "riverside_06",
+			"at": [
+				-27.3,
+				-271.4
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_olive",
+				"hair": "#a5502a",
+				"hair_piece": "Waves",
+				"dress": "summer_kirtle",
+				"dye": "#7a8a4e",
+				"scale": 1.002,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"calm": 0.94,
+						"round": 0.42,
+						"heart": 0.3
+					}
+				},
+				"jewels": [
+					"Drops"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							-20.7,
+							-264.1,
+							"Harvest",
+							7.0
+						],
+						[
+							-31.1,
+							-266.8,
+							"Harvest",
+							6.0
+						],
+						[
+							-25.2,
+							-273.4,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							-68.9,
+							-267.9,
+							"Talk",
+							7.0,
+							-72.3,
+							-267.3
+						],
+						[
+							-69.3,
+							-266.3,
+							"Fold_Arms",
+							6.0,
+							-72.3,
+							-267.3
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							-20.7,
+							-264.1,
+							"Harvest",
+							7.0
+						],
+						[
+							-31.1,
+							-266.8,
+							"Harvest",
+							6.0
+						],
+						[
+							-25.2,
+							-273.4,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							-75.6,
+							-267.7,
+							"Stand",
+							20.0,
+							-80.0,
+							-267.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							-27.3,
+							-271.4,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I wash Riverend's linen and it comes out grey. It goes in grey. I only move the grey about."
+				],
+				"first": "Upstream of me, if you are drinking. Downstream, if you are not fussy. Not here.",
+				"again": "Upstream. You remembered. My sheets thank you.",
+				"rain": "It washes itself today. I shall take the credit and stay under the eaves."
+			}
+		},
+		"xiulan": {
+			"name": "Xiulan Ward",
+			"role": "Duck-keeper",
+			"trade": "field",
+			"place": "Riverend",
+			"home": "riverside_04",
+			"at": [
+				-92.1,
+				-273.3
+			],
+			"look": {
+				"model": "characters/folk_w_smith.glb",
+				"body": "smith",
+				"skin": "w_gold",
+				"hair": "#5e4128",
+				"hair_piece": "Waves",
+				"dress": "feast_dress",
+				"dye": "#6b1f2a",
+				"scale": 1.025,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"soft_square": 0.93,
+						"calm": 0.41,
+						"heart": 0.27
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangle"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							-87.6,
+							-268.7,
+							"Plant",
+							8.0
+						],
+						[
+							-94.8,
+							-267.7,
+							"Harvest",
+							8.0
+						],
+						[
+							-87.3,
+							-273.8,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							-76.9,
+							-280.4,
+							"Stand",
+							7.0,
+							-76.7,
+							-279.7
+						],
+						[
+							-78.0,
+							-278.6,
+							"Talk",
+							6.0,
+							-76.7,
+							-279.7
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							-87.6,
+							-268.7,
+							"Plant",
+							8.0
+						],
+						[
+							-94.8,
+							-267.7,
+							"Harvest",
+							8.0
+						],
+						[
+							-87.3,
+							-273.8,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							-83.1,
+							-263.9,
+							"Fold_Arms",
+							20.0,
+							-80.0,
+							-267.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							-92.1,
+							-273.3,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Forty ducks, and I know each by the voice. The river takes two or three a year. I pretend to them that it does not."
+				],
+				"first": "They are not wild. They only behave so. Do not take it to heart.",
+				"again": "They did not scatter. They are getting used to your walk. It took them a month with my husband.",
+				"night": "I count them in at dusk. Thirty-nine tonight. Forty. No. She was behind the boat."
+			}
+		}
+	}
+}

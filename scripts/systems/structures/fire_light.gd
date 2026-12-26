@@ -11,6 +11,10 @@ extends OmniLight3D
 ##  - the camera, the hour and the darkness are read ONCE per frame for the whole world (statics keyed on
 ##    Engine.get_frames_drawn()), not once per fire.
 ##
+##  - only the fires near the camera gutter on every frame; those further off do it every few frames, and those out of
+##    sight look up now and then to see whether anybody is coming. The reach never moves: a light that changes its
+##    range is paired afresh with everything it touches, and 390 of them did that sixty times a second.
+##
 ## The flame is one upright card wearing flame.gdshader (moving noise, no texture: D-005 keeps binaries out of
 ## git), its scale driven by the same two beating sines as the light so flame and glow gutter together.
 
@@ -21,6 +25,12 @@ const GUTTER_B_HZ := 0.37
 const CARD := Vector2(1.6, 1.4)
 ## Below this the flame quad is left out entirely: a light with no flame of its own, for a window glow.
 const FLAME_MIN := 0.02
+## Metres within which a fire is worked out every frame, and every third; frames between two looks beyond that, and
+## for a fire nobody can see.
+const NEAR := 14.0
+const MIDDLE := 34.0
+const FAR_FRAMES := 8
+const UNSEEN_FRAMES := 15
 
 @export var base_energy: float = 2.2
 @export var base_range: float = 9.0
@@ -38,7 +48,7 @@ const FLAME_MIN := 0.02
 ## Every fire in the scene joins this group, so the vale probe can count them without walking the tree.
 const GROUP := &"fires"
 
-## Fires drawing this frame. The vale probe prints it; nothing in the game reads it.
+## Fires near enough to be drawn. The vale probe prints it; nothing in the game reads it.
 static var lit_count: int = 0
 
 static var _frame: int = -1
@@ -50,6 +60,9 @@ static var _flame_material: ShaderMaterial = null
 
 var _flame: MeshInstance3D = null
 var _time: float = 0.0
+var _behind: float = 0.0
+var _skip: int = 0
+var _counted: bool = false
 
 
 ## Builds one fire from a piece light spec and parents it. `placement` is the instance transform of the
@@ -89,6 +102,7 @@ static func clear_shared() -> void:
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	_skip = randi() % UNSEEN_FRAMES
 	shadow_enabled = false
 	light_bake_mode = Light3D.BAKE_DISABLED
 	light_specular = 0.4
@@ -118,21 +132,38 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	_time += delta
-	_refresh_world()
-	if _has_camera and global_position.distance_squared_to(_camera_at) > cull_distance * cull_distance:
-		if visible:
-			visible = false
+	_behind += delta
+	_skip -= 1
+	if _skip > 0:
 		return
-	if not visible:
-		visible = true
-	lit_count += 1
+	_time += _behind
+	_behind = 0.0
+	_refresh_world()
+	var away: float = global_position.distance_to(_camera_at) if _has_camera else 0.0
+	if away > cull_distance:
+		_skip = UNSEEN_FRAMES
+		visible = false
+		_count(false)
+		return
+	_skip = 1 if away < NEAR else (3 if away < MIDDLE else FAR_FRAMES)
+	visible = true
+	_count(true)
 	var gutter: float = 1.0 + flicker * (0.62 * sin(TAU * GUTTER_A_HZ * _time + phase)
 			+ 0.38 * sin(TAU * GUTTER_B_HZ * _time + phase * 1.7))
-	light_energy = maxf(0.0, base_energy * _night_scale() * gutter)
-	omni_range = base_range * (0.94 + 0.06 * gutter)
+	if away < distance_fade_begin + distance_fade_length:
+		light_energy = maxf(0.0, base_energy * _night_scale() * gutter)
 	if _flame != null:
 		_shape_flame(gutter)
+
+
+func _exit_tree() -> void:
+	_count(false)
+
+
+func _count(lit: bool) -> void:
+	if lit != _counted:
+		_counted = lit
+		lit_count += 1 if lit else -1
 
 
 ## The flame on the card is 1 x 1 with its centre at the origin, so scaling the basis and lifting the origin by half a
@@ -152,13 +183,11 @@ func _night_scale() -> float:
 ## rest read the statics. With no Game (the test runner has no autoloads) it counts as night, which is the
 ## case the fires exist for.
 func _refresh_world() -> void:
-	# Process frames, not drawn frames: a headless run draws nothing, and get_frames_drawn() stays put
-	# there, which would leave the count accumulating instead of restarting each frame.
+	# Process frames, not drawn frames: a headless run draws nothing, and get_frames_drawn() stays put there.
 	var frame: int = Engine.get_process_frames()
 	if frame == _frame:
 		return
 	_frame = frame
-	lit_count = 0
 	var camera: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
 	_has_camera = camera != null
 	if _has_camera:

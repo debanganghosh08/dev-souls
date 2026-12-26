@@ -1,0 +1,613 @@
+{
+	"_comment": "W23-B. Written by tools/build_people.py from tools/people/*.txt and put on the ground by tools/place_people.gd; edit the roster, not this.",
+	"women": {
+		"sigrun": {
+			"name": "Abbess Sigrun",
+			"role": "Abbess of the Watch",
+			"trade": "learned",
+			"place": "The Hoar",
+			"home": "hoar",
+			"at": [
+				-837.0,
+				243.0
+			],
+			"look": {
+				"model": "characters/folk_w_elder.glb",
+				"body": "elder",
+				"skin": "w_fair_old",
+				"hair": "#8d8983",
+				"hair_piece": "Long",
+				"dress": "winter_fur",
+				"dye": "#3f4d3a",
+				"scale": 1.006,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"round": 0.65,
+						"diamond": 0.46,
+						"calm": 0.26
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					14.6,
+					[
+						[
+							-834.8,
+							242.3,
+							"Stand",
+							8.0
+						],
+						[
+							-837.0,
+							244.4,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							-837.9,
+							242.5,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					17.6,
+					[
+						[
+							-833.4,
+							242.3,
+							"Stand",
+							20.0,
+							-836.0,
+							242.0
+						]
+					]
+				],
+				[
+					20.1,
+					[
+						[
+							-834.8,
+							242.3,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-837.0,
+							244.4,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-837.9,
+							242.5,
+							"Idle_Lantern",
+							2.0
+						]
+					]
+				],
+				[
+					5.6,
+					[
+						[
+							-837.0,
+							243.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"We watch. That is the Rule entire. One sister on the wall, every hour, facing the Vale. We have watched it go grey for sixty years and written down the day of each shade."
+				],
+				"first": "A guest. On foot, in this. Sit by the brazier. Not so near. Forgive me, I am told you are wax. We have never had the problem before.",
+				"again": "The warm pilgrim. The novices have been arguing about you. It has done them good.",
+				"night": "The night office. I take it myself. At my age one does not sleep, one only waits somewhere cold.",
+				"boss": {
+					"boss_unlaid_down": "The south went quiet. We felt it on the wall. I had the bell rung nine times, and once more. The novices did not know why. I did."
+				},
+				"morning": "You slept through Lauds, and I let you. The Rule allows it for the sick, the old, and anything made of wax. I added the last."
+			},
+			"story": [
+				{
+					"line": "The Hoar lamp was the ninth lit and the first to fail. Cold oil. Our Sister warmed the flask against her own body all one winter to keep it running.",
+					"trust": 1.0,
+					"mark": "The Hoar"
+				},
+				{
+					"line": "When she could no longer climb the stair, she wrote to the Queen. One line. \"Send no more oil. Send whoever is coming.\"",
+					"trust": 2.0
+				},
+				{
+					"line": "The Queen wrote back. We have it under glass. \"Nobody is coming. I shall have to make someone.\"",
+					"trust": 3.0
+				},
+				{
+					"line": "I have thought on that line for thirty years. To make someone. She had the Sisters' wax, the Hearth's ash, and no patience. I think, child, that we are looking at her handwriting.",
+					"trust": 4.0,
+					"gives": "bitterroot_tonic"
+				}
+			],
+			"bed": true
+		},
+		"freydis": {
+			"name": "Freydis Holt",
+			"role": "Shieldmaiden of the Stair",
+			"trade": "watch",
+			"place": "The Hoar",
+			"home": "hoar",
+			"at": [
+				-832.0,
+				245.0
+			],
+			"look": {
+				"model": "characters/folk_w_petite.glb",
+				"body": "petite",
+				"skin": "w_fair",
+				"hair": "#b98d5a",
+				"hair_piece": "Long",
+				"dress": "lady_knight",
+				"dye": "#6b1f2a",
+				"scale": 0.983,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"almond": 0.94,
+						"gamine": 0.47,
+						"heart": 0.28
+					}
+				},
+				"jewels": [
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					14.8,
+					[
+						[
+							-832.1,
+							239.9,
+							"Stand",
+							9.0
+						],
+						[
+							-830.6,
+							244.7,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							-838.7,
+							245.1,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					17.8,
+					[
+						[
+							-838.1,
+							243.5,
+							"Fold_Arms",
+							20.0,
+							-836.0,
+							242.0
+						]
+					]
+				],
+				[
+					20.3,
+					[
+						[
+							-832.1,
+							239.9,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							-830.6,
+							244.7,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-838.7,
+							245.1,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					5.8,
+					[
+						[
+							-832.0,
+							245.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I hold the stair. One woman at the top of three hundred steps is worth a wall. I have tested it. Twice."
+				],
+				"first": "Three hundred and ten steps. You took them without stopping. Either you are strong or you do not breathe. Which?",
+				"again": "Without stopping again. I shall stop being impressed and start being suspicious.",
+				"night": "I sleep across the top step. Anyone coming up has to wake me, and I wake badly."
+			},
+			"companion": {
+				"hp": 150.0,
+				"walk": 1.5,
+				"run": 8.2,
+				"prefer": 1.9,
+				"clips": {
+					"idle": "Sword_Idle",
+					"guard": "Sword_Block"
+				},
+				"moves": [
+					{
+						"id": "cut",
+						"clip": "Sword_A",
+						"windup": 0.42,
+						"active": 0.16,
+						"recovery": 0.6,
+						"damage": 17.0,
+						"reach": 2.3,
+						"arc": 110.0,
+						"max": 2.4,
+						"weight": 5.0,
+						"lunge": 1.8,
+						"next": "back"
+					},
+					{
+						"id": "back",
+						"clip": "Sword_B",
+						"windup": 0.34,
+						"active": 0.16,
+						"recovery": 0.7,
+						"damage": 15.0,
+						"reach": 2.3,
+						"arc": 120.0,
+						"max": 0.0,
+						"weight": 0.0,
+						"lunge": 1.4
+					},
+					{
+						"id": "over",
+						"clip": "Sword_Over",
+						"windup": 0.7,
+						"active": 0.16,
+						"recovery": 0.9,
+						"damage": 26.0,
+						"reach": 2.4,
+						"arc": 60.0,
+						"max": 2.8,
+						"weight": 2.0,
+						"lunge": 2.2,
+						"cooldown": 5.0
+					}
+				],
+				"kind": "fighter",
+				"right": "axe",
+				"left": "round_shield",
+				"remarks": {
+					"The Hoar": "My stair. Count them with me. It helps.",
+					"Mournhearth": "Warm. So this is what the abbess keeps writing about. I do not trust it.",
+					"The Cinder": "I shall take my cloak off. Do not tell the abbess."
+				}
+			}
+		},
+		"ylfa": {
+			"name": "Ylfa Rime",
+			"role": "Snow-sister",
+			"trade": "sweep",
+			"place": "The Hoar",
+			"home": "hoar",
+			"at": [
+				-839.0,
+				245.0
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_ivory",
+				"hair": "#5e4128",
+				"hair_piece": "Curls",
+				"dress": "scholar",
+				"dye": "#33463c",
+				"scale": 1.003,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"soft_square": 0.58,
+						"gamine": 0.48,
+						"aquiline": 0.29
+					}
+				},
+				"jewels": [
+					"Hoops"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							-840.1,
+							243.7,
+							"Harvest",
+							7.0
+						],
+						[
+							-835.7,
+							243.5,
+							"Harvest",
+							6.0
+						],
+						[
+							-840.3,
+							249.8,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							-834.9,
+							243.5,
+							"Stand",
+							7.0,
+							-834.2,
+							243.5
+						],
+						[
+							-836.7,
+							242.4,
+							"Talk",
+							6.0,
+							-834.2,
+							243.5
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							-840.1,
+							243.7,
+							"Harvest",
+							7.0
+						],
+						[
+							-835.7,
+							243.5,
+							"Harvest",
+							6.0
+						],
+						[
+							-840.3,
+							249.8,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							-834.1,
+							239.6,
+							"Stand",
+							20.0,
+							-836.0,
+							242.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							-839.0,
+							245.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I am the youngest here, and I am forty. Nobody has come up the stair to take vows since before the grey. I shall be abbess by default, and of nothing."
+				],
+				"first": "I sweep the snow from the wall-walk so that the watch can stand. It snows. I sweep. It is a conversation.",
+				"again": "You left prints. I kept them a day before sweeping. We get so few.",
+				"rain": "Rain? Up here? Then the Vale is warmer than it was. Write that down. No, I shall. It is my hour."
+			}
+		},
+		"gudrun": {
+			"name": "Gudrun Frost",
+			"role": "Bell-sister",
+			"trade": "craft",
+			"place": "The Hoar",
+			"home": "hoar",
+			"at": [
+				-834.0,
+				240.0
+			],
+			"look": {
+				"model": "characters/folk_w_round.glb",
+				"body": "round",
+				"skin": "w_olive",
+				"hair": "#8a3a16",
+				"hair_piece": "Curls",
+				"dress": "noble_mantle",
+				"dye": "#24503f",
+				"scale": 1.025,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"long": 0.94,
+						"calm": 0.49
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangles",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							-833.7,
+							238.4,
+							"Kneel_Work",
+							10.0,
+							-834.0,
+							240.0
+						],
+						[
+							-833.7,
+							241.0,
+							"Stand",
+							5.0,
+							-834.0,
+							240.0
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							-832.9,
+							244.0,
+							"Talk",
+							7.0,
+							-834.2,
+							243.5
+						],
+						[
+							-831.4,
+							243.0,
+							"Fold_Arms",
+							6.0,
+							-834.2,
+							243.5
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							-833.7,
+							238.4,
+							"Kneel_Work",
+							10.0,
+							-834.0,
+							240.0
+						],
+						[
+							-833.7,
+							241.0,
+							"Stand",
+							5.0,
+							-834.0,
+							240.0
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							-834.6,
+							244.2,
+							"Fold_Arms",
+							20.0,
+							-836.0,
+							242.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							-834.0,
+							240.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"One bell, cracked, and I know its voice better than my own. It rings flat in the cold. It has rung flat for sixty years. I should not know it sharp."
+				],
+				"first": "I ring the hours. If you hear thirteen, it is not a mistake. It is for whoever is on the stair.",
+				"again": "I rang thirteen when I saw you. I do not think you heard. You looked up, though.",
+				"boss": {
+					"boss_unlaid_down": "It rang true this morning. One stroke, clean. I dropped the rope. Then it was flat again. I have told the abbess I imagined it."
+				}
+			}
+		}
+	}
+}

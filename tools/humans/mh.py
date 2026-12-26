@@ -65,6 +65,28 @@ class Store:
         return [n for n in self.where if n.startswith(prefix.rstrip("/") + "/") and not n.endswith("/")]
 
 
+def both(detail):
+    """"@eyes/eye-scale-incr" stands for the left and the right target of that name."""
+    out = {}
+    for rel, amount in detail.items():
+        if rel.startswith("@"):
+            d, n = rel[1:].split("/")
+            out |= {f"{d}/{side}-{n}": amount for side in "lr"}
+        else:
+            out[rel] = amount
+    return out
+
+
+def bust(stem, spec):
+    """MakeHuman's cup and firmness (0..1, .5 the average) for a woman of `stem`: [(target, share)]."""
+    c, f = spec.get("cup", 0.5), spec.get("firm", 0.5)
+    if not stem.startswith("female") or (abs(c - 0.5) < 1e-3 and abs(f - 0.5) < 1e-3):
+        return []
+    three = lambda x, n: {"max" + n: max(0.0, x * 2 - 1), "min" + n: max(0.0, 1 - x * 2), "average" + n: 1 - abs(x * 2 - 1)}
+    return [(f"breast/{stem}-{cn}-{fn}", cw * fw) for cn, cw in three(c, "cup").items() for fn, fw in three(f, "firmness").items()
+            if cw * fw > 1e-3 and not (cn == "averagecup" and fn == "averagefirmness")]
+
+
 class Base:
     def __init__(self, store):
         d = os.path.join(store.root, "mh-base")
@@ -128,7 +150,9 @@ class Base:
                             out += self.target(f"macrodetails/height/{stem}-{'max' if h > 0.5 else 'min'}height") * k * abs(h * 2 - 1)
                         if abs(p - 0.5) > 1e-3:
                             out += self.target(f"macrodetails/proportions/{stem}-{'ideal' if p > 0.5 else 'uncommon'}proportions") * k * abs(p * 2 - 1)
-        for rel, amount in spec.get("detail", {}).items():
+                        for rel, k2 in bust(stem, spec):
+                            out += self.target(rel) * k * k2
+        for rel, amount in both(spec.get("detail", {})).items():
             out += self.target(rel) * amount
         return out
 

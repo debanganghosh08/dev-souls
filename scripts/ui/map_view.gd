@@ -216,6 +216,7 @@ func _label_items(rect: Rect2, font: Font) -> Array[Dictionary]:
 		var text: String = str(r.get("name", "")).to_upper()
 		items.append(_item(text, MapShapes.point(r.get("centre")), rect, font, MapLabels.EM_REGION, 0,
 				REGION, true, false))
+	var flags: Node = get_node_or_null(^"/root/Flags")
 	for row: Variant in places.get("places", []):
 		var p: Dictionary = row
 		var kind: String = str(p.get("kind", ""))
@@ -226,6 +227,10 @@ func _label_items(rect: Rect2, font: Font) -> Array[Dictionary]:
 		# Areas (woods, water) have no one point to mark; everything else gets a dot sized by rank.
 		item["marker"] = 0.0 if rank == 2 else (4.0 if rank == 1 else 2.6)
 		item["marker_colour"] = MapDraw.colour_of(kind)
+		# A place somebody has told the player about stands out in gold.
+		if flags != null and flags.has(StringName("rumour/" + str(p.get("name", "")))):
+			item["marker"] = 5.0
+			item["marker_colour"] = UiUtil.GOLD
 		items.append(item)
 	for row: Variant in places.get("waters", []):
 		var w: Dictionary = row

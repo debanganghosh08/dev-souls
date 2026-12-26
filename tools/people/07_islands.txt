@@ -1,0 +1,210 @@
+# The islands: Farrow, Keel, Cinder, Sallow, Hoar. Twenty-five women.
+== farrow | The Farrow | farrow
+@ square=-697,-686 fire=-694,-689 well=-700,-700 market=-690,-690 field=-705,-690 post=-660,-660 water=-712,-712 smithy=-682,-700
+
+neve | Neve Farrow | Net-captain | water_edge | elder | w | plaid_shawl | farrow_cot_square | bed
+f: You came by the causeway, at low water. Then you have six hours, or twelve, or you are one of us. The sea decides. I only tell people.
+a: The tide let you back. It likes you. I should not lean on that.
+s: Half our bowl is under the sea. My mother's house is there, and my bed. At a spring ebb I can see the chimney. I do not look.
+r: Rain on salt water. There is no sadder sound. Come in to the smoke.
+b weaver: The Mother of the Reef. You. Well. She had four of my boats and two of my sons. I shall not thank you. I shall mend a net for you instead. It is more than thanks.
+m: The tide is out and the kettle is on. In that order. You slept in a drowned woman's sheets. I ought to have said.
+1: We had no lamp of the nine. Farrow never did. We had wells. Four of them, and each with a light at the bottom that was not a reflection. {trust=1} {mark=The Farrow}
+2: When the sea came in, three wells went salt. The lights went out in them one by one, like houses going to bed. The fourth is the open well in the square. Look down it. {trust=2}
+3: A Sister came, before the end. She let her lamp down the open well on a line, as far as it would go. She pulled it up lit. She said, "It reaches further than we thought." {trust=3}
+4: So what you are looking for is under more than a pond. It is under us as well, and under the sea between. Carry that. And this, it is all the Farrow has. {trust=4} {gives=smoked_eel}
+
+tova | Tova Reed | Archer of the Gate | watch | hunter | w | huntress | farrow_gate | comp=archer:bow
+f: Hands. Good. You may come as far as the square. Further, and I shall want to know your mother's name.
+a: The Wick. Come through. I have stopped counting your arrows for you.
+s: I hold the gate with a bow, because the gate is open on one side. It was built to keep out the land. Nobody thought of the sea.
+n: I shoot by ear after dark. Speak before you move. Then move.
+c The Farrow: Home. Mind the wells. Not all of them are covered.
+c The Broken Causeway: Count the stones as you go. If the number changes, run.
+c The Spine: I can hear the reef from here. No, wait. I cannot. That is new.
+
+sunna | Sunna Brine | Salt-wife | craft | matron | w | kirtle_apron | farrow_shed_gate |
+f: Do not put your hand in the pan. It is not hot. It is only that you would spoil the salt, and it is the one thing we sell.
+a: You kept your hands out. I shall remember you fondly at the next boiling.
+s: Sea in, salt out. The sea took half our village and I make it pay rent, a pan at a time.
+r: Rain in the pans. A day's work thinned. I shall start again tomorrow, and the sea knows it.
+
+ragna | Ragna Well-warden | Well-warden | water | middle | w | kirtle | farrow_well_gate |
+f: Sweet or salt? You cannot tell by looking. That is what I am for.
+a: Sweet, for you. I drew it early, before the tide had its say.
+s: Four wells, and I taste each every morning. Three are sea. I taste them all the same. One has to be told when a thing comes back.
+b weaver: The north well was less salt today. I tasted it twice. Do not tell Neve. She will hope.
+
+aiko | Aiko Tern | Smoke-wife | craft | petite | a | herb_smock | farrow_smokehouse |
+f: Eyes will sting. That is the oak. If your throat stings, that is the fish. If neither, you are standing outside.
+a: You are getting used to it. Another month and you would not notice. Another year and you would be cured.
+s: Herring, eel, and the long grey thing nobody has a name for. I smoke that one longest. We call it "the other".
+n: Banking the fire. It must smoulder and never burn. I envy you, in a way. Somebody tends you.
+
+folasade | Folasade Kerr | Causeway-keeper | sweep | tall | k | field_tunic | farrow_lane_gate |
+f: I sweep the weed off the causeway at each low water, so that it can be walked. Nobody walks it. You walked it. I could cry.
+a: My customer. I did the middle stones twice for you.
+s: Six hours of sweeping, and the sea puts it all back. People say, why? I say, why do you make a bed?
+r: Rain on the causeway does no harm. It is fresh. The stones like a change.
+
+ylva | Ylva Skerry | Boat-mender | smith | smith | w | smith_apron | farrow_smokehouse_east |
+f: Pitch. Hot. Behind you. Do not step back.
+a: You did not step back. People do, you would be amazed.
+s: Eleven hulls on the strand, and four float. I mend the seven. A boat that is being mended is not yet a wreck.
+b weaver: Then I may launch one. Round by the east, past the Spine. I have not said that sentence in twenty years.
+
+chidera | Chidera Lowe | Shell-gatherer | field | hourglass | k | may_dress | farrow_cot_lip |
+f: Mind the line of shells. That is how far the sea came last night. Tomorrow I shall move it. I never move it out.
+a: You stepped over the line. Thank you. It is the only record we keep.
+s: I gather at the ebb and I am back before the turn. I have been late once. I do not do that part of the strand any more.
+n: At night the tide-line shines a little. Not the water. The shells. I have stopped asking them why.
+
+== keel | The Keel | keel
+@ square=-418,774 fire=-418,774 post=-424,770 water=-426,768 market=-415,777
+
+rosmund | Captain Rosmund Keelsdaughter | Captain of the Petrel | water_edge | tall | w | mail_surcoat | -419,773 | comp=fighter:sword bed
+f: Mind your feet. This is a deck, not a rock. I know what it looks like. I am the Captain, and I say it is a deck.
+a: Back aboard. Good. I logged you as crew. Do not argue, the ink is dry.
+s: The Petrel went down under me twelve years ago, a cable off that shoulder. I have not been relieved of the command. So.
+n: First watch is mine. I sleep at noon, like any sailor, with one eye on the water and the other on the crew.
+b keel: He is down. Then the Keel has no captain but me. I shall want the lamp tower. It is the only mast on this rock.
+m: Eight bells. You slept in the captain's cot. That is a flogging matter, or a great honour. I am feeling generous.
+c The Keel: Mine, by salvage. Step where I step.
+c Riverend: River people. They think that is water. Be kind to them.
+c The Farrow: Farrow nets. Best in the sea. Do not tell them, they put the price up.
+1: Hadrec held the Keel. That is what he is called. Nobody asks whom he held it against. I can tell you. Us. {trust=1}
+2: The Petrel carried a Sister of the Lamp, and oil for the tower. He let us come in close. Close enough to see his face. Then he cut the mooring-chain himself, and the swell did the rest. {trust=2} {mark=The Keel}
+3: The Sister went down holding the lamp over her head. It stayed lit under the water. I watched it go, a long way. It did not go out. It only went too deep to see. {trust=3}
+4: So there is a lamp lit, somewhere under my keel. I have sat on this rock twelve years because of it. A captain does not leave a light burning. Here. Ship's stores. {trust=4} {gives=fire_pot}
+
+brigid | Brigid Halyard | Bosun | watch | smith | w | fur_coat | -416,776 |
+f: Captain says it is a deck. So coil that, lash that, and stop standing in the scuppers.
+a: You again. You still cannot coil. I have been watching.
+s: Forty hands went down with the Petrel. Five came up. The Captain, three of us, and a goat. The goat left.
+r: Blowing wet from the south. Good. I had almost dried out, and it was making me thoughtful.
+
+sunita | Sunita Vane | Sailmaker | craft | slim | b | wrap_dress | -421,776 |
+f: I am sewing a mainsail. For which ship? Do not be clever. One sews the sail first.
+a: The sail is a hand longer than when you left. So is the day. I measure one by the other.
+s: Flax, tarred twine, a palm and a needle. I have canvas for one sail and I have made it four times. I pick it out in winter.
+n: I sew by the fire's light. It makes a crooked seam. The wind will not mind.
+
+oddny | Oddny Gull | Look-out | watch | petite | w | ranger | keel_tally_perch | night
+f: Sail. No. Cloud. It is always cloud. I call it anyway. It keeps the voice in.
+a: I saw you coming for an hour. I called you as a sail. I was nearer than usual.
+s: I keep the tally of what passes. Twelve years. Nine whales, one barrel, and you.
+b keel: I watched it from up here. All of it. You are smaller than he was. I put that in the tally.
+
+nomvula | Nomvula Tide | Ship's Cook | craft | round | k | baker_gown | -415,772 |
+f: Limpets, weed, and a biscuit from before the wreck. You may have two of those. Not the biscuit.
+a: Still not the biscuit. I am saving it for the day we sail.
+s: I fed forty and now I feed four, out of the same pot, from habit. The gulls do well by me.
+r: Rain. Hold this. No, under the drip. That is tomorrow's soup you are catching.
+
+== cinder | The Cinder | cinder
+@ square=786,-514 fire=786,-514 smithy=789,-517 post=782,-509 field=790,-512
+
+sefa | Sefa Kohl | Smith of the Forge-temple | smith | smith | b | smith_apron | 787,-515 | comp=fighter:hammer bed
+f: Warm, is it not? Do not take your boots off. That is how we lost the last pilgrim. Well, his boots.
+a: You have been somewhere cold. I can hear it in how you walk. Stand by the anvil. It holds the heat like a grudge.
+s: The forge has not been lit in my lifetime. It has not gone out, either. I work at what the ground gives off, and it is enough for nails.
+n: The crater shows red at night. Not much. A coal under a blanket. I sleep facing it. Everyone does, here.
+m: You did not melt. I looked in on you twice. The stone is warm under the bed and I have lost guests to worse.
+c The Cinder: My ground. If it creaks, stop. If it sighs, run.
+c Hollowmere: A smithy with a cold hearth. Poor woman. I shall leave her a coal.
+c The Hoar: I have never seen my breath before. I do not care for it.
+1: The Cinder never had a lamp of the nine. The Sisters would not bring one. Our fire is not the Hearth's. It is older, and it did not agree to be useful. {trust=1}
+2: But the glass for all nine lamps was blown here. Black sand from the crater lip. It is the only glass that will hold a lent flame without cracking. {trust=2} {mark=The Cinder}
+3: My grandmother blew a tenth. Larger. Nobody ordered it. She said a woman in a plain cloak paid for it in advance, and for her silence, which you will notice the family has not kept. {trust=3}
+4: The tenth glass is in the temple, under the cold forge, packed in ash. I shall not move it for anyone who cannot tell me what it is for. You could not tell me either. But you are it. {trust=4} {gives=fire_pot}
+
+ember | Ember Maro | Coal-tender | sweep | elder | k | widow | 784,-512 |
+f: I rake the vents. If I stopped, the ground would say what it thinks all at once.
+a: Still raking. Still here. The two are connected.
+s: Sixty years with a rake. I know every crack on this island by its breath. That one is in a bad humour. Stand over here.
+b weaver: Something died on the Spine. I felt it through the ground. The Cinder ticked, once, as a pot does when you take it off.
+
+kaede | Kaede Glass | Glass-gatherer | craft | slim | a | petal_gown | 790,-511 |
+f: Do not pick that up. It is sharper than it is beautiful, and it is very beautiful.
+a: All your fingers. You listened. Here, look at this one, it came up overnight.
+s: The crater throws glass when it turns in its sleep. Black, mostly. Once, clear. I sold that one and I have regretted it every day.
+r: Rain on hot ground. Stand back. No, further. It spits.
+
+ashild | Ashild Varr | Ash-priestess | learned | matron | w | silk_bell | 783,-517 | night
+f: You are not on fire. Then you are a guest. Those are the two kinds.
+a: Still not on fire. Still welcome.
+s: We do not pray to it. We keep it company. A fire left alone goes out or gets ideas.
+n: This is the office of the night. I sit and face the crater and say nothing. You may join me. It is harder than it looks.
+
+== sallow | The Sallow | sallow
+@ square=413,761 fire=413,761 post=416,758 water=408,764 field=418,764
+
+oriel | Sister Oriel | Keeper of the Sallow Chapel | grave | middle | k | priestess | 414,762 | night bed
+f: You have come for what is under the chapel. Do not trouble to deny it. Nobody wades a marsh for the view.
+a: You came back up. Not everyone I speak to does. Sit, and drip.
+s: I lay out the dead of the marsh. Rows above, rows below. I am behind in my work by about four hundred years.
+n: I ring a hand-bell each hour of the night. Not for the living. So that the ones below know someone is still counting.
+b unlaid: I went down after you. She is lying as she should. Hands folded. I did not fold them. I shall cut her a stone, and it will have every letter.
+m: Morning, such as we get. You slept above four hundred years of people and none of them minded. I asked.
+1: There are eleven hundred laid under that hill, and one who is not. We do not say buried. She would not lie down. You cannot make them. {trust=1} {mark=The Sallow}
+2: She came with no name. I do not mean she kept it back. It had been taken from her, with a file. The rite needs a name. I asked her for one. She only looked at me. {trust=2}
+3: So I could not finish it. A rite left half done is worse than none. She got up off the slab, quite politely, and went further in. She has been pacing the deep hall since. {trust=3}
+4: If you know what she was called, say it down there. Aloud. I have the rest of the words ready. I have had them ready for thirty years. {trust=3} {gives=ash_ward}
+
+bryn | Dame Bryn Calder | Knight of the Lamp | watch | middle | w | harness_gown | 417,759 | comp=fighter:sword+shield
+f: This is as near as I am allowed. The oath says "where it stops, I stand". It stopped at that chapel door. So.
+a: Wick. Still standing. Both of us.
+s: I followed her from the keep. On foot, forty paces back, as an escort does who has been dismissed. She never once turned round. She knew.
+r: Marsh rain. It comes up as much as down. I rust from the feet.
+b unlaid: Then I am relieved. Thirty years. I do not know what a knight does next. Walk, I suppose. Which way are you going?
+c The Sallow: Tread on the tussocks. The rest only looks like ground.
+c Castle Morrow: I have not seen it since the night she left. It has let itself go.
+c The Mere Graves: The tenth grave. I should like to stand by it a while, when it is filled. Would you wait?
+
+wisa | Wisa Fenn | Reed-woman | field | hunter | w | field_tunic | 410,764 |
+f: If you can see your feet, you are not in the deep part. If you cannot, stop walking and call me.
+a: Both feet. Good. I pulled two out last year who had not listened.
+s: Sallow reed made the best thatch in the Vale. I still cut it, and stack it, and it rots. But it is cut right.
+n: Do not follow the lights over the water. They are not mine. Mine is the one that swears.
+
+thandiwe | Thandiwe Low | Bog-light Keeper | lamp | petite | k | dancer | 411,758 | night
+f: I keep a true light on a pole, so that the false ones have something to be ashamed of.
+a: You found the true one again. Clever. They have been moving about to confuse you.
+s: Marsh-lights lead you in. Mine leads you out. From the middle of the water they look the same. That is the whole of the trouble with this world.
+b unlaid: The false lights have gone. All of them, in one night. I have the only light on the Sallow, and I find I do not know what to do with myself.
+
+== hoar | The Hoar | hoar
+@ square=-836,242 fire=-836,242 post=-833,244 field=-838,246
+
+sigrun | Abbess Sigrun | Abbess of the Watch | learned | elder | w | winter_fur | -837,243 | bed night
+f: A guest. On foot, in this. Sit by the brazier. Not so near. Forgive me, I am told you are wax. We have never had the problem before.
+a: The warm pilgrim. The novices have been arguing about you. It has done them good.
+s: We watch. That is the Rule entire. One sister on the wall, every hour, facing the Vale. We have watched it go grey for sixty years and written down the day of each shade.
+n: The night office. I take it myself. At my age one does not sleep, one only waits somewhere cold.
+b unlaid: The south went quiet. We felt it on the wall. I had the bell rung nine times, and once more. The novices did not know why. I did.
+m: You slept through Lauds, and I let you. The Rule allows it for the sick, the old, and anything made of wax. I added the last.
+1: The Hoar lamp was the ninth lit and the first to fail. Cold oil. Our Sister warmed the flask against her own body all one winter to keep it running. {trust=1} {mark=The Hoar}
+2: When she could no longer climb the stair, she wrote to the Queen. One line. "Send no more oil. Send whoever is coming." {trust=2}
+3: The Queen wrote back. We have it under glass. "Nobody is coming. I shall have to make someone." {trust=3}
+4: I have thought on that line for thirty years. To make someone. She had the Sisters' wax, the Hearth's ash, and no patience. I think, child, that we are looking at her handwriting. {trust=4} {gives=bitterroot_tonic}
+
+freydis | Freydis Holt | Shieldmaiden of the Stair | watch | tall | w | lady_knight | -832,245 | comp=fighter:axe+round_shield
+f: Three hundred and ten steps. You took them without stopping. Either you are strong or you do not breathe. Which?
+a: Without stopping again. I shall stop being impressed and start being suspicious.
+s: I hold the stair. One woman at the top of three hundred steps is worth a wall. I have tested it. Twice.
+n: I sleep across the top step. Anyone coming up has to wake me, and I wake badly.
+c The Hoar: My stair. Count them with me. It helps.
+c Mournhearth: Warm. So this is what the abbess keeps writing about. I do not trust it.
+c The Cinder: I shall take my cloak off. Do not tell the abbess.
+
+ylfa | Ylfa Rime | Snow-sister | sweep | slim | a | scholar | -839,245 |
+f: I sweep the snow from the wall-walk so that the watch can stand. It snows. I sweep. It is a conversation.
+a: You left prints. I kept them a day before sweeping. We get so few.
+s: I am the youngest here, and I am forty. Nobody has come up the stair to take vows since before the grey. I shall be abbess by default, and of nothing.
+r: Rain? Up here? Then the Vale is warmer than it was. Write that down. No, I shall. It is my hour.
+
+gudrun | Gudrun Frost | Bell-sister | craft | round | w | noble_mantle | -834,240 |
+f: I ring the hours. If you hear thirteen, it is not a mistake. It is for whoever is on the stair.
+a: I rang thirteen when I saw you. I do not think you heard. You looked up, though.
+s: One bell, cracked, and I know its voice better than my own. It rings flat in the cold. It has rung flat for sixty years. I should not know it sharp.
+b unlaid: It rang true this morning. One stroke, clean. I dropped the rope. Then it was flat again. I have told the abbess I imagined it.

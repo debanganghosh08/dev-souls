@@ -1,0 +1,103 @@
+{
+	"_comment": "W24-F. The player's House: children (only ever family: no talk menu, no courting, nothing of romance near them), the House's name and banner, what the home gains as the family grows, and the words of the House page. A child is drawn from the mother's id and its number (scripts/systems/family/family_book.gd), so a save needs flags only: family/day/<n>, family/next_day/<n>, child/<n>, family/child/<n>/born/<day>, family/child/<n>/of/<mother>, house/named/<k>, house/banner/<k>. Coordinates are metres in the home's own space (data/structures/homes/home_wanderer.json).",
+	"rules": {"wait_days": 3, "between_births": 7, "most": 6, "babe_days": 3, "grown_days": 40, "dawn": 5.0, "near": 46.0, "far": 62.0, "asleep_counts": 1},
+	"home": "home_wanderer",
+	"player": {"name": "You", "hair": "#3a2c20", "tone": 0.5},
+	"house": {
+		"default": 0,
+		"names": ["House of the Wanderer", "House Emberwick", "House of the Lit Hearth", "House Longroad", "House Ashmere", "House Thornlight", "House of the Open Door", "House Dawnkeep", "House Rowanfold", "House Hollowstar"],
+		"banners": [
+			{"name": "Ember on ash", "field": "#5a2a1e", "device": "#d9a441", "sign": "flame"},
+			{"name": "Lamp on night", "field": "#26334a", "device": "#e0cf9a", "sign": "lamp"},
+			{"name": "Rowan on green", "field": "#34492f", "device": "#c9b98e", "sign": "leaf"},
+			{"name": "Star on plum", "field": "#4a2e44", "device": "#d8d2c0", "sign": "star"},
+			{"name": "Key on rust", "field": "#7a4a26", "device": "#2c2218", "sign": "key"}
+		],
+		"banner_at": [1.05, 0.3, 4.02],
+		"banner_yaw": 0.0
+	},
+	"girls": ["Aline", "Bryn", "Calla", "Dessa", "Edda", "Fenna", "Gwen", "Hild", "Isa", "Junia", "Kerra", "Liss", "Maren", "Nell", "Orla", "Petra", "Runa", "Signy", "Tamsin", "Una", "Vesna", "Wynn", "Ysa", "Zora", "Amara", "Sefa", "Mirin", "Hana", "Linnet", "Rowan"],
+	"boys": ["Alden", "Bram", "Corin", "Dag", "Eamon", "Finn", "Garrick", "Hale", "Ivo", "Joss", "Kell", "Lorcan", "Marten", "Niall", "Osric", "Perrin", "Rafe", "Soren", "Tobin", "Ulf", "Varn", "Wil", "Yorick", "Kofi", "Emeka", "Tavi", "Ren", "Haru", "Oran", "Leif"],
+	"builds": {
+		"slight": {"model": "children/folk_w_kid_slight.glb", "tall": 1.24},
+		"sturdy": {"model": "children/folk_w_kid_sturdy.glb", "tall": 1.27},
+		"tall": {"model": "children/folk_w_kid_tall.glb", "tall": 1.36},
+		"small": {"model": "children/folk_w_kid_small.glb", "tall": 1.12}
+	},
+	"grow": [0.9, 1.0],
+	"young_skin": {"w_fair_mid": "w_fair", "w_fair_old": "w_fair", "w_brown_mid": "w_brown", "w_umber_old": "w_umber", "w_ivory_old": "w_ivory"},
+	"toward_player": {"w_ebony": "w_umber", "w_umber": "w_brown", "w_brown": "w_amber", "w_amber": "w_olive", "w_olive": "w_fair", "w_gold": "w_ivory", "w_rose": "w_fair", "w_ivory": "w_ivory", "w_fair": "w_fair"},
+	"grey_hair": ["#8d8983", "#b3aea6"],
+	"hair": {"girl": ["Braid", "Tail", "Bob", "Pixie"], "boy": ["Short", "Pixie", "Short", "Bob"]},
+	"curly_skins": ["w_ebony", "w_umber"],
+	"curly_hair": {"girl": ["Pixie", "Tail"], "boy": ["Short", "Pixie"]},
+	"outfits": {
+		"tunic": {"for": ["boy", "girl"], "parts": {"Top_round": {"tint": "dye"}, "Sleeve_long": {"tint": "dye"}, "Skirt_short": {"tint": "dye", "trim": "stitch", "second": "#b5aa92"}, "Belt": "#4a3423", "Trousers": "#4b4336", "Boots": "#3a2d21"}},
+		"dress": {"for": ["girl"], "parts": {"Chemise": {"tint": "#b9ae98"}, "Top_round": {"tint": "dye"}, "Sleeve_short": {"tint": "dye"}, "Skirt_knee": {"tint": "dye", "trim": "stitch", "second": "#b5aa92"}, "Hose": "#6a604c", "Slippers": "#3a2a1e"}},
+		"smock": {"for": ["boy", "girl"], "parts": {"Shift": {"tint": "linen", "trim": "stitch", "second": "dye"}, "Belt": "#4a3423", "Hose": "#5a5040", "Slippers": "#3a2a1e"}}
+	},
+	"dyes": ["#5b6a4a", "#7a3b2c", "#3f566b", "#8a6a34", "#6a4a5c", "#4d5a5c", "#8a5a44", "#55633a"],
+	"linens": ["#b5aa92", "#a89c80", "#bdb39c"],
+	"rooms": {
+		"living": {"box": [-4.7, -0.1, 0.6, 3.3], "doors": {"kitchen": [0.9, 0.85], "bed": [-1.9, -0.45]}},
+		"kitchen": {"box": [1.2, -0.1, 4.3, 3.2], "doors": {"living": [0.9, 0.85]}},
+		"bed": {"box": [-4.7, -4.3, -1.2, -0.75], "doors": {"living": [-1.9, -0.45]}}
+	},
+	"door": {"at": [-1.2, 3.8], "reach": 3.6},
+	"spots": [[-1.9, 2.4], [-0.5, 2.2], [-2.4, 1.9], [-0.2, 2.9], [-1.7, 1.6], [-0.7, 1.5]],
+	"asleep": [20.5, 6.5],
+	"day": [
+		[6.5, [["kitchen", 2.0, 0.6, "Idle", 10, 2.9, 1.7], ["kitchen", 1.7, 2.7, "Interact", 6, 2.9, 1.9]]],
+		[8.0, [["living", -2.2, 2.3, "Idle", 9, -3.2, 1.7], ["living", -1.0, 1.2, "Wave", 4, -1.2, 3.8], ["living", -2.6, 1.0, "Interact", 7, -3.2, 1.7], ["living", -0.3, 2.8, "Idle", 8, -1.2, 6.0]]],
+		[12.0, [["kitchen", 2.0, 0.6, "Idle", 12, 2.9, 1.7], ["kitchen", 1.6, 2.8, "Idle", 8, 2.9, 1.9]]],
+		[13.5, [["kitchen", 3.9, 2.95, "Interact", 9, 3.3, 3.6], ["kitchen", 2.1, 0.35, "Interact", 8, 1.95, -0.4], ["living", -1.4, 0.4, "Idle", 7, -3.1, -0.3]]],
+		[15.5, [["living", -2.0, 2.6, "Idle", 8, -3.2, 1.7], ["bed", -2.6, -1.6, "Interact", 7, -3.25, -4.1], ["living", -0.7, 1.3, "Idle", 9, -1.2, 6.0], ["living", -2.4, 0.9, "Wave", 4, -3.9, 1.65]]],
+		[18.0, [["kitchen", 2.0, 0.6, "Idle", 14, 2.9, 1.7], ["kitchen", 1.6, 2.8, "Idle", 10, 2.9, 1.9]]],
+		[19.3, [["living", -2.4, 1.2, "Idle", 20, -5.0, 1.65], ["living", -1.9, 2.4, "Idle", 20, -5.0, 1.65]]]
+	],
+	"greets": ["You're home!", "Look who's back!", "Come and see what I made!", "Did you bring a story?", "We kept your place at the table.", "I was good today. Mostly."],
+	"passing": ["I fed the cat.", "The fire needs a log.", "I can carry that.", "Is it supper yet?", "I swept the hearth.", "Tell us about the road."],
+	"things": [
+		{"k": "cradle", "when": "babe", "at": [-3.25, 0.12, -4.12], "yaw": 0.0},
+		{"k": "toy_chest", "when": "child", "at": [-0.25, 0.12, 0.0], "yaw": 180.0},
+		{"k": "toys", "when": "child", "at": [-2.5, 0.135, 2.35], "yaw": 25.0},
+		{"k": "small_pegs", "when": "child", "at": [0.25, 0.12, 3.58], "yaw": 180.0},
+		{"k": "pallets", "when": "child", "at": [-2.6, 0.135, 1.55], "yaw": 90.0},
+		{"k": "leaf", "when": "child", "at": [2.95, 0.12, 2.78], "yaw": 90.0},
+		{"k": "stools", "when": "child", "at": [2.95, 0.12, 2.78], "yaw": 90.0},
+		{"k": "guest_bed", "when": "kin", "at": [-0.2, 0.12, 2.0], "yaw": 0.0},
+		{"k": "night_light", "when": "family", "at": [-1.2, 1.9, 4.25], "yaw": 0.0}
+	],
+	"text": {
+		"tab": "House",
+		"back": "Pack",
+		"title_none": "No House yet",
+		"none": "A House begins when somebody makes her home with you.",
+		"you": "You, who founded it",
+		"partner": "%s, who shares your hearth",
+		"partner_none": "Nobody shares your hearth now.",
+		"children": "Children",
+		"no_children": "No children yet.",
+		"babe": "%s, a babe in the cradle (day %d)",
+		"child": "%s, your %s (day %d)",
+		"daughter": "daughter",
+		"son": "son",
+		"mother": "of %s",
+		"kin": "Kin under your roof",
+		"kin_row": "%s, in the guest bed",
+		"next": "What the days bring",
+		"next_birth": "A child is hoped for: %s.",
+		"next_grows": "%s leaves the cradle %s.",
+		"next_none": "Nothing is waited for.",
+		"in_days": "in %d days",
+		"tomorrow": "tomorrow at dawn",
+		"today": "any hour now",
+		"rename": "Another name",
+		"banner": "Another banner",
+		"day": "Day %d of the House",
+		"born_title_girl": "A daughter of the House",
+		"born_title_boy": "A son of the House",
+		"born_body": "At dawn %s laid a child in your arms.\n\n%s is %s of %s, born on day %d.\n\nThere is a cradle under the bedroom window now.",
+		"grown": "%s has left the cradle and is into everything."
+	}
+}

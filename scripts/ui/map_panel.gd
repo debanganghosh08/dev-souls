@@ -21,6 +21,8 @@ signal closed()
 ## 1,100 while the world ended at the ridge, and the islands then lay off the map at any size (S1-M).
 @export var full_span: float = 2048.0
 var _mini: MapView
+## Everything of the corner map: put away together whenever something is open over the game.
+var _corner: Array[Control] = []
 var _full: MapView
 var _frame: Panel
 var _title: Label
@@ -144,6 +146,10 @@ func _exit_tree() -> void:
 
 
 func _process(_delta: float) -> void:
+	var shown: bool = _game == null or _game.state == _game.State.PLAYING
+	if _mini.visible != shown:
+		for part: Control in _corner:
+			part.visible = shown
 	if _relief != null and not _relief.is_ready() and _relief.follow():
 		_mini.queue_redraw()
 		_full.queue_redraw()
@@ -196,6 +202,7 @@ func _build() -> void:
 	key.position = _mini.position + Vector2(mini_size - 16.0, mini_size - 2.0)
 	key.modulate = Color(0.80, 0.76, 0.66, 0.75)
 	add_child(key)
+	_corner = [frame, _mini, key]
 
 	_full_root = Control.new()
 	_full_root.name = "FullMap"

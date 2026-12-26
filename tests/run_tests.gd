@@ -18,7 +18,17 @@ func _initialize() -> void:
 		print("run_tests: SaveGame autoload not found; the real slot is not redirected")
 	var passed: int = 0
 	var failed: int = 0
+	var later: Array[String] = [] # a file with `const NEEDS_TREE := true` runs after all others, when nodes can enter the tree
 	for path: String in _find_test_files():
+		if (load(path) as GDScript).get_script_constant_map().has("NEEDS_TREE"):
+			later.append(path)
+			continue
+		var result: Vector2i = _run_file(path)
+		passed += result.x
+		failed += result.y
+	if not later.is_empty():
+		await process_frame
+	for path: String in later:
 		var result: Vector2i = _run_file(path)
 		passed += result.x
 		failed += result.y

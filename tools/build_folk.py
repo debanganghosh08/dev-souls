@@ -263,9 +263,14 @@ def mean(path, clear=False):
     return [round(float(x), 4) for x in linear(a[..., :3])[k].mean(0)]
 
 
+# what tools/build_women.py makes lies in the same places: its bodies, clips and sheets are left as they are
+WOMEN = ("Skin_w_", "Hair_w_", "Hair_coil", "Hair_plait", "Steel", "Eyes_w_", "Pattern_", "Trims", "Grain_w_", "Gold", "Linen", "Wool", "Velvet", "Silk", "Suede", "Yarn", "Fur")
+
+
 def draw(store, base, dressed, only=None):
     os.makedirs(PEOPLE, exist_ok=True)
-    out = json.load(open(SHEETS, encoding="utf8"))["sheets"] if only else {}
+    out = json.load(open(SHEETS, encoding="utf8"))["sheets"] if os.path.exists(SHEETS) else {}
+    out = {n: s for n, s in out.items() if only or n.startswith(WOMEN)}
     disk = lambda res: os.path.join(bh.ROOT, res[6:])
     for n, spec in BOOK["sheets"].items():
         if only and n not in only:
@@ -309,7 +314,7 @@ def credit(store, base):
     rows = [(f"assets/models/characters/{n}.glb", f"{n} (figure built from MakeHuman data)", who + "; skeleton and clips Quaternius") for n in BOOK["bodies"]]
     dead = "skeleton and bone sheet made in code for this game (tools/humans/bones.py)"
     rows = [(d, n.replace("figure built", "skeleton made in code, rags built") if "bones" in BOOK["bodies"][n.split()[0]] else n, dead + "; rags: " + a if "bones" in BOOK["bodies"][n.split()[0]] else a) for d, n, a in rows]
-    rows += [("assets/textures/people/" + os.path.basename(p), os.path.basename(p) + (" (drawn in code)" if os.path.basename(p).startswith("Bone_") else " (sheet made from MakeHuman data)"), dead if os.path.basename(p).startswith("Bone_") else who) for p in sorted(glob.glob(os.path.join(PEOPLE, "*.*g")))]
+    rows += [("assets/textures/people/" + os.path.basename(p), os.path.basename(p) + (" (drawn in code)" if os.path.basename(p).startswith("Bone_") else " (sheet made from MakeHuman data)"), dead if os.path.basename(p).startswith("Bone_") else who) for p in sorted(glob.glob(os.path.join(PEOPLE, "*.*g"))) if not os.path.basename(p).startswith(WOMEN)]
     fresh = []
     for dest, name, author in rows:
         if not os.path.exists(os.path.join(bh.ROOT, dest)):
@@ -323,7 +328,8 @@ def credit(store, base):
         if like and os.path.exists(path_of):
             blob = open(path_of, "rb").read()
             fresh.append({**like, "bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest(), "dest": f"assets/anim/ual_{n}.res"})
-    mine = lambda d: d.startswith(("assets/models/characters/folk_", "assets/textures/people/", "assets/anim/ual_folk_"))
+    theirs = lambda d: d.startswith(("assets/models/characters/folk_w_", "assets/anim/ual_folk_w_")) or (d.startswith("assets/textures/people/") and os.path.basename(d).startswith(WOMEN))
+    mine = lambda d: d.startswith(("assets/models/characters/folk_", "assets/textures/people/", "assets/anim/ual_folk_")) and not theirs(d)
     files = [f for f in book["files"] if not mine(f["dest"])]
     for row in fresh:
         at = next((k for k, f in enumerate(files) if f["dest"].lower() > row["dest"].lower()), len(files))

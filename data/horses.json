@@ -1,0 +1,235 @@
+{
+	"_comment": "W23-E. coats: one row per coat, read by horse_look.gd into horse_coat.gdshader (colours are sRGB hex; dapple, patches, socks, blaze 0..1; mane and mane_tip for the hair cards). ride: tuning of horse.gd over its DEFAULTS (speeds in m/s: walk, trot, canter, gallop; walk_mps and gallop_mps set the cadence: the ground speed at which the Walk and Gallop clips play at their own rate (the clips themselves plant their hooves at about 0.85 and 3.5 m/s at this size, measured headlessly, so a true match would patter; these keep the beat of a real horse and let the hooves slip a little at speed); seat, stirrup and hands place the rider in the rider's own frame). posts: where a horse stands, read by horses.gd: id, at [x, z], yaw degrees, coat, wear (Tack, Bags, Barding, cloth), stand (rail or stable), wild (must be calmed with E, a touch at a time, without running at it).",
+	"coats": {
+		"bay": {
+			"name": "bay",
+			"body": "#4f2f1e",
+			"points": "#0d0a09",
+			"points_amount": 1.0,
+			"pale": "#6a452c",
+			"pale_amount": 0.3,
+			"mane": "#0e0b0a",
+			"mane_tip": "#1c1612"
+		},
+		"black": {
+			"name": "black",
+			"body": "#1b1715",
+			"points": "#0b0908",
+			"points_amount": 1.0,
+			"pale": "#2a221d",
+			"pale_amount": 0.4,
+			"mane": "#0a0908",
+			"mane_tip": "#15110f",
+			"blaze": 1.0,
+			"socks": 0.3
+		},
+		"dapple": {
+			"name": "dapple grey",
+			"body": "#8f8e8b",
+			"points": "#2e2e31",
+			"points_amount": 0.95,
+			"pale": "#c9c8c4",
+			"pale_amount": 0.6,
+			"dapple": 0.6,
+			"dapple_colour": "#c9c7c1",
+			"mane": "#cfcdc6",
+			"mane_tip": "#77766f"
+		},
+		"chestnut": {
+			"name": "chestnut",
+			"body": "#673a22",
+			"points": "#3d2216",
+			"points_amount": 0.75,
+			"pale": "#80502f",
+			"pale_amount": 0.35,
+			"mane": "#5c3520",
+			"mane_tip": "#8a5a34",
+			"blaze": 1.0,
+			"socks": 0.5
+		},
+		"palomino": {
+			"name": "palomino",
+			"body": "#b08d55",
+			"points": "#8a6c3e",
+			"points_amount": 0.55,
+			"pale": "#c9ad7c",
+			"pale_amount": 0.5,
+			"mane": "#ebe2cc",
+			"mane_tip": "#f4eedd"
+		},
+		"piebald": {
+			"name": "piebald",
+			"body": "#181412",
+			"points": "#0c0a09",
+			"points_amount": 0.6,
+			"pale": "#241d19",
+			"pale_amount": 0.3,
+			"patches": 0.5,
+			"patch_seed": 4.0,
+			"mane": "#141110",
+			"mane_tip": "#d9d4c8",
+			"socks": 0.6
+		}
+	},
+	"ride": {
+		"walk": 1.3,
+		"trot": 4.2,
+		"canter": 8.0,
+		"gallop": 13.0,
+		"accel": 3.4,
+		"brake": 8.0,
+		"drag": 4.5,
+		"turn_slow": 2.7,
+		"turn_fast": 0.95,
+		"stamina": 100.0,
+		"gallop_drain": 9.0,
+		"stamina_regen": 14.0,
+		"winded_until": 30.0,
+		"jump_height": 1.45,
+		"jump_min_speed": 5.5,
+		"gap": 4.0,
+		"cliff_drop": 2.0,
+		"deep_water": 1.05,
+		"wade": 0.3,
+		"walk_mps": 0.9,
+		"gallop_mps": 5.6,
+		"rate_min": 0.55,
+		"rate_max": 1.75,
+		"seat": [
+			0.0,
+			0.5,
+			0.22
+		],
+		"stirrup": [
+			0.3,
+			0.12,
+			-0.25
+		],
+		"hands": [
+			0.11,
+			1.06,
+			-0.44
+		],
+		"calm_presses": 3.0,
+		"shy": 16.0
+	},
+	"posts": [
+		{
+			"id": "first",
+			"at": [
+				30.5,
+				93.8
+			],
+			"yaw": 200.0,
+			"coat": "bay",
+			"wear": {
+				"Tack": true,
+				"Bags": true,
+				"cloth": "#5a2a22"
+			},
+			"stand": "rail"
+		},
+		{
+			"id": "hollowmere_grey",
+			"at": [
+				-170.0,
+				310.0
+			],
+			"yaw": 40.0,
+			"coat": "dapple",
+			"wear": {
+				"Tack": true,
+				"cloth": "#2f3f5a"
+			},
+			"stand": "stable"
+		},
+		{
+			"id": "hollowmere_knight",
+			"at": [
+				-170.9,
+				305.2
+			],
+			"yaw": 40.0,
+			"coat": "black",
+			"wear": {
+				"Tack": true,
+				"Barding": true,
+				"cloth": "#5a1f1f"
+			},
+			"stand": "rail"
+		},
+		{
+			"id": "farm_chestnut",
+			"at": [
+				-228.0,
+				-112.0
+			],
+			"yaw": 120.0,
+			"coat": "chestnut",
+			"wear": {
+				"Tack": true,
+				"Bags": true,
+				"cloth": "#3d4a3a"
+			},
+			"stand": "stable"
+		},
+		{
+			"id": "shepherd_palomino",
+			"at": [
+				-111.8,
+				-223.3
+			],
+			"yaw": 300.0,
+			"coat": "palomino",
+			"wear": {
+				"Tack": true,
+				"cloth": "#6a5a44"
+			},
+			"stand": "rail"
+		},
+		{
+			"id": "wild_piebald",
+			"at": [
+				-296.0,
+				-150.0
+			],
+			"yaw": 10.0,
+			"coat": "piebald",
+			"wear": {},
+			"wild": true
+		},
+		{
+			"id": "wild_bay",
+			"at": [
+				-304.0,
+				-144.0
+			],
+			"yaw": 70.0,
+			"coat": "bay",
+			"wear": {},
+			"wild": true
+		},
+		{
+			"id": "wild_chestnut",
+			"at": [
+				-300.0,
+				-158.0
+			],
+			"yaw": 250.0,
+			"coat": "chestnut",
+			"wear": {},
+			"wild": true
+		},
+		{
+			"id": "wild_grey",
+			"at": [
+				-290.0,
+				-140.0
+			],
+			"yaw": 160.0,
+			"coat": "dapple",
+			"wear": {},
+			"wild": true
+		}
+	]
+}

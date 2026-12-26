@@ -67,9 +67,20 @@ float charred(vec2 n) {
 	return fade > 0.001 ? burn_char(gone(n) - fade * 1.05) : 1.0;
 }
 
+// Where a point stands in the depth buffer when it is drawn as if it were `by` metres further off: what is worn under
+// something else never comes through it. Only for cameras; a shadow map asks nobody who is on top.
+float depth_behind(mat4 projection, vec3 view, float by) {
+	vec4 far = projection * vec4(view * (1.0 + by / max(length(view), 0.05)), 1.0);
+	return far.z / far.w;
+}
+
 // Burley and GGX as the engine has them, and two things more: light that wraps a little round the edge, and the sun
 // thrown back by the ground. The second is asked of the sun alone and not of its shadow map, so somebody standing
 // against the light keeps a face; by night, with no sun, it is nothing.
+#ifndef OWN_LIGHT
+#ifndef GLINT
+#define GLINT 1.0
+#endif
 void light() {
 	float nl = dot(NORMAL, LIGHT);
 	float lit = clamp(nl, 0.0, 1.0);
@@ -94,5 +105,17 @@ void light() {
 	float g = 0.5 / max(mix(2.0 * lit * nv, lit + nv, a), 0.0001);
 	vec3 f0 = mix(vec3(0.04), ALBEDO, METALLIC);
 	vec3 fresnel = f0 + (clamp(50.0 * f0.g, METALLIC, 1.0) - f0) * pow(1.0 - lh, 5.0);
-	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * lit * (a * a / (PI * d * d)) * g * fresnel * SPECULAR_AMOUNT;
+	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * lit * (a * a / (PI * d * d)) * g * fresnel * SPECULAR_AMOUNT * GLINT;
+}
+#endif
+
+// The world is exposed for dark earth and grass: at noon the sun stands at 2.4, where pale skin burns out to white.
+// Skin takes less of what is over SUN_FULL, the paler the more; lamps, moon and evening sun are not touched.
+uniform float sun_ease : hint_range(0.0, 2.0) = 0.9;
+const float SUN_FULL = 0.9;
+
+float eased(vec3 light, vec3 albedo, bool sun) {
+	const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
+	float over = sun ? max(dot(light, LUMA) / PI - SUN_FULL, 0.0) : 0.0;
+	return 1.0 / (1.0 + over * sun_ease * smoothstep(0.04, 0.45, dot(albedo, LUMA)));
 }

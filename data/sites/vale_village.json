@@ -31,7 +31,22 @@
 				-120.0,
 				237.0
 			],
-			"yaw": 0.0
+			"yaw": 0.0,
+			"props": [
+				{
+					"scene": "res://scenes/props/lore_stone.tscn",
+					"at": [
+						3.3,
+						0.0,
+						1.2
+					],
+					"yaw": 40,
+					"set": {
+						"id": "hollowmere_washing_slate",
+						"lore_key": "drawn_washing_note"
+					}
+				}
+			]
 		},
 		{
 			"id": "hollowmere_gate_north",
@@ -91,7 +106,7 @@
 		},
 		{
 			"id": "hollowmere_townhouse_01",
-			"layout": "res://data/structures/village/townhouse.json",
+			"layout": "res://data/structures/homes/home_smith.json",
 			"at": [
 				-134.0,
 				248.0
@@ -101,9 +116,9 @@
 				{
 					"scene": "res://scenes/creatures/villager.tscn",
 					"at": [
-						2.2,
+						1.75,
 						0.0,
-						2.2
+						1.7
 					],
 					"yaw": -140,
 					"set": {
@@ -114,9 +129,9 @@
 				{
 					"scene": "res://scenes/props/pickup.tscn",
 					"at": [
-						-1.6,
+						-3.35,
 						0.14,
-						-1.8
+						-1.75
 					],
 					"yaw": 20,
 					"set": {
@@ -124,24 +139,211 @@
 						"item": "smith_tongs",
 						"prompt": "Take"
 					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						0.25,
+						0.12,
+						-0.65
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_01_couch_1",
+						"prompt": "Sit on the couch"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-2.8,
+						0.12,
+						3.047
+					],
+					"yaw": 150.0,
+					"set": {
+						"id": "hollowmere_townhouse_01_armchair_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-2.665,
+						0.12,
+						-0.609
+					],
+					"yaw": 28.0,
+					"set": {
+						"id": "hollowmere_townhouse_01_armchair_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						1.85,
+						0.725,
+						-0.8
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_01_candles_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/cook.tscn",
+					"at": [
+						0.1,
+						0.12,
+						-4.08
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_01_cook_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-3.32,
+						0.12,
+						-2.55
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_townhouse_01_chair_4"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-1.88,
+						0.12,
+						-2.55
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_townhouse_01_chair_5"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/sleep_bed.tscn",
+					"at": [
+						-2.6,
+						3.12,
+						1.6
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_townhouse_01_bed_1",
+						"home": "hollowmere_townhouse_01",
+						"own": false,
+						"whose": "Rhosyn Pell"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/wardrobe.tscn",
+					"at": [
+						-2.9,
+						3.12,
+						-0.33
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_01_wardrobe_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-3.45,
+						3.725,
+						0.45
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_01_candles_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/bath.tscn",
+					"at": [
+						-2.75,
+						3.12,
+						-3.0
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_townhouse_01_bath_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-3.4,
+						3.725,
+						-1.4
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_01_candles_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/home_light.tscn",
+					"at": [
+						0,
+						0,
+						0
+					],
+					"set": {
+						"windows": [
+							0.6,
+							1.75,
+							2.8,
+							-1.6,
+							1.75,
+							-3.8,
+							-3.0,
+							1.75,
+							-2.9,
+							3.0,
+							1.75,
+							-3.2,
+							-1.2,
+							4.75,
+							2.8,
+							-1.6,
+							4.75,
+							-3.8,
+							2.2,
+							4.75,
+							-3.8,
+							-3.0,
+							4.75,
+							1.6,
+							3.0,
+							4.75,
+							-2.6
+						]
+					}
 				}
 			]
 		},
 		{
 			"id": "hollowmere_townhouse_02",
-			"layout": "res://data/structures/village/townhouse.json",
+			"layout": "res://data/structures/homes/home_miller.json",
 			"at": [
-				-134.0,
-				262.0
+				-132,
+				262
 			],
 			"yaw": 90.0,
 			"props": [
 				{
 					"scene": "res://scenes/creatures/villager.tscn",
 					"at": [
-						2.2,
+						-1.75,
 						0.0,
-						2.2
+						1.7
 					],
 					"yaw": -140,
 					"set": {
@@ -152,15 +354,202 @@
 				{
 					"scene": "res://scenes/props/pickup.tscn",
 					"at": [
-						-1.6,
+						3.35,
 						0.14,
-						-1.8
+						-1.75
 					],
 					"yaw": 20,
 					"set": {
 						"id": "hollowmere_cloak",
 						"item": "millers_measure",
 						"prompt": "Take"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-0.25,
+						0.12,
+						-0.65
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_02_couch_1",
+						"prompt": "Sit on the couch"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						2.8,
+						0.12,
+						3.047
+					],
+					"yaw": -150.0,
+					"set": {
+						"id": "hollowmere_townhouse_02_armchair_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						2.665,
+						0.12,
+						-0.609
+					],
+					"yaw": -28.0,
+					"set": {
+						"id": "hollowmere_townhouse_02_armchair_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-1.85,
+						0.725,
+						-0.8
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_02_candles_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/cook.tscn",
+					"at": [
+						-0.1,
+						0.12,
+						-4.08
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_02_cook_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						3.32,
+						0.12,
+						-2.55
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_townhouse_02_chair_4"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						1.88,
+						0.12,
+						-2.55
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_townhouse_02_chair_5"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/sleep_bed.tscn",
+					"at": [
+						2.63,
+						3.12,
+						1.6
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_townhouse_02_bed_1",
+						"home": "hollowmere_townhouse_02",
+						"own": false,
+						"whose": "Sunniva Hale"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/wardrobe.tscn",
+					"at": [
+						2.9,
+						3.12,
+						-0.33
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_02_wardrobe_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						3.45,
+						3.725,
+						0.45
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_02_candles_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/bath.tscn",
+					"at": [
+						2.75,
+						3.12,
+						-3.0
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_townhouse_02_bath_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						3.4,
+						3.725,
+						-1.4
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_02_candles_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/home_light.tscn",
+					"at": [
+						0,
+						0,
+						0
+					],
+					"set": {
+						"windows": [
+							-0.6,
+							1.75,
+							2.8,
+							1.6,
+							1.75,
+							-3.8,
+							3.0,
+							1.75,
+							-2.9,
+							-3.0,
+							1.75,
+							-3.2,
+							1.2,
+							4.75,
+							2.8,
+							1.6,
+							4.75,
+							-3.8,
+							-2.2,
+							4.75,
+							-3.8,
+							3.0,
+							4.75,
+							1.6,
+							-3.0,
+							4.75,
+							-2.6
+						]
 					}
 				}
 			]
@@ -191,7 +580,7 @@
 		},
 		{
 			"id": "hollowmere_townhouse_04",
-			"layout": "res://data/structures/village/townhouse.json",
+			"layout": "res://data/structures/homes/home_widow.json",
 			"at": [
 				-134.0,
 				235.0
@@ -201,21 +590,208 @@
 				{
 					"scene": "res://scenes/creatures/villager.tscn",
 					"at": [
-						2.2,
+						-1.75,
 						0.0,
-						2.2
+						1.7
 					],
 					"yaw": -140,
 					"set": {
 						"Talk/lore_key": "villager_widow",
 						"Talk/id": "villager_widow_talk"
 					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-0.25,
+						0.12,
+						-0.65
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_04_couch_1",
+						"prompt": "Sit on the couch"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						2.8,
+						0.12,
+						3.047
+					],
+					"yaw": -150.0,
+					"set": {
+						"id": "hollowmere_townhouse_04_armchair_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						2.665,
+						0.12,
+						-0.609
+					],
+					"yaw": -28.0,
+					"set": {
+						"id": "hollowmere_townhouse_04_armchair_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-1.85,
+						0.725,
+						-0.8
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_04_candles_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/cook.tscn",
+					"at": [
+						-0.1,
+						0.12,
+						-4.08
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_04_cook_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						3.32,
+						0.12,
+						-2.55
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_townhouse_04_chair_4"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						1.88,
+						0.12,
+						-2.55
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_townhouse_04_chair_5"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/sleep_bed.tscn",
+					"at": [
+						2.6,
+						3.12,
+						1.6
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_townhouse_04_bed_1",
+						"home": "hollowmere_townhouse_04",
+						"own": false,
+						"whose": "Ysolt Venn"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/wardrobe.tscn",
+					"at": [
+						2.9,
+						3.12,
+						-0.33
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_04_wardrobe_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						3.45,
+						3.725,
+						0.45
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_04_candles_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/bath.tscn",
+					"at": [
+						2.75,
+						3.12,
+						-3.0
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_townhouse_04_bath_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						3.4,
+						3.725,
+						-1.4
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_04_candles_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/home_light.tscn",
+					"at": [
+						0,
+						0,
+						0
+					],
+					"set": {
+						"windows": [
+							-0.6,
+							1.75,
+							2.8,
+							1.6,
+							1.75,
+							-3.8,
+							3.0,
+							1.75,
+							-2.9,
+							-3.0,
+							1.75,
+							-3.2,
+							1.2,
+							4.75,
+							2.8,
+							1.6,
+							4.75,
+							-3.8,
+							-2.2,
+							4.75,
+							-3.8,
+							3.0,
+							4.75,
+							1.6,
+							-3.0,
+							4.75,
+							-2.6
+						]
+					}
 				}
 			]
 		},
 		{
 			"id": "hollowmere_townhouse_06",
-			"layout": "res://data/structures/village/townhouse.json",
+			"layout": "res://data/structures/homes/home_joiner.json",
 			"at": [
 				-134.0,
 				275.0
@@ -225,21 +801,208 @@
 				{
 					"scene": "res://scenes/creatures/villager.tscn",
 					"at": [
-						2.2,
+						1.75,
 						0.0,
-						2.2
+						1.7
 					],
 					"yaw": -140,
 					"set": {
 						"Talk/lore_key": "villager_boy",
 						"Talk/id": "villager_boy_talk"
 					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						0.25,
+						0.12,
+						-0.65
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_06_couch_1",
+						"prompt": "Sit on the couch"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-2.8,
+						0.12,
+						3.047
+					],
+					"yaw": 150.0,
+					"set": {
+						"id": "hollowmere_townhouse_06_armchair_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-2.665,
+						0.12,
+						-0.609
+					],
+					"yaw": 28.0,
+					"set": {
+						"id": "hollowmere_townhouse_06_armchair_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						1.85,
+						0.725,
+						-0.8
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_06_candles_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/cook.tscn",
+					"at": [
+						0.1,
+						0.12,
+						-4.08
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_06_cook_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-3.32,
+						0.12,
+						-2.55
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_townhouse_06_chair_4"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-1.88,
+						0.12,
+						-2.55
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_townhouse_06_chair_5"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/sleep_bed.tscn",
+					"at": [
+						-2.6,
+						3.12,
+						1.6
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_townhouse_06_bed_1",
+						"home": "hollowmere_townhouse_06",
+						"own": false,
+						"whose": "Gytha Stone"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/wardrobe.tscn",
+					"at": [
+						-2.9,
+						3.12,
+						-0.33
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_06_wardrobe_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-3.45,
+						3.725,
+						0.45
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_06_candles_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/bath.tscn",
+					"at": [
+						-2.75,
+						3.12,
+						-3.0
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_townhouse_06_bath_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-3.4,
+						3.725,
+						-1.4
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_06_candles_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/home_light.tscn",
+					"at": [
+						0,
+						0,
+						0
+					],
+					"set": {
+						"windows": [
+							0.6,
+							1.75,
+							2.8,
+							-1.6,
+							1.75,
+							-3.8,
+							-3.0,
+							1.75,
+							-2.9,
+							3.0,
+							1.75,
+							-3.2,
+							-1.2,
+							4.75,
+							2.8,
+							-1.6,
+							4.75,
+							-3.8,
+							2.2,
+							4.75,
+							-3.8,
+							-3.0,
+							4.75,
+							1.6,
+							3.0,
+							4.75,
+							-2.6
+						]
+					}
 				}
 			]
 		},
 		{
 			"id": "hollowmere_townhouse_07",
-			"layout": "res://data/structures/village/townhouse.json",
+			"layout": "res://data/structures/homes/home_carter.json",
 			"at": [
 				-106.0,
 				276.0
@@ -249,14 +1012,201 @@
 				{
 					"scene": "res://scenes/creatures/villager.tscn",
 					"at": [
-						2.2,
+						-1.75,
 						0.0,
-						2.2
+						1.7
 					],
 					"yaw": -140,
 					"set": {
 						"Talk/lore_key": "villager_carter",
 						"Talk/id": "villager_carter_talk"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-0.25,
+						0.12,
+						-0.65
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_07_couch_1",
+						"prompt": "Sit on the couch"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						2.8,
+						0.12,
+						3.047
+					],
+					"yaw": -150.0,
+					"set": {
+						"id": "hollowmere_townhouse_07_armchair_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						2.665,
+						0.12,
+						-0.609
+					],
+					"yaw": -28.0,
+					"set": {
+						"id": "hollowmere_townhouse_07_armchair_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-1.85,
+						0.725,
+						-0.8
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_07_candles_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/cook.tscn",
+					"at": [
+						-0.1,
+						0.12,
+						-4.08
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_07_cook_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						3.32,
+						0.12,
+						-2.55
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_townhouse_07_chair_4"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						1.88,
+						0.12,
+						-2.55
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_townhouse_07_chair_5"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/sleep_bed.tscn",
+					"at": [
+						2.63,
+						3.12,
+						1.6
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_townhouse_07_bed_1",
+						"home": "hollowmere_townhouse_07",
+						"own": false,
+						"whose": "Willa Tarn"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/wardrobe.tscn",
+					"at": [
+						2.9,
+						3.12,
+						-0.33
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_07_wardrobe_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						3.45,
+						3.725,
+						0.45
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_07_candles_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/bath.tscn",
+					"at": [
+						2.75,
+						3.12,
+						-3.0
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_townhouse_07_bath_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						3.4,
+						3.725,
+						-1.4
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_townhouse_07_candles_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/home_light.tscn",
+					"at": [
+						0,
+						0,
+						0
+					],
+					"set": {
+						"windows": [
+							-0.6,
+							1.75,
+							2.8,
+							1.6,
+							1.75,
+							-3.8,
+							3.0,
+							1.75,
+							-2.9,
+							-3.0,
+							1.75,
+							-3.2,
+							1.2,
+							4.75,
+							2.8,
+							1.6,
+							4.75,
+							-3.8,
+							-2.2,
+							4.75,
+							-3.8,
+							3.0,
+							4.75,
+							1.6,
+							-3.0,
+							4.75,
+							-2.6
+						]
 					}
 				}
 			]
@@ -383,10 +1333,10 @@
 			"id": "hollowmere_cart_02",
 			"layout": "res://data/structures/village/bullock_cart.json",
 			"at": [
-				-127.0,
-				257.0
+				-128.0,
+				255.0
 			],
-			"yaw": -35.0,
+			"yaw": 0.0,
 			"props": [
 				{
 					"scene": "res://scenes/creatures/deer.tscn",
@@ -409,7 +1359,7 @@
 				-99.0,
 				245.0
 			],
-			"yaw": 45.0,
+			"yaw": 90.0,
 			"props": [
 				{
 					"scene": "res://scenes/creatures/deer.tscn",
@@ -459,12 +1409,201 @@
 		},
 		{
 			"id": "hollowmere_cottage_core_02",
-			"layout": "res://data/structures/houses/cottage_intact_blocks.json",
+			"layout": "res://data/structures/homes/home_rosewood.json",
 			"at": [
-				-94.0,
-				252.0
+				-92,
+				249
 			],
-			"yaw": -90.0
+			"yaw": 0,
+			"props": [
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						0.25,
+						0.12,
+						-0.65
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_core_02_couch_1",
+						"prompt": "Sit on the couch"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-2.8,
+						0.12,
+						3.047
+					],
+					"yaw": 150.0,
+					"set": {
+						"id": "hollowmere_cottage_core_02_armchair_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-2.665,
+						0.12,
+						-0.609
+					],
+					"yaw": 28.0,
+					"set": {
+						"id": "hollowmere_cottage_core_02_armchair_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						1.85,
+						0.725,
+						-0.8
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_core_02_candles_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/cook.tscn",
+					"at": [
+						0.1,
+						0.12,
+						-4.08
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_core_02_cook_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-3.32,
+						0.12,
+						-2.55
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_cottage_core_02_chair_4"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-1.88,
+						0.12,
+						-2.55
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_cottage_core_02_chair_5"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/sleep_bed.tscn",
+					"at": [
+						-2.6,
+						3.12,
+						1.6
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_cottage_core_02_bed_1",
+						"home": "hollowmere_cottage_core_02",
+						"own": false,
+						"whose": "Dorcas Finch"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/wardrobe.tscn",
+					"at": [
+						-2.9,
+						3.12,
+						-0.33
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_core_02_wardrobe_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-3.45,
+						3.725,
+						0.45
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_core_02_candles_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/bath.tscn",
+					"at": [
+						-2.75,
+						3.12,
+						-3.0
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_cottage_core_02_bath_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-3.4,
+						3.725,
+						-1.4
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_core_02_candles_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/home_light.tscn",
+					"at": [
+						0,
+						0,
+						0
+					],
+					"set": {
+						"windows": [
+							0.6,
+							1.75,
+							2.8,
+							-1.6,
+							1.75,
+							-3.8,
+							-3.0,
+							1.75,
+							-2.9,
+							3.0,
+							1.75,
+							-3.2,
+							-1.2,
+							4.75,
+							2.8,
+							-1.6,
+							4.75,
+							-3.8,
+							2.2,
+							4.75,
+							-3.8,
+							-3.0,
+							4.75,
+							1.6,
+							3.0,
+							4.75,
+							-2.6
+						]
+					}
+				}
+			]
 		},
 		{
 			"id": "hollowmere_sitting_north",
@@ -721,30 +1860,603 @@
 		},
 		{
 			"id": "hollowmere_cottage_mid_01",
-			"layout": "res://data/structures/houses/cottage_intact.json",
+			"layout": "res://data/structures/homes/home_weaver.json",
 			"at": [
-				-76.0,
-				248.0
+				-76,
+				249
 			],
-			"yaw": -90.0
+			"yaw": 0,
+			"props": [
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-0.25,
+						0.12,
+						-0.65
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_01_couch_1",
+						"prompt": "Sit on the couch"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						2.8,
+						0.12,
+						3.047
+					],
+					"yaw": -150.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_01_armchair_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						2.665,
+						0.12,
+						-0.609
+					],
+					"yaw": -28.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_01_armchair_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-1.85,
+						0.725,
+						-0.8
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_01_candles_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/cook.tscn",
+					"at": [
+						-0.1,
+						0.12,
+						-4.08
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_01_cook_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						3.32,
+						0.12,
+						-2.55
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_01_chair_4"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						1.88,
+						0.12,
+						-2.55
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_01_chair_5"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/sleep_bed.tscn",
+					"at": [
+						2.6,
+						3.12,
+						1.6
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_01_bed_1",
+						"home": "hollowmere_cottage_mid_01",
+						"own": false,
+						"whose": "Ines Calloway"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/wardrobe.tscn",
+					"at": [
+						2.9,
+						3.12,
+						-0.33
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_01_wardrobe_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						3.45,
+						3.725,
+						0.45
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_01_candles_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/bath.tscn",
+					"at": [
+						2.75,
+						3.12,
+						-3.0
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_01_bath_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						3.4,
+						3.725,
+						-1.4
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_01_candles_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/home_light.tscn",
+					"at": [
+						0,
+						0,
+						0
+					],
+					"set": {
+						"windows": [
+							-0.6,
+							1.75,
+							2.8,
+							1.6,
+							1.75,
+							-3.8,
+							3.0,
+							1.75,
+							-2.9,
+							-3.0,
+							1.75,
+							-3.2,
+							1.2,
+							4.75,
+							2.8,
+							1.6,
+							4.75,
+							-3.8,
+							-2.2,
+							4.75,
+							-3.8,
+							3.0,
+							4.75,
+							1.6,
+							-3.0,
+							4.75,
+							-2.6
+						]
+					}
+				}
+			]
 		},
 		{
 			"id": "hollowmere_cottage_mid_02",
-			"layout": "res://data/structures/houses/cottage_intact_blocks.json",
+			"layout": "res://data/structures/homes/home_shepherd.json",
 			"at": [
-				-68.0,
-				260.0
+				-65,
+				261
 			],
-			"yaw": 0.0
+			"yaw": 0.0,
+			"props": [
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-3.4,
+						0.12,
+						0.15
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_02_couch_1",
+						"prompt": "Sit on the couch"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-3.697,
+						0.12,
+						3.043
+					],
+					"yaw": 156.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_02_armchair_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-4.75,
+						0.725,
+						0.05
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_02_candles_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/cook.tscn",
+					"at": [
+						4.58,
+						0.12,
+						0.8
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_02_cook_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						2.23,
+						0.12,
+						1.35
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_02_chair_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						2.23,
+						0.12,
+						2.15
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_02_chair_4"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						3.67,
+						0.12,
+						1.35
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_02_chair_5"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						3.67,
+						0.12,
+						2.15
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_02_chair_6"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/sleep_bed.tscn",
+					"at": [
+						-3.93,
+						0.12,
+						-2.7
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_02_bed_1",
+						"home": "hollowmere_cottage_mid_02",
+						"own": false,
+						"whose": "Meilin Ashdown"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/wardrobe.tscn",
+					"at": [
+						-2.0,
+						0.12,
+						-4.08
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_02_wardrobe_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-4.8,
+						0.725,
+						-1.55
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_02_candles_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/bath.tscn",
+					"at": [
+						1.35,
+						0.12,
+						-3.05
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_02_bath_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						2.25,
+						0.725,
+						-1.35
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_02_candles_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/home_light.tscn",
+					"at": [
+						0,
+						0,
+						0
+					],
+					"set": {
+						"windows": [
+							-3.6,
+							1.75,
+							2.8,
+							3.3,
+							1.75,
+							2.8,
+							-3.2,
+							1.75,
+							-3.8,
+							0.85,
+							1.75,
+							-3.8,
+							-4.3,
+							1.75,
+							-2.7,
+							4.3,
+							1.75,
+							1.5
+						]
+					}
+				}
+			]
 		},
 		{
 			"id": "hollowmere_cottage_mid_03",
-			"layout": "res://data/structures/houses/cottage_intact.json",
+			"layout": "res://data/structures/homes/home_herbwife.json",
 			"at": [
-				-164.0,
-				234.0
+				-163,
+				230
 			],
-			"yaw": 90.0
+			"yaw": 70,
+			"props": [
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						3.4,
+						0.12,
+						0.15
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_03_couch_1",
+						"prompt": "Sit on the couch"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						3.697,
+						0.12,
+						3.043
+					],
+					"yaw": -156.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_03_armchair_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						4.75,
+						0.725,
+						0.05
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_03_candles_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/cook.tscn",
+					"at": [
+						-4.58,
+						0.12,
+						0.8
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_03_cook_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-2.23,
+						0.12,
+						1.35
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_03_chair_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-2.23,
+						0.12,
+						2.15
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_03_chair_4"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-3.67,
+						0.12,
+						1.35
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_03_chair_5"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-3.67,
+						0.12,
+						2.15
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_03_chair_6"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/sleep_bed.tscn",
+					"at": [
+						3.93,
+						0.12,
+						-2.7
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_03_bed_1",
+						"home": "hollowmere_cottage_mid_03",
+						"own": false,
+						"whose": "Leoma Vance"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/wardrobe.tscn",
+					"at": [
+						2.0,
+						0.12,
+						-4.08
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_03_wardrobe_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						4.8,
+						0.725,
+						-1.55
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_03_candles_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/bath.tscn",
+					"at": [
+						-1.35,
+						0.12,
+						-3.0
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_03_bath_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-2.25,
+						0.725,
+						-1.35
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "hollowmere_cottage_mid_03_candles_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/home_light.tscn",
+					"at": [
+						0,
+						0,
+						0
+					],
+					"set": {
+						"windows": [
+							3.6,
+							1.75,
+							2.8,
+							-3.3,
+							1.75,
+							2.8,
+							3.2,
+							1.75,
+							-3.8,
+							-0.85,
+							1.75,
+							-3.8,
+							4.3,
+							1.75,
+							-2.7,
+							-4.3,
+							1.75,
+							1.5
+						]
+					}
+				}
+			]
 		},
 		{
 			"id": "hollowmere_sitting_mid",
@@ -1015,6 +2727,624 @@
 					"yaw": 30,
 					"set": {
 						"id": "forest_road_cart_beast_0"
+					}
+				}
+			]
+		},
+		{
+			"id": "home_wanderer",
+			"layout": "res://data/structures/homes/home_wanderer.json",
+			"props": [
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-3.4,
+						0.12,
+						0.15
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "home_wanderer_couch_1",
+						"prompt": "Sit on the couch"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-3.697,
+						0.12,
+						3.043
+					],
+					"yaw": 156.0,
+					"set": {
+						"id": "home_wanderer_armchair_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-4.75,
+						0.725,
+						0.05
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "home_wanderer_candles_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/cook.tscn",
+					"at": [
+						4.58,
+						0.12,
+						0.8
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "home_wanderer_cook_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						2.23,
+						0.12,
+						1.35
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "home_wanderer_chair_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						2.23,
+						0.12,
+						2.15
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "home_wanderer_chair_4"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						3.67,
+						0.12,
+						1.35
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "home_wanderer_chair_5"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						3.67,
+						0.12,
+						2.15
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "home_wanderer_chair_6"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/sleep_bed.tscn",
+					"at": [
+						-3.93,
+						0.12,
+						-2.7
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "home_wanderer_bed_1",
+						"home": "home_wanderer",
+						"own": true,
+						"whose": ""
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/wardrobe.tscn",
+					"at": [
+						-2.0,
+						0.12,
+						-4.08
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "home_wanderer_wardrobe_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-4.8,
+						0.725,
+						-1.55
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "home_wanderer_candles_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/bath.tscn",
+					"at": [
+						1.35,
+						0.12,
+						-3.0
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "home_wanderer_bath_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						2.25,
+						0.725,
+						-1.35
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "home_wanderer_candles_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/home_light.tscn",
+					"at": [
+						0,
+						0,
+						0
+					],
+					"set": {
+						"windows": [
+							-3.6,
+							1.75,
+							2.8,
+							3.3,
+							1.75,
+							2.8,
+							-3.2,
+							1.75,
+							-3.8,
+							0.85,
+							1.75,
+							-3.8,
+							-4.3,
+							1.75,
+							-2.7,
+							4.3,
+							1.75,
+							1.5
+						]
+					}
+				}
+			],
+			"at": [
+				68,
+				116
+			],
+			"yaw": 180
+		},
+		{
+			"id": "sisters_hall",
+			"layout": "res://data/structures/homes/sisters_hall.json",
+			"at": [
+				84,
+				142
+			],
+			"yaw": 180,
+			"props": [
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						1.0,
+						0.12,
+						0.95
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "sisters_hall_couch_1",
+						"prompt": "Sit on the couch"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-1.95,
+						0.12,
+						1.317
+					],
+					"yaw": 150.0,
+					"set": {
+						"id": "sisters_hall_armchair_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						1.2,
+						0.725,
+						2.65
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "sisters_hall_candles_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-6.8,
+						0.12,
+						-0.5
+					],
+					"yaw": 180.0,
+					"set": {
+						"id": "sisters_hall_chair_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-6.071,
+						0.12,
+						4.13
+					],
+					"yaw": 200.0,
+					"set": {
+						"id": "sisters_hall_armchair_4"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-4.7,
+						0.725,
+						4.4
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "sisters_hall_candles_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						6.3,
+						0.12,
+						1.28
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "sisters_hall_bench_5"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						6.3,
+						0.12,
+						2.72
+					],
+					"yaw": 180.0,
+					"set": {
+						"id": "sisters_hall_bench_6"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/cook.tscn",
+					"at": [
+						5.1,
+						0.12,
+						-5.58
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "sisters_hall_cook_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/bath.tscn",
+					"at": [
+						-7.3,
+						0.12,
+						-4.4
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "sisters_hall_bath_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/bath.tscn",
+					"at": [
+						-7.3,
+						0.12,
+						-2.6
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "sisters_hall_bath_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-8.25,
+						0.725,
+						-3.5
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "sisters_hall_candles_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/sleep_bed.tscn",
+					"at": [
+						-7.4,
+						3.42,
+						2.4
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "sisters_hall_bed_1",
+						"home": "sisters_hall",
+						"own": false,
+						"whose": "the Sisters"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-8.2,
+						4.025,
+						3.6
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "sisters_hall_candles_4"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/wardrobe.tscn",
+					"at": [
+						-4.0,
+						3.42,
+						1.6
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "sisters_hall_wardrobe_1"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/sleep_bed.tscn",
+					"at": [
+						7.4,
+						3.42,
+						2.4
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "sisters_hall_bed_2",
+						"home": "sisters_hall",
+						"own": false,
+						"whose": "the Sisters"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						8.2,
+						4.025,
+						3.6
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "sisters_hall_candles_5"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/wardrobe.tscn",
+					"at": [
+						4.5,
+						3.42,
+						1.6
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "sisters_hall_wardrobe_2"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/sleep_bed.tscn",
+					"at": [
+						-7.4,
+						3.42,
+						-4.35
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "sisters_hall_bed_3",
+						"home": "sisters_hall",
+						"own": false,
+						"whose": "the Sisters"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						-8.2,
+						4.025,
+						-3.3
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "sisters_hall_candles_6"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/wardrobe.tscn",
+					"at": [
+						-4.0,
+						3.42,
+						-4.6
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "sisters_hall_wardrobe_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/sleep_bed.tscn",
+					"at": [
+						7.4,
+						3.42,
+						-4.35
+					],
+					"yaw": -90.0,
+					"set": {
+						"id": "sisters_hall_bed_4",
+						"home": "sisters_hall",
+						"own": false,
+						"whose": "the Sisters"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						8.2,
+						4.025,
+						-3.3
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "sisters_hall_candles_7"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/wardrobe.tscn",
+					"at": [
+						4.5,
+						3.42,
+						-4.6
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "sisters_hall_wardrobe_4"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/seat.tscn",
+					"at": [
+						-0.9,
+						3.42,
+						2.4
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "sisters_hall_chair_7"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/bath.tscn",
+					"at": [
+						2.3,
+						3.42,
+						-4.4
+					],
+					"yaw": 90.0,
+					"set": {
+						"id": "sisters_hall_bath_3"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/candles.tscn",
+					"at": [
+						3.45,
+						4.025,
+						-3.2
+					],
+					"yaw": 0.0,
+					"set": {
+						"id": "sisters_hall_candles_8"
+					}
+				},
+				{
+					"scene": "res://scenes/props/home/home_light.tscn",
+					"at": [
+						0,
+						0,
+						0
+					],
+					"set": {
+						"windows": [
+							-6.0,
+							1.75,
+							4.3,
+							1.8,
+							1.75,
+							4.3,
+							6.2,
+							1.75,
+							4.3,
+							-6.0,
+							1.75,
+							-5.3,
+							2.2,
+							1.75,
+							-5.3,
+							6.2,
+							1.75,
+							-5.3,
+							-7.8,
+							1.75,
+							2.4,
+							-7.8,
+							1.75,
+							-3.8,
+							7.8,
+							1.75,
+							2.0,
+							7.8,
+							1.75,
+							-3.6,
+							-6.0,
+							5.05,
+							4.3,
+							-0.9,
+							5.05,
+							4.3,
+							6.2,
+							5.05,
+							4.3,
+							-6.0,
+							5.05,
+							-5.3,
+							6.2,
+							5.05,
+							-5.3,
+							-7.8,
+							5.05,
+							2.4,
+							-7.8,
+							5.05,
+							-3.8,
+							7.8,
+							5.05,
+							2.0,
+							7.8,
+							5.05,
+							-3.8
+						]
 					}
 				}
 			]

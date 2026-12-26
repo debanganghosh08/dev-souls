@@ -1,0 +1,71 @@
+# Riverend: eight houses on the bank, and the ferry. Ten women.
+== riverend | Riverend | riverend
+@ square=-70,-279 fire=-80,-267 well=-66,-276 market=-72,-274 field=-90,-270 post=-59,-269 water=-70,-287 smithy=-90,-276
+
+odalys | Odalys Ferren | Ferrywoman | water_edge | tall | b | travel_hood | riverside_07 | bed
+f: The river takes whoever tries the crossing. I am the exception. You may be another. We shall see what the river thinks.
+a: Wick. The river has not had you yet. It asked.
+s: My mother poled this ferry, and hers. We do not own it. A ferry is owned by the bank it is going to.
+r: Rain on the river is the river talking to itself. I do not interrupt. Nor should you, in a small boat.
+n: I do not cross at night. I did once. I brought back one more than I took.
+b keel: The Keel is open water again? Then I could take the long way, by the sea. I shall not. But I could, and I shall think about it all winter.
+m: Awake? The mist is on, so nobody is going anywhere. Eat. The river will keep.
+1: I carried the nine. Not together. One a season, each to her lamp. They paid in lamp-oil, and I still have every jar. I never opened one. It seemed like spending a person. {trust=1}
+2: The last crossing I made for them was the other way. All nine, one boat, lying down. I have never had the ferry sit so level. {trust=2} {mark=Riverend}
+3: A tenth came down to the bank that same night. A woman, alone, no lamp. She had no coin, so she paid with a ring. Then she walked into the reeds, going south. {trust=3}
+4: The ring has a crowned A inside the band. I keep it on the pole, under the leather. Every crossing since, it has gone over with me. I think that was her fare for all of you. {trust=4} {gives=lamp_oil}
+
+runa | Runa Eelwright | Eel-smoker | craft | matron | w | kirtle_apron | riverside_03 |
+f: Smoked or not at all. I will not sell a raw eel to a stranger. It reflects on the house.
+a: You kept it down, then. Some do not. Have another.
+s: The eels still come. I do not ask what they are eating down there. I smoke them a day longer than my mother did.
+n: The smokehouse wants feeding every two hours. I have not slept a night through since I was married. I blame the eels, to be polite.
+
+pernille | Pernille Skov | Net-wife | water_edge | middle | w | plaid_shawl | riverside_05 |
+f: Step over, not on. A net remembers a boot.
+a: You stepped over. I shall tell the others you can be taught.
+s: I knot for six boats. Four of them do not go out. I knot for them all the same, or they would know.
+r: Wet hemp swells and holds. This is good weather for a net and for nothing else alive.
+
+ayo | Ayo Brandon | Boat-builder | smith | smith | k | smith_apron | riverside_04 |
+f: Do not sit on that. It is a boat. It only looks like firewood because it is not finished.
+a: Still not finished. Thank you for not asking.
+s: Clinker-built, oak on oak. I have one plank a month to work with. This hull is four years old and has never been wet. She is my best.
+b keel: The Keel? I built three of the boats that went out to it. Tell me whether you saw a blue one. No. Do not tell me.
+
+signy | Signy Tollan | Toll-keeper | stall | slim | w | market_stripe | riverside_00 |
+f: A penny to land, a penny to leave. You have no pennies. Then you must simply stay, or never have come.
+a: I have you in the book as "owing, pleasant". It is a short column.
+s: The toll ledger went missing years back. I keep a new one. It is very clean.
+n: No toll after dark. Nobody should be paying to be out in this.
+
+ilse | Ilse Marr | Reed-cutter | field | hunter | w | field_tunic | riverside_06 |
+f: Stay on the planks. The bank is not the bank any more. It only looks like it from habit.
+a: You kept to the planks. Thessaly up at the graves is my cousin. I should have hated to send her the business.
+s: I cut reed for thatch and for baskets and, once, for a queen's bed. That was my grandmother. She said the woman slept like a soldier, boots on.
+r: The reed-bed rises with the rain. I shall be up to my knees by evening and in a temper by night.
+
+kamala | Kamala Reeve | River-pilot | water_edge | hourglass | b | riding_habit | riverside_05 |
+f: The channel moves. I know where it was this morning. This afternoon I shall have an opinion.
+a: You crossed without me and lived. Do not let it go to your head. The river is saving you for something.
+s: I read water. A crease here, a boil there. It is a letter written by something that does not like you.
+b weaver: The Spine is quiet? Ships could come round by the east again. I know that water. I knew it. I shall have to be introduced.
+
+hedda | Hedda Quist | Lamp-keeper of the Landing | lamp | elder | w | winter_fur | riverside_00 | night
+f: This is the ferry lamp. It is not one of the nine. It is the tenth, if anyone asks, and nobody does.
+a: Lit again, you see. Every night. It is not much of a boast, but it is all of mine.
+s: I was a girl when the Sister who kept the river lamp died. Nobody came for it. I had a tinderbox. That is the whole of how I was chosen.
+n: Stand in it a moment. There. You are not so pale in a proper light.
+b unlaid: I trimmed the wick tonight and it did not need it. First time in thirty years. I stood and looked at it like a fool.
+
+temperance | Temperance Dunn | Washer at the Ford | sweep | round | w | kirtle | riverside_06 |
+f: Upstream of me, if you are drinking. Downstream, if you are not fussy. Not here.
+a: Upstream. You remembered. My sheets thank you.
+s: I wash Riverend's linen and it comes out grey. It goes in grey. I only move the grey about.
+r: It washes itself today. I shall take the credit and stay under the eaves.
+
+xiulan | Xiulan Ward | Duck-keeper | field | petite | a | may_dress | riverside_04 |
+f: They are not wild. They only behave so. Do not take it to heart.
+a: They did not scatter. They are getting used to your walk. It took them a month with my husband.
+s: Forty ducks, and I know each by the voice. The river takes two or three a year. I pretend to them that it does not.
+n: I count them in at dusk. Thirty-nine tonight. Forty. No. She was behind the boat.

@@ -151,8 +151,10 @@ vec2 variant_uv(vec2 uv, float k, out vec2 cs, out float scale) {
 	return vec2(cs.x * uv.x - cs.y * uv.y, cs.y * uv.x + cs.x * uv.y) * scale + offset;
 }
 
+// The compressed maps carry x and y only (BC5, tools/pack_textures.py).
 vec3 unpack(vec4 n) {
-	return n.xyz * 2.0 - 1.0;
+	vec2 xy = n.xy * 2.0 - 1.0;
+	return vec3(xy, sqrt(max(1.0 - dot(xy, xy), 0.0)));
 }
 
 // A tangent-space normal read at a UV rotated by +angle lives in the rotated frame; R(-angle) puts its

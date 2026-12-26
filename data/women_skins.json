@@ -1,0 +1,35 @@
+{
+	"_comment": "W23-A: the skins, lips and eyes of the women of the Vale (scripts/systems/women_look.gd). paint: numbers and colours of folk_skin.gdshader. ways: how much of a way of the face (tools/humans/folk_faces.json) lies over her own shape. lips: what a woman may wear on them, one by her name.",
+	"skins": {
+		"w_fair": {"ways": {}, "paint": {"skin": "#d6a78f", "flush": "#cf7566", "blush": 0.5, "age": 0.0, "freckles": 0.2}},
+		"w_rose": {"ways": {}, "paint": {"skin": "#dca994", "flush": "#d4756b", "blush": 0.62, "age": 0.0, "freckles": 0.45}},
+		"w_olive": {"ways": {"southern": 0.25}, "paint": {"skin": "#c4957a", "flush": "#b8685a", "blush": 0.45, "age": 0.0, "freckles": 0.05}},
+		"w_fair_mid": {"ways": {"aged": 0.4}, "paint": {"skin": "#d2a38c", "flush": "#c26e5f", "blush": 0.5, "age": 0.3, "unevenness": 1.1, "lip_much": 0.6}},
+		"w_fair_old": {"ways": {"aged": 1.0}, "paint": {"skin": "#d0a590", "flush": "#b96a5c", "blush": 0.48, "age": 1.0, "unevenness": 1.4, "lip_much": 0.45}},
+		"w_amber": {"ways": {"southern": 0.35}, "paint": {"skin": "#ab7a5c", "flush": "#a45a4c", "blush": 0.42, "age": 0.0, "freckles": 0.05}},
+		"w_brown": {"ways": {"southern": 0.55}, "paint": {"skin": "#8c5f47", "flush": "#87443c", "blush": 0.4, "age": 0.0}},
+		"w_brown_mid": {"ways": {"southern": 0.5, "aged": 0.4}, "paint": {"skin": "#845a45", "flush": "#7d4239", "blush": 0.4, "age": 0.3, "unevenness": 1.1, "lip_much": 0.6}},
+		"w_umber": {"ways": {"southern": 1.0}, "paint": {"skin": "#694433", "flush": "#66302b", "blush": 0.38, "age": 0.0, "gloss": 0.85}},
+		"w_ebony": {"ways": {"southern": 1.0}, "paint": {"skin": "#4f3329", "flush": "#4f2623", "blush": 0.36, "age": 0.0, "gloss": 0.9}},
+		"w_umber_old": {"ways": {"southern": 0.9, "aged": 1.0}, "paint": {"skin": "#6a4838", "flush": "#623430", "blush": 0.36, "age": 1.0, "unevenness": 1.4, "lip_much": 0.45}},
+		"w_ivory": {"ways": {"eastern": 1.0}, "paint": {"skin": "#d8ad93", "flush": "#cc7a6a", "blush": 0.45, "age": 0.0}},
+		"w_gold": {"ways": {"eastern": 1.0}, "paint": {"skin": "#c89c7c", "flush": "#ba6f5a", "blush": 0.42, "age": 0.0, "freckles": 0.08}},
+		"w_ivory_old": {"ways": {"eastern": 0.9, "aged": 1.0}, "paint": {"skin": "#cfa58d", "flush": "#b56b5c", "blush": 0.45, "age": 1.0, "unevenness": 1.4, "lip_much": 0.45}}
+	},
+	"lips": {
+		"white": ["#a3565a", "#9a4650", "#ad6460", "#8f3b48", "#a85f58"],
+		"brown": ["#7f3d40", "#8a4544", "#74333c", "#8c5048"],
+		"black": ["#5c2a30", "#6a3233", "#5a2c2a", "#70363c"],
+		"asian": ["#a85058", "#9c4850", "#b0605c", "#8e3e48"]
+	},
+	"old_lips": {"white": "#a0655c", "brown": "#7d4a44", "black": "#5e3532", "asian": "#9c625a"},
+	"brows": {"white": [0, 1, 2, 3, 4], "brown": [0, 1, 3], "black": [0, 1, 3], "asian": [1, 2, 4]},
+	"eyes": {
+		"brown": {"iris": "#4b3323", "iris_inner": "#765138"},
+		"dark": {"iris": "#35261f", "iris_inner": "#57402f"},
+		"hazel": {"iris": "#54513a", "iris_inner": "#7d6440"},
+		"green": {"iris": "#4c5f49", "iris_inner": "#7c7650"},
+		"blue": {"iris": "#46607a", "iris_inner": "#758894"},
+		"grey": {"iris": "#5b676e", "iris_inner": "#858682"}
+	}
+}

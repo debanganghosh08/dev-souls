@@ -1,0 +1,123 @@
+# The six main women: Aurora, Diya, Riya, Sophie, Maya, Elara. All of them grown, 26 to 34, each with a trade and a post.
+# The long love stories of the first three are data/hearts/<id>.json (W27-B), so they have no numbered story here; the last
+# three have a short one that ends on an open door, for a tale of their own later.
+# Wanted looks (spread_looks.py gives hair by turn and will not keep these; set them after it):
+#   aurora  red curls        Curls  #8a3418   w_rose    hourglass  31      diya   long dark curls  Curls  #3a2618  w_amber  round  32
+#   riya    black waves      Waves  #17120f   w_brown   tall       34      sophie dark brown waves Waves  #3a2618  w_fair   slim   29
+#   maya    black, shoulder  Bob    #17120f   w_amber   hourglass  30      elara  copper curls     Curls  #a5502a  w_fair   slim   33
+# W34: `water: from-to | shore | way in x,z | x,z,clip,seconds,look x,look z ; ...` is her stretch by the water on a clear day and
+# `w:` what she says there. DRAFT for the owner, as is the line of each that tells of it. place_people.gd leaves these spots alone;
+# tests/test_w34_shore.gd holds them dry, off the paths and away from the children. Shores of the swim rule: tools/spread_modern.py.
+== south_hearth | The South Meadow | zhearts
+@ square=60,185 fire=60,185
+aurora | Aurora Tallis | Keeper of the Lost Hearths | craft | hourglass | w | wrap_dress | lost_hearth_south_meadow |
+f: Quick, you, with the hands. Kneel there and keep the wind off this. I shall be charming to you afterward, I promise.
+a: There you are! Sit on that side, the stones have had the sun on them. I was about to win an argument with a log.
+s: I keep four fires that nobody asked for. It is a living in the sense that I am alive, and I have never once been bored.
+s: My aunt Bethan taught me. She had it from the last woman the Hearth Sisters ever trained, who was ninety, and very cross.
+s: People think a fire is a thing. It is a promise with wood in it. Stop bringing the wood and see how long you have a thing.
+s: I chased a wolf off with a burning broom once. I should like to say I was brave. I was holding supper.
+s: Somebody built this hearth for two, and then the grass came. All I did was take away the grass. Look at her. Two hundred years old and still drawing.
+s: On a clear day I go down to the south shore of the pond, before noon. A keeper of fires ought to know what she is up against. Come by, if you like. I should like it.
+w: You found me. I leave the fires to look after themselves till one o'clock, and they never burn better. I try not to take it personally.
+w: Come and stand here, it is the warm side. The water is cold, the sun is not, and now the company is good as well.
+water: 10.8-13.2 | The Mirror Pond | 45,104 | 43.9,75.2,Talk,9.0,45.0,75.0 ; 43.9,75.2,Nod,3.0,45.0,75.0 ; 39.9,78.3,Stand,8.0,34.0,71.5 ; 43.9,75.2,Stand,12.0,45.0,75.0
+p: If you go by the pond, there is a glass-blower on the east shore who has asked me my name on nine separate days. Be nice to her. I am.
+n: I bank it at dark, ash over coal. Then I lie awake and listen for whether it worked, and it does, and I am proud every single time.
+r: Rain is not the end of a hearth. You put the lid on, and sit on the lid, and sing something rude at the sky.
+b morrow: The gate is open? Then somebody go in and light a fire in that kitchen. Never mind. I am somebody. Lend me your pail.
+
+== glass_shore | The Glass Shore | zhearts
+@ square=100,15 fire=100,15
+diya | Diya Ravell | Maker of Lamp-glass | craft | round | b | petal_gown | shore_fire_east |
+f: Good day, and mind the pipe, it is hot at this end. I am Diya. If we have met before, forgive me. I will explain if you sit down.
+a: Hello. You have a kind way of standing there. Have I told you about the mornings yet? No? Then come and be warm, and I shall.
+s: My hands know things I do not. I pick up the pipe and they are off like two old horses going home, and I only follow along.
+s: Good glass is sand that has been forgiven. My teacher said that. I have it written on the wall, so I may go on liking it.
+s: I count my chimneys at dawn. If there are eleven, and I remember making none, then yesterday was a good day, and I am glad for whoever had it.
+s: Niamh keeps the flame out there and I keep the glass round it. She tells me we have been friends for four years. I think I have excellent taste.
+s: When it is clear I walk round to the south shore of the pond at noon. It is on my wall, so I never miss it. I shall write your name beside it, if you would come.
+w: Hello. I wrote on my hand, IF THE SUN IS OUT, GO TO THE WATER. Underneath, smaller, I have written, SOMEBODY NICE MAY COME. And look.
+w: All this glass, and nobody had to blow it. I come round to this side at noon to be shown up by a pond. Stay a little? You are good to look at things with.
+water: 11.4-13.6 | The Mirror Pond | 72,82 | 45.5,74.0,Stand,9.0,45.0,75.0 ; 45.5,74.0,Nod,3.0,45.0,75.0 ; 48.3,71.1,Stand,8.0,42.4,64.3 ; 45.5,74.0,Talk,12.0,45.0,75.0
+p: Travellers speak of one in a grey cloak at the castle bridge, up north, who lets nobody by and is sorry about it. I wrote that down. It seemed lonely.
+n: I like the evenings best. By evening I have a whole day in me, and I carry it about as you would a full cup.
+r: Rain on hot glass is a small murder. In, in, bring that tray. Thank you. You did that as if you had done it before.
+b unlaid: The light burned blue, and it ran down the inside of every chimney I have. I wrote it on my wall in large letters. BLUE. DO NOT BE AFRAID.
+
+== castle_bridge | The Castle Bridge | zhearts
+@ square=253,-307 fire=253,-307 post=253,-307
+riya | Dame Riya Sarhane | Knight of the Morrow Guard | watch | tall | b | harness_gown | 256,-312 | noon
+f: That is near enough. The bridge is shut, by order of a lord who has not given an order in eleven years. I did not say it was a good post.
+a: You again. The bridge is still shut. I am still on it. One of us ought to learn something.
+s: I have the watch until I am relieved. Nobody has come to relieve me. You will see the difficulty.
+s: They say the Morrow Guard went grey behind the gate. I was on this side of it when it closed. I do not call that luck. I have not found the word.
+s: I polish the harness every day. It is not vanity. It is the only conversation in which I get the last word.
+s: In clear weather I take two hours off the bridge, past one o'clock. Down the bank, east of it, by the shallows. I tell you so that you know where to report.
+w: I can see the bridge from here. I am therefore on watch. If you were to stand beside me, that would be two on watch, and quite in order.
+w: Two hours by the water, in clear weather. I put it to myself in writing and I granted it. I did not foresee you. I have no objection to you.
+water: 13.4-15.5 | The Castle Shallows | 273,-298 | 294.0,-277.0,Stand,14.0,291.7,-268.3 ; 290.2,-278.1,Stand,8.0,287.9,-269.4 ; 294.0,-277.0,Nod,3.0,291.7,-268.3 ; 297.8,-275.9,Stand,8.0,295.5,-267.2
+p: Good bridge. Three piers, one bad. I have asked for mortar in writing. My letters go into the castle and are not refused.
+n: Most of my watch is dark. One learns the river by ear. It says the same thing all night, and by dawn one has begun to agree with it.
+r: Yes, I am wet. No, I am not coming under a tree. A tree is eleven paces from the bridge.
+b morrow: So he is down. Eleven years I have stood with my back to him. I should like a moment, if you please. Facing the other way.
+
+== rim_camp | The Rim Camp | zhearts
+@ square=262,240 fire=262,240
+sophie | Sophie Linnet | Map-maker and Star-watcher | learned | slim | w | star_robe | southeast_camp | night noon
+f: Oh. You are real. Do stand still a moment. I drew somebody just there, on that slope, a month ago, and I had the cloak nearly right.
+a: You came round by the low path. I hoped you would. I had put a small dotted line for it.
+s: I draw places I have not been to. It began as a mistake. I was copying a coast and my hand went on after the coast had stopped.
+s: There is a town I have drawn eleven times. It has a yellow door. I know which stair creaks. I do not know what country it is in.
+s: The woman at the Overlook draws what she can see, and she does it far better than I. We write to each other. She is worried about me.
+s: When there is no cloud I walk all the way to the pond, a little after noon, the south shore. It is a long way for a small water. I have put a dotted line on the map, for you.
+w: I drew this shore with one more person on it than there was. I did wonder who it would be. I am so glad it is you.
+w: Look, the sky is in it. By day it is the only place I can stand over the stars and not fall in. Come a little nearer the edge. I will hold the map.
+water: 12.6-14.7 | The Mirror Pond | 65,95 | 43.9,77.1,Stand,9.0,45.0,75.0 ; 43.9,77.1,Nod,3.0,45.0,75.0 ; 41.6,79.4,Stand,8.0,35.7,72.6 ; 43.9,77.1,Talk,12.0,45.0,75.0
+p: The country ends here, over the edge, in white. Everyone sits with their back to it. I turned my stool round the first night and never turned it back.
+n: There were more stars once. I have the old charts. I still say the names of the missing ones, in their places, so nobody moves in.
+r: No sky tonight. I am colouring in the sea. I have never seen the sea. Do tell me if it is not like this.
+1: I asked a carter to check one of mine. A well, two thorns, a wall with a gap. He came back white as milk. He had drunk from the well. {trust=1}
+2: So I tried another. A hoop of worked stone, going into the ground, out past the Holt. I had never been east of here. You may go and count the spokes. I put nine. {trust=2} {mark=The Sunken Wheel}
+3: Here is what I do not tell the carter. In every one of them there is a small figure on the road, a long way off, with a light. I never mean to draw it. It is always walking toward the yellow door. {trust=3}
+4: Last night I drew the door open. I have rolled that one up and I am not going to look at it alone. Not yet. Ask me again when the nights are longer. Take this for the road, I find I mind about your road. {trust=3} {gives=lamp_oil}
+
+== last_mouth | The Last Mouth | zhearts
+@ square=-140,-262 fire=-140,-262 water=-140,-262
+maya | Maya Quayle | Night-ferrywoman | water_edge | hourglass | b | dancer | last_mouth_fire |
+f: Whatever it is, I never saw it, it was like that when I got here, and it fell off somebody else's cart. Good day! Now, what are we talking about?
+a: My favourite honest citizen! Quick, stand there and look respectable. It rubs off, I am told. It has not yet.
+s: Odalys runs the ferry at Riverend, with a lamp and a bell and a fair price. I run the other one. I have a very quiet oar.
+s: What do I carry? Salt. Lamp oil. Letters. Twice, a goat. Once a man who wept the whole way over and paid me in buttons. I still have the buttons.
+s: If I am making a great many jokes, by the way, look behind you. It is the only warning I give and I never notice I am giving it.
+s: If the day is clear, I have the afternoon on the bank upstream of my fire, past half two. No cargo, no lamp, no goat. There is room for one more, and I do mean you.
+w: A ferrywoman on dry land, by daylight. Tell nobody. I have a name to keep up. You, though, may tell yourself as often as you like.
+w: No, I still cannot swim. I stand beside it and we look at each other. It is going well. Better, now there is somebody handsome to pull me out.
+water: 14.6-16.8 | The Last Mouth | -131,-251 | -148.0,-234.0,Stand,12.0,-156.5,-237.1 ; -147.0,-237.0,Stand,8.0,-155.5,-240.1 ; -148.0,-234.0,Nod,3.0,-156.5,-237.1 ; -150.0,-231.0,Stand,8.0,-158.5,-234.1
+p: The river goes over the edge just there. Everyone else moored upstream. I moored here, because who would look? Also I cannot swim. It adds something.
+n: My working hours, these. No lamp, no moon to speak of, and me telling the boat a funny story so that one of us keeps calm.
+r: Lovely weather! Truly! No honest person is out in it. I could move a cathedral.
+1: There is a knight on the castle bridge who has never once taken a bribe. I tried honey. I tried flattery. I tried a goat. She said "The goat may pass." I think about her a good deal, professionally. {trust=1}
+2: In the siege year they shut the gates and the bread stopped. I had an uncle, a boat and no sense. Fourteen nights we ran flour under the castle wall. I was funny for fourteen nights. I have never been so funny. {trust=2} {mark=The Siege Ground}
+3: The fifteenth night I said the water looked wrong, and I said it as a joke, so he laughed. That is all. He laughed, and he went. So now you know what the jokes are for, and I would be glad if you did not say anything. {trust=3}
+4: He had a second landing. He would never tell me where, he said I would only be clever about it. Last week somebody hung a lamp out on the far bank, at his hour, in his way. I have not gone over. I have made nine jokes about it. {trust=3} {gives=smoked_eel}
+
+== lamp_library | The Lamp Library | zhearts
+@ square=87,120 fire=87,120
+elara | Elara Vesper | Keeper of the Lamp Library | learned | slim | w | scholar | chapel |
+f: Welcome to the Lamp Library: nine tending-books, four hundred and six letters, and one keeper. If it is the fires you want, that is Aurora, in the meadow. We are not related. I have checked.
+a: Ah, my most promising reader. I have set aside three volumes for you, in order of how much I expect you to argue with them.
+s: I am consulted, you understand, from as far away as Riverend. Last year there were two letters. I answered both by return, with notes, and one correction to the question.
+s: People run up to me in the lane and ask whether the kettle is on. I say, "You are thinking of the other one." Then they look at my cuffs and apologise to the ink.
+s: A lamp burns for a night. A sentence about a lamp, if it is exact, burns until somebody is careless with it. I am not careless. It is the whole of my character.
+s: In clear weather I close the books at noon and go down to the south shore of the pond until two. It is the one appointment I keep without notes. You might be punctual.
+w: You observe me at leisure. It is entered in my day as research. Noon to two, clear weather, one pond. I now add, one visitor, most welcome.
+w: I had meant to count the ripples. I have lost count since you came round the shore, and I find I am not sorry. That is unlike me. Do stay.
+water: 12.0-14.2 | The Mirror Pond | 66,90 | 45.9,75.8,Talk,9.0,45.0,75.0 ; 45.9,75.8,Nod,3.0,45.0,75.0 ; 48.2,73.5,Stand,8.0,42.3,66.7 ; 45.9,75.8,Stand,12.0,45.0,75.0
+p: Sister Maud holds the chapel, and I hold what was written in it. She believes, and I verify. We take our tea together at four and neither has yet converted the other.
+n: One candle, eleven inches from the page, never nearer. I have calculated what we would lose. I did the sum once, and I do not care to do it again.
+r: Observe the third bucket from the door. It has kept perfect time since noon. I have been reading aloud to it, and its attention is exemplary.
+1: The nine Sisters each kept a book of her lamp: the oil, the wick, the weather, every night for some sixty years. It is the longest true thing ever written in the Vale. I am its fourth reader. I should be delighted to have a fifth. {trust=1}
+2: Consider the last week. Nine women, nine hands, nine miles apart; and on the final night each of them wrote the same eleven words. I have compared the ink. They did not copy. There was no time to copy. {trust=2} {mark=The Mere Graves}
+3: I shall tell you the words when I am certain what they are. Ten I can read. The eleventh is in no tongue I possess, and I possess six. I do not enjoy saying so. Kindly observe that I have said it to you. {trust=3}
+4: And here is a tenth book. It came last month, wrapped in sailcloth, with no letter. The hand is mine. I have not written it. You see that I am perfectly calm. Would you stay until the candle is done? {trust=3} {gives=ash_ward}

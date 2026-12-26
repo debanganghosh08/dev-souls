@@ -1,14 +1,20 @@
 class_name NpcTalk
 extends LoreStone
-## Speaking to somebody: the prompt and the reading card are those of the inscriptions, but the words are the
-## speaker's own and move on by one each time. `after` swaps the words once a flag is set.
+## Speaking to somebody. With a HUD that has taken it up (`panel`), pressing the key opens the conversation panel
+## on whoever `who` is; without one the words go to the reading card, the next of `lines` each time, and `after`
+## swaps them once a flag is set.
 
 signal spoke()
+## Asked of the HUD: open the conversation with `who` (a CastNpc or a Companion).
+signal talk_requested(who: Node3D)
 
 var speaker: String = ""
 var lines: Array = []
 ## flag -> lines, the last one whose flag is set wins.
 var after: Dictionary = {}
+## Whoever is spoken to, and whether a panel is listening.
+var who: Node3D
+var panel: bool = false
 var _turn: int = 0
 
 
@@ -21,6 +27,10 @@ func words() -> Array:
 
 
 func _on_interact(_who: Node) -> void:
+	if panel and who != null:
+		talk_requested.emit(who)
+		spoke.emit()
+		return
 	var said: Array = words()
 	if said.is_empty():
 		return

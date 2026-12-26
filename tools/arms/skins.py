@@ -298,7 +298,7 @@ def coal(scan, s):
 
 def bone(scan, s):
     broad, mid = fbm(s.grit * [1, 0.3, 1], 40, 91), fbm(s.grit * [1, 0.12, 1], 300, 92)
-    c = rgb(0.60, 0.52, 0.39) * (1 + 0.18 * broad + 0.10 * mid)[:, None] * (1 - 0.75 * np.clip(s.dark + 0.12, 0, 1)[:, None])
+    c = rgb(0.60, 0.52, 0.39) * rgb(*s.get("tint", (1, 1, 1))) * (1 + 0.18 * broad + 0.10 * mid)[:, None] * (1 - 0.75 * np.clip(s.dark + 0.12, 0, 1)[:, None])
     groove = np.exp(-(noise(s.grit * [1, 0.10, 1], 130, 93) / 0.10) ** 2)
     c = c * (1 - 0.5 * groove[:, None] * rgb(0.8, 1.0, 1.2))
     return np.clip(c, 0, 1), -0.00035 * groove, 0.46 + 0.14 * broad, np.zeros(len(c))

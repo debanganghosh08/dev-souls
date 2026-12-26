@@ -64,6 +64,15 @@
 			"layout": "res://data/structures/houses/shack_intact.json",
 			"props": [
 				{
+					"at": [2.0, 0.0, 3.4],
+					"scene": "res://scenes/props/lore_stone.tscn",
+					"set": {
+						"id": "fisher_step_stone",
+						"lore_key": "drawn_step_note"
+					},
+					"yaw": 15.0
+				},
+				{
 					"at": [0.85, 0.56, -1.2],
 					"scene": "res://scenes/props/pickup.tscn",
 					"set": {

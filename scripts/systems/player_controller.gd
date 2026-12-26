@@ -136,6 +136,21 @@ func _ready() -> void:
 	if _game == null:
 		_inject(get_node_or_null(^"/root/Game"), get_node_or_null(^"/root/Inventory"))
 	_auto_equip()
+	_bring_life.call_deferred()
+
+
+# W23-E: the horses and the beasts of the level are directors of their own, and the level's scene is not theirs to
+# edit, so the player brings them in: only into a real level (one with a Terrain), and only when it has none yet.
+func _bring_life() -> void:
+	var level: Node = get_parent()
+	if level == null or not is_inside_tree() or level.get_node_or_null(^"Terrain") == null:
+		return
+	for pair: Array in [["Horses", "res://scripts/systems/horses.gd"], ["Beasts", "res://scripts/systems/beasts.gd"]]:
+		if level.get_node_or_null(NodePath(pair[0])) == null and ResourceLoader.exists(pair[1]):
+			var life := Node3D.new()
+			life.name = pair[0]
+			life.set_script(load(pair[1]))
+			level.add_child(life)
 
 
 # The Game autoload is looked up by path instead of the `Game` global so tests can hand in an instance
@@ -170,6 +185,8 @@ func _physics_process(delta: float) -> void:
 	_update_water(_water_depth(), is_on_floor(), delta, playing)
 	var launch: bool = false
 	if playing:
+		if InputMap.has_action(&"whistle") and Input.is_action_just_pressed(&"whistle"):
+			whistle()
 		_sync_stamina_tuning()
 		_stamina.tick(delta)
 		if is_dodging:
@@ -311,6 +328,17 @@ func current_boat() -> Node3D:
 	return _boat
 
 
+## In the saddle of a horse (anything boarded that has a `saddle`), not in a boat.
+func is_riding() -> bool:
+	return _boat != null and _boat.has_method(&"saddle")
+
+
+## Calls the player's own horse (W23-E). False when there is none to call.
+func whistle() -> bool:
+	var stables: Node = get_tree().get_first_node_in_group(&"horses") if is_inside_tree() else null
+	return stables != null and bool(stables.call(&"whistle", self))
+
+
 # Dodge i-frames and any non-PLAYING state (dead, paused, menu) swallow damage outright.
 func take_damage(amount: float, from: Node) -> float:
 	if is_invulnerable or not _is_playing():
@@ -324,7 +352,14 @@ func take_damage(amount: float, from: Node) -> float:
 	health_changed.emit(_health.fraction())
 	if _health.is_dead():
 		_game.kill_player()
+	elif is_riding() and thrown_by(applied, _health.fraction(), max_health):
+		disembark()
 	return applied
+
+
+## A rider keeps the saddle through a scratch; a heavy blow, or any blow when badly hurt, puts them on the ground.
+static func thrown_by(blow: float, health_left: float, health_max: float) -> bool:
+	return health_left < 0.3 or blow >= health_max * 0.25
 
 
 func is_sprinting() -> bool:
@@ -487,6 +522,9 @@ func _keep_apart() -> void:
 # A swing has been let go: the body turns to whoever it is meant for, or where the player is pushing.
 func _on_swing_started(heavy: bool) -> void:
 	var look: Vector3 = Vector3.FORWARD.rotated(Vector3.UP, _rig.get_yaw()) if _rig != null else -global_basis.z
+	if is_riding():
+		_aim_from_saddle(look)
+		return
 	var way: Vector3 = _wish_dir if PlayerMotion.has_input(_wish_dir) else look
 	var foe: Node3D = PlayerAim.meant(global_position, _wish_dir, look, _melee.effective_reach(), _melee.bodies_within(_melee.effective_reach() + PlayerAim.SPARE + 1.0))
 	if is_locked():
@@ -500,6 +538,18 @@ func _on_swing_started(heavy: bool) -> void:
 	var stand_off: float = LUNGE_STOP + ((foe as Damageable).girth if foe != null else 0.0)
 	var gap: float = minf(Vector2(way.x, way.z).length() - stand_off, lunge_most) if foe != null else lunge_free
 	_lunge = Vector3(way.x, 0.0, way.z).normalized() * clampf(gap / _lunge_left, 0.0, lunge_speed_max)
+
+
+# From horseback a blow goes to one side: at whoever is in reach there, else to the side the rider looks.
+func _aim_from_saddle(look: Vector3) -> void:
+	var right: Vector3 = global_basis.x
+	var side: Vector3 = right if look.dot(right) >= 0.0 else -right
+	var foe: Node3D = PlayerAim.pick(global_position, look, _melee.effective_reach(), _melee.bodies_within(_melee.effective_reach() + PlayerAim.SPARE), 120.0)
+	if foe != null:
+		side = foe.global_position - global_position
+	_meant = foe
+	_lunge_left = 0.0
+	_melee.aim = Vector3(side.x, 0.0, side.z)
 
 
 func _face_velocity(delta: float) -> void:
@@ -574,6 +624,7 @@ func board(boat: Node3D) -> bool:
 	if _reported_band != PlayerSwim.Band.WALK:
 		_reported_band = PlayerSwim.Band.WALK
 		water_state_changed.emit(_reported_band)
+	_seat_melee(true)
 	boarded.emit(boat)
 	return true
 
@@ -606,12 +657,23 @@ func _check_boat() -> bool:
 func _unboard(landing: Vector3) -> void:
 	_boat = null
 	_aboard = false
+	_seat_melee(false)
 	_teleport(landing)
 	velocity = Vector3.ZERO
 	_wish_dir = Vector3.ZERO
 	_fall.reset()
 	_jump.reset()
 	disembarked.emit()
+
+
+# From a saddle a blow falls from the height of the horse's back and never on the horse; the camera stands back.
+func _seat_melee(up: bool) -> void:
+	var riding: bool = up and is_riding()
+	if _melee != null:
+		_melee.mount = _boat if riding else null
+		_melee.mounted_drop = 0.55 if riding else 0.0
+	if _rig != null:
+		_rig.riding = riding
 
 
 # Aboard: steer the hull with the move input (the boat moves itself inside drive, so the pin below sees this
@@ -624,6 +686,8 @@ func _update_mounted(delta: float) -> void:
 		_stamina.tick(delta)
 		var input: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
 		var yaw: float = _rig.get_yaw() if _rig != null else 0.0
+		if _boat.has_method(&"rein"):
+			_boat.rein(Input.is_action_pressed(&"sprint"), Input.is_action_just_pressed(&"jump"), Input.is_action_pressed(&"guard"))
 		if _boat.has_method(&"drive"):
 			_boat.drive(PlayerMotion.wish_direction(input, yaw), delta)
 		if Input.is_action_just_pressed(&"interact") and (_detector == null or _detector.current_target() == null):
@@ -699,6 +763,7 @@ func _on_respawned() -> void:
 		_boat.leave()
 	_boat = null
 	_aboard = false
+	_seat_melee(false)
 	if _game != null:
 		global_position = _game.respawn_point
 	velocity = Vector3.ZERO

@@ -1,0 +1,750 @@
+{
+	"_comment": "W23-B. Written by tools/build_people.py from tools/people/*.txt and put on the ground by tools/place_people.gd; edit the roster, not this.",
+	"women": {
+		"rosmund": {
+			"name": "Captain Rosmund Keelsdaughter",
+			"role": "Captain of the Petrel",
+			"trade": "water_edge",
+			"place": "The Keel",
+			"home": "keel",
+			"at": [
+				-417.7,
+				753.4
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_rose",
+				"hair": "#8a3a16",
+				"hair_piece": "Page",
+				"dress": "mail_surcoat",
+				"dye": "#4a4a52",
+				"scale": 0.99,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"aquiline": 0.95,
+						"calm": 0.43,
+						"full": 0.27
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangle"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Lean_Rail",
+				"Stand"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							-420.4,
+							751.4,
+							"Lean_Rail",
+							9.0
+						],
+						[
+							-419.0,
+							752.3,
+							"Throw",
+							3.0
+						],
+						[
+							-437.7,
+							752.7,
+							"Stand",
+							6.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							-418.1,
+							752.9,
+							"Stand",
+							7.0,
+							-413.2,
+							778.5
+						],
+						[
+							-416.6,
+							752.0,
+							"Talk",
+							6.0,
+							-413.2,
+							778.5
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							-420.4,
+							751.4,
+							"Lean_Rail",
+							9.0
+						],
+						[
+							-419.0,
+							752.3,
+							"Throw",
+							3.0
+						],
+						[
+							-437.7,
+							752.7,
+							"Stand",
+							6.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							-417.8,
+							753.2,
+							"Fold_Arms",
+							20.0,
+							-418.0,
+							774.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							-417.7,
+							753.4,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"The Petrel went down under me twelve years ago, a cable off that shoulder. I have not been relieved of the command. So."
+				],
+				"first": "Mind your feet. This is a deck, not a rock. I know what it looks like. I am the Captain, and I say it is a deck.",
+				"again": "Back aboard. Good. I logged you as crew. Do not argue, the ink is dry.",
+				"night": "First watch is mine. I sleep at noon, like any sailor, with one eye on the water and the other on the crew.",
+				"boss": {
+					"boss_keel_down": "He is down. Then the Keel has no captain but me. I shall want the lamp tower. It is the only mast on this rock."
+				},
+				"morning": "Eight bells. You slept in the captain's cot. That is a flogging matter, or a great honour. I am feeling generous."
+			},
+			"story": [
+				{
+					"line": "Hadrec held the Keel. That is what he is called. Nobody asks whom he held it against. I can tell you. Us.",
+					"trust": 1.0
+				},
+				{
+					"line": "The Petrel carried a Sister of the Lamp, and oil for the tower. He let us come in close. Close enough to see his face. Then he cut the mooring-chain himself, and the swell did the rest.",
+					"trust": 2.0,
+					"mark": "The Keel"
+				},
+				{
+					"line": "The Sister went down holding the lamp over her head. It stayed lit under the water. I watched it go, a long way. It did not go out. It only went too deep to see.",
+					"trust": 3.0
+				},
+				{
+					"line": "So there is a lamp lit, somewhere under my keel. I have sat on this rock twelve years because of it. A captain does not leave a light burning. Here. Ship's stores.",
+					"trust": 4.0,
+					"gives": "fire_pot"
+				}
+			],
+			"bed": true,
+			"companion": {
+				"hp": 150.0,
+				"walk": 1.5,
+				"run": 8.2,
+				"prefer": 1.9,
+				"clips": {
+					"idle": "Sword_Idle",
+					"guard": "Sword_Block"
+				},
+				"moves": [
+					{
+						"id": "cut",
+						"clip": "Sword_A",
+						"windup": 0.42,
+						"active": 0.16,
+						"recovery": 0.6,
+						"damage": 17.0,
+						"reach": 2.3,
+						"arc": 110.0,
+						"max": 2.4,
+						"weight": 5.0,
+						"lunge": 1.8,
+						"next": "back"
+					},
+					{
+						"id": "back",
+						"clip": "Sword_B",
+						"windup": 0.34,
+						"active": 0.16,
+						"recovery": 0.7,
+						"damage": 15.0,
+						"reach": 2.3,
+						"arc": 120.0,
+						"max": 0.0,
+						"weight": 0.0,
+						"lunge": 1.4
+					},
+					{
+						"id": "over",
+						"clip": "Sword_Over",
+						"windup": 0.7,
+						"active": 0.16,
+						"recovery": 0.9,
+						"damage": 26.0,
+						"reach": 2.4,
+						"arc": 60.0,
+						"max": 2.8,
+						"weight": 2.0,
+						"lunge": 2.2,
+						"cooldown": 5.0
+					}
+				],
+				"kind": "fighter",
+				"right": "sword",
+				"remarks": {
+					"The Keel": "Mine, by salvage. Step where I step.",
+					"Riverend": "River people. They think that is water. Be kind to them.",
+					"The Farrow": "Farrow nets. Best in the sea. Do not tell them, they put the price up."
+				}
+			}
+		},
+		"brigid": {
+			"name": "Brigid Halyard",
+			"role": "Bosun",
+			"trade": "watch",
+			"place": "The Keel",
+			"home": "keel",
+			"at": [
+				-416.6,
+				752.2
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_olive",
+				"hair": "#d0ae78",
+				"hair_piece": "Curls",
+				"dress": "fur_coat",
+				"dye": "#6a4a38",
+				"scale": 0.993,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"soft_square": 0.91,
+						"almond": 0.49,
+						"aquiline": 0.28
+					}
+				},
+				"jewels": [
+					"Necklace",
+					"Bangle"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					15.2,
+					[
+						[
+							-417.0,
+							752.5,
+							"Stand",
+							9.0
+						],
+						[
+							-423.5,
+							749.9,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							-425.2,
+							749.6,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					18.2,
+					[
+						[
+							-436.3,
+							792.8,
+							"Stand",
+							20.0,
+							-418.0,
+							774.0
+						]
+					]
+				],
+				[
+					20.7,
+					[
+						[
+							-417.0,
+							752.5,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							-423.5,
+							749.9,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-425.2,
+							749.6,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					6.2,
+					[
+						[
+							-416.6,
+							752.2,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"Forty hands went down with the Petrel. Five came up. The Captain, three of us, and a goat. The goat left."
+				],
+				"first": "Captain says it is a deck. So coil that, lash that, and stop standing in the scuppers.",
+				"again": "You again. You still cannot coil. I have been watching.",
+				"rain": "Blowing wet from the south. Good. I had almost dried out, and it was making me thoughtful."
+			}
+		},
+		"sunita": {
+			"name": "Sunita Vane",
+			"role": "Sailmaker",
+			"trade": "craft",
+			"place": "The Keel",
+			"home": "keel",
+			"at": [
+				-437.0,
+				792.6
+			],
+			"look": {
+				"model": "characters/folk_w_smith.glb",
+				"body": "smith",
+				"skin": "w_brown",
+				"hair": "#17120f",
+				"hair_piece": "Waves",
+				"dress": "wrap_dress",
+				"dye": "#7a2f3c",
+				"scale": 1.018,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"long": 0.93,
+						"round": 0.41
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Bangles"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							-437.2,
+							793.1,
+							"Kneel_Work",
+							10.0,
+							-421.0,
+							776.0
+						],
+						[
+							-415.9,
+							751.2,
+							"Stand",
+							5.0,
+							-421.0,
+							776.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							-389.3,
+							791.7,
+							"Talk",
+							7.0,
+							-413.2,
+							778.5
+						],
+						[
+							-390.1,
+							793.0,
+							"Fold_Arms",
+							6.0,
+							-413.2,
+							778.5
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							-437.2,
+							793.1,
+							"Kneel_Work",
+							10.0,
+							-421.0,
+							776.0
+						],
+						[
+							-415.9,
+							751.2,
+							"Stand",
+							5.0,
+							-421.0,
+							776.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							-418.9,
+							752.1,
+							"Fold_Arms",
+							20.0,
+							-418.0,
+							774.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							-437.0,
+							792.6,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Flax, tarred twine, a palm and a needle. I have canvas for one sail and I have made it four times. I pick it out in winter."
+				],
+				"first": "I am sewing a mainsail. For which ship? Do not be clever. One sews the sail first.",
+				"again": "The sail is a hand longer than when you left. So is the day. I measure one by the other.",
+				"night": "I sew by the fire's light. It makes a crooked seam. The wind will not mind."
+			}
+		},
+		"oddny": {
+			"name": "Oddny Gull",
+			"role": "Look-out",
+			"trade": "watch",
+			"place": "The Keel",
+			"home": "keel_tally_perch",
+			"at": [
+				-435.3,
+				794.9
+			],
+			"look": {
+				"model": "characters/folk_w_round.glb",
+				"body": "round",
+				"skin": "w_rose",
+				"hair": "#5e4128",
+				"hair_piece": "Bun",
+				"dress": "falconer",
+				"dye": "#5a3a2a",
+				"scale": 0.978,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"diamond": 0.94,
+						"soft_square": 0.44,
+						"round": 0.27
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					14.6,
+					[
+						[
+							-418.6,
+							750.6,
+							"Stand",
+							9.0
+						],
+						[
+							-420.8,
+							749.9,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							-435.6,
+							751.0,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					17.6,
+					[
+						[
+							-420.2,
+							751.5,
+							"Stand",
+							20.0,
+							-418.0,
+							774.0
+						]
+					]
+				],
+				[
+					20.1,
+					[
+						[
+							-418.6,
+							750.6,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							-420.8,
+							749.9,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-435.6,
+							751.0,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					5.6,
+					[
+						[
+							-435.3,
+							794.9,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I keep the tally of what passes. Twelve years. Nine whales, one barrel, and you."
+				],
+				"first": "Sail. No. Cloud. It is always cloud. I call it anyway. It keeps the voice in.",
+				"again": "I saw you coming for an hour. I called you as a sail. I was nearer than usual.",
+				"boss": {
+					"boss_keel_down": "I watched it from up here. All of it. You are smaller than he was. I put that in the tally."
+				}
+			}
+		},
+		"nomvula": {
+			"name": "Nomvula Tide",
+			"role": "Ship's Cook",
+			"trade": "craft",
+			"place": "The Keel",
+			"home": "keel",
+			"at": [
+				-418.2,
+				752.0
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_ebony",
+				"hair": "#1f1814",
+				"hair_piece": "Braid",
+				"dress": "baker_gown",
+				"dye": "#7a5a5a",
+				"scale": 1.0,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"gamine": 0.67,
+						"aquiline": 0.32
+					}
+				},
+				"jewels": [
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							-414.5,
+							750.2,
+							"Kneel_Work",
+							10.0,
+							-415.0,
+							772.0
+						],
+						[
+							-404.5,
+							752.7,
+							"Stand",
+							5.0,
+							-415.0,
+							772.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							-435.7,
+							795.1,
+							"Stand",
+							7.0,
+							-419.9,
+							777.2
+						],
+						[
+							-438.0,
+							792.8,
+							"Talk",
+							6.0,
+							-419.9,
+							777.2
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							-414.5,
+							750.2,
+							"Kneel_Work",
+							10.0,
+							-415.0,
+							772.0
+						],
+						[
+							-404.5,
+							752.7,
+							"Stand",
+							5.0,
+							-415.0,
+							772.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							-416.3,
+							751.5,
+							"Fold_Arms",
+							20.0,
+							-418.0,
+							774.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							-418.2,
+							752.0,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I fed forty and now I feed four, out of the same pot, from habit. The gulls do well by me."
+				],
+				"first": "Limpets, weed, and a biscuit from before the wreck. You may have two of those. Not the biscuit.",
+				"again": "Still not the biscuit. I am saving it for the day we sail.",
+				"rain": "Rain. Hold this. No, under the drip. That is tomorrow's soup you are catching."
+			}
+		}
+	}
+}

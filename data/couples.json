@@ -1,0 +1,1015 @@
+{
+	"_comment": "W27-A. The couples of the Vale (scripts/systems/romance/couples.gd): grown villagers of 25 and more, none of them a woman the player may court. `kind` walk (hand in hand along `path` and back), view (side by side, hand in hand, looking at something), bench (seated; unused until skirts sit well), dance, gate; `at` and `face` where the pair stands and looks; `hours` when they are out. Written by hand; the paths are lanes of data/areas/vale_paths.json, thinned.",
+	"pairs": {
+		"thatch": {
+			"place": "Hollowmere",
+			"kind": "walk",
+			"hours": [
+				[
+					8.5,
+					12.5
+				],
+				[
+					16.5,
+					19.5
+				]
+			],
+			"two": [
+				{
+					"name": "Corin Thatch",
+					"age": 34,
+					"look": {
+						"model": "characters/folk_man.glb",
+						"scale": 1.0,
+						"skin": "man_worn",
+						"hair": "#5a4630",
+						"grime": 0.35,
+						"eyes": "brown",
+						"parts": {
+							"Coat": "#4a5240",
+							"Shirt": "#6f6653",
+							"Trousers": "#3f3a32",
+							"Boots": "#33291f",
+							"Belt": "#4a3828",
+							"Short_low": "",
+							"Beard": ""
+						}
+					},
+					"lines": [
+						"Nine years, and she still walks on the side where the puddles are. She says I splash less."
+					]
+				},
+				{
+					"name": "Elspeth Thatch",
+					"age": 32,
+					"look": {
+						"model": "characters/folk_w_round.glb",
+						"body": "round",
+						"skin": "w_rose",
+						"hair": "#8a3a16",
+						"hair_piece": "Braid",
+						"dress": "kirtle",
+						"dye": "#5b6a4a",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"He asked me at this end of the square and I said yes at the other. So we walk it. Every day the answer is the same."
+					]
+				}
+			],
+			"path": [
+				[
+					-115.6,
+					250.6
+				],
+				[
+					-113.0,
+					247.3
+				],
+				[
+					-112.3,
+					242.8
+				],
+				[
+					-110.8,
+					238.3
+				],
+				[
+					-109.1,
+					233.4
+				],
+				[
+					-109.0,
+					233.0
+				]
+			]
+		},
+		"harrow": {
+			"place": "Hollowmere",
+			"kind": "view",
+			"hours": [
+				[
+					9.0,
+					16.0
+				]
+			],
+			"two": [
+				{
+					"name": "Wat Harrow",
+					"age": 61,
+					"look": {
+						"model": "characters/folk_elder.glb",
+						"scale": 1.0,
+						"skin": "man_old",
+						"hair": "#7d776a",
+						"grime": 0.35,
+						"eyes": "brown",
+						"parts": {
+							"Coat": "#5a5038",
+							"Shirt": "#6a624e",
+							"Trousers": "#443c2f",
+							"Boots": "#33291f",
+							"Belt": "#3b2d22",
+							"Beard": "",
+							"Wide": "#4a4030"
+						}
+					},
+					"lines": [
+						"Forty winters. She has won every argument but the first, and she says that one was a draw."
+					]
+				},
+				{
+					"name": "Nan Harrow",
+					"age": 59,
+					"look": {
+						"model": "characters/folk_crone.glb",
+						"scale": 0.96,
+						"skin": "woman_old",
+						"hair": "#8f8a80",
+						"grime": 0.35,
+						"eyes": "brown",
+						"parts": {
+							"Gown": "#4a4438",
+							"Shirt": "#5a5446",
+							"Cape": "#4a463c",
+							"Scarf": "#6d655c",
+							"Boots": "#2b241f"
+						}
+					},
+					"lines": [
+						"He holds my hand so I will not get up and do things. It is the only way anybody ever found."
+					]
+				}
+			],
+			"at": [
+				-124.5,
+				247.0
+			],
+			"face": [
+				-116.0,
+				251.0
+			]
+		},
+		"penn": {
+			"place": "Hollowmere",
+			"kind": "gate",
+			"hours": [
+				[
+					17.0,
+					21.0
+				]
+			],
+			"two": [
+				{
+					"name": "Jory Penn",
+					"age": 31,
+					"look": {
+						"model": "characters/folk_man.glb",
+						"scale": 1.0,
+						"skin": "man_burnt",
+						"hair": "#2e2219",
+						"grime": 0.35,
+						"eyes": "brown",
+						"parts": {
+							"Tunic": "#5f4a34",
+							"Shirt": "#6a5c48",
+							"Trousers": "#3a342b",
+							"Boots": "#2a221b",
+							"Belt": "#3b2d22",
+							"Crop_low": "",
+							"Stubble": ""
+						}
+					},
+					"lines": [
+						"I only came to say good night. That was some while ago."
+					]
+				},
+				{
+					"name": "Liss Amery",
+					"age": 29,
+					"look": {
+						"model": "characters/folk_w_slim.glb",
+						"body": "slim",
+						"skin": "w_olive",
+						"hair": "#4b3322",
+						"hair_piece": "Wavy",
+						"dress": "bodice_skirt",
+						"dye": "#7a3b2c",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"He is going. He has been going since sundown. I am in no hurry to be believed."
+					]
+				}
+			],
+			"at": [
+				-126.4,
+				213.5
+			],
+			"face": [
+				-119.0,
+				209.0
+			]
+		},
+		"birch": {
+			"place": "Hollowmere",
+			"kind": "walk",
+			"hours": [
+				[
+					14.5,
+					19.0
+				]
+			],
+			"two": [
+				{
+					"name": "Sanna Birch",
+					"age": 31,
+					"look": {
+						"model": "characters/folk_w_hunter.glb",
+						"body": "hunter",
+						"skin": "w_fair",
+						"hair": "#b8863a",
+						"hair_piece": "Crownbraid",
+						"dress": "field_tunic",
+						"dye": "#4d5a3c",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"She counts the finches and I count the times she says she is not cold."
+					]
+				},
+				{
+					"name": "Dele Ash",
+					"age": 30,
+					"look": {
+						"model": "characters/folk_w_tall.glb",
+						"body": "tall",
+						"skin": "w_umber",
+						"hair": "#241a14",
+						"hair_piece": "Curly",
+						"dress": "wrap_dress",
+						"dye": "#2f5a58",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"I was cold in the spring, so I borrowed her cloak. I have been giving it back ever since."
+					]
+				}
+			],
+			"path": [
+				[
+					-94.4,
+					219.4
+				],
+				[
+					-96.5,
+					223.3
+				],
+				[
+					-99.9,
+					227.4
+				],
+				[
+					-103.9,
+					230.3
+				],
+				[
+					-105.0,
+					231.0
+				]
+			]
+		},
+		"oake": {
+			"place": "Hollowmere",
+			"kind": "dance",
+			"hours": [
+				[
+					19.5,
+					23.0
+				]
+			],
+			"two": [
+				{
+					"name": "Gareth Oake",
+					"age": 44,
+					"look": {
+						"model": "characters/folk_broad.glb",
+						"scale": 1.0,
+						"skin": "man_worn",
+						"hair": "#43352a",
+						"grime": 0.35,
+						"eyes": "brown",
+						"parts": {
+							"Tunic": "#46403a",
+							"Shirt": "#7a705a",
+							"Trousers": "#3a342b",
+							"Boots": "#2a221b",
+							"Belt": "#3b2d22",
+							"Crop_low": "",
+							"Greatbeard": ""
+						}
+					},
+					"lines": [
+						"I have two left feet. She has never once mentioned it. She counts out loud, is all."
+					]
+				},
+				{
+					"name": "Ama Tully",
+					"age": 40,
+					"look": {
+						"model": "characters/folk_w_matron.glb",
+						"body": "matron",
+						"skin": "w_brown_mid",
+						"hair": "#241a14",
+						"hair_piece": "Bun",
+						"dress": "feast_dress",
+						"dye": "#7a3b2c",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"One, two, and not on my foot. There, he has it. He has had it for eleven years, but do not tell him."
+					]
+				}
+			],
+			"at": [
+				-116.2,
+				254.6
+			],
+			"face": [
+				-120.0,
+				250.0
+			]
+		},
+		"croy": {
+			"place": "Hollowmere",
+			"kind": "view",
+			"hours": [
+				[
+					10.0,
+					17.0
+				]
+			],
+			"two": [
+				{
+					"name": "Mabel Croy",
+					"age": 36,
+					"look": {
+						"model": "characters/folk_w_middle.glb",
+						"body": "middle",
+						"skin": "w_fair_mid",
+						"hair": "#6e3519",
+						"hair_piece": "Bun",
+						"dress": "orchard_wrap",
+						"dye": "#8a6a34",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"We came to look at the trees. We have been looking at the trees since March."
+					]
+				},
+				{
+					"name": "Joan Fairlie",
+					"age": 38,
+					"look": {
+						"model": "characters/folk_w_round.glb",
+						"body": "round",
+						"skin": "w_amber",
+						"hair": "#3a2618",
+						"hair_piece": "Bob",
+						"dress": "summer_kirtle",
+						"dye": "#6a4a5c",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"She eats the good half of the apple and gives me the half with the story in it."
+					]
+				}
+			],
+			"at": [
+				-63.4,
+				214.4
+			],
+			"face": [
+				-58.0,
+				210.0
+			]
+		},
+		"reed": {
+			"place": "Riverend",
+			"kind": "walk",
+			"hours": [
+				[
+					8.0,
+					13.0
+				],
+				[
+					16.0,
+					19.0
+				]
+			],
+			"two": [
+				{
+					"name": "Tobin Reed",
+					"age": 37,
+					"look": {
+						"model": "characters/folk_man.glb",
+						"scale": 1.0,
+						"skin": "man_worn",
+						"hair": "#6a5a48",
+						"grime": 0.35,
+						"eyes": "brown",
+						"parts": {
+							"Coat": "#3f4d5a",
+							"Shirt": "#6f6653",
+							"Trousers": "#3f3a32",
+							"Boots": "#33291f",
+							"Belt": "#4a3828",
+							"Crop_low": "",
+							"Beard": ""
+						}
+					},
+					"lines": [
+						"The river had me for three days once. She was on the bank all three. I do not go far now."
+					]
+				},
+				{
+					"name": "Kirsten Wade",
+					"age": 33,
+					"look": {
+						"model": "characters/folk_w_hourglass.glb",
+						"body": "hourglass",
+						"skin": "w_rose",
+						"hair": "#d0ae78",
+						"hair_piece": "Tail",
+						"dress": "plaid_shawl",
+						"dye": "#3f566b",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"I told the river it could have the boat. It seemed a fair price, and it took it."
+					]
+				}
+			],
+			"path": [
+				[
+					-77.2,
+					-290.0
+				],
+				[
+					-75.0,
+					-287.6
+				],
+				[
+					-72.0,
+					-285.8
+				],
+				[
+					-69.0,
+					-284.2
+				],
+				[
+					-67.1,
+					-284.0
+				]
+			]
+		},
+		"sands": {
+			"place": "Riverend",
+			"kind": "gate",
+			"hours": [
+				[
+					17.0,
+					21.5
+				]
+			],
+			"two": [
+				{
+					"name": "Ruta Sands",
+					"age": 32,
+					"look": {
+						"model": "characters/folk_w_smith.glb",
+						"body": "smith",
+						"skin": "w_gold",
+						"hair": "#1f1c19",
+						"hair_piece": "Braid",
+						"dress": "travel_hood",
+						"dye": "#44505a",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"She keeps the late nets and I keep the early ones. This is the hour that belongs to nobody but us."
+					]
+				},
+				{
+					"name": "Marika Lund",
+					"age": 34,
+					"look": {
+						"model": "characters/folk_w_slim.glb",
+						"body": "slim",
+						"skin": "w_fair",
+						"hair": "#a5502a",
+						"hair_piece": "Long",
+						"dress": "kirtle_apron",
+						"dye": "#5a6480",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"One more. Then I shall go in. That is what I said at the last one."
+					]
+				}
+			],
+			"at": [
+				-77.5,
+				-281.5
+			],
+			"face": [
+				-73.0,
+				-320.0
+			]
+		},
+		"pryce": {
+			"place": "Wyrdhollow",
+			"kind": "dance",
+			"hours": [
+				[
+					18.0,
+					22.5
+				]
+			],
+			"two": [
+				{
+					"name": "Owain Pryce",
+					"age": 38,
+					"look": {
+						"model": "characters/folk_man.glb",
+						"scale": 1.0,
+						"skin": "man_burnt",
+						"hair": "#43352a",
+						"grime": 0.35,
+						"eyes": "brown",
+						"parts": {
+							"Coat": "#54452f",
+							"Shirt": "#6f6653",
+							"Trousers": "#3f3a32",
+							"Boots": "#33291f",
+							"Belt": "#4a3828",
+							"Short_low": "",
+							"Stubble": ""
+						}
+					},
+					"lines": [
+						"There is no music. There is, though. You have to have been married a while."
+					]
+				},
+				{
+					"name": "Delyth Pryce",
+					"age": 37,
+					"look": {
+						"model": "characters/folk_w_middle.glb",
+						"body": "middle",
+						"skin": "w_fair_mid",
+						"hair": "#94683c",
+						"hair_piece": "Wavy",
+						"dress": "may_dress",
+						"dye": "#5f7350",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"He hums. He does not know that he hums. If you tell him he will stop, so we shall not be telling him."
+					]
+				}
+			],
+			"at": [
+				228.2,
+				171.5
+			],
+			"face": [
+				224.0,
+				176.0
+			]
+		},
+		"quill": {
+			"place": "Wyrdhollow",
+			"kind": "walk",
+			"hours": [
+				[
+					9.5,
+					15.5
+				]
+			],
+			"two": [
+				{
+					"name": "Sorcha Quill",
+					"age": 34,
+					"look": {
+						"model": "characters/folk_w_petite.glb",
+						"body": "petite",
+						"skin": "w_ivory",
+						"hair": "#6e3519",
+						"hair_piece": "Bob",
+						"dress": "scholar",
+						"dye": "#4a2f3a",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"I read to her while we walk. She steers. We have only had the one ditch."
+					]
+				},
+				{
+					"name": "Nadia Fell",
+					"age": 36,
+					"look": {
+						"model": "characters/folk_w_tall.glb",
+						"body": "tall",
+						"skin": "w_brown",
+						"hair": "#3a2618",
+						"hair_piece": "Bun",
+						"dress": "market_stripe",
+						"dye": "#8a6a34",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"It was a good ditch. She did not lose her place in the book."
+					]
+				}
+			],
+			"path": [
+				[
+					205.5,
+					202.2
+				],
+				[
+					200.8,
+					202.3
+				],
+				[
+					196.3,
+					200.0
+				],
+				[
+					191.8,
+					195.8
+				],
+				[
+					187.3,
+					191.3
+				],
+				[
+					184.3,
+					186.8
+				],
+				[
+					182.8,
+					182.3
+				],
+				[
+					181.5,
+					177.8
+				],
+				[
+					182.3,
+					173.3
+				],
+				[
+					183.0,
+					171.0
+				]
+			]
+		},
+		"moss": {
+			"place": "Thornhollow",
+			"kind": "view",
+			"hours": [
+				[
+					11.0,
+					18.0
+				]
+			],
+			"two": [
+				{
+					"name": "Aldric Moss",
+					"age": 52,
+					"look": {
+						"model": "characters/folk_elder.glb",
+						"scale": 1.0,
+						"skin": "man_old",
+						"hair": "#726b5f",
+						"grime": 0.35,
+						"eyes": "brown",
+						"parts": {
+							"Habit": "#4a3a36",
+							"Cape": "#5a4a40",
+							"Boots": "#2f281f",
+							"Belt": "#3b2d22",
+							"Greatbeard": "",
+							"Short": ""
+						}
+					},
+					"lines": [
+						"We lost a good deal in this village. We did not lose this bench, nor who sits on it."
+					]
+				},
+				{
+					"name": "Berrin Moss",
+					"age": 50,
+					"look": {
+						"model": "characters/folk_w_elder.glb",
+						"body": "elder",
+						"skin": "w_fair_old",
+						"hair": "#b3aea6",
+						"hair_piece": "Bun",
+						"dress": "widow",
+						"dye": "#3f4d3a",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"He talks to the thorn trees when he thinks I have dozed off. I have never once dozed off."
+					]
+				}
+			],
+			"at": [
+				-205.0,
+				-199.5
+			],
+			"face": [
+				-200.0,
+				-206.0
+			]
+		},
+		"rusk": {
+			"place": "Thornhollow",
+			"kind": "gate",
+			"hours": [
+				[
+					16.5,
+					20.5
+				]
+			],
+			"two": [
+				{
+					"name": "Hale Rusk",
+					"age": 33,
+					"look": {
+						"model": "characters/folk_broad.glb",
+						"scale": 1.0,
+						"skin": "man_burnt",
+						"hair": "#241a14",
+						"grime": 0.35,
+						"eyes": "brown",
+						"parts": {
+							"Tunic": "#3f4a36",
+							"Shirt": "#6a5c48",
+							"Trousers": "#3a342b",
+							"Boots": "#2a221b",
+							"Belt": "#3b2d22",
+							"Crop_low": "",
+							"Beard": ""
+						}
+					},
+					"lines": [
+						"I mend walls all day. This is the one gap I leave."
+					]
+				},
+				{
+					"name": "Petra Voss",
+					"age": 30,
+					"look": {
+						"model": "characters/folk_w_hourglass.glb",
+						"body": "hourglass",
+						"skin": "w_ebony",
+						"hair": "#1f1c19",
+						"hair_piece": "Crownbraid",
+						"dress": "shepherdess",
+						"dye": "#7d4b42",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"He leaves a loose stone in the wall so he must come and see to it. I loosen it again after."
+					]
+				}
+			],
+			"at": [
+				-211.0,
+				-195.1
+			],
+			"face": [
+				-208.0,
+				-202.0
+			]
+		},
+		"lock": {
+			"place": "Castle Foot",
+			"kind": "walk",
+			"hours": [
+				[
+					13.0,
+					18.5
+				]
+			],
+			"two": [
+				{
+					"name": "Emrys Lock",
+					"age": 35,
+					"look": {
+						"model": "characters/folk_man.glb",
+						"scale": 1.0,
+						"skin": "man_worn",
+						"hair": "#5a4630",
+						"grime": 0.35,
+						"eyes": "brown",
+						"parts": {
+							"Coat": "#4a3a36",
+							"Shirt": "#6f6653",
+							"Trousers": "#3f3a32",
+							"Boots": "#33291f",
+							"Belt": "#4a3828",
+							"Short_low": ""
+						}
+					},
+					"lines": [
+						"I built carts for the castle. Now I build one bench a year and we try it out."
+					]
+				},
+				{
+					"name": "Cora Lock",
+					"age": 34,
+					"look": {
+						"model": "characters/folk_w_hunter.glb",
+						"body": "hunter",
+						"skin": "w_olive",
+						"hair": "#3a2618",
+						"hair_piece": "Tail",
+						"dress": "riding_habit",
+						"dye": "#5a3a2a",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"When the lamps up there went out he said, well, more stars. That is the man I married."
+					]
+				}
+			],
+			"path": [
+				[
+					135.5,
+					-13.5
+				],
+				[
+					131.4,
+					-16.9
+				],
+				[
+					126.8,
+					-21.3
+				]
+			]
+		},
+		"marrow": {
+			"place": "Maren's Croft",
+			"kind": "walk",
+			"hours": [
+				[
+					8.0,
+					11.5
+				],
+				[
+					16.0,
+					18.5
+				]
+			],
+			"two": [
+				{
+					"name": "Tilda Marrow",
+					"age": 56,
+					"look": {
+						"model": "characters/folk_w_elder.glb",
+						"body": "elder",
+						"skin": "w_ivory_old",
+						"hair": "#b3aea6",
+						"hair_piece": "Bun",
+						"dress": "herb_smock",
+						"dye": "#5f7350",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"We bring the marigolds down. She carries them, because I am the one who falls."
+					]
+				},
+				{
+					"name": "Agnes Wold",
+					"age": 54,
+					"look": {
+						"model": "characters/folk_w_matron.glb",
+						"body": "matron",
+						"skin": "w_brown_mid",
+						"hair": "#4b3322",
+						"hair_piece": "Curly",
+						"dress": "travel_hood",
+						"dye": "#4d5a3c",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"She fell once, in the year of the ash, and I caught her, and I have not had my arm back."
+					]
+				}
+			],
+			"path": [
+				[
+					69.2,
+					109.3
+				],
+				[
+					70.3,
+					105.4
+				],
+				[
+					69.5,
+					101.5
+				],
+				[
+					66.1,
+					99.6
+				]
+			]
+		},
+		"sorley": {
+			"place": "the Mirror Pond",
+			"kind": "dance",
+			"hours": [
+				[
+					18.5,
+					23.0
+				]
+			],
+			"two": [
+				{
+					"name": "Rafe Sorley",
+					"age": 33,
+					"look": {
+						"model": "characters/folk_broad.glb",
+						"scale": 1.0,
+						"skin": "man_worn",
+						"hair": "#6a5a48",
+						"grime": 0.35,
+						"eyes": "brown",
+						"parts": {
+							"Coat": "#5a4c38",
+							"Shirt": "#6f6653",
+							"Trousers": "#3f3a32",
+							"Boots": "#33291f",
+							"Belt": "#4a3828",
+							"Short": "",
+							"Beard": ""
+						}
+					},
+					"lines": [
+						"We come down for the stars in the water. Then she wants to dance on the shore, and there go the stars."
+					]
+				},
+				{
+					"name": "Yara Dunn",
+					"age": 31,
+					"look": {
+						"model": "characters/folk_w_smith.glb",
+						"body": "smith",
+						"skin": "w_amber",
+						"hair": "#3a2618",
+						"hair_piece": "Long",
+						"dress": "dancer",
+						"dye": "#a07328",
+						"scale": 1.0,
+						"grime": 0.25
+					},
+					"lines": [
+						"He built a fire so I should stay a while. That was four fires ago tonight."
+					]
+				}
+			],
+			"at": [
+				104.5,
+				17.5
+			],
+			"face": [
+				60.0,
+				8.0
+			]
+		}
+	}
+}

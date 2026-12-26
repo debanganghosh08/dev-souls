@@ -42,6 +42,10 @@ const EPSILON := 0.0001
 var gear: Node = null
 ## Which way the blow under way is meant (PlayerController): the body is still turning when it falls. Zero reads the body.
 var aim: Vector3 = Vector3.ZERO
+## W23-E, in the saddle: the horse under the rider, which no blow of theirs falls on, and how far under the rider's
+## feet the blow is measured from (the rider sits half a metre over the ground a foe stands on). Only light blows.
+var mount: Node = null
+var mounted_drop: float = 0.0
 var _state: State = State.IDLE
 var _heavy: bool = false
 var _time_left: float = 0.0
@@ -101,7 +105,7 @@ func _physics_process(delta: float) -> void:
 # No combo buffering and no input queue: a press outside IDLE is dropped on purpose, so every swing is a
 # commitment the player chose while able to choose (the Souls feel). Stamina is paid up front for the same reason.
 func try_attack(heavy: bool) -> bool:
-	if not can_attack():
+	if not can_attack() or (heavy and mount != null):
 		return false
 	if _stamina == null or not _stamina.spend(stamina_cost(heavy)):
 		return false
@@ -219,7 +223,7 @@ func apply_hits(candidates: Array, attacker_pos: Vector3, facing_dir: Vector3) -
 	var swing_reach: float = effective_reach()
 	for candidate: Variant in candidates:
 		var target: Damageable = candidate as Damageable
-		if target == null or target.is_dead() or _hit_this_swing.has(target):
+		if target == null or target.is_dead() or _hit_this_swing.has(target) or target == mount:
 			continue
 		var spot: Vector3 = _position_of(target)
 		# uphill or down a step is no farther away: an arm reaches from the shoulder, not from the feet
@@ -278,7 +282,7 @@ func _enter(state: State) -> void:
 func _sweep() -> void:
 	if _body == null or not is_inside_tree() or not _is_playing():
 		return
-	apply_hits(bodies_within(effective_reach()), _body.global_position, aim if aim.length_squared() > EPSILON else facing())
+	apply_hits(bodies_within(effective_reach()), _body.global_position - Vector3.UP * mounted_drop, aim if aim.length_squared() > EPSILON else facing())
 
 
 ## Everything alive or solid that a blow could meet within `radius` metres of the body.
@@ -290,7 +294,7 @@ func bodies_within(radius: float) -> Array:
 	if space == null:
 		return found
 	_query_shape.radius = radius
-	_query.transform = Transform3D(Basis.IDENTITY, _body.global_position + Vector3.UP * HIT_HEIGHT)
+	_query.transform = Transform3D(Basis.IDENTITY, _body.global_position + Vector3.UP * (HIT_HEIGHT - mounted_drop))
 	for result: Dictionary in space.intersect_shape(_query, MAX_TARGETS):
 		found.append(result["collider"])
 	return found

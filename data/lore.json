@@ -43,7 +43,7 @@
 		"title": "Lane Stone",
 		"body": "The lane ran from the pond up to the castle, and the ash came down it the other way. Seven houses and a store. The thatch went first, then the people, and the dogs stopped waiting at the doors."
 	},
-	"_comment": "DRAFT (O-3): the entries from maren_tally down are W8-H house inscriptions pending the owner's sign-off. pond_shrine_verse hides a syllable in its mid-sentence capitals (A, S, H as a placeholder); the owner should make it agree with the crypt's syllable, since the Vale's fragment of the Name lives in the crypt.",
+	"_comment": "DRAFT (O-3): the entries from maren_tally down are W8-H house inscriptions pending the owner's sign-off. pond_shrine_verse hides a syllable in its mid-sentence capitals (A, S, H as a placeholder); the owner should make it agree with the crypt's syllable, since the Vale's fragment of the Name lives in the crypt. DRAFT (W33): drawn_step_note and drawn_washing_note, for the owner to approve.",
 	"maren_tally": {
 		"title": "Gravekeeper's Tally",
 		"body": "Scratched into the hearth wall, one line a grave. Nine by the pond, all of a depth. The tenth was dug ahead of need, for a pilgrim who said he would come back this way. He did not say when."
@@ -139,5 +139,13 @@
 	"sunken_wheel": {
 		"title": "The Sunken Wheel",
 		"body": "A wheel of worked stone, eight paces across, standing on its edge and sinking. There is writing at the foot of it and the writing has gone. Whoever cut this did not cut it for us."
+	},
+	"drawn_step_note": {
+		"title": "Note Under a Stone",
+		"body": "To whoever carries it now. They will look up when you pass. It is the flame they feel, as one feels an oven through a wall. Do not be proud of it. What they do after they have looked is their own, and that you may be proud of."
+	},
+	"drawn_washing_note": {
+		"title": "Slate at the Washing Place",
+		"body": "Chalked in four hands. HE CAME BY AGAIN. Under it: I FELT IT IN MY TEETH. Under that: THAT WAS THE COLD WATER. And last, small and neat: IT MADE ME LOOK. IT DID NOT MAKE ME SMILE. I DID THAT."
 	}
 }

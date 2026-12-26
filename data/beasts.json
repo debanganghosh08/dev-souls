@@ -1,0 +1,33 @@
+{
+	"_comment": "W23 beasts. What each peaceful kind of scripts/systems/beasts.gd is; where they stand is data/spawns/<area>_beasts.json. look/looks: as CastLook reads them (a herd takes its looks in turn: three dogs, three coats). scale: metres per unit of the model. stride: metres a second the walk and the run clip cover at this scale when played at speed 1 (measured from the clips' foot tracks), so feet do not slide; pace_cap: how much faster than that a clip may be played. walk, run: metres a second. fear: the player (or a galloping horse) this near sets the herd running; calm: it stops when they are this far; 0 fear: never. watch: turns to look at who comes this near. flies: takes wing instead of running (ring: metres round the post, height_air: metres up). clips: rest is a list a beast picks from, walk, run, fly and death one clip each. The beasts that fight (bear, boar) are rows of data/enemies.json.",
+	"kinds": {
+		"sheep": {"name": "Fell Sheep", "look": {"model": "animals/sheep_coat.glb", "grime": 0.2, "dense": 340}, "scale": 0.185, "hp": 18, "radius": 0.45, "height": 0.8,
+			"walk": 0.5, "run": 3.1, "stride": [0.5, 1.55], "pace_cap": 2.0, "fear": 8, "calm": 17, "apart": 1.5,
+			"clips": {"rest": ["Eating", "Eating", "Idle", "Eating", "Idle_2", "Idle_Headlow"], "walk": "Walk", "run": "Gallop", "death": "Death"}},
+		"cow": {"name": "Shag Cow", "look": {"model": "animals/cow_coat.glb", "dense": 200}, "scale": 0.25, "hp": 60, "radius": 0.7, "height": 1.15,
+			"walk": 0.6, "run": 3.6, "stride": [0.68, 2.1], "pace_cap": 1.8, "fear": 5, "calm": 12, "apart": 2.4,
+			"clips": {"rest": ["Eating", "Idle", "Eating", "Idle_2"], "walk": "Walk", "run": "Gallop", "death": "Death"}},
+		"goat": {"name": "Crag Goat", "look": {"model": "animals/goat_coat.glb", "grime": 0.15}, "scale": 0.26, "hp": 22, "radius": 0.45, "height": 0.9,
+			"walk": 0.7, "run": 4.8, "stride": [0.7, 2.5], "pace_cap": 2.0, "fear": 11, "calm": 22, "apart": 1.6,
+			"clips": {"rest": ["Idle", "Eating", "Idle_2", "Idle_Headlow"], "walk": "Walk", "run": "Gallop", "death": "Death"}},
+		"deer": {"name": "Hind", "look": {"model": "animals/deer_coat.glb"}, "scale": 0.33, "hp": 30, "radius": 0.5, "height": 1.1,
+			"walk": 0.85, "run": 6.4, "stride": [0.89, 3.2], "pace_cap": 2.1, "fear": 16, "calm": 30, "apart": 1.8,
+			"clips": {"rest": ["Eating", "Idle", "Eating", "Idle_2", "Idle_Headlow"], "walk": "Walk", "run": "Gallop", "death": "Death"}},
+		"stag": {"name": "Hart", "look": {"model": "animals/stag_coat.glb"}, "scale": 0.42, "hp": 60, "radius": 0.6, "height": 1.4,
+			"walk": 0.95, "run": 7.2, "stride": [1.13, 4.07], "pace_cap": 1.9, "fear": 14, "calm": 28, "apart": 2.2,
+			"clips": {"rest": ["Idle", "Eating", "Idle_2", "Idle"], "walk": "Walk", "run": "Gallop", "death": "Death"}},
+		"fox": {"name": "Fox", "look": {"model": "animals/fox_coat.glb", "grime": 0.2}, "scale": 0.2, "hp": 12, "radius": 0.3, "height": 0.45,
+			"walk": 0.6, "run": 4.2, "stride": [0.42, 1.5], "pace_cap": 2.7, "fear": 20, "calm": 34, "apart": 1.2,
+			"clips": {"rest": ["Idle", "Idle_2", "Idle_2_HeadLow", "Eating"], "walk": "Walk", "run": "Gallop", "death": "Death"}},
+		"dog": {"name": "Yard Dog", "looks": [{"model": "animals/dog_coat.glb", "grime": 0.3, "dye": 0.38}, {"model": "animals/dog_coat.glb", "grime": 0.3, "lift": 0.26, "dye": 0.5},
+				{"model": "animals/dog_coat.glb", "grime": 0.4, "lift": 0.8, "dye": 0.12}], "scale": 0.27, "hp": 30, "radius": 0.35, "height": 0.6,
+			"walk": 0.8, "run": 4.0, "stride": [0.57, 2.0], "pace_cap": 2.0, "fear": 0, "calm": 0, "watch": 7, "apart": 1.2,
+			"clips": {"rest": ["Idle", "Idle_2", "Idle_2_HeadLow", "Idle"], "walk": "Walk", "run": "Gallop", "death": "Death"}},
+		"hen": {"name": "Hen", "look": {"model": "animals/hen_coat.glb", "grime": 0.15, "dense": 420}, "scale": 1.0, "hp": 4, "radius": 0.22, "height": 0.35,
+			"walk": 0.45, "run": 2.4, "stride": [0.4, 1.1], "pace_cap": 2.4, "fear": 2.6, "calm": 6, "apart": 0.6,
+			"clips": {"rest": ["Eating", "Idle", "Eating", "Eating", "Idle"], "walk": "Walk", "run": "Run", "death": "Death"}},
+		"raven": {"name": "Raven", "look": {"model": "animals/raven_coat.glb", "grime": 0.05, "dense": 420}, "scale": 1.0, "hp": 4, "radius": 0.22, "height": 0.3,
+			"walk": 0.4, "run": 7.5, "stride": [0.35, 1.0], "pace_cap": 2.0, "fear": 11, "calm": 26, "apart": 0.8, "flies": true, "ring": 15, "height_air": 11,
+			"clips": {"rest": ["Idle", "Eating", "Idle", "Idle"], "walk": "Walk", "run": "Run", "fly": "Fly", "death": "Death"}}
+	}
+}

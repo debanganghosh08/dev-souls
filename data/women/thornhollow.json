@@ -1,0 +1,1455 @@
+{
+	"_comment": "W23-B. Written by tools/build_people.py from tools/people/*.txt and put on the ground by tools/place_people.gd; edit the roster, not this.",
+	"women": {
+		"anselma": {
+			"name": "Mother Anselma",
+			"role": "Seer of the Pyre",
+			"trade": "learned",
+			"place": "Thornhollow",
+			"home": "thornhollow_cottage_north",
+			"at": [
+				-200.7,
+				-217.1
+			],
+			"look": {
+				"model": "characters/folk_w_elder.glb",
+				"body": "elder",
+				"skin": "w_umber_old",
+				"hair": "#b3aea6",
+				"hair_piece": "Bun",
+				"dress": "priestess",
+				"dye": "#a34a3a",
+				"scale": 1.016,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"full": 0.65,
+						"calm": 0.5,
+						"almond": 0.2
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangle"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					14.6,
+					[
+						[
+							-206.6,
+							-212.6,
+							"Stand",
+							8.0
+						],
+						[
+							-206.8,
+							-218.5,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							-200.1,
+							-216.9,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					17.6,
+					[
+						[
+							-202.8,
+							-200.5,
+							"Stand",
+							20.0,
+							-208.0,
+							-202.0
+						]
+					]
+				],
+				[
+					20.1,
+					[
+						[
+							-206.6,
+							-212.6,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-206.8,
+							-218.5,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-200.1,
+							-216.9,
+							"Idle_Lantern",
+							2.0
+						]
+					]
+				],
+				[
+					5.6,
+					[
+						[
+							-200.7,
+							-217.1,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I keep the pyre. It is the last thing in this country lit from the Hearth, and it is going down by a finger a year."
+				],
+				"first": "So. It walks. They said it would walk in from the east, and here it is from the south. I shall have words with them.",
+				"again": "Come to the fire. Not so close. I say that to everyone. To you I mean it.",
+				"night": "Look into it, then. Everybody does. You will see a road. They nearly all see a road.",
+				"boss": {
+					"boss_unlaid_down": "The pyre stood up straight this morning. One breath. Then it stooped again. I have not seen it do that since I was a bride."
+				}
+			},
+			"story": [
+				{
+					"line": "Nine lamps and one pyre. The lamps were for the roads. The pyre was for the day the lamps failed. We were told never to speak of it, so of course we speak of little else.",
+					"trust": 1.0
+				},
+				{
+					"line": "The Sisters came here every midwinter and relit their lamps from ours. Not the other way. People get that wrong, and we let them. It is quieter.",
+					"trust": 2.0
+				},
+				{
+					"line": "The Queen came once. On foot. She put her hand in the pyre and it did not burn her. She said \"so it knows me\". Then she asked for a cup of water like anyone.",
+					"trust": 3.0
+				},
+				{
+					"line": "When you go under the pond, take a coal from here. No. You cannot carry it. I forget what you are. Then carry the ash. It remembers what it was.",
+					"trust": 3.0,
+					"gives": "ash_ward",
+					"mark": "Mirror Pond"
+				}
+			]
+		},
+		"nessa": {
+			"name": "Nessa Thorne",
+			"role": "Scout of the Girdle",
+			"trade": "watch",
+			"place": "Thornhollow",
+			"home": "thornhollow_woodcutters",
+			"at": [
+				-216.3,
+				-216.4
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_fair",
+				"hair": "#3a2618",
+				"hair_piece": "Wavy",
+				"dress": "falconer",
+				"dye": "#5a3a2a",
+				"scale": 0.979,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"almond": 0.89,
+						"heart": 0.5,
+						"calm": 0.3
+					}
+				},
+				"jewels": [
+					"Necklace",
+					"Bangle"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					14.8,
+					[
+						[
+							-199.2,
+							-207.0,
+							"Stand",
+							9.0
+						],
+						[
+							-196.6,
+							-214.5,
+							"Fold_Arms",
+							8.0
+						],
+						[
+							-194.1,
+							-209.0,
+							"Walk_Formal",
+							1.0
+						]
+					]
+				],
+				[
+					17.8,
+					[
+						[
+							-213.0,
+							-201.1,
+							"Fold_Arms",
+							20.0,
+							-208.0,
+							-202.0
+						]
+					]
+				],
+				[
+					20.3,
+					[
+						[
+							-199.2,
+							-207.0,
+							"Idle_Lantern",
+							9.0
+						],
+						[
+							-196.6,
+							-214.5,
+							"Idle_Lantern",
+							8.0
+						],
+						[
+							-194.1,
+							-209.0,
+							"Idle_Lantern",
+							1.0
+						]
+					]
+				],
+				[
+					5.8,
+					[
+						[
+							-216.3,
+							-216.4,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				8.0,
+				14.5
+			],
+			"say": {
+				"self": [
+					"I keep the Girdle. One gap in a ring of stone, and I decide each morning where it is."
+				],
+				"first": "You found the way in. Then I have a path to move. Thank you, I suppose.",
+				"again": "The same way in. Good. I left it where it was, for you.",
+				"night": "After dark there is no gap at all. If you are inside, you stay. If you are outside, you were never coming."
+			},
+			"companion": {
+				"hp": 110.0,
+				"walk": 1.6,
+				"run": 8.6,
+				"prefer": 1.8,
+				"clips": {
+					"idle": "Stand"
+				},
+				"moves": [
+					{
+						"id": "chop",
+						"clip": "Chop",
+						"windup": 0.36,
+						"active": 0.14,
+						"recovery": 0.5,
+						"damage": 13.0,
+						"reach": 2.0,
+						"arc": 95.0,
+						"max": 2.1,
+						"weight": 5.0,
+						"lunge": 2.0,
+						"next": "again"
+					},
+					{
+						"id": "again",
+						"clip": "Sword_B",
+						"windup": 0.3,
+						"active": 0.14,
+						"recovery": 0.7,
+						"damage": 12.0,
+						"reach": 2.0,
+						"arc": 100.0,
+						"max": 0.0,
+						"weight": 0.0,
+						"lunge": 2.4
+					},
+					{
+						"id": "leap",
+						"clip": "Sword_Over",
+						"windup": 0.55,
+						"active": 0.18,
+						"recovery": 0.9,
+						"damage": 20.0,
+						"reach": 2.1,
+						"arc": 70.0,
+						"min": 2.8,
+						"max": 5.5,
+						"weight": 4.0,
+						"lunge": 9.0,
+						"cooldown": 5.0
+					}
+				],
+				"kind": "scout",
+				"right": "spear",
+				"remarks": {
+					"Thornwood": "Three thousand trees. I know perhaps two thousand. Stay by me.",
+					"The Edge Shrine": "People leave things here on their way out of the Vale. Do not take any. They are not gifts.",
+					"The Cold Watch": "I can see this tower from the Girdle. Nobody on it but crows. I count the crows."
+				}
+			}
+		},
+		"brenna": {
+			"name": "Brenna Holt",
+			"role": "Woodcutter",
+			"trade": "craft",
+			"place": "Thornhollow",
+			"home": "thornhollow_woodcutters",
+			"at": [
+				-214.8,
+				-215.7
+			],
+			"look": {
+				"model": "characters/folk_w_smith.glb",
+				"body": "smith",
+				"skin": "w_rose",
+				"hair": "#8a3a16",
+				"hair_piece": "Curls",
+				"dress": "fur_coat",
+				"dye": "#6a4a38",
+				"scale": 1.0,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"soft_square": 0.58,
+						"almond": 0.47,
+						"full": 0.27
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Bangles"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							-216.7,
+							-216.7,
+							"Kneel_Work",
+							10.0,
+							-217.4,
+							-212.4
+						],
+						[
+							-214.2,
+							-214.7,
+							"Stand",
+							5.0,
+							-217.4,
+							-212.4
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							-201.9,
+							-194.5,
+							"Stand",
+							7.0,
+							-201.2,
+							-194.5
+						],
+						[
+							-203.0,
+							-192.7,
+							"Talk",
+							6.0,
+							-201.2,
+							-194.5
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							-216.7,
+							-216.7,
+							"Kneel_Work",
+							10.0,
+							-217.4,
+							-212.4
+						],
+						[
+							-214.2,
+							-214.7,
+							"Stand",
+							5.0,
+							-217.4,
+							-212.4
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							-206.7,
+							-207.0,
+							"Stand",
+							20.0,
+							-208.0,
+							-202.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							-214.8,
+							-215.7,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I fell one tree in ten and plant two. The two do not come up. I plant them anyway. A habit is a kind of forest."
+				],
+				"first": "Mind. Not you. The tree. It is thinking of coming down.",
+				"again": "Still in one piece. So is the wood. We are both doing better than expected.",
+				"rain": "Wet wood. It will not split and it will not burn. It only wants to lie there. I know the feeling."
+			}
+		},
+		"thora": {
+			"name": "Thora Black",
+			"role": "Wall-mender",
+			"trade": "craft",
+			"place": "Thornhollow",
+			"home": "thornhollow_plaster_shack",
+			"at": [
+				-194.9,
+				-207.6
+			],
+			"look": {
+				"model": "characters/folk_w_round.glb",
+				"body": "round",
+				"skin": "w_olive",
+				"hair": "#94683c",
+				"hair_piece": "Tail",
+				"dress": "summer_kirtle",
+				"dye": "#7a8a4e",
+				"scale": 1.023,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"aquiline": 0.92,
+						"full": 0.49,
+						"round": 0.23
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							-196.1,
+							-202.6,
+							"Kneel_Work",
+							10.0,
+							-194.3,
+							-204.9
+						],
+						[
+							-193.6,
+							-207.4,
+							"Stand",
+							5.0,
+							-194.3,
+							-204.9
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							-199.8,
+							-195.8,
+							"Talk",
+							7.0,
+							-201.2,
+							-194.5
+						],
+						[
+							-202.3,
+							-196.5,
+							"Fold_Arms",
+							6.0,
+							-201.2,
+							-194.5
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							-196.1,
+							-202.6,
+							"Kneel_Work",
+							10.0,
+							-194.3,
+							-204.9
+						],
+						[
+							-193.6,
+							-207.4,
+							"Stand",
+							5.0,
+							-194.3,
+							-204.9
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							-207.3,
+							-197.0,
+							"Fold_Arms",
+							20.0,
+							-208.0,
+							-202.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							-194.9,
+							-207.6,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Dry stone, no mortar. A wall that can be taken down in a night and put up somewhere else. We have moved the village twice. Do not ask where from."
+				],
+				"first": "You came over or through? Through. Good. Over, and I should have to ask you to show me where.",
+				"again": "The wall held while you were out. I mention it because nobody else will.",
+				"boss": {
+					"boss_keel_down": "The Keel fell? That was a wall with a man for mortar. They never last."
+				}
+			}
+		},
+		"ebele": {
+			"name": "Ebele Rowan",
+			"role": "Well-keeper",
+			"trade": "water",
+			"place": "Thornhollow",
+			"home": "thornhollow_well_house",
+			"at": [
+				-196.7,
+				-194.5
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_umber",
+				"hair": "#17120f",
+				"hair_piece": "Curls",
+				"dress": "summer_kirtle",
+				"dye": "#8a5a7a",
+				"scale": 0.986,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"heart": 0.69,
+						"aquiline": 0.42,
+						"long": 0.24
+					}
+				},
+				"jewels": [
+					"Bangles",
+					"Anklet"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							-202.3,
+							-193.2,
+							"Drink",
+							5.0,
+							-199.0,
+							-192.0
+						],
+						[
+							-196.7,
+							-194.5,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							-207.7,
+							-196.5,
+							"Stand",
+							7.0,
+							-207.9,
+							-195.8
+						],
+						[
+							-208.8,
+							-194.7,
+							"Talk",
+							6.0,
+							-207.9,
+							-195.8
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							-202.3,
+							-193.2,
+							"Drink",
+							5.0,
+							-199.0,
+							-192.0
+						],
+						[
+							-196.7,
+							-194.5,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							-210.7,
+							-206.8,
+							"Stand",
+							20.0,
+							-208.0,
+							-202.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							-196.7,
+							-194.5,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"The well is the only reason there is a village. Sweet water in a sour wood. I let the rope down myself. Nobody else has the patience for how far."
+				],
+				"first": "One cup for a stranger. Two for a guest. You are a stranger until I say.",
+				"again": "Two cups. I have decided.",
+				"rain": "Rain fills the butts and I get a day off the rope. I spend it looking down the well. I miss it."
+			}
+		},
+		"jorun": {
+			"name": "Jorun Ashe",
+			"role": "Trapper",
+			"trade": "field",
+			"place": "Thornhollow",
+			"home": "thornhollow_animal_pen",
+			"at": [
+				-222.2,
+				-203.3
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_rose",
+				"hair": "#4b3322",
+				"hair_piece": "Waves",
+				"dress": "bow_maiden",
+				"dye": "#5a3a30",
+				"scale": 1.002,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"diamond": 0.94,
+						"gamine": 0.39,
+						"heart": 0.26
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Anklet"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					5.6,
+					[
+						[
+							-225.8,
+							-198.3,
+							"Plant",
+							8.0
+						],
+						[
+							-222.7,
+							-203.5,
+							"Harvest",
+							8.0
+						],
+						[
+							-217.9,
+							-195.3,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					11.6,
+					[
+						[
+							-206.7,
+							-194.9,
+							"Talk",
+							7.0,
+							-207.9,
+							-195.8
+						],
+						[
+							-209.9,
+							-196.2,
+							"Fold_Arms",
+							6.0,
+							-207.9,
+							-195.8
+						]
+					]
+				],
+				[
+					13.1,
+					[
+						[
+							-225.8,
+							-198.3,
+							"Plant",
+							8.0
+						],
+						[
+							-222.7,
+							-203.5,
+							"Harvest",
+							8.0
+						],
+						[
+							-217.9,
+							-195.3,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.1,
+					[
+						[
+							-203.0,
+							-201.3,
+							"Fold_Arms",
+							20.0,
+							-208.0,
+							-202.0
+						]
+					]
+				],
+				[
+					21.1,
+					[
+						[
+							-222.2,
+							-203.3,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Hare, when there is hare. Crow, when there is not. I do not say which is in the pot. It is kinder."
+				],
+				"first": "Walk where I walk. Not near. Where. There are eleven snares between you and me.",
+				"again": "You missed all eleven again. Either you are careful or you weigh nothing.",
+				"night": "I check the lines at night. The things I catch at night I let go. We have an understanding."
+			}
+		},
+		"sidra": {
+			"name": "Sidra Vane",
+			"role": "Smoke-reader",
+			"trade": "learned",
+			"place": "Thornhollow",
+			"home": "thornhollow_cottage_south",
+			"at": [
+				-209.3,
+				-190.5
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_amber",
+				"hair": "#5e4128",
+				"hair_piece": "Curly",
+				"dress": "star_robe",
+				"dye": "#17383a",
+				"scale": 0.97,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"aquiline": 0.95,
+						"heart": 0.46,
+						"diamond": 0.24
+					}
+				},
+				"jewels": [
+					"Jhumkas",
+					"Bangles",
+					"Necklace"
+				],
+				"jewel": "#c8983a"
+			},
+			"idle": [
+				"Stand",
+				"Lean_Rail"
+			],
+			"day": [
+				[
+					5.8,
+					[
+						[
+							-208.9,
+							-185.3,
+							"Stand",
+							8.0
+						],
+						[
+							-216.1,
+							-188.5,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							-209.2,
+							-190.3,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					11.8,
+					[
+						[
+							-198.2,
+							-199.7,
+							"Stand",
+							7.0,
+							-198.8,
+							-200.2
+						],
+						[
+							-199.3,
+							-197.9,
+							"Talk",
+							6.0,
+							-198.8,
+							-200.2
+						]
+					]
+				],
+				[
+					13.3,
+					[
+						[
+							-208.9,
+							-185.3,
+							"Stand",
+							8.0
+						],
+						[
+							-216.1,
+							-188.5,
+							"Lean_Rail",
+							8.0
+						],
+						[
+							-209.2,
+							-190.3,
+							"Nod",
+							2.0
+						]
+					]
+				],
+				[
+					17.3,
+					[
+						[
+							-212.9,
+							-199.2,
+							"Stand",
+							20.0,
+							-208.0,
+							-202.0
+						]
+					]
+				],
+				[
+					21.3,
+					[
+						[
+							-209.3,
+							-190.5,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"White smoke, a death. Black, a birth. Grey means nothing has changed. I have seen a great deal of grey."
+				],
+				"first": "Mother Anselma reads the fire. I read what comes off it. She says that is the lesser art. She is welcome to her opinion.",
+				"again": "The smoke leaned east the day you left. And here you are from the east. I am right once a week or so.",
+				"boss": {
+					"boss_unlaid_down": "It went up white, three mornings past. Straight as a mast. I thought, somebody old. I did not think, somebody that old."
+				}
+			}
+		},
+		"lioba": {
+			"name": "Lioba Kern",
+			"role": "Goose-herd",
+			"trade": "field",
+			"place": "Thornhollow",
+			"home": "thornhollow_animal_pen",
+			"at": [
+				-220.6,
+				-203.1
+			],
+			"look": {
+				"model": "characters/folk_w_hourglass.glb",
+				"body": "hourglass",
+				"skin": "w_fair",
+				"hair": "#b98d5a",
+				"hair_piece": "Long",
+				"dress": "shepherdess",
+				"dye": "#6a7a5a",
+				"scale": 0.992,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"long": 0.94,
+						"diamond": 0.44,
+						"gamine": 0.3
+					}
+				},
+				"jewels": [
+					"Drops",
+					"Necklace"
+				],
+				"jewel": "#c07a4a"
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.0,
+					[
+						[
+							-225.3,
+							-202.3,
+							"Plant",
+							8.0
+						],
+						[
+							-217.5,
+							-199.8,
+							"Harvest",
+							8.0
+						],
+						[
+							-224.5,
+							-193.9,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.0,
+					[
+						[
+							-199.4,
+							-200.6,
+							"Talk",
+							7.0,
+							-198.8,
+							-200.2
+						],
+						[
+							-200.5,
+							-198.8,
+							"Fold_Arms",
+							6.0,
+							-198.8,
+							-200.2
+						]
+					]
+				],
+				[
+					13.5,
+					[
+						[
+							-225.3,
+							-202.3,
+							"Plant",
+							8.0
+						],
+						[
+							-217.5,
+							-199.8,
+							"Harvest",
+							8.0
+						],
+						[
+							-224.5,
+							-193.9,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.5,
+					[
+						[
+							-208.4,
+							-207.5,
+							"Fold_Arms",
+							20.0,
+							-208.0,
+							-202.0
+						]
+					]
+				],
+				[
+					21.5,
+					[
+						[
+							-220.6,
+							-203.1,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"Twelve geese on the wall at night. Nobody has come over it since I put them there. I do not think it is the wall."
+				],
+				"first": "They are louder than dogs and cheaper. If they hiss at you, you may stay. If they are silent, I should worry.",
+				"again": "They hissed. You are still you, then.",
+				"rain": "Geese in rain. The only content things in the Vale. I come out and stand among them for the company."
+			}
+		},
+		"maiwen": {
+			"name": "Maiwen Lu",
+			"role": "Herb-gatherer",
+			"trade": "herb",
+			"place": "Thornhollow",
+			"home": "thornhollow_cottage_south",
+			"at": [
+				-215.3,
+				-186.9
+			],
+			"look": {
+				"model": "characters/folk_w_tall.glb",
+				"body": "tall",
+				"skin": "w_ivory",
+				"hair": "#17120f",
+				"hair_piece": "Long",
+				"dress": "orchard_wrap",
+				"dye": "#7a3f5a",
+				"scale": 1.007,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"full": 0.57,
+						"long": 0.16
+					}
+				},
+				"jewels": [
+					"Hoops",
+					"Necklace"
+				],
+				"jewel": "#b9b4a8"
+			},
+			"idle": [
+				"Stand",
+				"Nod"
+			],
+			"day": [
+				[
+					6.2,
+					[
+						[
+							-215.4,
+							-192.7,
+							"Kneel_Work",
+							9.0
+						],
+						[
+							-208.0,
+							-188.8,
+							"Harvest",
+							6.0
+						],
+						[
+							-215.5,
+							-185.6,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.2,
+					[
+						[
+							-203.9,
+							-188.9,
+							"Stand",
+							7.0,
+							-203.3,
+							-189.3
+						],
+						[
+							-205.0,
+							-187.1,
+							"Talk",
+							6.0,
+							-203.3,
+							-189.3
+						]
+					]
+				],
+				[
+					13.7,
+					[
+						[
+							-215.4,
+							-192.7,
+							"Kneel_Work",
+							9.0
+						],
+						[
+							-208.0,
+							-188.8,
+							"Harvest",
+							6.0
+						],
+						[
+							-215.5,
+							-185.6,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.7,
+					[
+						[
+							-205.0,
+							-197.0,
+							"Stand",
+							20.0,
+							-208.0,
+							-202.0
+						]
+					]
+				],
+				[
+					21.7,
+					[
+						[
+							-215.3,
+							-186.9,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I gather for the healer in Wyrdhollow. A day's walk each way. We have met four times. She is my closest friend."
+				],
+				"first": "That is nightshade. That is not. If you cannot tell, keep your hands in your sleeves.",
+				"again": "Sleeves. Good. You listen. It is rarer than the herb.",
+				"night": "Some leaves are only awake now. So am I. We are well matched."
+			}
+		},
+		"odila": {
+			"name": "Odila Marsh",
+			"role": "Ash-carter",
+			"trade": "sweep",
+			"place": "Thornhollow",
+			"home": "thornhollow_cottage_north",
+			"at": [
+				-200.2,
+				-215.6
+			],
+			"look": {
+				"model": "characters/folk_w_matron.glb",
+				"body": "matron",
+				"skin": "w_brown_mid",
+				"hair": "#5e4128",
+				"hair_piece": "Waves",
+				"dress": "plaid_shawl",
+				"dye": "#4d5a3c",
+				"scale": 0.993,
+				"grime": 0.25,
+				"face": {
+					"shape": {
+						"soft_square": 0.64,
+						"aquiline": 0.45,
+						"round": 0.29
+					}
+				}
+			},
+			"idle": [
+				"Stand",
+				"Fold_Arms"
+			],
+			"day": [
+				[
+					6.4,
+					[
+						[
+							-207.7,
+							-214.7,
+							"Harvest",
+							7.0
+						],
+						[
+							-202.0,
+							-219.9,
+							"Harvest",
+							6.0
+						],
+						[
+							-199.5,
+							-214.5,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					12.4,
+					[
+						[
+							-202.2,
+							-189.2,
+							"Talk",
+							7.0,
+							-203.3,
+							-189.3
+						],
+						[
+							-203.7,
+							-190.7,
+							"Fold_Arms",
+							6.0,
+							-203.3,
+							-189.3
+						]
+					]
+				],
+				[
+					13.9,
+					[
+						[
+							-207.7,
+							-214.7,
+							"Harvest",
+							7.0
+						],
+						[
+							-202.0,
+							-219.9,
+							"Harvest",
+							6.0
+						],
+						[
+							-199.5,
+							-214.5,
+							"Stand",
+							4.0
+						]
+					]
+				],
+				[
+					17.9,
+					[
+						[
+							-213.6,
+							-202.3,
+							"Fold_Arms",
+							20.0,
+							-208.0,
+							-202.0
+						]
+					]
+				],
+				[
+					21.9,
+					[
+						[
+							-200.2,
+							-215.6,
+							"Stand",
+							30.0
+						]
+					]
+				]
+			],
+			"asleep": [
+				22.5,
+				5.5
+			],
+			"say": {
+				"self": [
+					"I take the pyre's ash out to the Girdle and bank it against the stones. Forty years of it. The wall is half my work, though the menders will not say so."
+				],
+				"first": "Out of the cart's way. It only holds ash, but there is a great deal of ash, and I am not stopping.",
+				"again": "Still in my way. I am starting to plan my rounds by it.",
+				"boss": {
+					"boss_weaver_down": "The reef is quiet, they say. Then the tide will bring ash back in instead of taking it. I shall need a bigger cart."
+				}
+			}
+		}
+	}
+}
